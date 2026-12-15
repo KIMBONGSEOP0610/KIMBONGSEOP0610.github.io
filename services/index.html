@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 자동화 외주 세팅 — 무역·사입 원가, 회계·정산, 노션·Make | RosyBloom Studio</title>
+<meta name="description" content="1688 사입 원가·관세 계산, PI·CI·PL 무역 서류, 엑셀·PDF 정산 대시보드, 노션+Make/AI 업무 파이프라인을 실무 경력자가 직접 세팅합니다. 15만 원~, 상담 무료, 크몽·숨고 안전결제.">
+<link rel="canonical" href="https://rosybloomstudio.com/services/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="업무 자동화 외주 세팅 — 무역·사입 원가, 회계·정산, 노션·Make">
+<meta property="og:description" content="중국어·회계 실무 경력자가 반복 업무를 자동화합니다. 직접 만들어 운영 중인 도구 3종을 먼저 써보고 결정하세요.">
+<meta property="og:url" content="https://rosybloomstudio.com/services/">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --warn:#8a5a44;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:900px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper);flex:0 0 auto}
+  .lang button{border:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.08em;padding:5px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:56px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.18;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:62ch;margin:0 0 22px;font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease,opacity .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:64px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 22px;max-width:64ch}
+  .grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18.5px;margin:0 0 8px}
+  .card p{margin:0;color:#5c6058;font-size:14px}
+  .card .k{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .pkg{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin-bottom:16px}
+  .pkg-top{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+  .pkg h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0}
+  .pkg .from{font-size:13px;color:var(--accent);letter-spacing:.04em}
+  .pkg .who{color:#5c6058;font-size:14px;margin:10px 0 16px}
+  table{width:100%;border-collapse:collapse;font-size:13.6px}
+  th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+  thead th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;padding-bottom:6px;font-weight:500;white-space:nowrap}
+  td.price{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  td.tier{white-space:nowrap;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+  .pkg ul{margin:16px 0 0;padding-left:18px;color:#4a4d47;font-size:13.6px}
+  .pkg li{margin:3px 0}
+  .pkg .notes{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px}
+  .demo{display:grid;gap:14px}
+  .demo a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .demo a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .demo .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .demo h3{font-family:var(--serif);font-weight:400;font-size:19px;margin:6px 0 6px}
+  .demo p{margin:0;color:#5c6058;font-size:14px}
+  .demo .link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--accent);word-break:break-all}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;position:relative;padding:16px 20px 16px 54px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  ol.steps b{font-weight:600}
+  pre#brief,pre#brief-en{background:#26291f;color:#e8ece1;border-radius:12px;padding:18px;font-family:var(--mono);font-size:12.6px;line-height:1.7;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+  .copyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+  .copy{font:inherit;font-size:14px;padding:11px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);cursor:pointer}
+  .copy:active{transform:translateY(1px)}
+  .toast{font-size:12.5px;color:var(--accent);opacity:0;transition:opacity .2s ease}
+  .toast.on{opacity:1}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.6px;color:#4a4d47}
+  .note b{color:var(--ink)}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:560px){
+    .brand span{display:none}
+    .pkg{padding:20px 18px}
+    table,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 0;border-top:1px solid var(--line)}
+    td{border:0;padding:0}
+    td.tier{order:1;font-size:11.5px;letter-spacing:.12em;color:var(--muted);flex:0 0 auto}
+    td.days{order:2;font-size:12px;color:var(--muted);flex:0 0 auto}
+    td.price{order:2;margin-left:auto;flex:0 0 auto;font-size:14.5px}
+    td.scope{order:3;flex:1 1 100%;margin-top:6px;font-size:13.4px;color:#4a4d47;line-height:1.6}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="/">RosyBloom Studio<span>B2B Automation</span></a>
+  <div class="lang" role="group" aria-label="언어 / Language">
+    <button type="button" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
+    <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+  </div>
+</div></div>
+
+<!-- ===================== 한국어 ===================== -->
+<div id="page-ko" class="wrap">
+
+  <p class="eyebrow">업무 자동화 외주 세팅 · 상담 무료</p>
+  <h1>매일 반복하는 그 작업,<br><em>한 번 세팅하고 5분으로</em> 줄입니다.</h1>
+  <p class="lede">1688 사입 원가와 관세 계산, PI·CI·PL 무역 서류, 카드·거래명세서 정산 대시보드, 노션과 Make·n8n으로 잇는 업무 파이프라인까지. 회계·무역 실무를 하던 사람이 직접 만들고, 지금도 운영 중인 도구로 세팅합니다.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:rosebbong@naver.com?subject=%5B%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">견적 문의하기 (메일)</a>
+    <a class="btn ghost" href="#demos">라이브 데모 3종 먼저 써보기</a>
+  </div>
+  <p class="meta">표시 금액은 15만 원부터 · 상담과 견적은 무료 · 크몽·숨고 안전결제로 진행 가능</p>
+
+  <h2><span class="num">01 — WHY</span>도구를 아는 사람이, 업무도 압니다</h2>
+  <p class="sub">자동화는 툴만 잘 다뤄서 되는 일이 아닙니다. 원가가 어떻게 잡히고, 세금계산서와 인코텀즈가 어디서 어긋나고, 마감 때 무엇이 빠지는지를 알아야 자동화할 지점이 보입니다.</p>
+  <div class="grid3">
+    <div class="card"><span class="k">Trade &amp; China</span><h3>중국어 실무</h3><p>신HSK 6급. 외국계 은행 서울지점과 물류기업 중국법인 경영지원에서 중국어로 실무를 처리했습니다. 1688 옵션·소재·혼용률을 읽고 원가표로 옮깁니다.</p></div>
+    <div class="card"><span class="k">Accounting</span><h3>회계·감사</h3><p>글로벌 뷰티 상장사 내부감사·글로벌매니지먼트, AICPA FAR 합격. 거래명세서와 카드 내역을 계정과목 단위로 맞추고, 틀어진 곳을 먼저 찾습니다.</p></div>
+    <div class="card"><span class="k">Built &amp; Running</span><h3>직접 만들어 운영 중</h3><p>아래 데모 3종은 설명용 목업이 아니라 지금 실제로 돌아가는 도구입니다. 같은 방식으로 고객 업무에 맞춰 세팅합니다.</p></div>
+  </div>
+
+  <h2><span class="num">02 — PACKAGES</span>서비스 3종</h2>
+  <p class="sub">필요한 범위만 고르시면 됩니다. 세 패키지 모두 <b>작업 전 범위 합의 → 테스트 데이터로 검증 → 인수와 사용 안내</b> 순서로 진행하고, 인수 후 2주간 오류 수정을 포함합니다.</p>
+
+  <div class="pkg">
+    <div class="pkg-top">
+      <h3>① 무역·중국 사입 원가·서류 자동화</h3>
+      <span class="from">150,000원~</span>
+    </div>
+    <p class="who">1688·알리바바에서 사입해 국내 마켓에 파는 셀러, 수출입 서류를 매번 손으로 만드는 무역 담당자.</p>
+    <table>
+      <thead><tr><th>구성</th><th>포함 범위</th><th>작업일</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">품목 1군 원가표 — 개당 착지원가(상품가·내륙·국제운임), 관세·부가세, 마켓별 손익분기 판매가. 중국어 옵션·혼용률 번역 규칙 20개 포함</td><td class="days">3일</td><td class="price">150,000원</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">STANDARD + PI·CI·PL 서류 3종을 한 번 입력으로 동시 생성(인코텀즈별 운임·보험, 순중량·총중량·CBM 자동 합산), A4 인쇄 서식</td><td class="days">7일</td><td class="price">250,000원</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">DELUXE + 공급사 비교표·발주 관리 시트, 다품목(최대 30 SKU), 환율·운임 요율 프리셋, 사용 매뉴얼</td><td class="days">14일</td><td class="price">400,000원</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>관세율은 관세청 기준을 쓰고, 적용 근거(HS코드·FTA 협정세율)를 셀에 함께 남깁니다.</li>
+      <li>원가 계산식은 실제 발주 1건으로 역산해 검산합니다(계산서가 원가표와 어긋나면 실패로 봅니다).</li>
+    </ul>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top">
+      <h3>② 엑셀·PDF → 회계·정산 대시보드</h3>
+      <span class="from">250,000원~</span>
+    </div>
+    <p class="who">카드·거래명세서·매출 리포트를 매달 손으로 합치는 사업주, 마감 때마다 같은 실수를 반복하는 경리 담당자.</p>
+    <table>
+      <thead><tr><th>구성</th><th>포함 범위</th><th>작업일</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">원본 내역(카드·거래명세서·매출 CSV) → 월별·업종별 요약 대시보드. 합계 검증 규칙과 오류 표시 포함</td><td class="days">5일</td><td class="price">250,000원</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">STANDARD + 자동 분류(계정과목·거래처 규칙), 이상치·중복 결제 표시, 월 마감 체크리스트</td><td class="days">10일</td><td class="price">400,000원</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">DELUXE + 다지점·다채널 통합, 은행·카드 대사(對査) 자동화, PDF 명세서 일괄 추출 스크립트, 인수인계 문서</td><td class="days">18일</td><td class="price">650,000원</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>숫자가 맞는지가 전부입니다. 원본 합계와 산출 합계가 다르면 어느 행에서 틀어졌는지 바로 보이게 만듭니다.</li>
+      <li>기존에 쓰던 엑셀·구글시트 서식을 버리지 않고 그 위에 얹는 방식을 먼저 검토합니다.</li>
+    </ul>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top">
+      <h3>③ 노션 + Make/n8n/AI 업무 파이프라인</h3>
+      <span class="from">400,000원~</span>
+    </div>
+    <p class="who">혼자 또는 소수 인원으로 운영하면서, 문의·발주·정산·리포트가 사람 손을 거쳐야만 돌아가는 분.</p>
+    <table>
+      <thead><tr><th>구성</th><th>포함 범위</th><th>작업일</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">노션 데이터베이스 구조 1세트 + 자동화 흐름 1개(예: 폼 접수 → 노션 기록 → 슬랙·카톡 알림), 사용 안내</td><td class="days">7일</td><td class="price">400,000원</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">STANDARD + 흐름 2~3개, AI 분류·요약 1단계, 실패 시 알림과 재시도 설정</td><td class="days">14일</td><td class="price">650,000원</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">DELUXE + 권한·뷰 정리(팀 단위), 운영 가이드, 인수 후 4주 운영 지원(오류 대응·소규모 수정)</td><td class="days">21일</td><td class="price">1,000,000원</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>메일 발송·데이터 삭제처럼 되돌리기 어려운 동작은 테스트 채널에서 먼저 확인한 뒤 켭니다.</li>
+      <li>AI·Make·n8n 등 유료 도구 구독료는 고객 계정으로 직접 결제하시고, 예상 요금을 착수 전에 안내합니다.</li>
+    </ul>
+    <p class="notes">모든 패키지 공통 — 표시 금액은 서비스 금액이며 크몽·숨고 결제 시 플랫폼 수수료는 플랫폼 정책대로 적용됩니다. 범위가 늘어나면 착수 전에 일정과 금액을 다시 안내하고, 합의 없이 진행하지 않습니다.</p>
+  </div>
+
+  <h2 id="demos"><span class="num">03 — LIVE DEMO</span>말보다 먼저, 지금 켜져 있는 도구</h2>
+  <p class="sub">아래 3종은 제가 직접 설계해 실제로 운영 중인 구현물입니다. 회원가입 없이 바로 써볼 수 있으니, 만들 수 있는 수준을 먼저 확인하세요.</p>
+  <div class="demo">
+    <a class="item" href="/2027-planner-generator/1688-margin-pro/">
+      <span class="tag">Demo 01 · 무역·사입 원가</span>
+      <h3>1688 셀러 마진 Pro</h3>
+      <p>위안화 매입가·MOQ·내륙운임·국제운임·관세·부가세를 넣으면 개당 착지원가, 스마트스토어·쿠팡·자사몰별 손익분기 판매가, 투자금 회수 수량까지 한 화면에 나옵니다. 중국어 옵션·혼용률 번역 기능 포함.</p>
+      <span class="link">rosybloomstudio.com/2027-planner-generator/1688-margin-pro/</span>
+    </a>
+    <a class="item" href="/2027-planner-generator/trade-docs-generator/">
+      <span class="tag">Demo 02 · 무역 서류</span>
+      <h3>TradeDocs Pro — PI · CI · Packing List</h3>
+      <p>품목·수량·단가·HS코드·인코텀즈·박스 중량을 한 번 입력하면 견적송장·상업송장·포장명세서가 동시에 완성됩니다. 인코텀즈에 따라 운임·보험 가산이 갈리고, 금액 영문 표기와 직인까지 A4로 인쇄됩니다.</p>
+      <span class="link">rosybloomstudio.com/2027-planner-generator/trade-docs-generator/</span>
+    </a>
+    <a class="item" href="https://iodized-twig-851.notion.site/2027-Minimalist-Life-Finance-OS-4363fbcb384d81c7a09afee192c8befd?source=copy_link" target="_blank" rel="noopener">
+      <span class="tag">Demo 03 · 노션 파이프라인</span>
+      <h3>2027 Minimalist Life &amp; Finance OS (Notion)</h3>
+      <p>수입·지출·자산·목표를 하나의 데이터베이스로 묶고, 월 마감과 연간 리뷰가 같은 뷰에서 끝나도록 설계한 노션 구조입니다. 업무용으로 옮기면 발주·정산·리포트 파이프라인이 같은 방식으로 잡힙니다.</p>
+      <span class="link">iodized-twig-851.notion.site · 2027 Minimalist Life &amp; Finance OS</span>
+    </a>
+  </div>
+  <p class="meta" style="margin-top:14px">그 밖에 <a href="/2027-planner-generator/budget-calculator/" style="color:var(--accent)">예산 계산기</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/" style="color:var(--accent)">알리바바/FBA 착지원가 계산기(영문)</a>도 직접 만든 도구입니다.</p>
+
+  <h2><span class="num">04 — PROCESS</span>진행 순서</h2>
+  <ol class="steps">
+    <li><b>상담(무료)</b> — 지금 하는 일, 쓰는 도구, 원하는 결과를 메일로 받습니다. 30분 안에 가능/불가능과 대략 금액을 회신합니다.</li>
+    <li><b>범위·견적 확정</b> — 자동화할 조건과 결과물, 연결 서비스 수, 수정 횟수를 문서로 고정합니다. 여기서 정한 범위 밖은 추가 협의입니다.</li>
+    <li><b>결제</b> — 크몽·숨고 안전결제(에스크로)를 우선 사용합니다. 직접 계약 시 50% 선금 / 50% 인수 후 잔금.</li>
+    <li><b>제작·검증</b> — 테스트 데이터로 먼저 돌려 화면으로 공유합니다. 실제 데이터에 바로 연결하지 않습니다.</li>
+    <li><b>인수·사용 안내</b> — 계정에 적용하고, 조건·문구를 직접 바꾸는 방법까지 안내합니다. 인수 후 2주간 오류 수정 포함.</li>
+  </ol>
+
+  <h2><span class="num">05 — BRIEF</span>문의 전에 이것만 적어 주세요</h2>
+  <p class="sub">아래 체크리스트를 복사해 메일로 보내주시면 1차 회신이 빨라집니다. 정리가 덜 되어 있어도 괜찮습니다 — 세 줄만 있어도 시작할 수 있습니다.</p>
+  <pre id="brief">[업무 자동화 견적 요청]
+1. 하는 일 / 업종 :
+2. 지금 반복하는 작업과 빈도 (예: 매일 30분, 매월 마감 3시간) :
+3. 쓰는 도구 (엑셀·구글시트·노션·카톡·슬랙·ERP 등) :
+4. 원하는 결과 (어디에 무엇이 남으면 끝나는지) :
+5. 다루는 데이터 양 (행 수·파일 수·SKU 수) :
+6. 희망 일정과 예산 범위 :
+7. 샘플 파일 (민감정보 가린 것, 없으면 생략) :
+8. 연락 방법 :
+
+회신 : rosebbong@naver.com (영업일 1일 내 1차 회신)</pre>
+  <div class="copyrow">
+    <button class="copy" type="button" onclick="copyBrief()">체크리스트 복사</button>
+    <a class="btn ghost" href="mailto:rosebbong@naver.com?subject=%5B%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">메일로 보내기</a>
+    <span class="toast" id="toast">복사했습니다. 메일이나 크몽 메시지에 붙여 넣으세요.</span>
+  </div>
+
+  <h2><span class="num">06 — FAQ</span>자주 묻는 것</h2>
+  <details><summary>사업자등록 없이도 맡길 수 있나요?</summary><p>네. 개인(비사업자) 명의로 진행합니다. 다만 세금계산서 발행이 꼭 필요한 기업 거래라면 사업자 등록 후 진행해야 하므로, 상담 때 먼저 말씀해 주세요.</p></details>
+  <details><summary>비밀번호나 API 키를 알려줘야 하나요?</summary><p>아니요. 비밀번호와 API 키는 채팅·메일로 받지 않습니다. 필요한 권한은 화면을 보며 고객님이 직접 허용하시고, 키 입력도 직접 하시도록 안내합니다.</p></details>
+  <details><summary>AI·Make 같은 유료 도구 요금은 포함인가요?</summary><p>작업비에 포함되지 않습니다. 고객 계정으로 직접 결제하시고, 착수 전에 예상 월 요금을 알려드립니다. 구글시트·노션처럼 이미 쓰시는 도구 안에서 끝나는 구성이면 추가 요금이 없습니다.</p></details>
+  <details><summary>수정은 몇 번까지 되나요?</summary><p>패키지별로 정해져 있고(1~3회, PREMIUM은 기간 내 협의), 인수 후 2주간은 오류 수정을 별도 비용 없이 합니다. 처음 합의한 범위가 바뀌는 변경은 추가 견적으로 안내합니다.</p></details>
+  <details><summary>환불은 어떻게 되나요?</summary><p>착수 전에는 전액 환불합니다. 착수 후에는 진행되지 않은 범위에 대해 환불하고, 결과물이 합의한 내용과 다를 경우 <a href="/refund/" style="color:var(--accent)">환불 정책</a>에 따릅니다. 크몽·숨고로 결제한 건은 해당 플랫폼 규정이 우선합니다.</p></details>
+  <details><summary>유지보수도 해주나요?</summary><p>자동화는 연동 서비스가 바뀌면 조용히 멈춥니다. 희망하시면 월 점검·오류 대응을 별도 월 단가로 계약합니다(범위에 따라 협의).</p></details>
+
+  <h2><span class="num">07 — SCOPE</span>하지 않는 일</h2>
+  <div class="note">
+    <b>대신 해드리지 않는 것</b> — 티켓팅·경쟁 입찰 매크로처럼 상대 서비스에 피해를 주는 자동화, 캡차·보안문자 우회, 계정 대량 생성, 타인 계정 접근, 실제 데이터 무단 수집은 맡지 않습니다. 사내 승인이 필요한 작업은 승인 범위 안에서만 진행합니다.<br><br>
+    <b>계약·증빙</b> — 진행 전 범위·금액·일정·수정 횟수를 문서로 남깁니다. 개인(비사업자) 거래이므로 세금계산서는 발행하지 않으며, 현금영수증·입금 내역으로 증빙합니다.
+  </div>
+
+  <footer>
+    <p>문의 <a href="mailto:rosebbong@naver.com">rosebbong@naver.com</a> · 평일 영업일 1일 내 회신</p>
+    <p><a href="/">홈</a> · <a href="/about/">사이트 소개</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/trade-docs-generator/">무역 서류</a></p>
+  </footer>
+</div>
+
+<!-- ===================== ENGLISH ===================== -->
+<div id="page-en" class="wrap" hidden>
+
+  <p class="eyebrow">B2B automation setup · Free consultation</p>
+  <h1>The task you redo every day,<br><em>set up once and down to 5 minutes.</em></h1>
+  <p class="lede">Landed cost and duty for 1688 sourcing, PI / CI / Packing List documents, card-and-settlement dashboards from spreadsheets and PDFs, and Notion + Make/n8n pipelines. Built by someone who did the accounting and trade work first — and still runs the tools below.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:rosebbong@naver.com?subject=%5BAutomation%5D%20Quote%20request">Request a quote (email)</a>
+    <a class="btn ghost" href="#demos-en">Try the live demos first</a>
+  </div>
+  <p class="meta">From KRW 150,000 · consultation and quote are free · escrow payment via Kmong / Soomgo available</p>
+
+  <h2><span class="num">01 — WHY</span>I know the tools, and the work behind them</h2>
+  <p class="sub">Automation is not only about tools. You have to know where landed cost actually lands, where invoices and Incoterms disagree, and what goes missing at month-end. That is where the automation points are.</p>
+  <div class="grid3">
+    <div class="card"><span class="k">Trade &amp; China</span><h3>Chinese at working level</h3><p>HSK level 6. Handled real work in Chinese at a foreign bank's Seoul branch and at a logistics company's China subsidiary — reading 1688 options, materials and fabric blends and turning them into a cost sheet.</p></div>
+    <div class="card"><span class="k">Accounting</span><h3>Audit &amp; accounting</h3><p>Internal audit and global management at a listed beauty distributor; passed AICPA FAR. Reconciles card and sales records line by line, and finds the row that does not tie before you do.</p></div>
+    <div class="card"><span class="k">Built &amp; Running</span><h3>Built it, still running it</h3><p>The three demos below are not mockups — they are live tools. Your workflow gets the same treatment.</p></div>
+  </div>
+
+  <h2><span class="num">02 — PACKAGES</span>Three services</h2>
+  <p class="sub">Pick only the scope you need. Every package runs <b>scope agreement → verification on test data → handover and walkthrough</b>, with two weeks of bug fixes included after handover.</p>
+
+  <div class="pkg">
+    <div class="pkg-top"><h3>① Trade &amp; China sourcing cost &amp; documents</h3><span class="from">from KRW 150,000</span></div>
+    <p class="who">Sellers importing from 1688 / Alibaba into Korean marketplaces; trade staff rebuilding the same invoice by hand every shipment.</p>
+    <table>
+      <thead><tr><th>Tier</th><th>Scope</th><th>Days</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">Cost sheet for one product group — landed cost per unit (goods, inland, freight), duty and VAT, break-even price per marketplace; 20 Chinese option/material translation rules</td><td class="days">3 days</td><td class="price">KRW 150,000</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">Standard + PI / CI / Packing List generated from one entry (freight and insurance by Incoterm, net/gross weight and CBM totalled automatically), A4 print layout</td><td class="days">7 days</td><td class="price">KRW 250,000</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">Deluxe + supplier comparison and PO tracker, up to 30 SKUs, FX and freight-rate presets, written manual</td><td class="days">14 days</td><td class="price">KRW 400,000</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Duty rates follow the Korea Customs Service schedule, and the basis (HS code, FTA rate) stays visible in the cell.</li>
+      <li>The cost formula is checked by back-calculating one real purchase order; if the invoice does not tie to the sheet, it counts as failed.</li>
+    </ul>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top"><h3>② Spreadsheet / PDF → accounting &amp; settlement dashboard</h3><span class="from">from KRW 250,000</span></div>
+    <p class="who">Owners who merge card, sales and settlement files by hand every month; bookkeepers repeating the same mistake every close.</p>
+    <table>
+      <thead><tr><th>Tier</th><th>Scope</th><th>Days</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">Raw records (card, invoice, sales CSV) → monthly and category summary dashboard, with total checks and error flags</td><td class="days">5 days</td><td class="price">KRW 250,000</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">Standard + automatic categorisation (account and vendor rules), outlier and duplicate-payment flags, month-end checklist</td><td class="days">10 days</td><td class="price">KRW 400,000</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">Deluxe + multi-branch and multi-channel consolidation, bank/card reconciliation, batch PDF extraction script, handover documentation</td><td class="days">18 days</td><td class="price">KRW 650,000</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>The numbers tying is the whole job: when source and output totals differ, the row where it broke shows immediately.</li>
+      <li>The existing Excel or Google Sheets layout is kept and extended where possible, rather than replaced.</li>
+    </ul>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top"><h3>③ Notion + Make / n8n / AI pipeline</h3><span class="from">from KRW 400,000</span></div>
+    <p class="who">Solo founders and small teams whose enquiries, orders, settlements and reports only move when a person moves them.</p>
+    <table>
+      <thead><tr><th>Tier</th><th>Scope</th><th>Days</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STANDARD</td><td class="scope">One Notion database structure + one automation flow (e.g. form → Notion → Slack/KakaoTalk alert), with a walkthrough</td><td class="days">7 days</td><td class="price">KRW 400,000</td></tr>
+        <tr><td class="tier">DELUXE</td><td class="scope">Standard + 2–3 flows, one AI classify/summarise step, failure alerts and retries</td><td class="days">14 days</td><td class="price">KRW 650,000</td></tr>
+        <tr><td class="tier">PREMIUM</td><td class="scope">Deluxe + permissions and views for a team, operations guide, four weeks of post-handover support (fixes and small changes)</td><td class="days">21 days</td><td class="price">KRW 1,000,000</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Irreversible actions (sending mail, deleting records) are verified in a test channel before they are switched on.</li>
+      <li>Paid tool subscriptions (AI, Make, n8n) are billed to your own account; expected cost is quoted before work starts.</li>
+    </ul>
+    <p class="notes">All packages — prices are the service fee; platform fees apply as the platform sets them when paying through Kmong or Soomgo. If scope grows, schedule and price are re-quoted before any extra work, never billed silently.</p>
+  </div>
+
+  <h2 id="demos-en"><span class="num">03 — LIVE DEMO</span>Before the pitch, the tools that are already on</h2>
+  <p class="sub">These three were designed and built by me and are in production. No sign-up needed — check the level before you decide.</p>
+  <div class="demo">
+    <a class="item" href="/2027-planner-generator/1688-margin-pro/">
+      <span class="tag">Demo 01 · Sourcing cost</span>
+      <h3>1688 Seller Margin Pro</h3>
+      <p>Enter CNY unit price, MOQ, inland and international freight, duty and VAT to get landed cost per unit, break-even price per Korean marketplace and the units needed to recover the investment — plus a Chinese option/material translator.</p>
+      <span class="link">rosybloomstudio.com/2027-planner-generator/1688-margin-pro/</span>
+    </a>
+    <a class="item" href="/2027-planner-generator/trade-docs-generator/">
+      <span class="tag">Demo 02 · Trade documents</span>
+      <h3>TradeDocs Pro — PI · CI · Packing List</h3>
+      <p>One line-item entry produces a proforma invoice, commercial invoice and packing list together. Freight and insurance follow the Incoterm, amounts are written out in English words, and everything prints on A4 with a stamp.</p>
+      <span class="link">rosybloomstudio.com/2027-planner-generator/trade-docs-generator/</span>
+    </a>
+    <a class="item" href="https://iodized-twig-851.notion.site/2027-Minimalist-Life-Finance-OS-4363fbcb384d81c7a09afee192c8befd?source=copy_link" target="_blank" rel="noopener">
+      <span class="tag">Demo 03 · Notion pipeline</span>
+      <h3>2027 Minimalist Life &amp; Finance OS (Notion)</h3>
+      <p>Income, spending, assets and goals in one database set, with monthly close and yearly review finishing in the same views. Moved into a business, the same structure carries orders, settlement and reporting.</p>
+      <span class="link">iodized-twig-851.notion.site · 2027 Minimalist Life &amp; Finance OS</span>
+    </a>
+  </div>
+  <p class="meta" style="margin-top:14px">Also built by me: <a href="/2027-planner-generator/budget-calculator/" style="color:var(--accent)">budget calculator</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/" style="color:var(--accent)">Alibaba / FBA landed cost calculator</a>.</p>
+
+  <h2><span class="num">04 — PROCESS</span>How it runs</h2>
+  <ol class="steps">
+    <li><b>Free consultation</b> — send what you do, the tools you use and the result you want. You get feasibility and a rough price within one business day.</li>
+    <li><b>Scope and quote fixed</b> — conditions, deliverables, number of connections and revisions are written down. Anything outside is a separate agreement.</li>
+    <li><b>Payment</b> — escrow through Kmong or Soomgo first; direct contract is 50% up front and 50% after handover.</li>
+    <li><b>Build and verify</b> — run on test data first and share the screen. Nothing is pointed at live data straight away.</li>
+    <li><b>Handover</b> — applied to your account, with a walkthrough on changing conditions yourself. Two weeks of bug fixes included.</li>
+  </ol>
+
+  <h2><span class="num">05 — BRIEF</span>What to send with your enquiry</h2>
+  <p class="sub">Copy the checklist below into an email and the first reply comes faster. Rough is fine — three lines is enough to start.</p>
+  <pre id="brief-en">[Automation quote request]
+1. What you do / industry :
+2. Task repeated now, and how often (e.g. 30 min daily, 3 h at month-end) :
+3. Tools in use (Excel, Google Sheets, Notion, Slack, ERP, ...) :
+4. Desired result (what should exist where, when it is done) :
+5. Data volume (rows, files, SKUs) :
+6. Timeline and budget range :
+7. Sample file (with sensitive data removed; optional) :
+8. How to reach you :
+
+Reply to : rosebbong@naver.com (first reply within one business day)</pre>
+  <div class="copyrow">
+    <button class="copy" type="button" onclick="copyBrief()">Copy checklist</button>
+    <a class="btn ghost" href="mailto:rosebbong@naver.com?subject=%5BAutomation%5D%20Quote%20request">Send by email</a>
+    <span class="toast" id="toast-en">Copied. Paste it into your email or Kmong message.</span>
+  </div>
+
+  <h2><span class="num">06 — FAQ</span>Common questions</h2>
+  <details><summary>Can I hire you without a registered business?</summary><p>Yes — work is invoiced under my personal name (sole individual, no corporate registration). If a Korean tax invoice is mandatory for your company, we have to wait until the business is registered; tell me at the consultation.</p></details>
+  <details><summary>Do I have to share passwords or API keys?</summary><p>No. Passwords and API keys are never collected by chat or email. You grant only the permissions needed, on screen, and you enter keys yourself.</p></details>
+  <details><summary>Are AI or Make subscriptions included?</summary><p>No — they are billed to your own account, and expected monthly cost is quoted before work starts. If the build stays inside tools you already pay for (Sheets, Notion), there is no extra cost.</p></details>
+  <details><summary>How many revisions?</summary><p>Set per package (1–3; PREMIUM by agreement within the period), plus two weeks of bug fixes after handover at no charge. Changes to the agreed scope are quoted separately.</p></details>
+  <details><summary>Refunds?</summary><p>Full refund before work starts. After start, the unfinished portion is refunded, and deliverables that differ from the agreement follow the <a href="/refund/" style="color:var(--accent)">refund policy</a>. Payments made through Kmong or Soomgo follow that platform's rules first.</p></details>
+  <details><summary>Is maintenance available?</summary><p>Automation stops quietly when a connected service changes. Monthly checks and error response can be contracted separately at a monthly rate, depending on scope.</p></details>
+
+  <h2><span class="num">07 — SCOPE</span>What I do not take</h2>
+  <div class="note">
+    <b>Not offered</b> — ticketing or competitive-bidding macros that harm the other service, CAPTCHA or bot-check bypassing, bulk account creation, access to accounts that are not yours, or harvesting data without permission. Work needing internal approval stays within what is approved.<br><br>
+    <b>Contract and records</b> — scope, price, schedule and revisions are put in writing before work starts. As an unregistered individual, no Korean tax invoice is issued; payment records serve as proof.
+  </div>
+
+  <footer>
+    <p>Contact <a href="mailto:rosebbong@naver.com">rosebbong@naver.com</a> · reply within one business day</p>
+    <p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a> · <a href="/privacy/">Privacy</a> · <a href="/2027-planner-generator/">Planner</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 margin</a> · <a href="/2027-planner-generator/trade-docs-generator/">Trade docs</a></p>
+  </footer>
+</div>
+
+<script>
+function setLang(l){
+  var ko = document.getElementById('page-ko'), en = document.getElementById('page-en');
+  if(!ko || !en) return;
+  var isKo = l !== 'en';
+  ko.hidden = !isKo;
+  en.hidden = isKo;
+  document.documentElement.lang = isKo ? 'ko' : 'en';
+  document.getElementById('btn-ko').setAttribute('aria-pressed', isKo ? 'true' : 'false');
+  document.getElementById('btn-en').setAttribute('aria-pressed', isKo ? 'false' : 'true');
+  try { localStorage.setItem('services.lang', isKo ? 'ko' : 'en'); } catch(e){}
+}
+(function(){
+  try {
+    var saved = localStorage.getItem('services.lang');
+    if(saved === 'en') setLang('en');
+  } catch(e){}
+})();
+function copyBrief(){
+  var en = !document.getElementById('page-en').hidden;
+  var el = document.getElementById(en ? 'brief-en' : 'brief');
+  var t = document.getElementById(en ? 'toast-en' : 'toast');
+  var msg = function(s){
+    t.textContent = s;
+    t.classList.add('on');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('on'); }, 3200);
+  };
+  var ok = en ? 'Copied. Paste it into your email or Kmong message.'
+              : '복사했습니다. 메일이나 크몽 메시지에 붙여 넣으세요.';
+  var fail = en ? 'Copy was blocked — press and hold the checklist to copy it manually.'
+                : '브라우저가 복사를 막았습니다. 체크리스트를 길게 눌러 복사해 주세요.';
+  msg(en ? 'Copying…' : '복사하는 중…');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el.innerText).then(function(){ msg(ok); }, function(){ msg(legacyCopy(el) ? ok : fail); });
+  } else {
+    msg(legacyCopy(el) ? ok : fail);
+  }
+}
+function legacyCopy(el){
+  var done = false;
+  try {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    done = document.execCommand('copy');
+    s.removeAllRanges();
+  } catch(e){ done = false; }
+  return done;
+}
+</script>
+</body>
+</html>
