@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688 &amp; Alibaba Margin Helper — Landed Cost, Duty &amp; Break-Even on the Product Page | RosyBloom Studio</title>
+<meta name="description" content="Chrome extension that reads the 1688 or Alibaba product page you are on and shows landed cost per piece, Korean duty and VAT, and the break-even selling price per marketplace. Free, with an optional $7/month Pro plan.">
+<link rel="canonical" href="https://rosybloomstudio.com/en/1688-margin-helper/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1688 &amp; Alibaba Margin Helper — landed cost on the product page">
+<meta property="og:description" content="Landed cost, duty and VAT, and break-even price per marketplace for the 1688 or Alibaba product on screen. Free Chrome extension by RosyBloom Studio.">
+<meta property="og:url" content="https://rosybloomstudio.com/en/1688-margin-helper/">
+<meta property="og:image" content="https://rosybloomstudio.com/en/1688-margin-helper/img/screenshot-product-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:900px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:52px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.16;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 22px;font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .shot{display:block;margin:30px 0 8px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .cap{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:62px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 22px;max-width:66ch}
+  .grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18.5px;margin:0 0 8px}
+  .card p{margin:0;color:#5c6058;font-size:14px}
+  .card ul{margin:10px 0 0;padding-left:18px;color:#5c6058;font-size:13.6px}
+  .card li{margin:2px 0}
+  .split{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;margin:8px 0 4px}
+  .split figure{margin:0}
+  .split img{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+  .split figcaption{color:var(--muted);font-size:12.5px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500;color:var(--ink);white-space:nowrap}
+  td.free{color:#4a4d47}
+  td.pro{color:var(--ink);font-weight:500}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;position:relative;padding:16px 20px 16px 54px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  ol.steps b{font-weight:600}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.8px;color:#4a4d47}
+  .note b{color:var(--ink)}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:560px){
+    .brand span{display:none}
+    .bar nav{gap:12px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Tools for sellers</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://rosybloomstudio.com/">All tools</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Chrome extension · Free · RosyBloom Studio</p>
+  <h1>Know the real cost<br><em>before you place the 1688 order.</em></h1>
+  <p class="lede">1688 and Alibaba show a unit price. What one piece actually costs you also carries inland freight, the forwarder's charge, duty, VAT, customs and packaging — before a marketplace takes its cut. <b>1688 &amp; Alibaba Margin Helper</b> puts that whole calculation on the product page you are already looking at.</p>
+
+  <div class="cta">
+    <a class="btn" href="https://chromewebstore.google.com/detail/1688-alibaba-margin-helpe/dngpbgjkifpgedilkmhedjhhfdkhheec" target="_blank" rel="noopener">Add to Chrome — free</a>
+    <a class="btn ghost" href="#features">See what it does</a>
+  </div>
+  <p class="meta">Free forever · Pro features $7/month (optional) · runs entirely in your browser · no account needed</p>
+
+  <a class="shot" href="img/screenshot-product-page.png">
+    <img src="img/screenshot-product-page.png" width="1280" height="800" alt="A 1688 product page with the Margin Helper panel open on the right, showing the unit price, quantity and the landed cost per piece.">
+  </a>
+  <p class="cap">The floating panel on a 1688 product page: ¥35–45 per piece at MOQ 2, 100 pieces ordered — landed cost per piece and the investment it takes.</p>
+
+  <h2 id="features"><span class="num">01 — WHAT IT DOES</span>Four things, on the page you are on</h2>
+  <p class="sub">No spreadsheet export, no second tab. The panel reads the listing and does the arithmetic the way an importer has to do it.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="k">Reads the listing</span>
+      <h3>Title, price and MOQ, filled in</h3>
+      <p>On a 1688 or Alibaba product page the panel takes the product title, the unit price (¥ or US$, price ranges included) and the minimum order quantity, and pre-fills the calculator. One click on <b>가져오기</b> re-reads the page if you switch listings.</p>
+    </div>
+    <div class="card">
+      <span class="k">Landed cost</span>
+      <h3>Goods → your warehouse door</h3>
+      <p>Unit price × quantity, inland freight, and the forwarder charge as <code>max(weight × rate per kg, CBM × rate per CBM)</code>, plus duty, 10% VAT, customs clearance, origin labelling and packaging — totalled into a landed cost per piece.</p>
+    </div>
+    <div class="card">
+      <span class="k">Break-even</span>
+      <h3>What you have to sell it for</h3>
+      <p>Break-even price and the price that hits your target margin on each marketplace, with the profit per piece: Smartstore 5.85% (Naver Pay and sales linkage included), Coupang 10.8% (Rocket Growth fulfilment switch), and your own shop at 3.3% PG fee.</p>
+    </div>
+    <div class="card">
+      <span class="k">Chinese options</span>
+      <h3>Option lines into a listing name</h3>
+      <p>Paste lines such as <code>黑色 / XL / 聚酯纤维 95% 氨纶 5% / 加绒加厚</code> and get colour, size, fibre blend and features back as a clean listing name. It works offline from a built-in dictionary of about 200 terms and shows any word it does not know verbatim, with a warning, instead of guessing.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">02 — ON THE PAGE</span>Two screens from the real extension</h2>
+  <p class="sub">Both were captured from the published build running in Chrome against a 1688 listing — not mockups.</p>
+  <div class="split">
+    <figure>
+      <a href="img/screenshot-markets.png"><img src="img/screenshot-markets.png" width="1280" height="800" alt="The Margin Helper market tab listing break-even price, target price and profit per piece for three marketplaces." loading="lazy"></a>
+      <figcaption>The market tab: break-even, target price and profit per piece side by side.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/hero-panel.png"><img src="img/hero-panel.png" width="1280" height="800" alt="The toolbar popup calculator with the same numbers, available on any tab." loading="lazy"></a>
+      <figcaption>The toolbar popup: the same calculator on any tab, with saved products to compare.</figcaption>
+    </figure>
+  </div>
+
+  <h2><span class="num">03 — HOW IT WORKS</span>From listing to a decision in a minute</h2>
+  <ol class="steps">
+    <li><b>Install from the Chrome Web Store</b> — one click, no account, no sign-in.</li>
+    <li><b>Open any 1688 or Alibaba product page</b> — the panel appears on the right and fills in the title, price and MOQ.</li>
+    <li><b>Add what only you know</b> — inland freight, the forwarder's kg or CBM rate, the duty rate (a Korea–China FTA switch sets it to 0%), and your target margin.</li>
+    <li><b>Read the three numbers</b> — landed cost per piece, break-even price per marketplace, and how many units it takes to recover the investment.</li>
+    <li><b>Save the candidates</b> — keep several SKUs and compare them side by side, or export the comparison to CSV with Pro.</li>
+  </ol>
+
+  <h2 id="pricing"><span class="num">04 — PRICING</span>Free does the calculation; Pro removes the limits</h2>
+  <p class="sub">The extension is free. Pro is $7/month through Gumroad, and it is the <b>same licence</b> as the web version — one subscription covers both.</p>
+
+  <table>
+    <thead><tr><th>Feature</th><th>Free</th><th>Pro — $7/month</th></tr></thead>
+    <tbody>
+      <tr><th>Landed cost, duty, VAT</th><td class="free">Yes</td><td class="pro">Yes</td></tr>
+      <tr><th>Break-even and target price per marketplace</th><td class="free">Yes</td><td class="pro">Yes</td></tr>
+      <tr><th>Product page panel and toolbar popup</th><td class="free">Yes</td><td class="pro">Yes</td></tr>
+      <tr><th>Chinese option translation</th><td class="free">One option line per translation</td><td class="pro">Unlimited lines</td></tr>
+      <tr><th>Saved products to compare</th><td class="free">2</td><td class="pro">Unlimited</td></tr>
+      <tr><th>CSV export of options and comparison</th><td class="free">—</td><td class="pro">Included</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cta">
+    <a class="btn" href="https://chromewebstore.google.com/detail/1688-alibaba-margin-helpe/dngpbgjkifpgedilkmhedjhhfdkhheec" target="_blank" rel="noopener">Install free</a>
+    <a class="btn ghost" href="https://rosybloom01.gumroad.com/l/1688-margin-pro" target="_blank" rel="noopener">Get Pro — $7/month</a>
+  </div>
+  <p class="meta">Subscribe and cancel on Gumroad at any time. Already using the web app? Enter the same licence key in the extension.</p>
+
+  <h2><span class="num">05 — ALONGSIDE</span>Free calculators from the same studio</h2>
+  <p class="sub">The extension is built around importing into Korea. If you sell elsewhere, the companion web tools cover the rest — no installation, nothing to pay.</p>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/alibaba-fba-calculator/" target="_blank" rel="noopener">
+      <h3>Alibaba / FBA landed cost calculator</h3>
+      <p>Unit price in RMB or USD, sea CBM or air kg, US / EU / UK duty and VAT, prep fees — with Amazon FBA, Shopify and Etsy break-even. English, free.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/" target="_blank" rel="noopener">
+      <h3>1688 seller margin calculator (web)</h3>
+      <p>The same Korean-market calculation as the extension, in a browser tab — landed cost, marketplace break-even and option translation.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/trade-docs-generator/" target="_blank" rel="noopener">
+      <h3>TradeDocs Pro — PI · CI · Packing List</h3>
+      <p>One line-item entry produces a proforma invoice, commercial invoice and packing list, with Incoterms, weights, CBM and A4 print.</p>
+    </a>
+  </div>
+
+  <h2><span class="num">06 — PRIVACY</span>It runs in your browser</h2>
+  <div class="note">
+    <b>What it reads</b> — the product title, unit price and minimum order quantity on the 1688 or Alibaba page, to fill in the panel. Those values are used on your machine and are not sent anywhere.<br><br>
+    <b>What it stores</b> — your calculation inputs, saved products and Pro licence state, in the extension's own storage in your browser. Nothing is synced or uploaded.<br><br>
+    <b>What it sends</b> — one request: when you activate a Pro key, the key is verified with Gumroad. No analytics, no ads, no tracking, no remote code.
+  </div>
+  <p class="meta" style="margin-top:12px">Permissions: <code>storage</code>, and host access to <code>1688.com</code>, <code>alibaba.com</code> and <code>api.gumroad.com</code> only.</p>
+
+  <h2 id="faq"><span class="num">07 — FAQ</span>Before you install</h2>
+  <details><summary>Does it work on Alibaba, or only 1688?</summary><p>Both. 1688 pages are read for ¥ prices and MOQ in pieces; Alibaba pages are read for US$ prices. The calculator, marketplaces and translator are the same.</p></details>
+  <details><summary>Which marketplaces are built in?</summary><p>Smartstore (5.85% fee, Naver Pay and sales linkage included), Coupang (10.8%, with a Rocket Growth fulfilment switch) and your own shop (3.3% PG fee). Duty and VAT follow the way Korean importers calculate them: taxable value = goods + inland + forwarder freight, duty = taxable value × rate with a Korea–China FTA 0% switch, VAT = (taxable value + duty) × 10%, plus a VAT input-credit switch for registered businesses.</p></details>
+  <details><summary>I sell on Amazon FBA, Shopify or Etsy. Is this for me?</summary><p>The extension's marketplace maths is built for selling into Korea. For Amazon FBA, Shopify and Etsy break-even with US / EU / UK duty, use the <a href="https://rosybloomstudio.com/2027-planner-generator/alibaba-fba-calculator/" style="color:var(--accent)">free Alibaba / FBA landed cost calculator</a> from the same studio — same input logic, those marketplaces instead.</p></details>
+  <details><summary>What language is the interface in?</summary><p>The interface is in Korean today; prices come out in KRW and the CSV headers are Korean too. The listing screenshots show the interface as it is. Chinese option text goes in, a Korean listing name comes out — that is the point of the translator.</p></details>
+  <details><summary>Do I need a Gumroad account for Pro?</summary><p>You can browse and buy on Gumroad as a guest with an email address. The key you receive is entered in the extension once, and the same key works on the web version.</p></details>
+  <details><summary>What happens if I stop paying?</summary><p>Pro features lock again and the free calculation keeps working — nothing you entered is deleted from your browser. Cancel any time from your Gumroad library.</p></details>
+  <details><summary>Refunds?</summary><p>Digital licences follow the <a href="https://rosybloomstudio.com/refund/" style="color:var(--accent)">refund policy</a>: the extension itself is free, and a Pro charge is refunded when the licence does not work for you and we cannot fix it. Gumroad purchases also follow Gumroad's own terms.</p></details>
+
+  <footer>
+    <p><b>1688 &amp; Alibaba Margin Helper</b> — a Chrome extension by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/about/">About</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/refund/">Refunds</a> · <a href="https://chromewebstore.google.com/detail/1688-alibaba-margin-helpe/dngpbgjkifpgedilkmhedjhhfdkhheec" target="_blank" rel="noopener">Chrome Web Store</a></p>
+    <p style="margin-top:10px">Not affiliated with 1688.com, Alibaba Group, Naver, Coupang, Gumroad, Amazon, Shopify or Etsy. Marketplace fee rates are defaults you can change.</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "1688 & Alibaba Margin Helper",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome",
+  "url": "https://rosybloomstudio.com/en/1688-margin-helper/",
+  "installUrl": "https://chromewebstore.google.com/detail/1688-alibaba-margin-helpe/dngpbgjkifpgedilkmhedjhhfdkhheec",
+  "description": "Chrome extension that reads a 1688 or Alibaba product page and shows landed cost per piece, duty and VAT, and the break-even selling price per marketplace.",
+  "offers": [
+    {"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
+    {"@type": "Offer", "price": "7", "priceCurrency": "USD", "name": "Pro (monthly)"}
+  ],
+  "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+}
+</script>
+</body>
+</html>
