@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688·알리바바 사입 마진·관부가세 계산 완벽 가이드 (2026) — 착지원가부터 손익분기 판매가까지 | RosyBloom Studio</title>
+<meta name="description" content="1688·알리바바 사입에서 마진이 남지 않는 이유와 계산 순서를 정리했습니다. 착지원가(상품가·내륙운송·포워더·관세·부가세), 한-중 FTA 협정세율, 스마트스토어·쿠팡 수수료, 손익분기 판매가 공식과 실제 숫자 예시, 무료 마진 계산기 링크까지.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/guides/1688-margin-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1688·알리바바 사입 마진·관부가세 계산 완벽 가이드 (2026)">
+<meta property="og:description" content="상품 단가에서 시작해 착지원가·관부가세·판매 수수료를 거쳐 손익분기 판매가까지 — 사입 마진이 어디서 사라지는지 숫자로 따라가는 가이드.">
+<meta property="og:url" content="https://rosybloomstudio.com/guides/1688-margin-guide/">
+<meta property="og:image" content="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/margin-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.3vw,42px);line-height:1.22;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 20px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:58px 0 8px;line-height:1.3}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:18.5px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:66ch}
+  p{max-width:70ch}
+  ul,ol{max-width:70ch;color:#3f423c;font-size:15px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 13px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sum td,tr.sum th{background:#fbfcf9;font-weight:600}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.9px;color:#4a4d47;max-width:100%}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid #b9764f;background:#fdf7f2}
+  .formula{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:13.4px;color:#33362f;margin:14px 0;overflow-x:auto;white-space:pre-wrap}
+  .checklist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;margin:16px 0}
+  .checklist ol{list-style:none;counter-reset:c;padding:0;margin:0;max-width:none}
+  .checklist li{counter-increment:c;position:relative;padding:12px 22px 12px 58px;border-top:1px solid var(--line);font-size:14.3px}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:counter(c);position:absolute;left:20px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .checklist .why{display:block;color:var(--muted);font-size:12.8px;margin-top:2px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:560px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>사입·판매 계산 도구</span></a>
+  <nav>
+    <a href="#cost">착지원가</a>
+    <a href="#tax">관부가세</a>
+    <a href="#price">판매가</a>
+    <a href="#example">숫자 예시</a>
+    <a href="#tools">무료 도구</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">1688 사입 · 2026 가이드 · 무료</p>
+  <h1>1688·알리바바 사입 <em>마진·관부가세</em> 계산 완벽 가이드</h1>
+  <p class="lede">사입해서 팔면 마진이 안 남는 이유는 대개 판매가를 잘못 정해서가 아닙니다. <b>개당 착지원가를 실제보다 낮게 잡았기 때문</b>입니다. 상품 단가 옆에 붙는 내륙운송·포워더·관세·부가세·검수비·국내 배송비를 순서대로 넣는 계산법과, 스마트스토어·쿠팡 수수료까지 반영한 손익분기 판매가 공식을 실제 숫자로 따라갑니다.</p>
+  <p class="byline">2026년 12월 17일 정리 · RosyBloom Studio</p>
+
+  <div class="cta">
+    <a class="btn" href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">1688 마진 계산기 열기 — 무료</a>
+    <a class="btn ghost" href="#example">숫자 예시부터 보기</a>
+  </div>
+  <p class="meta">회원가입 없음 · 입력값은 브라우저 밖으로 나가지 않습니다 · 중국어 옵션 번역 포함</p>
+
+  <div class="note warn" style="margin-top:26px">
+    <b>먼저 결론.</b> 1688에서 4,500위안어치(100개)를 사입해 개당 12,400원대 착지원가가 나왔다면, 29,900원에 팔 때 스마트스토어 기준 남는 돈은 <b>개당 12,400원 안팎(약 41%)</b>입니다. 여기서 광고비를 클릭당 300원씩 쓰면 40번 클릭에 1건 팔리는 순간 마진이 절반이 됩니다. 판매가를 정하기 전에 <b>손익분기 ROAS</b>까지 같이 봐야 하는 이유입니다.
+  </div>
+
+  <h2 id="cost"><span class="num">01 — 착지원가</span>단가 옆에 붙는 비용 여섯 가지</h2>
+  <p class="sub">착지원가는 "우리 창고 문 앞에 도착한 개당 원가"입니다. 1688 화면에 보이는 위안 단가와는 다른 숫자이고, 항목은 다음 여섯 개로 정리됩니다.</p>
+
+  <table>
+    <thead><tr><th>항목</th><th>어떻게 나오나</th><th>놓치기 쉬운 점</th></tr></thead>
+    <tbody>
+      <tr><th>상품 대금</th><td>개당 단가 × 수량 (MOQ 단위)</td><td>옵션·색상별 단가가 다른 경우가 많고, MOQ 미달 시 단가가 올라갑니다.</td></tr>
+      <tr><th>중국 내륙운송</th><td>공장 → 포워더 창고 (보통 위안 정액)</td><td>공장이 여러 곳이면 건별로 붙습니다. 샘플 배송비도 여기 들어갑니다.</td></tr>
+      <tr><th>포워더 운임</th><td>항공: 실중량 또는 부피무게 × kg당 요율 / 해상: CBM당 요율</td><td><b>부피무게</b>(가로×세로×높이÷6,000)가 실중량보다 큰 옷·쿠션류는 무게로 계산하면 실제 청구액과 어긋납니다.</td></tr>
+      <tr><th>관세</th><td>과세가격 × 관세율 (한–중 FTA 적용 시 0% 가능)</td><td>원산지증명(C/O)이 없으면 협정세율을 못 받습니다.</td></tr>
+      <tr><th>수입 부가세</th><td>(과세가격 + 관세) × 10%</td><td>일반과세자는 매입세액공제로 돌려받으므로 <b>실질 원가가 아닙니다</b>. 간이과세자·면세사업자는 비용입니다.</td></tr>
+      <tr><th>검수·라벨·포장</th><td>건당 또는 개당 정액</td><td>표시사항(원산지·섬유혼용률·KC) 라벨 부착은 대행비가 따로 붙습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">개당 착지원가 = (상품 대금 + 내륙운송 + 포워더 운임 + 관세 + 검수·포장) ÷ 수량
+(수입 부가세는 일반과세자 기준 제외 — 매입세액공제로 회수)</div>
+
+  <p>여기에 <b>판매 단계 비용</b>이 한 겹 더 붙습니다 — 국내 택배비(셀러 부담분), 포장재, 마켓 수수료, 광고비, 반품·교환 충당금. 착지원가만 계산하고 판매가를 정하면 이 겹을 통째로 마진에서 까먹게 됩니다.</p>
+
+  <h2 id="tax"><span class="num">02 — 관부가세</span>면세 한도 150달러는 사입에 해당되지 않습니다</h2>
+  <p class="sub">해외직구 글에서 보는 "150달러 이하 면세"는 <b>자가사용</b> 물품 기준입니다. 판매할 물건을 사입하는 것은 자가사용으로 인정되지 않아 수입신고 대상이고, 세금은 한도와 무관하게 과세가격 전체에 붙습니다.</p>
+
+  <table>
+    <thead><tr><th>구분</th><th>기준</th><th>사입에 적용되는가</th></tr></thead>
+    <tbody>
+      <tr><th>목록통관</th><td>물품가격 미화 150달러 이하(미국발 200달러 이하), 자가사용·배제 품목 아님</td><td>아니오 — 판매 목적은 자가사용이 아님</td></tr>
+      <tr><th>간이수입신고</th><td>150달러(미국 200달러) 초과 ~ 2,000달러 이하</td><td>예 — 소량 사입이 주로 이 구간</td></tr>
+      <tr><th>일반수입신고</th><td>2,000달러 초과 또는 목록·간이 대상 제외 품목</td><td>예 — 물량이 커지면 이쪽</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">기준: 관세청 「특송물품 수입통관」·「해외직구 통관 길라잡이」, 2026년 12월 확인. 품목·수량에 따라 자가사용 인정 기준이 따로 있고, 목록통관 배제 품목(식품·건강기능식품·화장품 일부·의약품 등)은 금액과 무관하게 수입신고 대상입니다.</p>
+
+  <h3>계산 순서</h3>
+  <div class="formula">과세가격 = 물품가격(중국 내 발생 운송비·세금 포함) + 한국까지의 국제운임·보험료
+관세     = 과세가격 × 관세율
+부가세   = (과세가격 + 관세) × 10%</div>
+  <ul>
+    <li><b>환율</b>은 수입신고일의 과세환율(관세청 주간 고시)을 씁니다. 위안 결제라면 위안 과세환율을 확인하세요.</li>
+    <li><b>관세율</b>은 HS 8자리 품목분류로 정해집니다. 의류(니트·셔츠 등) 13%, 가방 8% 같은 기본세율이 흔하고, 한–중 FTA 협정세율을 적용하면 0%까지 내려가는 품목이 있습니다.</li>
+    <li><b>FTA</b>는 원산지증명서가 있어야 적용됩니다. 공장에 C/O 발급이 가능한지 먼저 물어보고, 불가능하면 기본세율로 계산하는 것이 안전합니다.</li>
+    <li><b>부가세</b>는 사업자등록(일반과세) 후 매입세액공제로 돌려받습니다. 즉 현금은 먼저 나가지만 최종 원가에서는 빠집니다.</li>
+  </ul>
+
+  <h2 id="price"><span class="num">03 — 판매가</span>손익분기 판매가와 목표 마진 판매가</h2>
+  <p class="sub">수수료율은 매출에서 떼는 비율이라, 원가에 단순히 더하면 안 됩니다. 분모에서 빼야 합니다.</p>
+  <div class="formula">손익분기 판매가 = (착지원가 + 국내 배송·포장비) ÷ (1 − 수수료율)
+목표 마진 판매가 = (착지원가 + 국내 배송·포장비) ÷ (1 − 수수료율 − 목표 마진율)</div>
+  <p>예를 들어 착지원가 12,413원, 배송·포장 3,300원, 스마트스토어 수수료 5.85%라면 손익분기 판매가는 <code>15,713 ÷ 0.9415 ≈ 16,690원</code>입니다. 목표 마진 35%를 얹으려면 <code>15,713 ÷ (1 − 0.0585 − 0.35) ≈ 26,570원</code>이 필요합니다.</p>
+
+  <table>
+    <thead><tr><th>판매 채널</th><th>기본 수수료(기본값)</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><th>스마트스토어</th><td class="num">5.85%</td><td>네이버쇼핑 매출연동수수료 포함 기본값. 실제 요율은 계약·카테고리에 따라 다릅니다.</td></tr>
+      <tr><th>쿠팡 (로켓그로스)</th><td class="num">10.8%</td><td>카테고리별 판매수수료 + 물류비 구조. 풀필먼트 이용 시 보관·입출고비 별도.</td></tr>
+      <tr><th>자사몰</th><td class="num">3.3%</td><td>PG 결제수수료 기준. 광고·CS 비용은 따로.</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">위 요율은 계산기 기본값이며 실제 정산 요율과 다를 수 있습니다. 계약서·정산서의 실제 요율을 넣어 계산하세요.</p>
+
+  <div class="note" style="margin-top:18px">
+    <b>광고까지 넣으면 판매가가 하나 더 필요합니다.</b> 손익분기 ROAS = 1 ÷ (마진률). 위 예시(마진 41.6%)라면 손익분기 ROAS는 약 <b>2.40</b> — 광고비 1원당 매출 2.4원이면 본전입니다. 클릭당 300원, 전환율 2.5%라면 1건 판매에 광고비 12,000원이 들어가므로, 그 순간 마진은 12,438원에서 438원으로 줄어듭니다.
+  </div>
+
+  <h2 id="example"><span class="num">04 — 숫자 예시</span>100개 사입, 개당 12,413원</h2>
+  <p class="sub">가정: 니트 100개 · 개당 45위안 · 1위안 = 195원 · 항공 25kg × 6,500원/kg · 관세 13% · 일반과세자(부가세 공제). 실제 견적에 맞춰 숫자만 바꿔 쓰면 됩니다.</p>
+
+  <table>
+    <thead><tr><th>항목</th><th class="num">금액(원)</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><th>상품 대금</th><td class="num">877,500</td><td>45위안 × 100개 × 195원</td></tr>
+      <tr><th>중국 내륙운송·검수</th><td class="num">58,500</td><td>내륙운송 + 검수·재포장 대행</td></tr>
+      <tr><th>포워더(항공)</th><td class="num">162,500</td><td>25kg × 6,500원</td></tr>
+      <tr><th>과세가격</th><td class="num">1,098,500</td><td>물품가격 + 국제운임</td></tr>
+      <tr><th>관세 13%</th><td class="num">142,805</td><td>1,098,500 × 0.13</td></tr>
+      <tr><th>수입 부가세 10%</th><td class="num">124,130</td><td>(1,098,500 + 142,805) × 0.10 — 매입세액공제로 회수</td></tr>
+      <tr class="sum"><th>실원가 합계(부가세 제외)</th><td class="num">1,241,305</td><td>개당 12,413원</td></tr>
+      <tr><th>초기 현금 소요</th><td class="num">1,365,435</td><td>부가세까지 납부하는 시점 기준</td></tr>
+    </tbody>
+  </table>
+
+  <h3>29,900원에 팔 때 (스마트스토어 5.85%)</h3>
+  <table>
+    <thead><tr><th>항목</th><th class="num">개당(원)</th><th>비율</th></tr></thead>
+    <tbody>
+      <tr><th>판매가</th><td class="num">29,900</td><td class="num">100%</td></tr>
+      <tr><th>착지원가</th><td class="num">−12,413</td><td class="num">41.5%</td></tr>
+      <tr><th>마켓 수수료 5.85%</th><td class="num">−1,749</td><td class="num">5.9%</td></tr>
+      <tr><th>국내 택배비(셀러 부담)</th><td class="num">−3,000</td><td class="num">10.0%</td></tr>
+      <tr><th>포장재</th><td class="num">−300</td><td class="num">1.0%</td></tr>
+      <tr class="sum"><th>개당 마진</th><td class="num">12,438</td><td class="num">41.6%</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">계산: 29,900 − 12,413 − 1,749 − 3,000 − 300 = 12,438원. 배송비를 소비자가 내는 구조라면 +3,000원이, 무료배송이면 위와 같습니다. 반품·교환 충당금은 별도로 2~5%를 잡아 두세요.</p>
+
+  <div class="note warn">
+    <b>여기서 자주 하는 실수.</b> ① 관세는 넣고 수입 부가세를 원가에 넣어 이중으로 깎는 것(또는 그 반대로 부가세를 아예 빼먹는 것) ② 국내 택배비 3,000원을 판매가에서 빼지 않는 것 ③ 샘플 1차분 운임을 본 사입에 안 나눠 넣는 것 ④ 100개 중 불량 5개를 팔 수 있는 것처럼 계산하는 것. 네 가지를 넣고 다시 계산하면 마진율이 5~10%p 내려가는 일이 흔합니다.
+  </div>
+
+  <h2 id="tools"><span class="num">05 — 무료 도구</span>계산은 도구로, 판단은 본인이</h2>
+  <p class="sub">위 계산을 손으로 반복하지 않도록 만든 무료 도구입니다. 전부 설치 없이 브라우저에서 돌아가고, 입력값은 전송되지 않습니다.</p>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">
+      <h3>1688 셀러 마진 계산기</h3>
+      <p>위안 단가·수량·내륙운송·포워더(kg/CBM)·관세·부가세를 넣으면 개당 착지원가와 스마트스토어·쿠팡·자사몰별 손익분기 판매가, 투자금 회수 수량까지 계산. 중국어 옵션 번역 포함.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/alibaba-fba-calculator/">
+      <h3>Alibaba / FBA Landed Cost (영문)</h3>
+      <p>해외 판매용. RMB·USD 단가, 해상 CBM·항공 kg, 미국·EU·영국 관세와 VAT, Section 301까지 반영해 Amazon FBA·Shopify·Etsy 손익분기를 계산.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/roas-breakeven-calculator/">
+      <h3>광고 ROAS &amp; 손익분기 계산기</h3>
+      <p>수수료·배송비·원가·부가세를 넣으면 손익분기 ROAS, 목표 마진별 최대 CPA, 일·월 순이익 시뮬레이션. 광고를 켜기 전에 확인.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/en/1688-margin-helper/">
+      <h3>1688 &amp; Alibaba Margin Helper (크롬 확장)</h3>
+      <p>1688·알리바바 상품 페이지를 열어 두면 착지원가와 마켓별 손익분기 판매가를 그 화면 위에 바로 띄웁니다. 무료.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/trade-docs-generator/">
+      <h3>무역 서류 생성기 (PI·CI·PL)</h3>
+      <p>품목·수량·단가·HS코드·인코텀즈를 한 번 넣으면 견적송장·상업송장·포장명세서가 동시에 완성. 관세사·포워더에게 넘길 때 사용.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/yearend-tax-simulator/">
+      <h3>2026 연말정산 절세 시뮬레이터</h3>
+      <p>사입 부업 소득이 있다면 12/31 전 남은 연금저축·IRP·고향사랑기부 한도부터 확인.</p>
+    </a>
+  </div>
+
+  <h2 id="checklist"><span class="num">06 — 체크리스트</span>발주 전에 이 여덟 줄만</h2>
+  <div class="checklist">
+    <ol>
+      <li><b>샘플 1차를 본 사입과 같은 옵션으로 시켰다</b><span class="why">색상·소재가 바뀌는 옵션은 샘플 없이 100개를 사면 안 됩니다.</span></li>
+      <li><b>포워더에 실중량·부피·운임을 숫자로 받았다</b><span class="why">"대략" 견적은 부피무게에서 어긋납니다.</span></li>
+      <li><b>HS 8자리와 관세율, 한–중 FTA(C/O) 가능 여부를 확인했다</b><span class="why">13%와 0%는 마진율을 10%p 이상 바꿉니다.</span></li>
+      <li><b>표시사항 라벨(원산지·섬유혼용률·KC 등) 비용을 넣었다</b><span class="why">없으면 통관·판매 단계에서 되돌아옵니다.</span></li>
+      <li><b>불량률·반품률을 3~5%로 잡고 계산했다</b><span class="why">팔 수 있는 수량은 사입 수량보다 적습니다.</span></li>
+      <li><b>스마트스토어·쿠팡 실제 정산 요율을 확인했다</b><span class="why">계산기 기본값과 계약 요율은 다를 수 있습니다.</span></li>
+      <li><b>손익분기 ROAS를 알고 광고 예산을 정했다</b><span class="why">클릭당 단가 × 클릭 수가 마진을 넘으면 광고는 손실입니다.</span></li>
+      <li><b>재고 회전 기간을 계산했다</b><span class="why">90일 안에 안 팔리면 창고비·시즌 리스크가 원가에 더해집니다.</span></li>
+    </ol>
+  </div>
+
+  <h2 id="faq"><span class="num">07 — FAQ</span>자주 막히는 곳</h2>
+  <details><summary>150달러 이하면 세금이 없지 않나요?</summary><p>그 기준은 개인이 자가사용으로 받는 물품(목록통관)에 해당합니다. 판매할 물건을 사입하는 것은 자가사용으로 인정되지 않아 수입신고 대상이고, 과세가격 전체에 관세·부가세가 붙습니다. 금액이 작아도 마찬가지입니다. 품목에 따라 목록통관 배제 대상도 있어 사전 확인이 필요합니다.</p></details>
+  <details><summary>수입 부가세는 결국 돌려받는데 원가에 넣어야 하나요?</summary><p>일반과세자는 매입세액공제로 회수되므로 실질 원가에서는 빼는 것이 맞습니다. 다만 세금이 나가는 시점의 <b>현금</b>은 필요합니다. 간이과세자·면세사업자라면 원가에 포함하세요.</p></details>
+  <details><summary>한–중 FTA를 적용하면 관세가 0%인가요?</summary><p>품목별 협정세율에 따라 다릅니다. 0%가 되는 품목도 있지만, 원산지증명서(C/O)가 있어야 하고 세관의 원산지 검증 대상이 될 수 있습니다. 공장에 C/O 발급 가능 여부를 먼저 확인하고, 불가능하면 기본세율로 계산하세요.</p></details>
+  <details><summary>해상과 항공 중 뭘로 계산해야 하나요?</summary><p>100개 이하 소량·시즌 상품은 항공이 대체로 유리하고, 부피가 큰 상품은 해상 CBM 요율로 봐야 합니다. 해상은 운송 기간이 2~4주라 재고 계획이 함께 바뀝니다. 계산기에는 두 요율을 각각 넣어 비교할 수 있습니다.</p></details>
+  <details><summary>MOQ를 못 채우면 어떻게 되나요?</summary><p>공장이 단가를 올리거나 판매를 거절합니다. 단가가 10% 오르면 착지원가도 거의 같은 비율로 올라가므로, MOQ를 채우는 쪽이 유리한지 소량 고단가로 테스트하는 쪽이 유리한지 계산해 보세요.</p></details>
+  <details><summary>옵션 이름이 중국어인데 listing에 어떻게 쓰나요?</summary><p>색상·사이즈·혼용률 같은 옵션명은 번역해서 넣어야 합니다. 1688 마진 계산기와 크롬 확장에 옵션 번역 기능이 있고, 사전에 없는 단어는 원문 그대로 표시하니 그때만 직접 확인하면 됩니다.</p></details>
+
+  <footer>
+    <p><b>RosyBloom Studio</b> — 1688 사입·판매자를 위한 계산 도구와 확장 프로그램을 만듭니다. 이 가이드의 숫자 예시는 계산 방법을 보여주기 위한 가정값이며, 실제 세율·환율·수수료는 발주·신고 시점 기준으로 확인해야 합니다.</p>
+    <p><a href="https://rosybloomstudio.com/">홈</a> · <a href="https://rosybloomstudio.com/about/">사이트 소개</a> · <a href="https://rosybloomstudio.com/services/">업무 자동화 외주</a> · <a href="https://rosybloomstudio.com/privacy/">개인정보처리방침</a> · <a href="https://rosybloomstudio.com/terms/">이용약관</a> · <a href="https://rosybloomstudio.com/refund/">환불 정책</a> · <a href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">1688 마진 계산기</a></p>
+    <p style="margin-top:10px">1688.com·알리바바 그룹·네이버·쿠팡·아마존·엣시(Etsy)·Shopify와 제휴 관계가 없습니다. 수수료·세율 기본값은 사용자가 바꿀 수 있는 참고값입니다.</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "1688·알리바바 사입 마진·관부가세 계산 완벽 가이드 (2026)",
+  "description": "착지원가 계산 여섯 항목, 목록통관·수입신고 구분과 관세·부가세 계산식, 스마트스토어·쿠팡 수수료를 반영한 손익분기 판매가 공식, 100개 사입 실제 숫자 예시와 무료 계산기.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://rosybloomstudio.com/guides/1688-margin-guide/",
+  "author": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+  "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+}
+</script>
+</body>
+</html>
