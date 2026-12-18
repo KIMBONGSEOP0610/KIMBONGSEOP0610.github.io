@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Data APIs &amp; AI Digests — 5 Apify Actors by RosyBloom Studio</title>
+<meta name="description" content="Five Apify Actors that turn Korean public data into English, AI-ready JSON: Hwahae K-beauty rankings, KOSPI/KOSDAQ stock and disclosure digests, Circle K-pop charts, the Upbit/Bithumb kimchi premium, and KOFIC box office. Pay per event, no Korean API keys.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/apis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Data APIs &amp; AI Digests — 5 Apify Actors by RosyBloom Studio">
+<meta property="og:description" content="Korean public data in English JSON: K-beauty rankings, KOSPI/KOSDAQ filings, Circle Chart, kimchi premium, KOFIC box office. Run on Apify, via REST, or from your AI agent with the Apify MCP server.">
+<meta property="og:url" content="https://rosybloomstudio.com/apis/">
+<meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Data APIs &amp; AI Digests — 5 Apify Actors">
+<meta name="twitter:description" content="Five Apify Actors that turn Korean public data into English, AI-ready JSON — K-beauty, stocks &amp; disclosures, K-pop charts, kimchi premium, box office.">
+<meta name="twitter:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:52px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,48px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:66ch;margin:0 0 22px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .btn.small{font-size:13.5px;padding:9px 16px;border-radius:9px}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:34px 0 8px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:4px}
+  .stat span{color:#5c6058;font-size:13px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);margin:64px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:70ch}
+  p{max-width:72ch}
+  ul,ol{max-width:72ch;color:#3f423c;font-size:15px}
+  li{margin:5px 0}
+  a.inline{color:var(--accent)}
+  .actor{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;margin:22px 0}
+  .actor-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+  .actor-icon{flex:0 0 auto;width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--fill);object-fit:cover}
+  .kicker{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:2px 0 6px}
+  .actor h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;margin:0 0 2px}
+  .actor .what{color:#4a4d47;font-size:14.6px;margin:8px 0 12px;max-width:74ch}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .chip{font-family:var(--mono);font-size:12px;color:#3f423c;background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .sublabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 8px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#2d302b;tab-size:2}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .actor-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .price{font-size:13.5px;color:#3f423c}
+  .price b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:13.9px;color:#4a4d47;max-width:100%;margin:14px 0}
+  .note b{color:var(--ink)}
+  .grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:10px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18.5px;margin:0 0 6px}
+  .card p{margin:0;color:#5c6058;font-size:13.9px}
+  .card ul{margin:8px 0 0;padding-left:18px;color:#5c6058;font-size:13.6px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:640px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}.actor{padding:20px 18px 18px}.actor-icon{width:52px;height:52px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Korea Data APIs</span></a>
+  <nav>
+    <a href="#actors">Actors</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#quickstart">Quick start</a>
+    <a href="#mcp">MCP</a>
+    <a href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Apify Store</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Korea data APIs · Apify Actors · English-first JSON</p>
+  <h1>Korean public data, <em>in English</em>, ready for your pipeline</h1>
+  <p class="lede">Five Apify Actors turn Korean-language sources — Hwahae beauty rankings, KOSPI/KOSDAQ quotes and disclosures, the Circle music chart, the Upbit/Bithumb kimchi premium, and KOFIC box office — into clean, typed English JSON with grounded AI digests. No Korean API keys, no scraping setup, no Korean required: pick an Actor, run it, read a dataset.</p>
+  <p class="byline">Updated 18 December 2026 · RosyBloom Studio</p>
+
+  <div class="cta">
+    <a class="btn" href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Open the Apify Store profile →</a>
+    <a class="btn ghost" href="#quickstart">Jump to quick start</a>
+  </div>
+  <p class="meta">Pay per event from $0.002 per item · optional LLM upgrade with your own Gemini/OpenAI key · runs on your Apify account (Free plan includes $5 monthly usage credit)</p>
+
+  <div class="stats">
+    <div class="stat"><b>5 Actors</b><span>K-beauty · Korean stocks · K-pop charts · kimchi premium · box office</span></div>
+    <div class="stat"><b>0 Korean keys</b><span>Every source is public and keyless — no OpenDART, KRX, KOBIS or Hwahae account needed</span></div>
+    <div class="stat"><b>English-first</b><span>Every text field is translated or romanized; Korean originals stay alongside for verification</span></div>
+    <div class="stat"><b>Pay per event</b><span>$0.004–$0.01 per item, $0.005 per run start, optional $0.008 AI digest</span></div>
+  </div>
+
+  <h2 id="actors"><span class="num">01 — THE FIVE ACTORS</span>What each Actor returns</h2>
+  <p class="sub">Each card shows real fields from a December 18, 2026 dataset run — not mock data — plus the inputs you can change and the pay-per-event price. Every Actor publishes its full input/output schema on its Apify page, and every item includes a <code>sourceUrl</code> and <code>scrapedAt</code> timestamp.</p>
+
+  <article class="actor" id="k-beauty">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/k-beauty-trend-radar.png" width="64" height="64" alt="K-Beauty Trend Radar icon" loading="lazy">
+      <div>
+        <span class="kicker">01 · Hwahae · K-beauty</span>
+        <h3>K-Beauty Trend Radar — Hwahae Rankings to English AI Digest</h3>
+      </div>
+    </div>
+    <p class="what">Scrapes Hwahae, Korea's leading cosmetics review app, and returns its best-seller and trending charts as English product items: official English brand names, translated product names, translated review topics, KRW and USD prices, rank movement, and a grounded "why it's trending" sentence. Choose a category (suncare, skincare, mask, makeup…) and a chart type, up to 50 products per run.</p>
+    <span class="sublabel">Sample item — All Categories best sellers, 2026-12-18</span>
+<pre><code>{
+  "rank": 1, "rankChange": 0, "isNew": false,
+  "brandEn": "AESTURA",
+  "productNameEn": "ATOBARRIER365 Cream 80ml 3 pcs (+Cream 30ml+Lotion 30ml Gift)",
+  "categoryEn": "All Categories",
+  "priceKrw": 69500, "priceUsdApprox": 51.75, "discountRate": 29,
+  "rating": 4.68, "reviewCount": 19810,
+  "reviewTopicsEn": ["strengthens the skin barrier", "contains exfoliating beads", "relieves inner dryness"],
+  "whyTrendingEn": "Steady at #1 on Hwahae Best Sellers. 4.68★ from 19,810 reviews — a proven crowd favorite. Review signals: strengthens the skin barrier … KRW 69,500 (≈$51.75), 29% off.",
+  "productUrl": "https://www.hwahae.co.kr/goods/70740",
+  "scrapedAt": "2026-12-18T05:00:49Z"
+}</code></pre>
+    <p class="meta">Also in every item: <code>productNameKo</code>, <code>reviewTopicsKo</code>, <code>volume</code>, <code>imageUrl</code>, <code>productId</code>, <code>goodsId</code>, <code>rankingType</code>.</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">category</span><span class="chip">rankingType: bestseller | trending</span><span class="chip">maxItems 1–50</span><span class="chip">includeAiDigest</span><span class="chip">geminiApiKey / openaiApiKey (optional)</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.004</b> per ranking item · $0.005 run start · $0.008 AI digest (optional) <span class="meta">· 20 items ≈ $0.085</span></span>
+      <a class="btn small" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">Run on Apify →</a>
+    </div>
+  </article>
+
+  <article class="actor" id="korea-stock">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/korea-stock-disclosure-digest.png" width="64" height="64" alt="Korea Stock &amp; Disclosures English Digest icon" loading="lazy">
+      <div>
+        <span class="kicker">02 · KOSPI / KOSDAQ · Stocks &amp; disclosures</span>
+        <h3>Korea Stock &amp; Disclosures English Digest — KOSPI/KOSDAQ</h3>
+      </div>
+    </div>
+    <p class="what">Given ticker codes, or just a market and a count, it builds an English company digest: quote and valuation (P/E, P/B, dividend yield), four years of annual financials, USD conversion, recent foreign/institutional/individual flows, analyst consensus, and recent Korean exchange disclosures translated into English with category, impact hint and confidence. Pick top N by market cap (KOSPI or KOSDAQ) or pass your own tickers, up to 50 companies per run.</p>
+    <span class="sublabel">Sample item — KOSPI top 5 run, 2026-12-18</span>
+<pre><code>{
+  "rank": 1, "ticker": "005930", "exchange": "KOSPI",
+  "companyNameEn": "Samsung Electronics Co., Ltd.", "sectorEn": "Technology",
+  "priceKrw": 176100.0, "priceUsd": 131.13, "changePct": -1.62,
+  "marketCapBillionUsd": 766.62, "per": 5.54, "pbr": 1.9, "dividendYieldPct": 3.3,
+  "analystTargetPriceUsd": 342.53, "analystUpsidePct": 161.22,
+  "analystRecommendationLabel": "Buy", "disclosureCount90d": 20,
+  "disclosures": [{
+    "date": "2026-12-09",
+    "titleEn": "Decides to acquire shares / equity stakes in another company",
+    "categoryEn": "M&A / restructuring", "impact": "mixed", "translationConfidence": "high"
+  }],
+  "aiDigestEn": "Samsung Electronics Co., Ltd. (KOSPI: 005930) last traded at KRW 176,100 (≈US$131.13), down 1.62% on the day. Market cap is ≈US$766.6bn. …"
+}</code></pre>
+    <p class="meta">Also in every item: <code>companyNameKo</code>, <code>financials.annual[]</code> (revenue, operating profit, net income, margins, ROE, debt ratio…), <code>recentFlows[]</code> (5 sessions), <code>week52High/Low</code>, <code>forwardPer</code>, <code>keySignalsEn</code>, <code>usdKrwRate</code>.</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">tickers[]</span><span class="chip">market: KOSPI | KOSDAQ</span><span class="chip">topN 1–50</span><span class="chip">includeFinancials</span><span class="chip">includeDisclosures · maxDisclosures 0–20</span><span class="chip">includeFlows</span><span class="chip">includeAiDigest</span><span class="chip">geminiApiKey / openaiApiKey (optional)</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.01</b> per company digest · $0.005 run start · $0.015 AI digest (optional) <span class="meta">· top 5 ≈ $0.055</span></span>
+      <a class="btn small" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest" target="_blank" rel="noopener">Run on Apify →</a>
+    </div>
+  </article>
+
+  <article class="actor" id="kpop">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/kpop-chart-album-radar.png" width="64" height="64" alt="K-POP Chart &amp; Album Radar icon" loading="lazy">
+      <div>
+        <span class="kicker">03 · Circle Chart · K-pop</span>
+        <h3>K-POP Chart &amp; Album Radar — Circle Chart to English</h3>
+      </div>
+    </div>
+    <p class="what">Reads Korea's official Circle Chart — Album, Digital and Global K-pop — for the latest week or month (or any period back to 52 periods ago). Returns English artist and title names (official Latin names first, then a free iTunes lookup, then romanization), rank movement, album sales this period and cumulative, digital index points, Circle certifications, distributor and agency, plus an English digest and key signals.</p>
+    <span class="sublabel">Sample item — Album Chart, weekly, 2026-12-06 ~ 2026-12-12</span>
+<pre><code>{
+  "itemId": "album-week-202650-1", "chart": "album", "term": "week",
+  "periodLabel": "2026-12-06 ~ 2026-12-12",
+  "rank": 1, "previousRank": 8, "rankChange": 7, "rankStatus": "up",
+  "movementEn": "up 7 from #8",
+  "artistNameEn": "CORTIS", "titleEn": "GREENGREEN",
+  "albumSalesThisWeek": 104774, "albumSalesCumulative": 3101930,
+  "certification": "2M", "certificationLabelEn": "2x Million (2,000,000+ copies)",
+  "distributorEn": "YG PLUS",
+  "headlineEn": "#1 Circle Album Chart (2026-12-06 ~ 2026-12-12): \"GREENGREEN\" by CORTIS · 104,774 copies sold · up 7 from #8"
+}</code></pre>
+    <p class="meta">Also in every item: <code>artistNameOriginal</code>, <code>artistNameRomanized</code>, <code>albumTitleEn</code>, <code>digitalIndexPoints</code>, <code>isNewEntry</code>, <code>agencyEn</code>, <code>albumImageUrl</code>, <code>aiDigestEn</code>, <code>keySignalsEn</code>, <code>sourceUrl</code>.</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">charts: album | digital | global</span><span class="chip">term: week | month</span><span class="chip">periodsAgo 0–52</span><span class="chip">topN 1–100</span><span class="chip">includeAiDigest</span><span class="chip">enrichEnglish · maxItunesLookups 30</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.004</b> per chart entry · $0.005 run start · $0.008 AI digest (optional) <span class="meta">· 3 charts × top 5 ≈ $0.065</span></span>
+      <a class="btn small" href="https://apify.com/rosybloomstudio/kpop-chart-album-radar" target="_blank" rel="noopener">Run on Apify →</a>
+    </div>
+  </article>
+
+  <article class="actor" id="korea-crypto">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/korea-crypto-kimchi-premium-radar.png" width="64" height="64" alt="Korea Crypto Radar icon" loading="lazy">
+      <div>
+        <span class="kicker">04 · Upbit · Bithumb · Global venues</span>
+        <h3>Korea Crypto Radar — Kimchi Premium &amp; Bithumb Notices (English)</h3>
+      </div>
+    </div>
+    <p class="what">Three item types in one dataset: a <code>kimchi-premium</code> board (Upbit and Bithumb KRW prices vs a multi-venue global USD median, FX and USDT-implied basis, exchange spread, 24h KRW turnover, 7-day volume surge), <code>exchange-notice</code> items (Bithumb deposit/withdrawal halts, listings, delistings and trading cautions translated into English with category and impact), and <code>risk-alert</code> items (investment-warning tiers and deposit/withdrawal halts). Dataset views: <b>Kimchi premium board</b> and <b>Notices &amp; risk alerts</b>.</p>
+    <span class="sublabel">Sample item — kimchi-premium (watchlist run, 2026-12-18)</span>
+<pre><code>{
+  "itemType": "kimchi-premium", "symbol": "BTC", "coinNameEn": "Bitcoin",
+  "upbitPriceKrw": 60988000.0, "bithumbPriceKrw": 60944000.0,
+  "bestKoreanExchange": "upbit", "exchangeSpreadPct": 0.07,
+  "globalPriceUsd": 44840.31, "globalPriceSources": ["coinbase", "gateio", "kucoin", "mexc", "okx"],
+  "fxRateUsdKrw": 1342.948, "kimchiPremiumPct": 1.28,
+  "kimchiPremiumUsdtBasisPct": 0.01, "premiumSignal": "normal",
+  "koreanVolume24hKrw": 204545422127, "volume24hVs7dAvgPct": 6.32, "volumeSurgeFlag": false,
+  "headlineEn": "BTC (Bitcoin): +1.28% kimchi premium — Upbit 60,988,000 KRW vs global median $44,840 (FX 1,342.95 KRW/USD)"
+}</code></pre>
+    <p class="meta">Notice example: <code>"titleEn": "DYDX: deposits and withdrawals temporarily suspended (from Dec 18, 8:00 PM KST)"</code>, <code>categoryEn: "Deposits &amp; Withdrawals"</code>, <code>impact: "negative"</code>, <code>severity: "high"</code>, <code>url</code>, <code>publishedAtKst</code>. Every item also carries <code>aiDigestEn</code>, <code>keySignalsEn</code>, <code>scrapedAt</code>.</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">exchanges: upbit | bithumb</span><span class="chip">symbols[] (watchlist)</span><span class="chip">topN 1–100</span><span class="chip">includeKimchi</span><span class="chip">includeNotices · noticeLimit 1–20</span><span class="chip">includeRiskAlerts</span><span class="chip">volumeLookupTop 0–30</span><span class="chip">includeAiDigest</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.004</b> per kimchi quote · $0.003 notice · $0.002 risk alert · $0.005 run start · $0.008 AI digest (optional) <span class="meta">· default board ≈ $0.25</span></span>
+      <a class="btn small" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar" target="_blank" rel="noopener">Run on Apify →</a>
+    </div>
+  </article>
+
+  <article class="actor" id="korea-box-office">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/korea-box-office-radar.png" width="64" height="64" alt="Korea Box Office Radar icon" loading="lazy">
+      <div>
+        <span class="kicker">05 · KOFIC / KOBIS · Box office</span>
+        <h3>Korea Box Office Radar — KOFIC Daily Admissions in English</h3>
+      </div>
+    </div>
+    <p class="what">Korea's official KOFIC/KOBIS cinema data in English, in five item types: <code>daily-box-office</code> (yesterday's top 10 with admissions, KRW/USD gross, screens, screenings, admissions share, seat occupancy, advance-booking rank, indie rank, genre, rating, runtime), <code>advance-booking</code> (real-time booking share, rank and days until release), <code>indie-box-office</code>, <code>upcoming-release</code> (opening-soon calendar with D-day) and <code>indie-rerelease</code>. Dataset views: <b>Daily box office</b>, <b>Advance booking</b>, <b>Indie &amp; art film</b>, <b>Schedule</b>.</p>
+    <span class="sublabel">Sample item — daily-box-office, 2026-12-17 (top 5 run)</span>
+<pre><code>{
+  "itemType": "daily-box-office", "boxOfficeDate": "2026-12-17",
+  "rank": 1, "rankChangeEn": "no change", "boxOfficeSignal": "steady",
+  "titleEn": "Avengers: Doomsday", "titleKo": "어벤져스: 둠스데이", "titleEnSource": "kobis",
+  "admissionsToday": 375505, "admissionsCumulative": 1052898,
+  "grossKrwToday": 3928588220, "grossUsdToday": 2925342.13,
+  "admissionsSharePct": 68.7, "seatOccupancyPct": 29.0,
+  "screenCount": 2409, "screeningCount": 9559, "admissionsPerScreening": 39.28,
+  "releaseDate": "2026-12-16", "daysInTheaters": 2,
+  "genreEn": ["Action", "Adventure", "Sci-Fi"], "ageRatingEn": "Ages 12+",
+  "bookingRank": 1, "bookingSharePct": 73.0, "isKoreanFilm": false,
+  "headlineEn": "Avengers: Doomsday tops Korea's daily box office (Dec 17, 2026) with 375,505 admissions"
+}</code></pre>
+    <p class="meta">Also in every item: <code>kobisMovieCd</code>, <code>directorEn</code>, <code>distributorEn</code>, <code>nationEn</code>, <code>runtimeMinutes</code>, <code>formatTypeEn</code>, <code>fxRateUsdKrw</code>, <code>aiDigestEn</code>, <code>keySignalsEn</code>, <code>sourceUrl</code>.</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">includeDaily · dailyTopN 1–10</span><span class="chip">includeSeatStats</span><span class="chip">includeAdvanceBooking · bookingTopN</span><span class="chip">includeIndie · indieTopN</span><span class="chip">includeUpcoming · upcomingLimit 0–60</span><span class="chip">includeRerelease · rereleaseLimit 0–40</span><span class="chip">includeUsd</span><span class="chip">includeAiDigest</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.004</b> per daily film · $0.003 booking · $0.002 indie / schedule item · $0.005 run start · $0.008 AI digest (optional) <span class="meta">· daily-only top 10 ≈ $0.045 · full default run ≈ $0.135</span></span>
+      <a class="btn small" href="https://apify.com/rosybloomstudio/korea-box-office-radar" target="_blank" rel="noopener">Run on Apify →</a>
+    </div>
+  </article>
+
+  <h2 id="pricing"><span class="num">02 — PRICING</span>Pay per event — you pay for what the run returns</h2>
+  <p class="sub">All five Actors use Apify's pay-per-event model. Every run starts with a $0.005 <code>apify-actor-start</code> event; after that you are charged per item pushed to the dataset. The optional <code>ai-digest</code> event is charged only for items whose digest was actually upgraded by the Gemini or OpenAI key you supplied — without a key, the deterministic English digest costs nothing extra.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Actor</th><th>Primary event</th><th class="num">Price</th><th>Other events</th><th class="num">Typical run</th></tr></thead>
+    <tbody>
+      <tr><th>K-Beauty Trend Radar</th><td><code>item</code> · ranking item</td><td class="num">$0.004</td><td>start $0.005 · AI digest $0.008</td><td class="num">20 items ≈ $0.085</td></tr>
+      <tr><th>Korea Stock &amp; Disclosures</th><td><code>stock</code> · company digest</td><td class="num">$0.01</td><td>start $0.005 · AI digest $0.015</td><td class="num">top 5 ≈ $0.055</td></tr>
+      <tr><th>K-POP Chart &amp; Album Radar</th><td><code>chart-item</code> · chart entry</td><td class="num">$0.004</td><td>start $0.005 · AI digest $0.008</td><td class="num">15 items ≈ $0.065</td></tr>
+      <tr><th>Korea Crypto Radar</th><td><code>kimchi-item</code> · kimchi quote</td><td class="num">$0.004</td><td>notice $0.003 · risk alert $0.002 · start $0.005 · AI digest $0.008</td><td class="num">default ≈ $0.25</td></tr>
+      <tr><th>Korea Box Office Radar</th><td><code>boxoffice-item</code> · daily film</td><td class="num">$0.004</td><td>booking $0.003 · indie $0.002 · schedule $0.002 · start $0.005 · AI digest $0.008</td><td class="num">daily-10 ≈ $0.045<br>default ≈ $0.135</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Estimates assume no LLM key. Examples: K-Beauty default 20 items = $0.005 + 20 × $0.004. KOSPI top 5 = $0.005 + 5 × $0.01. K-POP 3 charts × top 5 = $0.005 + 15 × $0.004. Box office daily-only top 10 = $0.005 + 10 × $0.004; the full default run (10 daily + 10 booking + 10 indie + 20 schedule) = $0.005 + $0.13. Crypto default = $0.005 + 20 quotes × $0.004 + 20 notices × $0.003 + about 50 risk alerts × $0.002 (risk-alert counts vary by day).</p>
+
+  <div class="note"><b>How billing works on Apify.</b> You run the Actors on your own Apify account — the Free plan includes $5 of monthly usage credit, and paid plans start at $19/month. The event prices above are what the Actor charges; Apify's normal platform usage (compute, storage, data transfer) follows your plan. Current prices are always shown on each Actor page under <b>Pricing</b>.</div>
+
+  <h2 id="quickstart"><span class="num">03 — QUICK START</span>Copy, paste, run</h2>
+  <p class="sub">Three ways to start, from no-code to a single HTTP call. Every Actor accepts a JSON input object and writes items to its default dataset. Create an API token in the Apify Console and keep it out of public repositories.</p>
+
+  <h3>A. In the Apify Console (no code)</h3>
+  <ol>
+    <li>Sign in at <a class="inline" href="https://console.apify.com/" target="_blank" rel="noopener">console.apify.com</a> and open an Actor from the <a class="inline" href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">RosyBloom Studio store page</a>.</li>
+    <li>Press <b>Try for free</b>, adjust the input form (<code>topN</code>, categories, tickers…), and press <b>Start</b>.</li>
+    <li>Open the <b>Output</b> tab — dataset views show the results as tables (<code>?view=overview</code>, <code>?view=notices</code>, <code>?view=daily</code>, <code>?view=booking</code>…), or download CSV / JSON / Excel.</li>
+  </ol>
+
+  <h3>B. Python — <code>apify-client</code></h3>
+<pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient("&lt;APIFY_API_TOKEN&gt;")   # console.apify.com → API token
+
+run = client.actor("rosybloomstudio/korea-stock-disclosure-digest").call(
+    run_input={"market": "KOSPI", "topN": 5, "includeAiDigest": True}
+)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item["companyNameEn"], item["priceUsd"], item.get("aiDigestEn", "")[:100])</code></pre>
+  <p class="meta">Every Actor uses the same pattern — swap the slug and the <code>run_input</code> fields from the cards above. Use <code>.start(run_input=…)</code> for long runs and read the dataset later with <code>client.dataset(run["defaultDatasetId"]).iterate_items()</code>.</p>
+
+  <h3>C. REST API — one synchronous call</h3>
+<pre><code>curl -s -X POST \
+  "https://api.apify.com/v2/acts/rosybloomstudio~korea-box-office-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "includeDaily": true, "dailyTopN": 5,
+    "includeAdvanceBooking": false, "includeIndie": false,
+    "includeUpcoming": false, "includeRerelease": false,
+    "includeAiDigest": true
+  }'</code></pre>
+  <p class="meta">The response body is a JSON array of dataset items. For asynchronous runs, <code>POST /v2/acts/{actor}/runs</code> returns a run object with <code>defaultDatasetId</code>; then <code>GET /v2/datasets/{defaultDatasetId}/items</code>. Actor IDs work in place of the <code>username~actor-name</code> slug:</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Actor</th><th>Slug (API)</th><th>Actor ID</th></tr></thead>
+    <tbody>
+      <tr><th>K-Beauty Trend Radar</th><td><code>rosybloomstudio~k-beauty-trend-radar</code></td><td><code>v7VprxfZOUaxYv3ja</code></td></tr>
+      <tr><th>Korea Stock &amp; Disclosures</th><td><code>rosybloomstudio~korea-stock-disclosure-digest</code></td><td><code>kDideQQrv826liljV</code></td></tr>
+      <tr><th>K-POP Chart &amp; Album Radar</th><td><code>rosybloomstudio~kpop-chart-album-radar</code></td><td><code>cfSTJCQVFnge3maBE</code></td></tr>
+      <tr><th>Korea Crypto Radar</th><td><code>rosybloomstudio~korea-crypto-kimchi-premium-radar</code></td><td><code>Zcs3NrJPDIOqogedg</code></td></tr>
+      <tr><th>Korea Box Office Radar</th><td><code>rosybloomstudio~korea-box-office-radar</code></td><td><code>Wucp2Jr61iy3cBeuI</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="mcp"><span class="num">04 — MCP &amp; AI AGENTS</span>Let an agent call them directly</h2>
+  <p class="sub">All five Actors work with Apify's hosted MCP server, so Claude, Cursor, VS Code, ChatGPT agents, OpenAI Agents SDK, Mastra and other MCP clients can run them as tools without writing any HTTP code. The hosted endpoint is <code>https://mcp.apify.com</code> (Streamable HTTP). It signs you in with OAuth on first connect, or you can pass an Apify API token as a Bearer header.</p>
+
+  <h3>Option 1 — expose these five Actors as their own tools</h3>
+  <p class="meta" style="margin-bottom:8px">Add the comma-separated <code>tools</code> query parameter with the five Actor slugs. Each becomes a tool named <code>rosybloomstudio--&lt;actor-name&gt;</code>, e.g. <code>rosybloomstudio--korea-box-office-radar</code>.</p>
+<pre><code>{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+  <p class="meta">Using OAuth instead? Drop the <code>headers</code> block and sign in to Apify in the browser window that opens. To load only one Actor, list only that slug: <code>https://mcp.apify.com?tools=rosybloomstudio/korea-box-office-radar</code>.</p>
+
+  <h3>Option 2 — let the agent discover them with the default toolset</h3>
+  <p class="meta" style="margin-bottom:8px">Connect to <code>https://mcp.apify.com</code> with the default <code>actors</code> tools. The agent can call <code>search-actors</code> (try "korea box office", "kpop chart", "kimchi premium"), <code>fetch-actor-details</code> for the input schema and pricing, then <code>call-actor</code> to run it and read the dataset.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="k">Example prompts</span>
+      <ul>
+        <li>"What topped the Korean box office yesterday, and who is leading advance bookings?"</li>
+        <li>"Compare the kimchi premium for SOL on Upbit and Bithumb — and list any Bithumb notices that affect it."</li>
+        <li>"Which K-beauty sunscreens are ranking #1 today? Show me prices in USD and review topics."</li>
+        <li>"Summarize Samsung Electronics' last three Korean disclosures in English with the impact hints."</li>
+        <li>"Who is #1 on the Circle Album Chart this week, and how many copies did they sell?"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="k">For agents &amp; automation builders</span>
+      <ul>
+        <li>Every output is flat, typed and English-first — safe to feed to a model without Korean parsing.</li>
+        <li>Each item carries <code>sourceUrl</code>, <code>scrapedAt</code> and confidence fields so an agent can cite the source.</li>
+        <li>Also works from n8n, Make, Zapier and the Apify API / SDKs — anything that can start an Apify Actor run.</li>
+        <li>Add your own Gemini or OpenAI key in the input only if you want LLM-upgraded digests; without one the digests are deterministic.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="faq"><span class="num">05 — FAQ</span>Before you run</h2>
+  <details><summary>Do I need any Korean API keys or accounts?</summary><p>No. The sources are public and keyless: Hwahae ranking pages, Naver Finance mobile JSON (quotes and disclosures), Circle Chart's JSON API, Upbit and Bithumb public APIs plus global venue prices (Gate.io, KuCoin, MEXC, OKX, Coinbase) and an open FX rate, and the KOFIC/KOBIS widget JSON. The only optional keys are your own Gemini or OpenAI key for LLM-upgraded digests.</p></details>
+  <details><summary>How much does a run cost?</summary><p>Each run is a $0.005 actor-start event plus per-item events: $0.002–$0.01 per item depending on the Actor (see the pricing table). The optional <code>ai-digest</code> event ($0.008, or $0.015 for the stock digest) is charged only when your LLM key actually upgrades an item's digest. Apify's Free plan includes $5 of monthly usage credit, which covers dozens of default runs.</p></details>
+  <details><summary>Is the data real-time?</summary><p>It is as fresh as the source at run time, and every item records <code>scrapedAt</code>. Crypto quotes and the Bithumb notices are live at run time; the box office daily chart is the previous day's official KOFIC numbers (Korean time) plus the real-time advance-booking chart; Hwahae rankings update daily; Circle Chart publishes weekly and monthly charts; stock quotes reflect the latest Korean trading session and disclosures are the most recent filings returned by the source.</p></details>
+  <details><summary>Are these official APIs of Hwahae, KOFIC, Circle Chart or the exchanges?</summary><p>No. They are independent tools built by RosyBloom Studio and are not affiliated with or endorsed by those services. Each item includes a <code>sourceUrl</code> so you can verify the underlying data. Nothing here is investment advice.</p></details>
+  <details><summary>What do the English fields contain — and can I see the original Korean?</summary><p>The <code>*En</code> fields are written to be Hangul-free so they can be embedded, searched or fed to a model directly. Original Korean values are kept alongside them where the source has them — <code>productNameKo</code>, <code>companyNameKo</code>, <code>titleKo</code>, <code>titleOriginal</code>, <code>titleEn</code> / <code>titleKo</code> for disclosures — and translation confidence is flagged where a rule-based translation was used.</p></details>
+  <details><summary>Do I have to use a language model?</summary><p>No. Every Actor writes a deterministic, data-grounded English digest by default (the <code>aiDigestEn</code> / <code>whyTrendingEn</code> / <code>headlineEn</code> fields). Supplying your own Gemini or OpenAI key lets the Actor upgrade those sentences; the English names, numbers and signals stay the same either way.</p></details>
+  <details><summary>Can I resell the data or build a product on it?</summary><p>You receive the dataset through the Apify API and can use it in your own analysis, dashboards and applications. Data ultimately comes from public sources whose own terms apply — check the <code>sourceUrl</code> linked from each item and credit the original source where you publish it.</p></details>
+
+  <div class="also" style="margin-top:40px">
+    <a class="item" href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">
+      <h3>Apify Store profile — RosyBloom Studio</h3>
+      <p>All five Actors, current pricing and input forms on apify.com.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/">
+      <h3>Free web tools by RosyBloom Studio</h3>
+      <p>Planners, margin and ROAS calculators, trade documents — all free in the browser.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/services/">
+      <h3>Custom data &amp; automation work</h3>
+      <p>Need a Korea-specific data feed or a workflow built around these Actors? See services.</p>
+    </a>
+  </div>
+
+  <footer>
+    <p><b>Korea Data APIs &amp; AI Digests</b> — five Apify Actors published by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/about/">About</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Apify Store</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+    <p style="margin-top:10px">Sample values are from dataset runs on 18 December 2026 and change with the source data. Hwahae, Naver, Circle Chart, Upbit, Bithumb, KOFIC/KOBIS and the named global venues are the property of their respective owners; RosyBloom Studio is not affiliated with them. Information is provided for data and research purposes, not investment advice.</p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rosybloomstudio.com/#organization",
+      "name": "RosyBloom Studio",
+      "url": "https://rosybloomstudio.com/",
+      "sameAs": ["https://apify.com/rosybloomstudio"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rosybloomstudio.com/#website",
+      "url": "https://rosybloomstudio.com/",
+      "name": "RosyBloom Studio",
+      "publisher": {"@id": "https://rosybloomstudio.com/#organization"}
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://rosybloomstudio.com/apis/#webpage",
+      "url": "https://rosybloomstudio.com/apis/",
+      "name": "Korea Data APIs & AI Digests — 5 Apify Actors by RosyBloom Studio",
+      "description": "Five Apify Actors that turn Korean public data into English, AI-ready JSON: Hwahae K-beauty rankings, KOSPI/KOSDAQ stock and disclosure digests, Circle K-pop charts, the Upbit/Bithumb kimchi premium, and KOFIC box office.",
+      "isPartOf": {"@id": "https://rosybloomstudio.com/#website"},
+      "about": {"@id": "https://rosybloomstudio.com/apis/#actor-list"},
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rosybloomstudio.com/apis/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Korea Data APIs", "item": "https://rosybloomstudio.com/apis/"}
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://rosybloomstudio.com/apis/#actor-list",
+      "name": "Korea Data APIs & AI Digests — Apify Actors",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "K-Beauty Trend Radar — Hwahae Rankings to English AI Digest",
+            "url": "https://apify.com/rosybloomstudio/k-beauty-trend-radar",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "Scrapes Hwahae K-beauty ranking charts into English JSON items: English brand and product names, translated review topics, KRW and USD prices, rank movement and a why-trending insight.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per ranking item, $0.005 actor start, optional $0.008 AI digest."}
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Korea Stock & Disclosures English Digest — KOSPI/KOSDAQ",
+            "url": "https://apify.com/rosybloomstudio/korea-stock-disclosure-digest",
+            "applicationCategory": "FinanceApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "Turns KOSPI and KOSDAQ stocks into English JSON digests: quote, valuation, annual financials, USD conversion, investor flows, analyst consensus and translated exchange disclosures.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.01", "priceCurrency": "USD", "description": "Pay per event: $0.01 per company digest, $0.005 actor start, optional $0.015 AI digest."}
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "K-POP Chart & Album Radar — Circle Chart to English",
+            "url": "https://apify.com/rosybloomstudio/kpop-chart-album-radar",
+            "applicationCategory": "EntertainmentApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "Reads Korea's Circle Chart — Album, Digital and Global K-pop — into English JSON: rank movement, album sales, certifications, English artist and song names and a digest.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per chart entry, $0.005 actor start, optional $0.008 AI digest."}
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Korea Crypto Radar — Kimchi Premium & Bithumb Notices (English)",
+            "url": "https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar",
+            "applicationCategory": "FinanceApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "Tracks the Korean kimchi premium: Upbit and Bithumb KRW prices vs a global USD median, FX and USDT rates, volume surges, plus Bithumb notices and risk alerts translated into English.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per kimchi quote, $0.003 per notice, $0.002 per risk alert, $0.005 actor start, optional $0.008 AI digest."}
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Korea Box Office Radar — KOFIC Daily Admissions in English",
+            "url": "https://apify.com/rosybloomstudio/korea-box-office-radar",
+            "applicationCategory": "EntertainmentApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "Korea's official KOFIC/KOBIS cinema data in English: daily box office top 10 with admissions, KRW/USD gross, seat share and advance-booking share, plus booking, indie, upcoming release and re-release schedules.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per daily box office item, $0.003 per booking item, $0.002 per indie or schedule item, $0.005 actor start, optional $0.008 AI digest."}
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rosybloomstudio.com/apis/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do I need any Korean API keys or accounts?", "acceptedAnswer": {"@type": "Answer", "text": "No. The sources are public and keyless: Hwahae ranking pages, Naver Finance mobile JSON, Circle Chart's JSON API, Upbit and Bithumb public APIs plus global venue prices and an open FX rate, and the KOFIC/KOBIS widget JSON. The only optional keys are your own Gemini or OpenAI key for LLM-upgraded digests."}},
+        {"@type": "Question", "name": "How much does a run cost?", "acceptedAnswer": {"@type": "Answer", "text": "Each run is a $0.005 actor-start event plus per-item events of $0.002 to $0.01 per item depending on the Actor. The optional ai-digest event is charged only when your LLM key actually upgrades an item's digest. Apify's Free plan includes $5 of monthly usage credit."}},
+        {"@type": "Question", "name": "Is the data real-time?", "acceptedAnswer": {"@type": "Answer", "text": "Data is as fresh as the source at run time, and every item records scrapedAt. Crypto quotes and Bithumb notices are live at run time; box office daily numbers are the previous day's official KOFIC figures plus the real-time advance booking chart; Hwahae rankings update daily; Circle Chart publishes weekly and monthly charts."}},
+        {"@type": "Question", "name": "Are these official APIs of Hwahae, KOFIC, Circle Chart or the exchanges?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are independent tools built by RosyBloom Studio and are not affiliated with or endorsed by those services. Each item includes a sourceUrl so the underlying data can be verified. Nothing is investment advice."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
