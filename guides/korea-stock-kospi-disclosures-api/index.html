@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Pull KOSPI/KOSDAQ Financials &amp; Korean Disclosures in English (API, Python &amp; MCP)">
-<meta property="og:description" content="Korea Stock &amp; Disclosures English Digest turns any KOSPI/KOSDAQ ticker — or the top N by market cap — into one English JSON item: quote, valuation, 4 years of financials, investor flows and translated exchange disclosures with impact hints.">
+<meta property="og:description" content="Korea Stock Data API turns any KOSPI/KOSDAQ ticker — or the top N by market cap — into one English JSON item: quote, valuation, 4 years of financials, investor flows and translated exchange disclosures with impact hints.">
 <meta property="og:url" content="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
 <meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -110,18 +110,18 @@
 
   <p class="eyebrow">Korea stock data API · KOSPI · KOSDAQ · 2026 guide · keyless</p>
   <h1>How to pull <em>KOSPI/KOSDAQ</em> financials &amp; Korean disclosures in English</h1>
-  <p class="lede">Korean listed companies publish in Korean: Naver Finance's mobile JSON is the practical source for quotes, valuation, financials and filings, and DART needs its own key and Korean reading. The <b>Korea Stock &amp; Disclosures English Digest</b> Apify Actor bundles it into one English JSON item per company — quote, valuation, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows, and recent exchange disclosures translated with category and impact hints. Pass tickers or ask for the top N by market cap — up to 50 companies per run, no OpenDART or KRX key.</p>
+  <p class="lede">Korean listed companies publish in Korean: Naver Finance's mobile JSON is the practical source for quotes, valuation, financials and filings, and DART needs its own key and Korean reading. The <b>Korea Stock Data API</b> Apify Actor bundles it into one English JSON item per company — quote, valuation, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows, and recent exchange disclosures translated with category and impact hints. Pass tickers or ask for the top N by market cap — up to 50 companies per run, no OpenDART or KRX key.</p>
   <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
-    <a class="btn" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest" target="_blank" rel="noopener">Run Korea Stock Digest on Apify →</a>
+    <a class="btn" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=cta" target="_blank" rel="noopener">Run Korea Stock Data API on Apify →</a>
     <a class="btn ghost" href="#output">See the JSON output</a>
     <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
   </div>
-  <p class="meta">Pay per event: $0.01 per company · $0.005 run start · top 5 ≈ $0.055 · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
+  <p class="meta">Pay per event: $0.008 per company (from $8.00 per 1,000 · GOLD $6.40) · $0.005 run start · top 5 ≈ $0.045 · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
 
   <div class="note warn" style="margin-top:26px">
-    <b>The short version.</b> A top-5 KOSPI run by market cap costs about <b>$0.055</b> without an LLM key. The sample below is a real 18 December 2026 run for Samsung Electronics (005930): last price KRW 176,200, trailing PER 5.54, PBR 1.90, FY2025 revenue KRW 333.6tn (≈US$248.4bn). Numbers move; field names don't. Public data, not investment advice.
+    <b>The short version.</b> A top-5 KOSPI run by market cap costs about <b>$0.045</b> without an LLM key. The sample below is a real 18 December 2026 run for Samsung Electronics (005930): last price KRW 176,200, trailing PER 5.54, PBR 1.90, FY2025 revenue KRW 333.6tn (≈US$248.4bn). Numbers move; field names don't. Public data, not investment advice.
   </div>
 
   <h2 id="sources"><span class="num">01 — THE SOURCES</span>Where the data comes from</h2>
@@ -341,15 +341,15 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
     <tbody>
       <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
-      <tr><th><code>stock</code></th><td>Per company returned in the dataset</td><td class="num">$0.01</td></tr>
+      <tr><th><code>stock</code></th><td>Per company returned in the dataset (from $8.00 per 1,000; $6.40 on GOLD)</td><td class="num">$0.008</td></tr>
       <tr><th><code>ai-digest</code></th><td>Per company, only when your LLM key upgraded the digest</td><td class="num">$0.015</td></tr>
-      <tr class="sum"><th>Top 5 KOSPI run (no LLM key)</th><td>$0.005 + 5 × $0.01</td><td class="num">≈ $0.055</td></tr>
-      <tr class="sum"><th>10 companies with your LLM key</th><td>$0.005 + 10 × $0.01 + 10 × $0.015</td><td class="num">≈ $0.255</td></tr>
-      <tr class="sum"><th>50 companies (no LLM key)</th><td>$0.005 + 50 × $0.01</td><td class="num">≈ $0.505</td></tr>
+      <tr class="sum"><th>Top 5 KOSPI run (no LLM key)</th><td>$0.005 + 5 × $0.008</td><td class="num">≈ $0.045</td></tr>
+      <tr class="sum"><th>10 companies with your LLM key</th><td>$0.005 + 10 × $0.008 + 10 × $0.015</td><td class="num">≈ $0.235</td></tr>
+      <tr class="sum"><th>50 companies (no LLM key)</th><td>$0.005 + 50 × $0.008</td><td class="num">≈ $0.405</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 90 top-5 runs), and paid plans start at $19/month. Platform compute is on the Actor owner; you only pay the event prices above. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 111 top-5 runs), and paid plans start at $19/month. Apify Store discounts lower the company-digest price by tier: $8.00 per 1,000 at FREE &amp; BRONZE, $7.20 at SILVER and $6.40 at GOLD (the $0.008 row above is the FREE list price). Platform compute is on the Actor owner; you only pay the event prices above. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
 
   <h2 id="watchlist"><span class="num">07 — BUILD A WATCHLIST</span>Six steps to an English Korea digest</h2>
   <p class="sub">An evening watchlist digest is a schedule after the Korean close plus two filters. Each step uses fields already in the dataset.</p>
@@ -396,14 +396,36 @@ for ticker, date, cat, title in flagged:
   <details><summary>What does <code>translationConfidence: "low"</code> mean?</summary><p>The filing title did not match a known filing type, so <code>titleEn</code> is a generic headline. Check <code>titleKo</code> or the original filing. Every item includes <code>sourceUrl</code> so you can verify.</p></details>
   <details><summary>Is this investment advice?</summary><p>No. The Actor reports public market and disclosure data for information and research only. Quotes may be delayed. Do your own research.</p></details>
 
-  <h2 id="more"><span class="num">10 — MORE</span>Keep reading</h2>
+    <h2 id="examples"><span class="num">10 — EXAMPLE TASKS</span>Ready-made example tasks</h2>
+  <p class="sub">One click on Apify runs a pre-filled task — no JSON to write. Each example is a public page on Apify with its own input, sample output and pricing, and a machine-readable <code>.md</code> version that AI agents can read.</p>
+  <div class="also">
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/samsung-electronics-005930-english-digest?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-samsung-electronics-005930-english-digest" target="_blank" rel="noopener">
+      <h3>Samsung Electronics (005930) English Stock Digest</h3>
+      <p>Samsung Electronics (005930) — quote, valuation, four years of financials, investor flows, analyst consensus and recent disclosures in English.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/kospi-top-10-market-cap-digest?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-kospi-top-10-market-cap-digest" target="_blank" rel="noopener">
+      <h3>KOSPI Top 10 Companies by Market Cap in English</h3>
+      <p>KOSPI top 10 companies by market cap — one English digest per company.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/kosdaq-disclosures-this-week?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-kosdaq-disclosures-this-week" target="_blank" rel="noopener">
+      <h3>KOSDAQ Company Disclosures in English</h3>
+      <p>KOSDAQ company disclosures in English, translated with category and impact hints.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/korean-semiconductor-stocks-english-digest?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-korean-semiconductor-stocks-english-digest" target="_blank" rel="noopener">
+      <h3>Korean Semiconductor Stocks — Samsung, SK Hynix in English</h3>
+      <p>Samsung Electronics and SK Hynix — the Korean semiconductor names, in English.</p>
+    </a>
+  </div>
+  <p class="meta">Agent-readable versions: <a class="inline" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/samsung-electronics-005930-english-digest.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-samsung-electronics-005930-english-digest-md">Samsung Electronics (005930) English Stock Digest (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/kospi-top-10-market-cap-digest.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-kospi-top-10-market-cap-digest-md">KOSPI Top 10 Companies by Market Cap in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/kosdaq-disclosures-this-week.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-kosdaq-disclosures-this-week-md">KOSDAQ Company Disclosures in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest/examples/korean-semiconductor-stocks-english-digest.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=example-korean-semiconductor-stocks-english-digest-md">Korean Semiconductor Stocks — Samsung, SK Hynix in English (.md)</a></p>
+
+  <h2 id="more"><span class="num">11 — MORE</span>Keep reading</h2>
   <div class="also">
     <a class="item" href="https://rosybloomstudio.com/apis/">
       <h3>Korea Data APIs hub</h3>
       <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
     </a>
-    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest" target="_blank" rel="noopener">
-      <h3>Korea Stock &amp; Disclosures Digest on Apify</h3>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_stock&utm_content=more-actor" target="_blank" rel="noopener">
+      <h3>Korea Stock Data API on Apify</h3>
       <p>Current pricing, the input form and the dataset views on the Actor page.</p>
     </a>
     <a class="item" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
@@ -429,7 +451,7 @@ for ticker, date, cat, title in flagged:
     {
       "@type": "Article",
       "headline": "How to Pull KOSPI/KOSDAQ Financials & Korean Disclosures in English (API, Python & MCP)",
-      "description": "How the Korea Stock & Disclosures English Digest Apify Actor turns KOSPI and KOSDAQ tickers into English JSON: quote, valuation, analyst consensus, four years of annual financials in KRW and USD, investor flows and translated exchange disclosures with impact hints — with real output, Python/curl/MCP examples and pricing.",
+      "description": "How the Korea Stock Data API Apify Actor turns KOSPI and KOSDAQ tickers into English JSON: quote, valuation, analyst consensus, four years of annual financials in KRW and USD, investor flows and translated exchange disclosures with impact hints — with real output, Python/curl/MCP examples and pricing.",
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
       "inLanguage": "en",

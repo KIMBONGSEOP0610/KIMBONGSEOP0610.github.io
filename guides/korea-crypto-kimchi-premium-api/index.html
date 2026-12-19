@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Track the Korea Kimchi Premium &amp; Bithumb Notices via API (Python, curl &amp; MCP)">
-<meta property="og:description" content="Kimchi premium = Upbit/Bithumb KRW price vs a global USD median. The Korea Crypto Radar Actor returns it with the USDT basis, exchange spread, translated Bithumb notices and risk alerts as one English JSON dataset.">
+<meta property="og:description" content="Kimchi premium = Upbit/Bithumb KRW price vs a global USD median. The Kimchi Premium Tracker Actor returns it with the USDT basis, exchange spread, translated Bithumb notices and risk alerts as one English JSON dataset.">
 <meta property="og:url" content="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
 <meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -110,18 +110,18 @@
 
   <p class="eyebrow">Korea crypto API · Upbit · Bithumb · 2026 guide · keyless</p>
   <h1>How to track Korea's <em>kimchi premium</em> — and Bithumb notices — via API</h1>
-  <p class="lede">The kimchi premium is the gap between what a coin costs in KRW on Upbit or Bithumb and what it costs in USD on global venues. This guide shows how the <b>Korea Crypto Radar</b> Apify Actor computes it — including the USDT basis and the Upbit–Bithumb spread — translates Bithumb notices and investment warnings into English, and returns everything as one typed JSON dataset from Python, a single curl call or an AI agent over MCP. No Korean exchange API keys, no scraping setup.</p>
+  <p class="lede">The kimchi premium is the gap between what a coin costs in KRW on Upbit or Bithumb and what it costs in USD on global venues. This guide shows how the <b>Kimchi Premium Tracker</b> Apify Actor computes it — including the USDT basis and the Upbit–Bithumb spread — translates Bithumb notices and investment warnings into English, and returns everything as one typed JSON dataset from Python, a single curl call or an AI agent over MCP. No Korean exchange API keys, no scraping setup.</p>
   <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
-    <a class="btn" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar" target="_blank" rel="noopener">Run Korea Crypto Radar on Apify →</a>
+    <a class="btn" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=cta" target="_blank" rel="noopener">Run Kimchi Premium Tracker on Apify →</a>
     <a class="btn ghost" href="#output">See the JSON output</a>
     <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
   </div>
-  <p class="meta">Pay per event from $0.004 per coin · $0.005 run start · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
+  <p class="meta">Pay per event from $0.003 per coin (from $2.50 per 1,000 on the GOLD tier) · $0.005 run start · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
 
   <div class="note warn" style="margin-top:26px">
-    <b>The short version.</b> A default run returns 20 kimchi-premium rows, 20 translated Bithumb notices and the current risk alerts for about <b>$0.25</b> without an LLM key. Every item carries <code>sourceUrl</code>, <code>scrapedAt</code> and a <code>premiumSignal</code> from <code>extreme</code> (≥ +10%) down to <code>discount</code> (&lt; −1%). Public market data for information only — not investment advice.
+    <b>The short version.</b> A default run returns 20 kimchi-premium rows, 20 translated Bithumb notices and the current risk alerts for about <b>$0.225</b> without an LLM key. Every item carries <code>sourceUrl</code>, <code>scrapedAt</code> and a <code>premiumSignal</code> from <code>extreme</code> (≥ +10%) down to <code>discount</code> (&lt; −1%). Public market data for information only — not investment advice.
   </div>
 
   <h2 id="premium"><span class="num">01 — THE FORMULA</span>What the kimchi premium is and how it is computed</h2>
@@ -301,15 +301,15 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
     <tbody>
       <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
-      <tr><th><code>kimchi-item</code></th><td>Per coin on the kimchi board</td><td class="num">$0.004</td></tr>
+      <tr><th><code>kimchi-item</code></th><td>Per coin on the kimchi board (from $3.00 per 1,000; $2.50 on GOLD)</td><td class="num">$0.003</td></tr>
       <tr><th><code>notice-item</code></th><td>Per translated Bithumb notice</td><td class="num">$0.003</td></tr>
       <tr><th><code>risk-item</code></th><td>Per investment warning / deposit-withdrawal halt</td><td class="num">$0.002</td></tr>
       <tr><th><code>ai-digest</code></th><td>Per item, only when your own LLM key upgraded the digest</td><td class="num">$0.008</td></tr>
-      <tr class="sum"><th>Typical default run (no LLM key)</th><td>20 coins × $0.004 + 20 notices × $0.003 + ~50 risk alerts × $0.002 + $0.005</td><td class="num">≈ $0.245</td></tr>
+      <tr class="sum"><th>Typical default run (no LLM key)</th><td>20 coins × $0.003 + 20 notices × $0.003 + ~50 risk alerts × $0.002 + $0.005</td><td class="num">≈ $0.225</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (enough for about 20 default runs), and paid plans start at $19/month. The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (enough for about 22 default runs), and paid plans start at $19/month. Apify Store discounts lower the kimchi-quote price by tier: $3.00 per 1,000 quotes at FREE &amp; BRONZE, $2.80 at SILVER and $2.50 at GOLD, and discount notices, risk alerts and AI digests by 10–30% (the $0.003 row above is the FREE list price). The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
 
   <h2 id="monitor"><span class="num">06 — BUILD A MONITOR</span>Six steps from dataset to alert</h2>
   <p class="sub">A kimchi-premium bot is mostly a schedule plus one filter. Each step uses fields that are already in the dataset.</p>
@@ -355,20 +355,46 @@ high_notices = [
   <details><summary>Do I need Upbit or Bithumb API keys?</summary><p>No. The Actor reads Upbit's and Bithumb's public APIs, global venue tickers and an open FX rate — no exchange account, no Korean API key, no proxy. The only key you create is your Apify API token (or an OAuth sign-in for MCP).</p></details>
   <details><summary>How is the global USD price calculated?</summary><p><code>globalPriceUsd</code> is the median of the venues that quote the coin across Gate.io, KuCoin, MEXC, OKX and Coinbase. <code>globalPriceSourceCount</code> and <code>globalPriceDispersionPct</code> show how many venues quoted it and how tight they agree.</p></details>
   <details><summary>What is the USDT-basis premium?</summary><p>Korean traders often price the dollar via USDT. <code>kimchiPremiumUsdtBasisPct</code> recomputes the premium with Upbit's KRW-USDT price instead of the USD/KRW reference rate, so you can see how much of the gap is a stablecoin effect (also reported as <code>usdtKrwPremiumPct</code>).</p></details>
-  <details><summary>Can I monitor only a few coins?</summary><p>Yes — pass <code>symbols: ["BTC","ETH","XRP"]</code> and <code>topN</code> is ignored. Set <code>includeNotices: false</code> and <code>includeRiskAlerts: false</code> for a prices-only run (3 coins ≈ $0.017).</p></details>
+  <details><summary>Can I monitor only a few coins?</summary><p>Yes — pass <code>symbols: ["BTC","ETH","XRP"]</code> and <code>topN</code> is ignored. Set <code>includeNotices: false</code> and <code>includeRiskAlerts: false</code> for a prices-only run (3 coins ≈ $0.014).</p></details>
   <details><summary>Can I get Bithumb notices without price calls?</summary><p>Yes — set <code>includeKimchi: false</code> and keep <code>includeNotices: true</code> and <code>includeRiskAlerts: true</code>. That is the cheapest way to watch delisting and deposit/withdrawal announcements.</p></details>
   <details><summary>Is the data real-time?</summary><p>Quotes and notices are fetched at run time and every item records <code>scrapedAt</code>. Schedule the Actor as often as your alert spreadsheet or bot needs — 5–15 minutes is typical for a watchlist.</p></details>
   <details><summary>Do I have to use an LLM?</summary><p>No. Every item gets a deterministic, data-grounded English digest by default (<code>headlineEn</code>, <code>aiDigestEn</code>, <code>keySignalsEn</code>). Supplying your own Gemini or OpenAI key only upgrades the digest sentences; the numbers and signals stay the same.</p></details>
   <details><summary>Is this investment advice?</summary><p>No. It is public market and notice data reported as the sources publish it, for information and research. Verify the original notice (<code>url</code>) and do your own research.</p></details>
 
-  <h2 id="more"><span class="num">09 — MORE</span>Keep reading</h2>
+    <h2 id="examples"><span class="num">09 — EXAMPLE TASKS</span>Ready-made example tasks</h2>
+  <p class="sub">One click on Apify runs a pre-filled task — no JSON to write. Each example is a public page on Apify with its own input, sample output and pricing, and a machine-readable <code>.md</code> version that AI agents can read.</p>
+  <div class="also">
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/kimchi-premium-top-10-upbit-bithumb?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-kimchi-premium-top-10-upbit-bithumb" target="_blank" rel="noopener">
+      <h3>Kimchi Premium Top 10 — Upbit &amp; Bithumb Coins</h3>
+      <p>Kimchi premium top 10 — Upbit and Bithumb KRW prices against the global USD median.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/bithumb-withdrawal-status-notices?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-bithumb-withdrawal-status-notices" target="_blank" rel="noopener">
+      <h3>Bithumb Deposit &amp; Withdrawal Notices in English</h3>
+      <p>Bithumb deposit and withdrawal notices translated into English, with impact notes.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/kimchi-premium-btc-eth?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-kimchi-premium-btc-eth" target="_blank" rel="noopener">
+      <h3>Kimchi Premium for Bitcoin &amp; Ethereum — Upbit vs Bithumb</h3>
+      <p>Kimchi premium for Bitcoin and Ethereum — Upbit vs Bithumb.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/bithumb-risk-alerts-english?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-bithumb-risk-alerts-english" target="_blank" rel="noopener">
+      <h3>Bithumb Risk Alerts &amp; Investment Warnings in English</h3>
+      <p>Bithumb risk alerts and investment warnings in English.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/korea-crypto-volume-surge-coins?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-korea-crypto-volume-surge-coins" target="_blank" rel="noopener">
+      <h3>Korean Crypto Volume Surge Coins — Upbit &amp; Bithumb</h3>
+      <p>Korean crypto volume surge coins — Upbit and Bithumb 24h volume vs the 7-day average.</p>
+    </a>
+  </div>
+  <p class="meta">Agent-readable versions: <a class="inline" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/kimchi-premium-top-10-upbit-bithumb.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-kimchi-premium-top-10-upbit-bithumb-md">Kimchi Premium Top 10 — Upbit &amp; Bithumb Coins (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/bithumb-withdrawal-status-notices.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-bithumb-withdrawal-status-notices-md">Bithumb Deposit &amp; Withdrawal Notices in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/kimchi-premium-btc-eth.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-kimchi-premium-btc-eth-md">Kimchi Premium for Bitcoin &amp; Ethereum — Upbit vs Bithumb (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/bithumb-risk-alerts-english.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-bithumb-risk-alerts-english-md">Bithumb Risk Alerts &amp; Investment Warnings in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar/examples/korea-crypto-volume-surge-coins.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=example-korea-crypto-volume-surge-coins-md">Korean Crypto Volume Surge Coins — Upbit &amp; Bithumb (.md)</a></p>
+
+  <h2 id="more"><span class="num">10 — MORE</span>Keep reading</h2>
   <div class="also">
     <a class="item" href="https://rosybloomstudio.com/apis/">
       <h3>Korea Data APIs hub</h3>
       <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
     </a>
-    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar" target="_blank" rel="noopener">
-      <h3>Korea Crypto Radar on Apify</h3>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_kimchi&utm_content=more-actor" target="_blank" rel="noopener">
+      <h3>Kimchi Premium Tracker on Apify</h3>
       <p>Current pricing, the input form and the dataset views (overview, notices) on the Actor page.</p>
     </a>
     <a class="item" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
@@ -394,7 +420,7 @@ high_notices = [
     {
       "@type": "Article",
       "headline": "How to Track the Korea Kimchi Premium & Bithumb Notices via API (Python, curl & MCP)",
-      "description": "How the Korea Crypto Radar Apify Actor computes the kimchi premium from Upbit and Bithumb KRW prices against a global USD median, the USDT-basis premium, the exchange spread, and Bithumb notices and risk alerts in English — with formulas, real JSON output, Python/curl/MCP examples and pricing.",
+      "description": "How the Kimchi Premium Tracker Apify Actor computes the kimchi premium from Upbit and Bithumb KRW prices against a global USD median, the USDT-basis premium, the exchange spread, and Bithumb notices and risk alerts in English — with formulas, real JSON output, Python/curl/MCP examples and pricing.",
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
       "inLanguage": "en",

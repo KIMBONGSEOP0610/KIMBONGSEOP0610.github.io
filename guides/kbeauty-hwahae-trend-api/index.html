@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Extract Hwahae K-Beauty Rankings &amp; Skincare Trends in English (API, Python &amp; MCP)">
-<meta property="og:description" content="Hwahae is Korea's #1 cosmetics review app. The K-Beauty Trend Radar Actor turns its daily best-seller and rising charts into English JSON: English product names, review topics, KRW + USD prices, rank change and a why-trending sentence.">
+<meta property="og:description" content="Hwahae is Korea's #1 cosmetics review app. The Hwahae Scraper Actor turns its daily best-seller and rising charts into English JSON: English product names, review topics, KRW + USD prices, rank change and a why-trending sentence.">
 <meta property="og:url" content="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
 <meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -110,18 +110,18 @@
 
   <p class="eyebrow">K-beauty data API · Hwahae rankings · 2026 guide · keyless</p>
   <h1>How to extract <em>Hwahae K-beauty rankings</em> — and Korean skincare trends — in English</h1>
-  <p class="lede">Hwahae (화해) is Korea's leading cosmetics review app, and its daily best-seller and rising charts are the closest thing to a live demand signal for Korean skincare. The <b>K-Beauty Trend Radar</b> Apify Actor turns those charts into English, typed JSON: official English brand names, translated product names and review topics, KRW and USD prices, rank movement, and a grounded “why it's trending” sentence — up to 50 products per run, no Korean API key, from Python, curl or an MCP agent.</p>
+  <p class="lede">Hwahae (화해) is Korea's leading cosmetics review app, and its daily best-seller and rising charts are the closest thing to a live demand signal for Korean skincare. The <b>Hwahae Scraper</b> Apify Actor turns those charts into English, typed JSON: official English brand names, translated product names and review topics, KRW and USD prices, rank movement, and a grounded “why it's trending” sentence — up to 50 products per run, no Korean API key, from Python, curl or an MCP agent.</p>
   <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
-    <a class="btn" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">Run K-Beauty Trend Radar on Apify →</a>
+    <a class="btn" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=cta" target="_blank" rel="noopener">Run Hwahae Scraper on Apify →</a>
     <a class="btn ghost" href="#output">See the JSON output</a>
     <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
   </div>
-  <p class="meta">Pay per event: $0.004 per product · $0.005 run start · 20 items ≈ $0.085 · optional Gemini/OpenAI insight · the Apify Free plan includes $5 of monthly usage credit</p>
+  <p class="meta">Pay per event: $0.003 per product (from $2.50 per 1,000 on the GOLD tier) · $0.005 run start · 20 items ≈ $0.065 · optional Gemini/OpenAI insight · the Apify Free plan includes $5 of monthly usage credit</p>
 
   <div class="note warn" style="margin-top:26px">
-    <b>The short version.</b> A default run returns the All Categories best-seller top 20 for about <b>$0.085</b> without an LLM key. Every product carries a rank, <code>rankChange</code> against the last Hwahae update, English brand and product names, review topics, KRW and approximate USD price, and a <code>whyTrendingEn</code> sentence built only from the scraped facts. This is independent public-page data — not affiliated with Hwahae.
+    <b>The short version.</b> A default run returns the All Categories best-seller top 20 for about <b>$0.065</b> without an LLM key. Every product carries a rank, <code>rankChange</code> against the last Hwahae update, English brand and product names, review topics, KRW and approximate USD price, and a <code>whyTrendingEn</code> sentence built only from the scraped facts. This is independent public-page data — not affiliated with Hwahae.
   </div>
 
   <h2 id="source"><span class="num">01 — THE SOURCE</span>Why Hwahae, and what the chart data is</h2>
@@ -260,14 +260,14 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
     <tbody>
       <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
-      <tr><th><code>item</code></th><td>Per ranked product returned in the dataset</td><td class="num">$0.004</td></tr>
+      <tr><th><code>item</code></th><td>Per ranked product returned in the dataset (from $3.00 per 1,000; $2.50 on GOLD)</td><td class="num">$0.003</td></tr>
       <tr><th><code>ai-digest</code></th><td>Per item, only when your LLM key upgraded <code>whyTrendingEn</code></td><td class="num">$0.008</td></tr>
-      <tr class="sum"><th>Typical 20-item run (no LLM key)</th><td>$0.005 + 20 × $0.004</td><td class="num">≈ $0.085</td></tr>
-      <tr class="sum"><th>50-item run (no LLM key)</th><td>$0.005 + 50 × $0.004</td><td class="num">≈ $0.205</td></tr>
+      <tr class="sum"><th>Typical 20-item run (no LLM key)</th><td>$0.005 + 20 × $0.003</td><td class="num">≈ $0.065</td></tr>
+      <tr class="sum"><th>50-item run (no LLM key)</th><td>$0.005 + 50 × $0.003</td><td class="num">≈ $0.155</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 58 default 20-item runs), and paid plans start at $19/month. The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 76 default 20-item runs), and paid plans start at $19/month. Apify Store discounts lower the item price by tier: $3.00 per 1,000 items at FREE &amp; BRONZE, $2.80 at SILVER and $2.50 at GOLD (the $0.003 row above is the FREE list price). The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
 
   <h2 id="tracker"><span class="num">06 — BUILD A TRACKER</span>Six steps to a daily K-beauty report</h2>
   <p class="sub">A trend tracker is one schedule per category plus a small diff between yesterday and today. Each step uses fields already in the dataset.</p>
@@ -302,20 +302,46 @@ print("new / rising:", [(i["rank"], i["brandEn"]) for i in movers])</code></pre>
   <h2 id="faq"><span class="num">08 — FAQ</span>Before you run</h2>
   <details><summary>Do I need a Hwahae API key or account?</summary><p>No. The Actor reads Hwahae's publicly accessible ranking pages and brand data — no Hwahae account, no Korean API key and no proxy. The only key you create is your Apify API token (or an OAuth sign-in for MCP).</p></details>
   <details><summary>How fresh is the ranking data?</summary><p>Hwahae refreshes its rankings daily around 05:00 KST. Each item records <code>scrapedAt</code>, so you always know when the numbers were read. Re-run the Actor to get fresh numbers.</p></details>
-  <details><summary>Can I get every category in one run?</summary><p>One run covers one <code>category</code> and one <code>rankingType</code>. <code>all</code> is Hwahae's All Categories chart, not a merge of the others. To follow several categories, create one Apify Task per category and chart type — a 20-item category run is about $0.085.</p></details>
+  <details><summary>Can I get every category in one run?</summary><p>One run covers one <code>category</code> and one <code>rankingType</code>. <code>all</code> is Hwahae's All Categories chart, not a merge of the others. To follow several categories, create one Apify Task per category and chart type — a 20-item category run is about $0.065.</p></details>
   <details><summary>Are the English product names always exact?</summary><p>Major brands and lines (ATOBARRIER365, DIVE-IN, Mung Bean, Heartleaf, Madecassoside, PDRN and more) are mapped accurately from a curated dictionary. Niche line names in makeup, hair, fragrance and inner-beauty may fall back to romanization. The Korean original is always kept in <code>productNameKo</code>.</p></details>
   <details><summary>Are USD prices exact?</summary><p>No — <code>priceUsdApprox</code> is an approximate conversion at the daily USD/KRW rate from open.er-api.com. <code>priceKrw</code> is the listed KRW sale price on Hwahae.</p></details>
   <details><summary>Do I have to use an LLM for the insight sentence?</summary><p>No. Without a key, <code>whyTrendingEn</code> is assembled strictly from scraped facts: rank movement, rating, review count, review topics, price, discount and the category median price. Supplying your own Gemini or OpenAI key only rewrites that sentence as a sharper analyst note.</p></details>
   <details><summary>Is this affiliated with Hwahae or Olive Young?</summary><p>No. It is an independent tool built by RosyBloom Studio and is not affiliated with or endorsed by Hwahae Global or Olive Young. Every item includes a <code>productUrl</code> so you can check the source.</p></details>
 
-  <h2 id="more"><span class="num">09 — MORE</span>Keep reading</h2>
+    <h2 id="examples"><span class="num">09 — EXAMPLE TASKS</span>Ready-made example tasks</h2>
+  <p class="sub">One click on Apify runs a pre-filled task — no JSON to write. Each example is a public page on Apify with its own input, sample output and pricing, and a machine-readable <code>.md</code> version that AI agents can read.</p>
+  <div class="also">
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-suncare-bestsellers-english?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-suncare-bestsellers-english" target="_blank" rel="noopener">
+      <h3>Hwahae Suncare Bestsellers in English</h3>
+      <p>Sun Care best-seller chart — 20 products with English names, review topics, KRW and USD prices and rank change.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-trending-skincare?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-trending-skincare" target="_blank" rel="noopener">
+      <h3>Hwahae Trending Skincare in English</h3>
+      <p>Hwahae's rising (급상승) skincare chart — what is moving up right now, in English.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-masks-top-20?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-masks-top-20" target="_blank" rel="noopener">
+      <h3>Hwahae Masks Top 20 in English</h3>
+      <p>Mask pack best-seller top 20 in English, with review topics and prices.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-kbeauty-top-20?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-kbeauty-top-20" target="_blank" rel="noopener">
+      <h3>Hwahae K-Beauty Top 20 Ranking in English</h3>
+      <p>The All Categories K-beauty top 20 ranking in English.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-lip-makeup-bestsellers?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-lip-makeup-bestsellers" target="_blank" rel="noopener">
+      <h3>Hwahae Lip Makeup Bestsellers in English</h3>
+      <p>Lip makeup best-sellers in English — brand, product, price and review topics.</p>
+    </a>
+  </div>
+  <p class="meta">Agent-readable versions: <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-suncare-bestsellers-english.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-suncare-bestsellers-english-md">Hwahae Suncare Bestsellers in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-trending-skincare.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-trending-skincare-md">Hwahae Trending Skincare in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-masks-top-20.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-masks-top-20-md">Hwahae Masks Top 20 in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-kbeauty-top-20.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-kbeauty-top-20-md">Hwahae K-Beauty Top 20 Ranking in English (.md)</a> · <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar/examples/hwahae-lip-makeup-bestsellers.md?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=example-hwahae-lip-makeup-bestsellers-md">Hwahae Lip Makeup Bestsellers in English (.md)</a></p>
+
+  <h2 id="more"><span class="num">10 — MORE</span>Keep reading</h2>
   <div class="also">
     <a class="item" href="https://rosybloomstudio.com/apis/">
       <h3>Korea Data APIs hub</h3>
       <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
     </a>
-    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">
-      <h3>K-Beauty Trend Radar on Apify</h3>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar?utm_source=rosybloomstudio&utm_medium=guide&utm_campaign=guide_hwahae&utm_content=more-actor" target="_blank" rel="noopener">
+      <h3>Hwahae Scraper on Apify</h3>
       <p>Current pricing, the input form and the dataset views on the Actor page.</p>
     </a>
     <a class="item" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
@@ -341,7 +367,7 @@ print("new / rising:", [(i["rank"], i["brandEn"]) for i in movers])</code></pre>
     {
       "@type": "Article",
       "headline": "How to Extract Hwahae K-Beauty Rankings & Skincare Trends in English (API, Python & MCP)",
-      "description": "How the K-Beauty Trend Radar Apify Actor turns Hwahae's daily best-seller and rising charts into English JSON — English brand and product names, translated review topics, KRW and USD prices, rank movement and a why-trending sentence — with real output, Python/curl/MCP examples and pricing.",
+      "description": "How the Hwahae Scraper Apify Actor turns Hwahae's daily best-seller and rising charts into English JSON — English brand and product names, translated review topics, KRW and USD prices, rank movement and a why-trending sentence — with real output, Python/curl/MCP examples and pricing.",
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
       "inLanguage": "en",
@@ -362,7 +388,7 @@ print("new / rising:", [(i["rank"], i["brandEn"]) for i in movers])</code></pre>
       "mainEntity": [
         {"@type": "Question", "name": "Do I need a Hwahae API key or account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Actor reads Hwahae's publicly accessible ranking pages and brand data. The only key you create is your Apify API token, or an OAuth sign-in for MCP."}},
         {"@type": "Question", "name": "How fresh is the ranking data?", "acceptedAnswer": {"@type": "Answer", "text": "Hwahae refreshes its rankings daily around 05:00 KST. Each item records scrapedAt. Re-run the Actor to get fresh numbers."}},
-        {"@type": "Question", "name": "Can I get every category in one run?", "acceptedAnswer": {"@type": "Answer", "text": "One run covers one category and one rankingType. The all value is Hwahae's All Categories chart. Create one Apify Task per category and chart type; a 20-item category run is about $0.085."}},
+        {"@type": "Question", "name": "Can I get every category in one run?", "acceptedAnswer": {"@type": "Answer", "text": "One run covers one category and one rankingType. The all value is Hwahae's All Categories chart. Create one Apify Task per category and chart type; a 20-item category run is about $0.065."}},
         {"@type": "Question", "name": "Are the English product names always exact?", "acceptedAnswer": {"@type": "Answer", "text": "Major brands and lines are mapped accurately from a curated dictionary. Niche line names in makeup, hair, fragrance and inner-beauty may fall back to romanization. The Korean original is always kept in productNameKo."}},
         {"@type": "Question", "name": "Are USD prices exact?", "acceptedAnswer": {"@type": "Answer", "text": "No. priceUsdApprox is an approximate conversion at the daily USD/KRW rate from open.er-api.com. priceKrw is the listed KRW sale price on Hwahae."}},
         {"@type": "Question", "name": "Do I have to use an LLM for the insight sentence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Without a key, whyTrendingEn is assembled strictly from scraped facts. Supplying your own Gemini or OpenAI key only rewrites that sentence as a sharper analyst note."}}
