@@ -85,6 +85,7 @@
   .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:13.9px;color:#4a4d47;max-width:100%;margin:14px 0}
   .note b{color:var(--ink)}
   .grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:10px 0}
+  .grid2.mcp-grid{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
   .card .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   .card h3{font-family:var(--serif);font-weight:400;font-size:18.5px;margin:0 0 6px}
@@ -384,7 +385,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
   <h3>Copy-paste setup for Claude Desktop, Cursor, Claude Code and VS Code</h3>
   <p class="meta" style="margin-bottom:10px">The same hosted MCP server works in every MCP client. Replace <code>&lt;APIFY_TOKEN&gt;</code> with a token from <a class="inline" href="https://console.apify.com/account/integrations" target="_blank" rel="noopener">console.apify.com → API &amp; Integrations</a>, or use OAuth (omit the <code>headers</code> block / the <code>--header</code> flag) and approve access in the browser. The <code>tools</code> URL loads all five Actors as tools; shorten it to one slug for a single Actor.</p>
-  <div class="grid2">
+  <div class="grid2 mcp-grid">
     <div class="card">
       <span class="k">Claude Desktop &amp; claude.ai — no token</span>
       <h3>Add custom connector</h3>
