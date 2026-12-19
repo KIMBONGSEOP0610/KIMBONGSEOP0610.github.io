@@ -105,7 +105,7 @@
   footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent);text-decoration:none}
   footer p{margin:0 0 6px}
-  @media (max-width:640px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}.actor{padding:20px 18px 18px}.actor-icon{width:52px;height:52px}}
+  @media (max-width:640px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}.bar nav a.hide-m{display:none}.actor{padding:20px 18px 18px}.actor-icon{width:52px;height:52px}}
 </style>
 </head>
 <body>
@@ -117,7 +117,8 @@
     <a href="#pricing">Pricing</a>
     <a href="#quickstart">Quick start</a>
     <a href="#mcp">MCP</a>
-    <a href="#scenarios">Use cases</a>
+    <a class="hide-m" href="#scenarios">Use cases</a>
+    <a class="hide-m" href="#guides">Guides</a>
     <a href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Apify Store</a>
   </nav>
 </div></div>
@@ -500,7 +501,24 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     </div>
   </div>
 
-  <h2 id="faq"><span class="num">06 — FAQ</span>Before you run</h2>
+  <h2 id="guides"><span class="num">06 — GUIDES</span>Step-by-step English guides</h2>
+  <p class="sub">Each guide walks through one Actor with the formula, real output from an 18 December 2026 run, Python / curl / MCP examples, pricing and limits — and links back here for the other Actors.</p>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
+      <h3>How to track the Korea kimchi premium &amp; Bithumb notices via API</h3>
+      <p>Upbit vs Bithumb KRW prices against a global USD median, the USDT basis, the exchange spread, translated notices and risk alerts — with Python, curl and MCP examples.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
+      <h3>How to extract Hwahae K-beauty rankings &amp; skincare trends in English</h3>
+      <p>Best-seller and rising charts as English JSON: English brand and product names, translated review topics, KRW + USD prices, rank change and a why-trending sentence.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
+      <h3>How to pull KOSPI/KOSDAQ financials &amp; Korean disclosures in English</h3>
+      <p>Quote, PER/PBR, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows and translated exchange disclosures with impact hints.</p>
+    </a>
+  </div>
+
+  <h2 id="faq"><span class="num">07 — FAQ</span>Before you run</h2>
   <details><summary>Do I need any Korean API keys or accounts?</summary><p>No. The sources are public and keyless: Hwahae ranking pages, Naver Finance mobile JSON (quotes and disclosures), Circle Chart's JSON API, Upbit and Bithumb public APIs plus global venue prices (Gate.io, KuCoin, MEXC, OKX, Coinbase) and an open FX rate, and the KOFIC/KOBIS widget JSON. The only optional keys are your own Gemini or OpenAI key for LLM-upgraded digests.</p></details>
   <details><summary>How much does a run cost?</summary><p>Each run is a $0.005 actor-start event plus per-item events: $0.002–$0.01 per item depending on the Actor (see the pricing table). The optional <code>ai-digest</code> event ($0.008, or $0.015 for the stock digest) is charged only when your LLM key actually upgrades an item's digest. Apify's Free plan includes $5 of monthly usage credit, which covers dozens of default runs.</p></details>
   <details><summary>Is the data real-time?</summary><p>It is as fresh as the source at run time, and every item records <code>scrapedAt</code>. Crypto quotes and the Bithumb notices are live at run time; the box office daily chart is the previous day's official KOFIC numbers (Korean time) plus the real-time advance-booking chart; Hwahae rankings update daily; Circle Chart publishes weekly and monthly charts; stock quotes reflect the latest Korean trading session and disclosures are the most recent filings returned by the source.</p></details>
@@ -649,6 +667,17 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
             "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per daily box office item, $0.003 per booking item, $0.002 per indie or schedule item, $0.005 actor start, optional $0.008 AI digest."}
           }
         }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://rosybloomstudio.com/apis/#guides",
+      "name": "Korea Data API guides",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "url": "https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/", "name": "How to Track the Korea Kimchi Premium & Bithumb Notices via API (Python, curl & MCP)"},
+        {"@type": "ListItem", "position": 2, "url": "https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/", "name": "How to Extract Hwahae K-Beauty Rankings & Skincare Trends in English (API, Python & MCP)"},
+        {"@type": "ListItem", "position": 3, "url": "https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/", "name": "How to Pull KOSPI/KOSDAQ Financials & Korean Disclosures in English (API, Python & MCP)"}
       ]
     },
     {

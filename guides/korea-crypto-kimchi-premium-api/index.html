@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track the Korea Kimchi Premium &amp; Bithumb Notices via API (Python, curl &amp; MCP) | RosyBloom Studio</title>
+<meta name="description" content="Track the Korea kimchi premium — Upbit and Bithumb KRW prices vs a global USD median, the USDT basis, the exchange spread and Bithumb notices in English — with one keyless Apify Actor. Formulas, real JSON output, Python/curl/MCP examples and pricing.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Track the Korea Kimchi Premium &amp; Bithumb Notices via API (Python, curl &amp; MCP)">
+<meta property="og:description" content="Kimchi premium = Upbit/Bithumb KRW price vs a global USD median. The Korea Crypto Radar Actor returns it with the USDT basis, exchange spread, translated Bithumb notices and risk alerts as one English JSON dataset.">
+<meta property="og:url" content="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
+<meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.3vw,42px);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 20px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:58px 0 8px;line-height:1.3}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:18.5px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:66ch}
+  p{max-width:70ch}
+  ul,ol{max-width:70ch;color:#3f423c;font-size:15px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 13px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sum td,tr.sum th{background:#fbfcf9;font-weight:600}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:14px 0 6px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#2d302b;tab-size:2;max-width:100%}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;overflow-wrap:normal}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .tablewrap table{margin:0;border:0;border-radius:0;min-width:600px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.9px;color:#4a4d47;max-width:100%}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid #b9764f;background:#fdf7f2}
+  .formula{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:13.4px;color:#33362f;margin:14px 0;overflow-x:auto;white-space:pre-wrap}
+  .checklist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;margin:16px 0}
+  .checklist ol{list-style:none;counter-reset:c;padding:0;margin:0;max-width:none}
+  .checklist li{counter-increment:c;position:relative;padding:12px 22px 12px 58px;border-top:1px solid var(--line);font-size:14.3px}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:counter(c);position:absolute;left:20px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .checklist .why{display:block;color:var(--muted);font-size:12.8px;margin-top:2px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:640px){
+    .brand span{display:none}
+    .bar nav .sec{display:none}
+    .bar nav{gap:11px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Korea Data APIs</span></a>
+  <nav>
+    <a class="sec" href="#premium">Premium</a>
+    <a class="sec" href="#output">Output</a>
+    <a class="sec" href="#run">Python · curl · MCP</a>
+    <a class="sec" href="#pricing">Pricing</a>
+    <a class="sec" href="#faq">FAQ</a>
+    <a href="https://rosybloomstudio.com/apis/">All APIs ↗</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Korea crypto API · Upbit · Bithumb · 2026 guide · keyless</p>
+  <h1>How to track Korea's <em>kimchi premium</em> — and Bithumb notices — via API</h1>
+  <p class="lede">The kimchi premium is the gap between what a coin costs in KRW on Upbit or Bithumb and what it costs in USD on global venues. This guide shows how the <b>Korea Crypto Radar</b> Apify Actor computes it — including the USDT basis and the Upbit–Bithumb spread — translates Bithumb notices and investment warnings into English, and returns everything as one typed JSON dataset from Python, a single curl call or an AI agent over MCP. No Korean exchange API keys, no scraping setup.</p>
+  <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
+
+  <div class="cta">
+    <a class="btn" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar" target="_blank" rel="noopener">Run Korea Crypto Radar on Apify →</a>
+    <a class="btn ghost" href="#output">See the JSON output</a>
+    <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
+  </div>
+  <p class="meta">Pay per event from $0.004 per coin · $0.005 run start · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
+
+  <div class="note warn" style="margin-top:26px">
+    <b>The short version.</b> A default run returns 20 kimchi-premium rows, 20 translated Bithumb notices and the current risk alerts for about <b>$0.25</b> without an LLM key. Every item carries <code>sourceUrl</code>, <code>scrapedAt</code> and a <code>premiumSignal</code> from <code>extreme</code> (≥ +10%) down to <code>discount</code> (&lt; −1%). Public market data for information only — not investment advice.
+  </div>
+
+  <h2 id="premium"><span class="num">01 — THE FORMULA</span>What the kimchi premium is and how it is computed</h2>
+  <p class="sub">The kimchi premium compares the best KRW price on the selected Korean exchanges with the global USD price converted at the USD/KRW reference rate. The Actor uses the <b>median</b> of the global venues that quote the coin (Gate.io, KuCoin, MEXC, OKX and Coinbase) so one stale or mis-paired venue cannot move the number. <code>globalPriceSourceCount</code> and <code>globalPriceDispersionPct</code> tell you how tight that consensus is.</p>
+
+  <div class="formula">kimchiPremiumPct         = (bestKoreanPriceKrw / (globalPriceUsd × fxRateUsdKrw) − 1) × 100
+kimchiPremiumUsdtBasisPct = (bestKoreanPriceKrw / (globalPriceUsd × usdtKrwPrice) − 1) × 100   (Upbit KRW-USDT)
+exchangeSpreadPct        = (max(upbit, bithumb) / min(upbit, bithumb) − 1) × 100
+impliedUsdKrwRate        = bestKoreanPriceKrw / globalPriceUsd</div>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Number</th><th>Field</th><th>How to read it</th></tr></thead>
+    <tbody>
+      <tr><th>Kimchi premium (%)</th><td><code>kimchiPremiumPct</code></td><td>The best Korean KRW price vs the global USD median × the USD/KRW reference rate. Positive = Korea trades at a premium.</td></tr>
+      <tr><th>USDT-basis premium</th><td><code>kimchiPremiumUsdtBasisPct</code></td><td>The same gap using Upbit's KRW-USDT price as the FX rate — useful when the dollar premium and the stablecoin rate disagree.</td></tr>
+      <tr><th>Exchange spread</th><td><code>exchangeSpreadPct</code></td><td>How far Upbit and Bithumb have drifted apart (0.01 = 0.01%).</td></tr>
+      <tr><th>Implied FX rate</th><td><code>impliedUsdKrwRate</code></td><td>bestKoreanPriceKrw ÷ globalPriceUsd — the KRW/USD rate the Korean market is actually pricing.</td></tr>
+      <tr><th>Signal</th><td><code>premiumSignal</code></td><td><code>extreme</code> ≥ +10% · <code>high</code> ≥ +5% · <code>elevated</code> ≥ +2% · <code>normal</code> −1%…+2% · <code>discount</code> &lt; −1% · <code>unknown</code> (no global quote).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">USDT-quoted venues (Gate.io, KuCoin, MEXC, OKX) are normalised with Coinbase's USDT/USD rate before the median is built. FX comes from open.er-api.com (fallback: api.frankfurter.app).</p>
+
+  <h2 id="items"><span class="num">02 — THE DATASET</span>Three item types in one run</h2>
+  <p class="sub">Every item has a common core — <code>itemType</code>, <code>itemId</code>, <code>headlineEn</code>, <code>aiDigestEn</code>, <code>keySignalsEn</code>, <code>scrapedAt</code>, <code>aiModel</code>, <code>sourceUrl</code> — plus the type-specific fields below.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>itemType</th><th>One item per</th><th>Key fields</th></tr></thead>
+    <tbody>
+      <tr><th><code>kimchi-premium</code></th><td>Coin on the kimchi board, ranked by combined Upbit + Bithumb 24h KRW turnover</td><td><code>symbol</code>, <code>coinNameEn</code>, <code>upbitPriceKrw</code>, <code>bithumbPriceKrw</code>, <code>bestKoreanExchange</code>, <code>globalPriceUsd</code>, <code>kimchiPremiumPct</code>, <code>kimchiPremiumUsdtBasisPct</code>, <code>exchangeSpreadPct</code>, <code>premiumSignal</code>, <code>volume24hVs7dAvgPct</code>, <code>volumeSurgeFlag</code>, <code>impliedUsdKrwRate</code>, <code>marketCapUsd</code></td></tr>
+      <tr><th><code>exchange-notice</code></th><td>Recent Bithumb notice (up to <code>noticeLimit</code>, default 20)</td><td><code>noticeId</code>, <code>titleOriginal</code> (Korean), <code>titleEn</code>, <code>categoryEn</code>, <code>noticeType</code>, <code>affectedSymbols</code>, <code>impact</code> (positive / negative / neutral), <code>severity</code>, <code>impactEn</code>, <code>translationConfidence</code>, <code>publishedAtKst</code>, <code>url</code></td></tr>
+      <tr><th><code>risk-alert</code></th><td>Bithumb investment warning or deposit/withdrawal halt</td><td><code>alertType</code>, <code>market</code>, <code>symbol</code>, <code>warningTypeEn</code>, <code>warningStep</code> (CAUTION / WARNING / DANGER), <code>severity</code>, <code>depositAvailable</code>, <code>withdrawalAvailable</code>, <code>impactEn</code>, <code>endDateIso</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><code>noticeType</code> covers deposit/withdrawal suspensions and resumes, trading-support end (delisting), trading-caution designation and lift, new KRW market listings, token swaps, network upgrades, airdrops, staking launches, maintenance and more. English fields never contain Hangul — the Korean original stays in <code>titleOriginal</code> and <code>categoriesOriginal</code> so a reader can verify. Unmatched titles are labelled <code>translationConfidence: "low"</code>.</p>
+
+  <h2 id="run"><span class="num">03 — RUN IT</span>Python, curl or MCP</h2>
+  <p class="sub">All three call the same Actor: <code>rosybloomstudio/korea-crypto-kimchi-premium-radar</code> (Actor ID <code>Zcs3NrJPDIOqogedg</code>). Create an API token in Apify Console → API &amp; Integrations and keep it out of public repositories.</p>
+
+  <h3>Python — <code>apify-client</code></h3>
+<pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient("&lt;APIFY_API_TOKEN&gt;")
+
+run = client.actor("rosybloomstudio/korea-crypto-kimchi-premium-radar").call(
+    run_input={
+        "symbols": ["BTC", "ETH", "XRP"],
+        "noticeLimit": 10,
+        "includeNotices": True,
+        "includeRiskAlerts": True,
+        "includeAiDigest": True,
+    }
+)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    if item["itemType"] == "kimchi-premium":
+        print(item["symbol"], item["kimchiPremiumPct"], item["premiumSignal"], item["exchangeSpreadPct"])
+    elif item["itemType"] == "exchange-notice":
+        print(item["severity"], item["titleEn"])
+    else:
+        print(item["alertType"], item.get("symbol"), item["headlineEn"])</code></pre>
+  <p class="meta">Use <code>.start(run_input=…)</code> for scheduled or long runs and read the dataset later with <code>client.dataset(run["defaultDatasetId"]).iterate_items()</code>.</p>
+
+  <h3>curl — one synchronous REST call</h3>
+<pre><code>curl -s -X POST \
+  "https://api.apify.com/v2/acts/rosybloomstudio~korea-crypto-kimchi-premium-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "exchanges": ["upbit", "bithumb"],
+    "topN": 20,
+    "includeKimchi": true,
+    "includeNotices": true,
+    "noticeLimit": 20,
+    "includeRiskAlerts": true,
+    "volumeLookupTop": 10,
+    "includeAiDigest": true
+  }'</code></pre>
+  <p class="meta">The response body is a JSON array of dataset items. For asynchronous runs, <code>POST /v2/acts/rosybloomstudio~korea-crypto-kimchi-premium-radar/runs</code> returns a run object with <code>defaultDatasetId</code>; then <code>GET /v2/datasets/{defaultDatasetId}/items</code>.</p>
+
+  <h3>MCP — let Claude, Cursor or another agent call it</h3>
+<pre><code>{
+  "mcpServers": {
+    "apify-korea-crypto": {
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/korea-crypto-kimchi-premium-radar",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+  <p class="meta">The tool appears as <code>rosybloomstudio--korea-crypto-kimchi-premium-radar</code>. Using OAuth instead? Drop the <code>headers</code> block and sign in to Apify in the browser window that opens. Example prompt: <i>“Which coins have a kimchi premium above 5% on Upbit right now — and did Bithumb post any notice about them today?”</i></p>
+
+  <h3>Input options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><th><code>exchanges</code></th><td><code>["upbit","bithumb"]</code></td><td>Korean exchanges to compare: <code>upbit</code>, <code>bithumb</code> or <code>all</code>.</td></tr>
+      <tr><th><code>symbols</code></th><td>—</td><td>Optional watchlist such as <code>["BTC","ETH","XRP"]</code>. When set, the kimchi board returns only these coins.</td></tr>
+      <tr><th><code>topN</code></th><td>20</td><td>Coins on the kimchi board, ranked by combined Upbit + Bithumb 24h KRW turnover (1–100; ignored when <code>symbols</code> is set).</td></tr>
+      <tr><th><code>includeKimchi</code></th><td>true</td><td>Return the kimchi-premium board.</td></tr>
+      <tr><th><code>includeNotices</code></th><td>true</td><td>Return English-translated Bithumb notices.</td></tr>
+      <tr><th><code>noticeLimit</code></th><td>20</td><td>How many recent notices to translate (1–20).</td></tr>
+      <tr><th><code>includeRiskAlerts</code></th><td>true</td><td>Investment warnings + deposit/withdrawal halts for active KRW markets.</td></tr>
+      <tr><th><code>includeMarketCap</code></th><td>true</td><td>Add CoinGecko market cap, rank and 24h change — skipped gracefully on rate limits.</td></tr>
+      <tr><th><code>volumeSurgeLookup</code> / <code>volumeLookupTop</code></th><td>true / 10</td><td>Compare each top coin's 24h Upbit volume with its 7-day average (0–30 coins; 0 disables).</td></tr>
+      <tr><th><code>includeAiDigest</code></th><td>true</td><td><code>aiDigestEn</code> + <code>keySignalsEn</code> — deterministic by default, LLM-upgraded when a key is supplied.</td></tr>
+      <tr><th><code>geminiApiKey</code> / <code>openaiApiKey</code></th><td>—</td><td>Your own key to upgrade the digest text (secret input, never stored). OpenAI is used only when no Gemini key is supplied.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="output"><span class="num">04 — REAL OUTPUT</span>What a kimchi-premium item looks like</h2>
+  <p class="sub">One <code>kimchi-premium</code> item from a 18 December 2026 dataset run (trimmed). Numbers change with the market; the field names do not.</p>
+<pre><code>{
+  "itemType": "kimchi-premium",
+  "itemId": "kimchi-BTC",
+  "rankByVolume": 1,
+  "symbol": "BTC",
+  "coinNameEn": "Bitcoin",
+  "exchangesListed": ["upbit", "bithumb"],
+  "upbitPriceKrw": 60977000.0,
+  "bithumbPriceKrw": 60968000.0,
+  "bestKoreanExchange": "upbit",
+  "bestKoreanPriceKrw": 60977000.0,
+  "koreanVolume24hKrw": 204583605399,
+  "exchangeSpreadPct": 0.01,
+  "globalPriceUsd": 44847.013356,
+  "globalPriceSources": ["coinbase", "gateio", "kucoin", "mexc", "okx"],
+  "globalPriceSourceCount": 5,
+  "globalPriceDispersionPct": 0.31,
+  "marketCapUsd": 899827544722,
+  "marketCapRank": 1,
+  "fxRateUsdKrw": 1342.948,
+  "usdtKrwPrice": 1361.0,
+  "usdtKrwPremiumPct": 1.34,
+  "impliedUsdKrwRate": 1359.67,
+  "kimchiPremiumPct": 1.24,
+  "kimchiPremiumUsdtBasisPct": -0.1,
+  "upbitPremiumPct": 1.24,
+  "bithumbPremiumPct": 1.23,
+  "premiumSignal": "normal",
+  "upbitAvgDailyVolume7dKrw": 130831988420,
+  "volume24hVs7dAvgPct": 6.35,
+  "volumeSurgeFlag": false,
+  "headlineEn": "BTC (Bitcoin): +1.24% kimchi premium — Upbit 60,977,000 KRW vs global median $44,847 (FX 1,342.95 KRW/USD)",
+  "aiDigestEn": "Bitcoin (BTC) trades at Upbit 60,977,000 KRW and Bithumb 60,968,000 KRW in Korea. ...",
+  "sourceUrl": "https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC",
+  "scrapedAt": "2026-12-18T08:53:09Z",
+  "aiModel": null
+}</code></pre>
+
+  <p>The same run also returns <code>exchange-notice</code> items — for example DYDX's deposit/withdrawal suspension:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Value (18 Dec 2026 run)</th></tr></thead>
+    <tbody>
+      <tr><th><code>noticeId</code></th><td>1656272</td></tr>
+      <tr><th><code>titleOriginal</code></th><td>디와이디엑스(DYDX) 입출금 일시 중지 안내 (12/18 오후 8시~)</td></tr>
+      <tr><th><code>titleEn</code></th><td>DYDX: deposits and withdrawals temporarily suspended (from Dec 18, 8:00 PM KST)</td></tr>
+      <tr><th><code>noticeType</code> · <code>categoryEn</code></th><td><code>deposit-withdrawal-suspension</code> · Deposits &amp; Withdrawals</td></tr>
+      <tr><th><code>impact</code> · <code>severity</code> · <code>translationConfidence</code></th><td>negative · high · high</td></tr>
+      <tr><th><code>publishedAtKst</code> · <code>url</code></th><td>2026-12-18 16:30:00 · https://feed.bithumb.com/notice/1656272</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">And <code>risk-alert</code> items — e.g. a Bithumb DANGER-level investment warning on AEON: <code>warningTypeEn</code> “Sudden fluctuation in deposit volume”, <code>warningStep</code> DANGER, <code>endDateIso</code> 2026-12-19T01:59:59+09:00.</p>
+
+  <h2 id="pricing"><span class="num">05 — PRICING</span>Pay per event — you pay for what the run returns</h2>
+  <p class="sub">Every run starts with one $0.005 <code>apify-actor-start</code> event; after that you are charged per item pushed to the dataset. The optional <code>ai-digest</code> event is charged only for items whose digest was actually upgraded by the Gemini or OpenAI key you supplied — without a key, the deterministic English digest costs nothing extra.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
+    <tbody>
+      <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
+      <tr><th><code>kimchi-item</code></th><td>Per coin on the kimchi board</td><td class="num">$0.004</td></tr>
+      <tr><th><code>notice-item</code></th><td>Per translated Bithumb notice</td><td class="num">$0.003</td></tr>
+      <tr><th><code>risk-item</code></th><td>Per investment warning / deposit-withdrawal halt</td><td class="num">$0.002</td></tr>
+      <tr><th><code>ai-digest</code></th><td>Per item, only when your own LLM key upgraded the digest</td><td class="num">$0.008</td></tr>
+      <tr class="sum"><th>Typical default run (no LLM key)</th><td>20 coins × $0.004 + 20 notices × $0.003 + ~50 risk alerts × $0.002 + $0.005</td><td class="num">≈ $0.245</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (enough for about 20 default runs), and paid plans start at $19/month. The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+
+  <h2 id="monitor"><span class="num">06 — BUILD A MONITOR</span>Six steps from dataset to alert</h2>
+  <p class="sub">A kimchi-premium bot is mostly a schedule plus one filter. Each step uses fields that are already in the dataset.</p>
+
+  <div class="checklist">
+    <ol>
+      <li><b>Schedule the Actor</b><span class="why">Create an Apify Task (or call the REST API from cron) every 5–15 minutes for a short watchlist: <code>symbols: ["BTC","ETH","XRP"]</code> with <code>includeNotices</code> on.</span></li>
+      <li><b>Alert on the premium</b><span class="why">Fire when <code>abs(kimchiPremiumPct) ≥ 5</code> — that is <code>premiumSignal</code> high or extreme — or when <code>exchangeSpreadPct</code> opens between Upbit and Bithumb.</span></li>
+      <li><b>Check the rails before assuming a premium is capturable</b><span class="why">Attach any <code>exchange-notice</code> about the symbol and any <code>deposit-withdrawal-halt</code> risk alert. Suspended deposits or withdrawals are the usual reason a local price detaches.</span></li>
+      <li><b>Watch volume surges</b><span class="why"><code>volumeSurgeFlag</code> is true at +50% or more vs the 7-day average; <code>volume24hVs7dAvgPct</code> gives the exact gap.</span></li>
+      <li><b>Cross-check the USDT basis</b><span class="why"><code>kimchiPremiumUsdtBasisPct</code> shows the premium using Upbit's KRW-USDT rate instead of the USD/KRW reference — a quick sanity check when the two disagree.</span></li>
+      <li><b>Send it somewhere</b><span class="why">Write items to a sheet, database or Slack message. Every row carries <code>headlineEn</code> and <code>aiDigestEn</code>, so no Korean parsing is needed.</span></li>
+    </ol>
+  </div>
+
+<pre><code># after loading items from the dataset
+alerts = [
+    i for i in items
+    if i["itemType"] == "kimchi-premium" and (i.get("kimchiPremiumPct") or 0) >= 5
+]
+halted = [
+    i for i in items
+    if i["itemType"] == "risk-alert" and i["alertType"] == "deposit-withdrawal-halt"
+]
+high_notices = [
+    i for i in items
+    if i["itemType"] == "exchange-notice" and i["severity"] == "high"
+]</code></pre>
+
+  <h2 id="limits"><span class="num">07 — LIMITS</span>Things worth knowing before you build</h2>
+  <ul>
+    <li><b>CoinGecko rate limits.</b> The free CoinGecko API sometimes returns HTTP 429; its single market-cap call is retried and then skipped, so <code>marketCap</code> fields become <code>null</code> and everything else is unaffected.</li>
+    <li><b>One-exchange coins.</b> A coin listed on only one of the selected Korean exchanges has <code>null</code> on the other exchange's fields and <code>exchangeSpreadPct: null</code>.</li>
+    <li><b>No global quote.</b> A coin with no quote from the global venues has <code>globalPriceUsd: null</code>, <code>kimchiPremiumPct: null</code> and <code>premiumSignal: "unknown"</code>.</li>
+    <li><b>USDT pairs.</b> Gate.io, KuCoin, MEXC and OKX quote in USDT; those prices are divided by Coinbase's USDT/USD rate (≈1.00) before the median.</li>
+    <li><b>Volume surge</b> compares the rolling 24h Upbit traded value with the average of up to 7 completed daily candles (today's partial candle is excluded) and only for the top <code>volumeLookupTop</code> coins.</li>
+    <li><b>Notice translation is rule-based</b> (deterministic, free). A Gemini/OpenAI key upgrades <code>aiDigestEn</code> / <code>keySignalsEn</code> only — never <code>titleEn</code> — and the Korean original plus the notice URL are always included.</li>
+    <li><b>Bithumb notices only.</b> Upbit's notice board sits behind Cloudflare (HTTP 403), so exchange notices and risk alerts come from Bithumb.</li>
+    <li><b>Public data, not advice.</b> The Actor reports quotes and notices as the sources publish them. It is not affiliated with or endorsed by Upbit, Bithumb, Gate.io, KuCoin, MEXC, OKX, Coinbase, CoinGecko or the FX providers. Nothing here is investment advice.</li>
+  </ul>
+
+  <h2 id="faq"><span class="num">08 — FAQ</span>Before you run</h2>
+  <details><summary>Do I need Upbit or Bithumb API keys?</summary><p>No. The Actor reads Upbit's and Bithumb's public APIs, global venue tickers and an open FX rate — no exchange account, no Korean API key, no proxy. The only key you create is your Apify API token (or an OAuth sign-in for MCP).</p></details>
+  <details><summary>How is the global USD price calculated?</summary><p><code>globalPriceUsd</code> is the median of the venues that quote the coin across Gate.io, KuCoin, MEXC, OKX and Coinbase. <code>globalPriceSourceCount</code> and <code>globalPriceDispersionPct</code> show how many venues quoted it and how tight they agree.</p></details>
+  <details><summary>What is the USDT-basis premium?</summary><p>Korean traders often price the dollar via USDT. <code>kimchiPremiumUsdtBasisPct</code> recomputes the premium with Upbit's KRW-USDT price instead of the USD/KRW reference rate, so you can see how much of the gap is a stablecoin effect (also reported as <code>usdtKrwPremiumPct</code>).</p></details>
+  <details><summary>Can I monitor only a few coins?</summary><p>Yes — pass <code>symbols: ["BTC","ETH","XRP"]</code> and <code>topN</code> is ignored. Set <code>includeNotices: false</code> and <code>includeRiskAlerts: false</code> for a prices-only run (3 coins ≈ $0.017).</p></details>
+  <details><summary>Can I get Bithumb notices without price calls?</summary><p>Yes — set <code>includeKimchi: false</code> and keep <code>includeNotices: true</code> and <code>includeRiskAlerts: true</code>. That is the cheapest way to watch delisting and deposit/withdrawal announcements.</p></details>
+  <details><summary>Is the data real-time?</summary><p>Quotes and notices are fetched at run time and every item records <code>scrapedAt</code>. Schedule the Actor as often as your alert spreadsheet or bot needs — 5–15 minutes is typical for a watchlist.</p></details>
+  <details><summary>Do I have to use an LLM?</summary><p>No. Every item gets a deterministic, data-grounded English digest by default (<code>headlineEn</code>, <code>aiDigestEn</code>, <code>keySignalsEn</code>). Supplying your own Gemini or OpenAI key only upgrades the digest sentences; the numbers and signals stay the same.</p></details>
+  <details><summary>Is this investment advice?</summary><p>No. It is public market and notice data reported as the sources publish it, for information and research. Verify the original notice (<code>url</code>) and do your own research.</p></details>
+
+  <h2 id="more"><span class="num">09 — MORE</span>Keep reading</h2>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/apis/">
+      <h3>Korea Data APIs hub</h3>
+      <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-crypto-kimchi-premium-radar" target="_blank" rel="noopener">
+      <h3>Korea Crypto Radar on Apify</h3>
+      <p>Current pricing, the input form and the dataset views (overview, notices) on the Actor page.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
+      <h3>KOSPI/KOSDAQ financials &amp; disclosures in English</h3>
+      <p>How to pull Korean stock quotes, valuation, four years of annual financials, investor flows and translated exchange disclosures.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
+      <h3>Hwahae K-beauty rankings in English</h3>
+      <p>How to extract Korean skincare best-sellers and trending charts with English product names, review topics and USD prices.</p>
+    </a>
+  </div>
+
+  <footer>
+    <p><b>RosyBloom Studio</b> — Korea data APIs and AI digests in English. Sample values are from a dataset run on 18 December 2026 and change with the source data. Upbit, Bithumb, Gate.io, KuCoin, MEXC, OKX, Coinbase, CoinGecko and the named FX providers are the property of their respective owners; RosyBloom Studio is not affiliated with or endorsed by them. Information is provided for data and research purposes, not investment advice.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/about/">About</a> · <a href="https://rosybloomstudio.com/services/">Custom automation</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/refund/">Refund policy</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Track the Korea Kimchi Premium & Bithumb Notices via API (Python, curl & MCP)",
+      "description": "How the Korea Crypto Radar Apify Actor computes the kimchi premium from Upbit and Bithumb KRW prices against a global USD median, the USDT-basis premium, the exchange spread, and Bithumb notices and risk alerts in English — with formulas, real JSON output, Python/curl/MCP examples and pricing.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/",
+      "author": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Korea Data APIs", "item": "https://rosybloomstudio.com/apis/"},
+        {"@type": "ListItem", "position": 3, "name": "Korea Crypto Kimchi Premium API guide", "item": "https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do I need Upbit or Bithumb API keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Actor reads Upbit's and Bithumb's public APIs, global venue tickers and an open FX rate. The only key you create is your Apify API token, or an OAuth sign-in for MCP."}},
+        {"@type": "Question", "name": "How is the global USD price calculated?", "acceptedAnswer": {"@type": "Answer", "text": "globalPriceUsd is the median of the venues that quote the coin across Gate.io, KuCoin, MEXC, OKX and Coinbase. globalPriceSourceCount and globalPriceDispersionPct show how many venues quoted it and how tight they agree."}},
+        {"@type": "Question", "name": "What is the USDT-basis premium?", "acceptedAnswer": {"@type": "Answer", "text": "kimchiPremiumUsdtBasisPct recomputes the premium with Upbit's KRW-USDT price instead of the USD/KRW reference rate, showing how much of the gap is a stablecoin effect."}},
+        {"@type": "Question", "name": "Can I get Bithumb notices without price calls?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set includeKimchi to false and keep includeNotices and includeRiskAlerts true. That is the cheapest way to watch delisting and deposit/withdrawal announcements."}},
+        {"@type": "Question", "name": "Is the data real-time?", "acceptedAnswer": {"@type": "Answer", "text": "Quotes and notices are fetched at run time and every item records scrapedAt. Schedule the Actor every 5 to 15 minutes for a short watchlist."}},
+        {"@type": "Question", "name": "Is this investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is public market and notice data reported as the sources publish it, for information and research."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

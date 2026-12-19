@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Pull KOSPI/KOSDAQ Financials &amp; Korean Disclosures in English (API, Python &amp; MCP) | RosyBloom Studio</title>
+<meta name="description" content="Pull KOSPI and KOSDAQ company digests in English — quote, PER/PBR, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows and translated Korean exchange disclosures — with one keyless Apify Actor. Real output, Python/curl/MCP examples and pricing.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Pull KOSPI/KOSDAQ Financials &amp; Korean Disclosures in English (API, Python &amp; MCP)">
+<meta property="og:description" content="Korea Stock &amp; Disclosures English Digest turns any KOSPI/KOSDAQ ticker — or the top N by market cap — into one English JSON item: quote, valuation, 4 years of financials, investor flows and translated exchange disclosures with impact hints.">
+<meta property="og:url" content="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
+<meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.3vw,42px);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 20px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:58px 0 8px;line-height:1.3}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:18.5px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:66ch}
+  p{max-width:70ch}
+  ul,ol{max-width:70ch;color:#3f423c;font-size:15px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 13px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sum td,tr.sum th{background:#fbfcf9;font-weight:600}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:14px 0 6px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#2d302b;tab-size:2;max-width:100%}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;overflow-wrap:normal}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .tablewrap table{margin:0;border:0;border-radius:0;min-width:600px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.9px;color:#4a4d47;max-width:100%}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid #b9764f;background:#fdf7f2}
+  .formula{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:13.4px;color:#33362f;margin:14px 0;overflow-x:auto;white-space:pre-wrap}
+  .checklist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;margin:16px 0}
+  .checklist ol{list-style:none;counter-reset:c;padding:0;margin:0;max-width:none}
+  .checklist li{counter-increment:c;position:relative;padding:12px 22px 12px 58px;border-top:1px solid var(--line);font-size:14.3px}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:counter(c);position:absolute;left:20px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .checklist .why{display:block;color:var(--muted);font-size:12.8px;margin-top:2px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:640px){
+    .brand span{display:none}
+    .bar nav .sec{display:none}
+    .bar nav{gap:11px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Korea Data APIs</span></a>
+  <nav>
+    <a class="sec" href="#sources">Sources</a>
+    <a class="sec" href="#output">Output</a>
+    <a class="sec" href="#run">Python · curl · MCP</a>
+    <a class="sec" href="#pricing">Pricing</a>
+    <a class="sec" href="#faq">FAQ</a>
+    <a href="https://rosybloomstudio.com/apis/">All APIs ↗</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Korea stock data API · KOSPI · KOSDAQ · 2026 guide · keyless</p>
+  <h1>How to pull <em>KOSPI/KOSDAQ</em> financials &amp; Korean disclosures in English</h1>
+  <p class="lede">Korean listed companies publish in Korean: Naver Finance's mobile JSON is the practical source for quotes, valuation, financials and filings, and DART needs its own key and Korean reading. The <b>Korea Stock &amp; Disclosures English Digest</b> Apify Actor bundles it into one English JSON item per company — quote, valuation, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows, and recent exchange disclosures translated with category and impact hints. Pass tickers or ask for the top N by market cap — up to 50 companies per run, no OpenDART or KRX key.</p>
+  <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
+
+  <div class="cta">
+    <a class="btn" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest" target="_blank" rel="noopener">Run Korea Stock Digest on Apify →</a>
+    <a class="btn ghost" href="#output">See the JSON output</a>
+    <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
+  </div>
+  <p class="meta">Pay per event: $0.01 per company · $0.005 run start · top 5 ≈ $0.055 · optional Gemini/OpenAI digest · the Apify Free plan includes $5 of monthly usage credit</p>
+
+  <div class="note warn" style="margin-top:26px">
+    <b>The short version.</b> A top-5 KOSPI run by market cap costs about <b>$0.055</b> without an LLM key. The sample below is a real 18 December 2026 run for Samsung Electronics (005930): last price KRW 176,200, trailing PER 5.54, PBR 1.90, FY2025 revenue KRW 333.6tn (≈US$248.4bn). Numbers move; field names don't. Public data, not investment advice.
+  </div>
+
+  <h2 id="sources"><span class="num">01 — THE SOURCES</span>Where the data comes from</h2>
+  <p class="sub">Every source is public and keyless. The Actor calls Naver Finance's mobile JSON endpoints, converts USD figures at a daily USD/KRW rate and adds English company names from a bundled cache plus live lookup.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it provides</th></tr></thead>
+    <tbody>
+      <tr><th><code>m.stock.naver.com/api/stock/{code}/basic</code></th><td>Current quote, change, exchange, market status.</td></tr>
+      <tr><th><code>…/stock/{code}/integration</code></th><td>Valuation ratios (PER/PBR/EPS/BPS/DPS/dividend yield), 52-week range, foreign ownership, market cap, last 5 sessions of investor flows, analyst consensus (target price, recommendation mean).</td></tr>
+      <tr><th><code>…/stock/{code}/finance/annual</code></th><td>Annual income statement and ratios for ~4 fiscal years (the last year is analyst consensus).</td></tr>
+      <tr><th><code>…/stock/{code}/disclosure</code></th><td>Latest 20 exchange disclosures (Korean titles).</td></tr>
+      <tr><th><code>…/stocks/marketValue/{KOSPI|KOSDAQ}</code></th><td>Market-cap ranked list for the “Top N by market cap” mode.</td></tr>
+      <tr><th>open.er-api.com</th><td>Daily USD/KRW exchange rate — all USD values are converted at this rate.</td></tr>
+      <tr><th>Bundled name cache + Yahoo Finance search</th><td>English company name, sector and industry for the top ~210 KOSPI/KOSDAQ names; other tickers are looked up live and romanized if lookup fails.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">No OpenDART, KRX or DART API key. Public data only — the Actor is independent and not affiliated with or endorsed by Naver Finance, KRX or DART.</p>
+
+  <h2 id="output"><span class="num">02 — WHAT YOU GET</span>One company per dataset item</h2>
+  <p class="sub">Up to 50 companies per run. Every item is a flat, typed, English-first JSON object — safe to feed to a spreadsheet, database or model without Korean parsing.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Group</th><th>Fields</th></tr></thead>
+    <tbody>
+      <tr><th>Identity</th><td><code>ticker</code>, <code>exchange</code> (KOSPI / KOSDAQ), <code>companyNameEn</code>, <code>companyNameKo</code>, <code>sectorEn</code>, <code>industryEn</code>, <code>nameSource</code></td></tr>
+      <tr><th>Quote</th><td><code>priceKrw</code>, <code>priceUsd</code>, <code>changeKrw</code>, <code>changePct</code>, <code>marketStatus</code>, <code>asOf</code>, <code>marketCapKrw</code>, <code>marketCapBillionUsd</code>, <code>sharesOutstanding</code>, <code>foreignOwnershipPct</code>, <code>week52HighKrw</code>, <code>week52LowKrw</code></td></tr>
+      <tr><th>Valuation</th><td><code>per</code>, <code>pbr</code>, <code>epsKrw</code>/<code>epsUsd</code>, <code>bpsKrw</code>/<code>bpsUsd</code>, <code>forwardPer</code>, <code>forwardEpsKrw</code>/<code>forwardEpsUsd</code>, <code>dividendPerShareKrw</code>/<code>Usd</code>, <code>dividendYieldPct</code></td></tr>
+      <tr><th>Analyst view</th><td><code>analystTargetPriceKrw</code>/<code>Usd</code>, <code>analystUpsidePct</code>, <code>analystRecommendationMean</code>, <code>analystRecommendationLabel</code>, <code>analystConsensusAsOf</code></td></tr>
+      <tr><th>Financials</th><td><code>financials.annual[]</code> — up to 4 fiscal years (actual + next-year consensus, <code>isConsensus</code>): revenue, operating profit and net income in <b>KRW bn and USD bn</b>, margins, ROE, debt-to-equity, quick ratio, EPS, PER, BPS, PBR, DPS</td></tr>
+      <tr><th>Investor flows</th><td><code>recentFlows[]</code> — last 5 sessions of foreign / institutional / individual net buying (shares) and <code>foreignOwnershipPct</code></td></tr>
+      <tr><th>Disclosures</th><td><code>disclosures[]</code> — <code>date</code>, <code>titleEn</code>, <code>titleKo</code>, <code>categoryEn</code>, <code>impact</code> (positive / negative / neutral / mixed), <code>impactEn</code>, <code>translationConfidence</code></td></tr>
+      <tr><th>Digest</th><td><code>aiDigestEn</code> (3–6 sentence brief), <code>keySignalsEn</code> (short bullet signals)</td></tr>
+      <tr><th>Meta</th><td><code>sourceUrl</code>, <code>usdKrwRate</code>, <code>scrapedAt</code>, <code>aiModel</code>, <code>disclosureCount90d</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">ETFs get <code>etfNavKrw</code> and <code>etfExpenseRatioPct</code> and simply omit stock-only fields (null).</p>
+
+  <h2 id="run"><span class="num">03 — RUN IT</span>Python, curl or MCP</h2>
+  <p class="sub">All three call the same Actor: <code>rosybloomstudio/korea-stock-disclosure-digest</code> (Actor ID <code>kDideQQrv826liljV</code>). Create an API token in Apify Console → API &amp; Integrations and keep it out of public repositories.</p>
+
+  <h3>Python — <code>apify-client</code></h3>
+<pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient("&lt;APIFY_API_TOKEN&gt;")
+
+run = client.actor("rosybloomstudio/korea-stock-disclosure-digest").call(
+    run_input={
+        "tickers": ["005930", "000660", "196170"],
+        "maxDisclosures": 3,
+        "includeFinancials": True,
+        "includeFlows": True,
+        "includeAiDigest": True,
+    }
+)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item["ticker"], item["companyNameEn"], item["priceUsd"], item["per"])
+    for d in item.get("disclosures", []):
+        print("  ", d["date"], d["impact"], d["titleEn"])</code></pre>
+  <p class="meta">Or use the market-cap mode: <code>run_input={"market": "KOSPI", "topN": 5}</code>. Use <code>.start(run_input=…)</code> for scheduled runs and read the dataset later with <code>client.dataset(run["defaultDatasetId"]).iterate_items()</code>.</p>
+
+  <h3>curl — one synchronous REST call</h3>
+<pre><code>curl -s -X POST \
+  "https://api.apify.com/v2/acts/rosybloomstudio~korea-stock-disclosure-digest/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "market": "KOSPI",
+    "topN": 5,
+    "maxDisclosures": 5,
+    "includeFinancials": true,
+    "includeDisclosures": true,
+    "includeFlows": true,
+    "includeAiDigest": true
+  }'</code></pre>
+  <p class="meta">The response body is a JSON array of dataset items. For asynchronous runs, <code>POST /v2/acts/rosybloomstudio~korea-stock-disclosure-digest/runs</code> returns a run object with <code>defaultDatasetId</code>; then <code>GET /v2/datasets/{defaultDatasetId}/items</code>.</p>
+
+  <h3>MCP — let Claude, Cursor or another agent call it</h3>
+<pre><code>{
+  "mcpServers": {
+    "apify-korea-stock": {
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/korea-stock-disclosure-digest",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+  <p class="meta">The tool appears as <code>rosybloomstudio--korea-stock-disclosure-digest</code>. Using OAuth instead? Drop the <code>headers</code> block and sign in to Apify in the browser window that opens. Example prompt: <i>“Summarize Samsung Electronics' last three Korean disclosures in English with the impact hints.”</i></p>
+
+  <h3>Input options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><th><code>tickers</code></th><td><code>[]</code></td><td>KRX 6-character codes, e.g. <code>["005930","000660","196170"]</code> — max 50. Leave empty to use the Top N by market cap.</td></tr>
+      <tr><th><code>market</code></th><td><code>KOSPI</code></td><td><code>KOSPI</code> or <code>KOSDAQ</code> — used when <code>tickers</code> is empty.</td></tr>
+      <tr><th><code>topN</code></th><td>5</td><td>1–50: when <code>tickers</code> is empty, digest the top N common stocks by market cap (ETFs and preferred shares skipped).</td></tr>
+      <tr><th><code>includeFinancials</code></th><td>true</td><td>Include annual financials + consensus column.</td></tr>
+      <tr><th><code>includeDisclosures</code></th><td>true</td><td>Include translated exchange disclosures.</td></tr>
+      <tr><th><code>maxDisclosures</code></th><td>5</td><td>0–20 filings per company.</td></tr>
+      <tr><th><code>includeFlows</code></th><td>true</td><td>Include last 5 sessions of investor flows.</td></tr>
+      <tr><th><code>includeAiDigest</code></th><td>true</td><td><code>aiDigestEn</code> + <code>keySignalsEn</code> (deterministic by default; LLM-upgraded when a key is supplied).</td></tr>
+      <tr><th><code>lookupEnglishNames</code></th><td>true</td><td>Live Yahoo Finance lookup for tickers outside the bundled cache.</td></tr>
+      <tr><th><code>geminiApiKey</code> / <code>openaiApiKey</code></th><td>—</td><td>Your own key to upgrade <code>aiDigestEn</code> / <code>keySignalsEn</code> (secret input, never stored). OpenAI is used only when no Gemini key is supplied.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="sample"><span class="num">04 — REAL OUTPUT</span>Samsung Electronics (005930), top-5 KOSPI run, 18 December 2026</h2>
+  <p class="sub">One item trimmed to the fields most people read first. Numbers change with the market and the session shown in <code>asOf</code>; the field names do not.</p>
+<pre><code>{
+  "rank": 1,
+  "ticker": "005930",
+  "exchange": "KOSPI",
+  "companyNameEn": "Samsung Electronics Co., Ltd.",
+  "companyNameKo": "삼성전자",
+  "sectorEn": "Technology",
+  "industryEn": "Consumer Electronics",
+  "priceKrw": 176200,
+  "priceUsd": 131.2,
+  "changeKrw": -2800,
+  "changePct": -1.56,
+  "marketStatus": "OPEN",
+  "asOf": "2026-12-18T15:13:00+09:00",
+  "marketCapKrw": 1030114300000000,
+  "marketCapBillionUsd": 767.05,
+  "foreignOwnershipPct": 45.61,
+  "week52HighKrw": 380000,
+  "week52LowKrw": 106200,
+  "per": 5.54,
+  "pbr": 1.9,
+  "epsKrw": 31809,
+  "bpsKrw": 92903,
+  "forwardPer": 3.89,
+  "forwardEpsKrw": 45308,
+  "dividendPerShareKrw": 5913,
+  "dividendYieldPct": 3.3,
+  "analystTargetPriceKrw": 460000,
+  "analystTargetPriceUsd": 342.53,
+  "analystUpsidePct": 161.07,
+  "analystRecommendationMean": 4.0,
+  "analystRecommendationLabel": "Buy",
+  "analystConsensusAsOf": "2026-12-17",
+  "financials": {
+    "currency": "KRW",
+    "periodType": "annual",
+    "annual": [{
+      "fiscalYear": 2025,
+      "isConsensus": false,
+      "revenueKrwBn": 333605.9,
+      "revenueUsdBn": 248.41,
+      "operatingProfitKrwBn": 43601.1,
+      "operatingMarginPct": 13.07,
+      "netIncomeKrwBn": 45206.8,
+      "netMarginPct": 13.55,
+      "roePct": 10.85,
+      "debtRatioPct": 29.94,
+      "epsKrw": 6564,
+      "per": 18.27,
+      "bpsKrw": 63997,
+      "pbr": 1.87,
+      "dividendPerShareKrw": 1668
+    }]
+  },
+  "recentFlows": [{
+    "date": "2026-12-17",
+    "closePriceKrw": 180800,
+    "foreignNetBuyShares": -2197073,
+    "institutionNetBuyShares": 1899607,
+    "individualNetBuyShares": 338497,
+    "foreignOwnershipPct": 45.61
+  }],
+  "disclosures": [{
+    "date": "2026-12-09",
+    "titleEn": "Decides on a rights offering (paid-in capital increase) (subsidiary's major management matter)",
+    "titleKo": "삼성전자(주) 유상증자결정(종속회사의 주요경영사항)",
+    "categoryEn": "Capital raise / dilution",
+    "impact": "negative",
+    "impactEn": "Potential EPS dilution — check the offering size, issue price and use of proceeds.",
+    "translationConfidence": "high"
+  }],
+  "sourceUrl": "https://m.stock.naver.com/domestic/stock/005930",
+  "usdKrwRate": 1342.948,
+  "scrapedAt": "2026-12-18T06:13:30Z"
+}</code></pre>
+  <p class="meta">The item also carries <code>aiDigestEn</code> — a 3–6 sentence brief written only from the fetched numbers and translated filings — and <code>keySignalsEn</code>, short bullet signals such as forward vs trailing PER, dividend yield and the analyst target upside.</p>
+
+  <h2 id="translation"><span class="num">05 — DISCLOSURES</span>How the Korean filings become English</h2>
+  <p class="sub">Disclosure titles are translated with a built-in <b>rule-based English translator</b> (offline, deterministic): the company-name prefix is stripped, <code>(정정)</code> becomes <code>Amended:</code>, and the filing type is mapped to a plain-English headline with a category and an impact hint.</p>
+
+  <div class="formula">삼성전자(주) 유상증자결정(종속회사의 주요경영사항)
+  → "Decides on a rights offering (paid-in capital increase) (subsidiary's major management matter)"
+  → categoryEn: Capital raise / dilution · impact: negative · translationConfidence: high
+  → "Potential EPS dilution — check the offering size, issue price and use of proceeds."</div>
+
+  <p>The original Korean title is always kept in <code>titleKo</code>. Each disclosure carries <code>translationConfidence</code>: <code>high</code> when it matched a known filing type, <code>low</code> when it is an unclassified generic headline — check <code>titleKo</code> or the original filing for those.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th><code>categoryEn</code></th><th><code>impact</code></th></tr></thead>
+    <tbody>
+      <tr><td>Earnings &amp; guidance · Capital raise / dilution · Shareholder return · Governance &amp; meetings · M&amp;A / restructuring · Contracts &amp; orders · Risk &amp; legal · Rumor / clarification · Material event · Calendar / technical notice · Other / voluntary filing</td><td><code>positive</code> · <code>negative</code> · <code>neutral</code> · <code>mixed</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Translations are normalized headlines, not literal translations. Always verify against <code>titleKo</code> or the original filing before acting.</p>
+
+  <h2 id="pricing"><span class="num">06 — PRICING</span>Pay per event — you pay for what the run returns</h2>
+  <p class="sub">Every run starts with one $0.005 <code>apify-actor-start</code> event; after that you are charged per company digest pushed to the dataset. The optional <code>ai-digest</code> event is charged only when your own Gemini or OpenAI key actually upgraded a company's digest — without a key, the deterministic English digest costs nothing extra.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
+    <tbody>
+      <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
+      <tr><th><code>stock</code></th><td>Per company returned in the dataset</td><td class="num">$0.01</td></tr>
+      <tr><th><code>ai-digest</code></th><td>Per company, only when your LLM key upgraded the digest</td><td class="num">$0.015</td></tr>
+      <tr class="sum"><th>Top 5 KOSPI run (no LLM key)</th><td>$0.005 + 5 × $0.01</td><td class="num">≈ $0.055</td></tr>
+      <tr class="sum"><th>10 companies with your LLM key</th><td>$0.005 + 10 × $0.01 + 10 × $0.015</td><td class="num">≈ $0.255</td></tr>
+      <tr class="sum"><th>50 companies (no LLM key)</th><td>$0.005 + 50 × $0.01</td><td class="num">≈ $0.505</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 90 top-5 runs), and paid plans start at $19/month. Platform compute is on the Actor owner; you only pay the event prices above. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+
+  <h2 id="watchlist"><span class="num">07 — BUILD A WATCHLIST</span>Six steps to an English Korea digest</h2>
+  <p class="sub">An evening watchlist digest is a schedule after the Korean close plus two filters. Each step uses fields already in the dataset.</p>
+
+  <div class="checklist">
+    <ol>
+      <li><b>Pick the universe</b><span class="why">Pass up to 50 <code>tickers</code>, or use <code>market</code> + <code>topN</code> (ETFs and preferred shares are skipped in Top N mode).</span></li>
+      <li><b>Schedule after the Korean close</b><span class="why">The KRX session runs 09:00–15:30 KST on trading days (06:30 UTC close). A Task around 16:00 KST reads the closing numbers; <code>asOf</code> shows the session actually reflected.</span></li>
+      <li><b>Flag disclosures by impact</b><span class="why">Keep <code>impact</code> negative or mixed with <code>translationConfidence: "high"</code>, and attach <code>titleEn</code> + <code>impactEn</code>. Keep <code>titleKo</code> for verification.</span></li>
+      <li><b>Track foreign flows</b><span class="why"><code>recentFlows[].foreignNetBuyShares</code> (positive = net buying) and <code>foreignOwnershipPct</code> show who is accumulating or selling over the last five sessions.</span></li>
+      <li><b>Compare valuation across names</b><span class="why"><code>per</code>, <code>pbr</code>, <code>forwardPer</code>, <code>analystUpsidePct</code> and <code>dividendYieldPct</code> are flat fields — sort a list in one pass.</span></li>
+      <li><b>Add your own LLM key only if you want the digest rewritten</b><span class="why">Without a key, <code>aiDigestEn</code> is assembled only from the fetched numbers and translated filings. Supplying a Gemini or OpenAI key upgrades the wording, not the facts.</span></li>
+    </ol>
+  </div>
+
+<pre><code># after loading items from the dataset
+flagged = []
+for item in items:
+    for d in item.get("disclosures", []):
+        if d["impact"] in ("negative", "mixed") and d["translationConfidence"] == "high":
+            flagged.append((item["ticker"], d["date"], d["categoryEn"], d["titleEn"]))
+
+for ticker, date, cat, title in flagged:
+    print(ticker, date, cat, "—", title)</code></pre>
+
+  <h2 id="limits"><span class="num">08 — LIMITS</span>Things worth knowing before you build</h2>
+  <ul>
+    <li><b>Not investment advice.</b> Data is public information relayed as-is from Naver Finance; quotes may be delayed. Verify before acting.</li>
+    <li><b>Korean market hours.</b> Quotes reflect the latest Korean session (KST 09:00–15:30 on trading days), shown in <code>asOf</code>.</li>
+    <li><b>Consensus column.</b> Naver Finance's next-year column is analyst consensus as the source provides it; the Actor labels it “(analyst consensus)” and a sanity guard suppresses consensus-growth claims above +100%.</li>
+    <li><b>Disclosure translation is rule-based</b> (offline, no LLM) and focused on filing types — <code>titleEn</code> is a normalized headline rather than a literal translation. Always check <code>titleKo</code> or the original filing for details.</li>
+    <li><b>English company names</b> come from a bundled cache of ~210 top KOSPI/KOSDAQ companies plus Yahoo Finance lookup; unknown tickers fall back to a readable romanization (<code>nameSource: "romanized"</code>).</li>
+    <li><b>ETFs</b> have no financials or valuation ratios in the source; the item then carries <code>etfNavKrw</code> / <code>etfExpenseRatioPct</code> and nulls elsewhere.</li>
+    <li><b>Failed tickers.</b> If a ticker cannot be loaded it is skipped and listed in the run metadata (<code>failedTickers</code>); the rest of the run continues.</li>
+    <li><b>Independent tool.</b> Not affiliated with or endorsed by Naver Finance, KRX or DART.</li>
+  </ul>
+
+  <h2 id="faq"><span class="num">09 — FAQ</span>Before you run</h2>
+  <details><summary>Do I need an OpenDART, DART or KRX API key?</summary><p>No. The Actor reads Naver Finance's public mobile JSON endpoints, an open USD/KRW rate and Yahoo Finance search — no OpenDART or KRX account and no Korean API key. The only key you create is your Apify API token (or an OAuth sign-in for MCP).</p></details>
+  <details><summary>Which tickers can I pass?</summary><p>KRX 6-character codes such as <code>005930</code>, <code>000660</code> or <code>196170</code> — up to 50 per run. Leave <code>tickers</code> empty and set <code>market</code> + <code>topN</code> to digest the top N common stocks by market cap instead (ETFs and preferred shares are skipped).</p></details>
+  <details><summary>Are the financials in USD too?</summary><p>Yes. Each annual line carries KRW billion and USD billion figures (revenue, operating profit, net income), converted at the run's daily <code>usdKrwRate</code>. Per-share values (EPS, BPS, DPS) are also provided in both currencies.</p></details>
+  <details><summary>Are disclosures translated by an LLM?</summary><p>No by default. Disclosure titles are translated with an offline, rule-based translator that recognises common Korean filing types and assigns a category and an impact hint. Supplying your own Gemini or OpenAI key upgrades <code>aiDigestEn</code> / <code>keySignalsEn</code> only — never <code>titleEn</code>.</p></details>
+  <details><summary>How fresh are the quotes and disclosures?</summary><p>Quotes reflect the latest Korean trading session shown in <code>asOf</code>; disclosures are the most recent filings returned by the source. Every item records <code>scrapedAt</code>.</p></details>
+  <details><summary>What does <code>translationConfidence: "low"</code> mean?</summary><p>The filing title did not match a known filing type, so <code>titleEn</code> is a generic headline. Check <code>titleKo</code> or the original filing. Every item includes <code>sourceUrl</code> so you can verify.</p></details>
+  <details><summary>Is this investment advice?</summary><p>No. The Actor reports public market and disclosure data for information and research only. Quotes may be delayed. Do your own research.</p></details>
+
+  <h2 id="more"><span class="num">10 — MORE</span>Keep reading</h2>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/apis/">
+      <h3>Korea Data APIs hub</h3>
+      <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/korea-stock-disclosure-digest" target="_blank" rel="noopener">
+      <h3>Korea Stock &amp; Disclosures Digest on Apify</h3>
+      <p>Current pricing, the input form and the dataset views on the Actor page.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
+      <h3>Korea kimchi premium API guide</h3>
+      <p>Track Upbit and Bithumb KRW prices against a global USD median — and read Bithumb notices in English.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
+      <h3>Hwahae K-beauty rankings in English</h3>
+      <p>How to extract Korean skincare best-sellers and trending charts with English product names, review topics and USD prices.</p>
+    </a>
+  </div>
+
+  <footer>
+    <p><b>RosyBloom Studio</b> — Korea data APIs and AI digests in English. Sample values are from a dataset run on 18 December 2026 and change with the source data. Naver Finance, KRX, DART and the named services are the property of their respective owners; RosyBloom Studio is not affiliated with or endorsed by them. Information is provided for data and research purposes, not investment advice.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/about/">About</a> · <a href="https://rosybloomstudio.com/services/">Custom automation</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/refund/">Refund policy</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Pull KOSPI/KOSDAQ Financials & Korean Disclosures in English (API, Python & MCP)",
+      "description": "How the Korea Stock & Disclosures English Digest Apify Actor turns KOSPI and KOSDAQ tickers into English JSON: quote, valuation, analyst consensus, four years of annual financials in KRW and USD, investor flows and translated exchange disclosures with impact hints — with real output, Python/curl/MCP examples and pricing.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/",
+      "author": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Korea Data APIs", "item": "https://rosybloomstudio.com/apis/"},
+        {"@type": "ListItem", "position": 3, "name": "KOSPI/KOSDAQ financials & disclosures API guide", "item": "https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do I need an OpenDART, DART or KRX API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Actor reads Naver Finance's public mobile JSON endpoints, an open USD/KRW rate and Yahoo Finance search. The only key you create is your Apify API token, or an OAuth sign-in for MCP."}},
+        {"@type": "Question", "name": "Which tickers can I pass?", "acceptedAnswer": {"@type": "Answer", "text": "KRX 6-character codes such as 005930, 000660 or 196170, up to 50 per run. Leave tickers empty and set market plus topN to digest the top N common stocks by market cap instead."}},
+        {"@type": "Question", "name": "Are the financials in USD too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each annual line carries KRW billion and USD billion figures converted at the run's daily usdKrwRate. Per-share values EPS, BPS and DPS are provided in both currencies."}},
+        {"@type": "Question", "name": "Are disclosures translated by an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "No by default. Disclosure titles are translated with an offline rule-based translator that assigns a category and an impact hint. Your own Gemini or OpenAI key upgrades aiDigestEn and keySignalsEn only."}},
+        {"@type": "Question", "name": "How fresh are the quotes and disclosures?", "acceptedAnswer": {"@type": "Answer", "text": "Quotes reflect the latest Korean trading session shown in asOf, and disclosures are the most recent filings returned by the source. Every item records scrapedAt."}},
+        {"@type": "Question", "name": "Is this investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Actor reports public market and disclosure data for information and research only. Quotes may be delayed."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

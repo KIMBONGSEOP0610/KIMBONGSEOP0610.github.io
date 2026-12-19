@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Extract Hwahae K-Beauty Rankings &amp; Skincare Trends in English (API, Python &amp; MCP) | RosyBloom Studio</title>
+<meta name="description" content="Extract Hwahae K-beauty rankings as English JSON — official English brand names, translated product names and review topics, KRW and USD prices, rank movement and a why-trending insight — with one keyless Apify Actor. Real output, Python/curl/MCP examples and pricing.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Extract Hwahae K-Beauty Rankings &amp; Skincare Trends in English (API, Python &amp; MCP)">
+<meta property="og:description" content="Hwahae is Korea's #1 cosmetics review app. The K-Beauty Trend Radar Actor turns its daily best-seller and rising charts into English JSON: English product names, review topics, KRW + USD prices, rank change and a why-trending sentence.">
+<meta property="og:url" content="https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/">
+<meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.3vw,42px);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 20px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:58px 0 8px;line-height:1.3}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:18.5px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:66ch}
+  p{max-width:70ch}
+  ul,ol{max-width:70ch;color:#3f423c;font-size:15px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 13px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sum td,tr.sum th{background:#fbfcf9;font-weight:600}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:14px 0 6px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#2d302b;tab-size:2;max-width:100%}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0;overflow-wrap:normal}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .tablewrap table{margin:0;border:0;border-radius:0;min-width:600px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.9px;color:#4a4d47;max-width:100%}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid #b9764f;background:#fdf7f2}
+  .formula{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:13.4px;color:#33362f;margin:14px 0;overflow-x:auto;white-space:pre-wrap}
+  .checklist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;margin:16px 0}
+  .checklist ol{list-style:none;counter-reset:c;padding:0;margin:0;max-width:none}
+  .checklist li{counter-increment:c;position:relative;padding:12px 22px 12px 58px;border-top:1px solid var(--line);font-size:14.3px}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:counter(c);position:absolute;left:20px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .checklist .why{display:block;color:var(--muted);font-size:12.8px;margin-top:2px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:640px){
+    .brand span{display:none}
+    .bar nav .sec{display:none}
+    .bar nav{gap:11px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Korea Data APIs</span></a>
+  <nav>
+    <a class="sec" href="#source">Hwahae</a>
+    <a class="sec" href="#output">Output</a>
+    <a class="sec" href="#run">Python · curl · MCP</a>
+    <a class="sec" href="#pricing">Pricing</a>
+    <a class="sec" href="#faq">FAQ</a>
+    <a href="https://rosybloomstudio.com/apis/">All APIs ↗</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">K-beauty data API · Hwahae rankings · 2026 guide · keyless</p>
+  <h1>How to extract <em>Hwahae K-beauty rankings</em> — and Korean skincare trends — in English</h1>
+  <p class="lede">Hwahae (화해) is Korea's leading cosmetics review app, and its daily best-seller and rising charts are the closest thing to a live demand signal for Korean skincare. The <b>K-Beauty Trend Radar</b> Apify Actor turns those charts into English, typed JSON: official English brand names, translated product names and review topics, KRW and USD prices, rank movement, and a grounded “why it's trending” sentence — up to 50 products per run, no Korean API key, from Python, curl or an MCP agent.</p>
+  <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
+
+  <div class="cta">
+    <a class="btn" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">Run K-Beauty Trend Radar on Apify →</a>
+    <a class="btn ghost" href="#output">See the JSON output</a>
+    <a class="btn ghost" href="https://rosybloomstudio.com/apis/">All Korea Data APIs</a>
+  </div>
+  <p class="meta">Pay per event: $0.004 per product · $0.005 run start · 20 items ≈ $0.085 · optional Gemini/OpenAI insight · the Apify Free plan includes $5 of monthly usage credit</p>
+
+  <div class="note warn" style="margin-top:26px">
+    <b>The short version.</b> A default run returns the All Categories best-seller top 20 for about <b>$0.085</b> without an LLM key. Every product carries a rank, <code>rankChange</code> against the last Hwahae update, English brand and product names, review topics, KRW and approximate USD price, and a <code>whyTrendingEn</code> sentence built only from the scraped facts. This is independent public-page data — not affiliated with Hwahae.
+  </div>
+
+  <h2 id="source"><span class="num">01 — THE SOURCE</span>Why Hwahae, and what the chart data is</h2>
+  <p class="sub">Hwahae is a review-first cosmetics app: Korean shoppers rate products, leave review topics (보습잘되는 → “deeply moisturizing”, 자극없는 → “non-irritating”) and Hwahae publishes them as daily ranking charts. The rankings page embeds its data as <code>__NEXT_DATA__</code> (<code>props.pageProps.rankingProducts</code> for the first 20 items plus the last-updated timestamp, and <code>rankingsCategories</code> for the category tree). Pages 2+ come from the same JSON endpoint the site's own “load more” button calls — 20 items per page, up to 100 per chart.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Chart</th><th><code>rankingType</code></th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><th>Best sellers</th><td><code>bestseller</code></td><td>The category best-seller chart as Hwahae publishes it (default).</td></tr>
+      <tr><th>Rising / trending</th><td><code>trending</code></td><td>The 급상승 chart — products moving up right now.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Hwahae refreshes its rankings daily around 05:00 KST. Brand names come from Hwahae's own <code>name_en</code> brand endpoint; USD prices use the daily USD/KRW rate from open.er-api.com.</p>
+
+  <h2 id="output"><span class="num">02 — WHAT YOU GET</span>Every field in a product item</h2>
+  <p class="sub">One dataset item per ranked product, flat and typed. Sample values below are the real Sun Care best-seller #1 from an 18 December 2026 run.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Example</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th><code>rank</code></th><td class="num">1</td><td>1 = #1 on the chart.</td></tr>
+      <tr><th><code>rankChange</code></th><td class="num">0</td><td>Positive = moved up N spots, negative = down N spots, 0 = steady or new.</td></tr>
+      <tr><th><code>isNew</code></th><td>false</td><td>Hwahae's own new-entry flag.</td></tr>
+      <tr><th><code>brandEn</code> / <code>brandKo</code></th><td>ROUNDLAB / 라운드랩</td><td>Official English brand name from Hwahae's brand data.</td></tr>
+      <tr><th><code>productNameEn</code></th><td>Birch Hydrating Sunscreen 50ml [SPF50+/PA++++]</td><td>Translated from the Korean listing name (dictionary-based without an LLM).</td></tr>
+      <tr><th><code>categoryEn</code> · <code>rankingType</code></th><td>Sun Care · bestseller</td><td>Category label and chart type.</td></tr>
+      <tr><th><code>priceKrw</code> · <code>priceUsdApprox</code></th><td class="num">15,900 · 11.84</td><td>Listed KRW sale price and approximate USD at the daily rate.</td></tr>
+      <tr><th><code>discountRate</code> · <code>volume</code></th><td class="num">36% · 50ml</td><td>Discount shown by Hwahae and the size/volume.</td></tr>
+      <tr><th><code>rating</code> · <code>reviewCount</code></th><td class="num">4.6 · 30,574</td><td>Average user rating (out of 5) and number of reviews.</td></tr>
+      <tr><th><code>reviewTopicsEn</code></th><td>fresh finish, non-heavy finish, lightweight</td><td>Top 3 review-topic keywords translated from <code>reviewTopicsKo</code>.</td></tr>
+      <tr><th><code>whyTrendingEn</code></th><td>Steady at #1 on Hwahae Best Sellers. 4.6★ from 30,574 reviews …</td><td>One grounded insight sentence built from rank, rating, reviews, topics and price.</td></tr>
+      <tr><th><code>productUrl</code> · <code>imageUrl</code></th><td>hwahae.co.kr/goods/42771</td><td>Hwahae goods page and product image.</td></tr>
+      <tr><th><code>productId</code> · <code>goodsId</code></th><td class="num">1920665 · 42771</td><td>Hwahae ids, stable across runs.</td></tr>
+      <tr><th><code>scrapedAt</code></th><td>2026-12-18T04:56:32Z</td><td>UTC ISO 8601 timestamp.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="run"><span class="num">03 — RUN IT</span>Python, curl or MCP</h2>
+  <p class="sub">All three call the same Actor: <code>rosybloomstudio/k-beauty-trend-radar</code> (Actor ID <code>v7VprxfZOUaxYv3ja</code>). Create an API token in Apify Console → API &amp; Integrations and keep it out of public repositories.</p>
+
+  <h3>Python — <code>apify-client</code></h3>
+<pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient("&lt;APIFY_API_TOKEN&gt;")
+
+run = client.actor("rosybloomstudio/k-beauty-trend-radar").call(
+    run_input={
+        "category": "suncare",
+        "rankingType": "bestseller",
+        "maxItems": 20,
+        "includeAiDigest": True,
+    }
+)
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item["rank"], item["brandEn"], item["productNameEn"],
+          item["priceKrw"], item["priceUsdApprox"], item["reviewTopicsEn"])</code></pre>
+  <p class="meta">Use <code>.start(run_input=…)</code> for scheduled runs and read the dataset later with <code>client.dataset(run["defaultDatasetId"]).iterate_items()</code>.</p>
+
+  <h3>curl — one synchronous REST call</h3>
+<pre><code>curl -s -X POST \
+  "https://api.apify.com/v2/acts/rosybloomstudio~k-beauty-trend-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "category": "suncare",
+    "rankingType": "bestseller",
+    "maxItems": 20,
+    "includeAiDigest": true
+  }'</code></pre>
+  <p class="meta">The response body is a JSON array of dataset items. For asynchronous runs, <code>POST /v2/acts/rosybloomstudio~k-beauty-trend-radar/runs</code> returns a run object with <code>defaultDatasetId</code>; then <code>GET /v2/datasets/{defaultDatasetId}/items</code>.</p>
+
+  <h3>MCP — let Claude, Cursor or another agent call it</h3>
+<pre><code>{
+  "mcpServers": {
+    "apify-kbeauty": {
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+  <p class="meta">The tool appears as <code>rosybloomstudio--k-beauty-trend-radar</code>. Using OAuth instead? Drop the <code>headers</code> block and sign in to Apify in the browser window that opens. Example prompt: <i>“Which K-beauty sunscreens are ranking #1 on Hwahae today? Show me prices in USD and review topics.”</i></p>
+
+  <h3>Input options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><th><code>category</code></th><td><code>all</code></td><td>One of: <code>all</code>, <code>skincare</code>, <code>cleansing</code>, <code>mask</code>, <code>suncare</code>, <code>base_makeup</code>, <code>eye_makeup</code>, <code>lip_makeup</code>, <code>body</code>, <code>hair</code>, <code>nail</code>, <code>perfume</code>, <code>inner_beauty</code>, <code>baby_kids</code>, <code>men</code>, <code>other</code>, <code>beauty_device</code>, <code>beauty_tools</code>.</td></tr>
+      <tr><th><code>rankingType</code></th><td><code>bestseller</code></td><td><code>bestseller</code> = category best-seller chart; <code>trending</code> = rising (급상승) chart.</td></tr>
+      <tr><th><code>maxItems</code></th><td>20</td><td>1–50 — number of products to return.</td></tr>
+      <tr><th><code>includeAiDigest</code></th><td>true</td><td>Include the English <code>whyTrendingEn</code> insight (deterministic by default; LLM-upgraded when a key is given). <code>false</code> = short metric-only digest.</td></tr>
+      <tr><th><code>geminiApiKey</code> / <code>openaiApiKey</code></th><td>—</td><td>Your own key to upgrade <code>whyTrendingEn</code> (free-tier Gemini keys work). OpenAI is used only when no Gemini key is supplied.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="sample"><span class="num">04 — REAL OUTPUT</span>Sun Care best-seller #1, 18 December 2026</h2>
+  <p class="sub">One full dataset item from a <code>{"category":"suncare","rankingType":"bestseller"}</code> run. Numbers change every day; the field names do not.</p>
+<pre><code>{
+  "rank": 1,
+  "rankChange": 0,
+  "isNew": false,
+  "brandKo": "라운드랩",
+  "brandEn": "ROUNDLAB",
+  "productNameKo": "자작나무 수분 선크림 50ml [SPF50+/PA++++]",
+  "productNameEn": "Birch Hydrating Sunscreen 50ml [SPF50+/PA++++]",
+  "categoryEn": "Sun Care",
+  "rankingType": "bestseller",
+  "priceKrw": 15900,
+  "priceUsdApprox": 11.84,
+  "discountRate": 36,
+  "volume": "50ml",
+  "rating": 4.6,
+  "reviewCount": 30574,
+  "reviewTopicsKo": ["산뜻한", "답답하지않은", "가벼운"],
+  "reviewTopicsEn": ["fresh finish", "non-heavy finish", "lightweight"],
+  "whyTrendingEn": "Steady at #1 on Hwahae Best Sellers. 4.6★ from 30,574 reviews — a proven crowd favorite. Review signals: fresh finish, non-heavy finish, lightweight. KRW 15,900 (≈$11.84), 36% off.",
+  "productUrl": "https://www.hwahae.co.kr/goods/42771",
+  "imageUrl": "https://img.hwahae.co.kr/commerce/goods/...",
+  "productId": 1920665,
+  "goodsId": 42771,
+  "scrapedAt": "2026-12-18T04:56:32Z"
+}</code></pre>
+  <p class="meta">The <code>*En</code> fields are written to be Hangul-free so they can be embedded or fed to a model directly; the Korean original stays alongside (<code>productNameKo</code>, <code>reviewTopicsKo</code>) for verification. <code>priceUsdApprox</code> is a daily-rate conversion, not a checkout or customs price.</p>
+
+  <h2 id="pricing"><span class="num">05 — PRICING</span>Pay per event — you pay for what the run returns</h2>
+  <p class="sub">Every run starts with one $0.005 <code>apify-actor-start</code> event; after that you are charged per ranked product pushed to the dataset. The optional <code>ai-digest</code> event is charged only when your own Gemini or OpenAI key actually upgraded an item's insight — without a key, the deterministic <code>whyTrendingEn</code> costs nothing extra.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Event</th><th>When it is charged</th><th class="num">Price</th></tr></thead>
+    <tbody>
+      <tr><th><code>apify-actor-start</code></th><td>Once per run</td><td class="num">$0.005</td></tr>
+      <tr><th><code>item</code></th><td>Per ranked product returned in the dataset</td><td class="num">$0.004</td></tr>
+      <tr><th><code>ai-digest</code></th><td>Per item, only when your LLM key upgraded <code>whyTrendingEn</code></td><td class="num">$0.008</td></tr>
+      <tr class="sum"><th>Typical 20-item run (no LLM key)</th><td>$0.005 + 20 × $0.004</td><td class="num">≈ $0.085</td></tr>
+      <tr class="sum"><th>50-item run (no LLM key)</th><td>$0.005 + 50 × $0.004</td><td class="num">≈ $0.205</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>How billing works on Apify.</b> You run the Actor on your own Apify account — the Free plan includes $5 of monthly usage credit (about 58 default 20-item runs), and paid plans start at $19/month. The event prices above are what the Actor charges; Apify's normal platform usage follows your plan. Current prices are always shown on the Actor page under <b>Pricing</b>.</div>
+
+  <h2 id="tracker"><span class="num">06 — BUILD A TRACKER</span>Six steps to a daily K-beauty report</h2>
+  <p class="sub">A trend tracker is one schedule per category plus a small diff between yesterday and today. Each step uses fields already in the dataset.</p>
+
+  <div class="checklist">
+    <ol>
+      <li><b>Schedule the Actor after Hwahae's refresh</b><span class="why">Hwahae updates rankings daily around 05:00 KST (20:00 UTC the previous day). An Apify Task or cron run at 05:30–06:00 KST sees the new chart.</span></li>
+      <li><b>Run one task per category you sell</b><span class="why">A run takes one <code>category</code> and one <code>rankingType</code>. Create tasks for e.g. <code>suncare</code>, <code>skincare</code>, <code>mask</code> (bestseller) and optionally <code>trending</code>.</span></li>
+      <li><b>Flag new entrants and movers</b><span class="why"><code>isNew</code> true, or <code>rankChange ≥ 5</code> (moved up 5+ spots since the last update).</span></li>
+      <li><b>Compare day over day</b><span class="why">Store <code>scrapedAt</code> with every item and diff <code>rank</code> and <code>priceKrw</code> against yesterday's snapshot to separate real moves from a single-day chart reshuffle.</span></li>
+      <li><b>Watch price and discount</b><span class="why"><code>priceKrw</code>, <code>priceUsdApprox</code> and <code>discountRate</code> tell you the Korean street price to compare with your Amazon or Shopify listing.</span></li>
+      <li><b>Read the review signals</b><span class="why"><code>reviewTopicsEn</code>, <code>rating</code> and <code>reviewCount</code> show the wording Korean reviewers use — useful for listing copy and shortlists. Optionally pass your own Gemini/OpenAI key to sharpen <code>whyTrendingEn</code>.</span></li>
+    </ol>
+  </div>
+
+<pre><code># after loading items from the dataset
+movers = [i for i in items if i.get("isNew") or (i.get("rankChange") or 0) >= 5]
+for i in sorted(items, key=lambda x: x.get("rank", 999))[:5]:
+    print(i["rank"], i["brandEn"], i["productNameEn"], f"${i['priceUsdApprox']}")
+print("new / rising:", [(i["rank"], i["brandEn"]) for i in movers])</code></pre>
+
+  <h2 id="limits"><span class="num">07 — LIMITS</span>Things worth knowing before you build</h2>
+  <ul>
+    <li><b>Translation is dictionary-based without an LLM.</b> Official English brand names are cached for 160+ frequent brands; product names use a curated K-beauty phrase dictionary (600+ ingredient, product-type, set, unit and promo phrases), and review topics a 200+ phrase dictionary. Niche or one-off line names — most often in makeup, hair, fragrance and inner-beauty — may be romanized.</li>
+    <li><b>An LLM key upgrades the insight only.</b> A single batched call rewrites <code>whyTrendingEn</code> as a sharper analyst note, constrained to the supplied facts; it does not change product names. If the call fails, the Actor keeps the deterministic insight and the run still succeeds.</li>
+    <li><b>Prices are Hwahae's listed KRW sale prices.</b> <code>priceUsdApprox</code> is an approximate daily-rate conversion, not a customs, tax or checkout price.</li>
+    <li><b>Review topics are Hwahae's AI-extracted keywords.</b> The English labels are faithful paraphrases of Hwahae's Korean topic names.</li>
+    <li><b>The chart changes.</b> Hwahae is a changing third-party website: category <code>theme_id</code>s are resolved from the live category tree on each run, with verified defaults embedded as a fallback. Re-run the Actor for fresh numbers.</li>
+    <li><b>Public pages only, not affiliated.</b> The Actor reads publicly accessible pages and is not affiliated with or endorsed by Hwahae Global. Use it responsibly and respect the source website's terms.</li>
+  </ul>
+
+  <h2 id="faq"><span class="num">08 — FAQ</span>Before you run</h2>
+  <details><summary>Do I need a Hwahae API key or account?</summary><p>No. The Actor reads Hwahae's publicly accessible ranking pages and brand data — no Hwahae account, no Korean API key and no proxy. The only key you create is your Apify API token (or an OAuth sign-in for MCP).</p></details>
+  <details><summary>How fresh is the ranking data?</summary><p>Hwahae refreshes its rankings daily around 05:00 KST. Each item records <code>scrapedAt</code>, so you always know when the numbers were read. Re-run the Actor to get fresh numbers.</p></details>
+  <details><summary>Can I get every category in one run?</summary><p>One run covers one <code>category</code> and one <code>rankingType</code>. <code>all</code> is Hwahae's All Categories chart, not a merge of the others. To follow several categories, create one Apify Task per category and chart type — a 20-item category run is about $0.085.</p></details>
+  <details><summary>Are the English product names always exact?</summary><p>Major brands and lines (ATOBARRIER365, DIVE-IN, Mung Bean, Heartleaf, Madecassoside, PDRN and more) are mapped accurately from a curated dictionary. Niche line names in makeup, hair, fragrance and inner-beauty may fall back to romanization. The Korean original is always kept in <code>productNameKo</code>.</p></details>
+  <details><summary>Are USD prices exact?</summary><p>No — <code>priceUsdApprox</code> is an approximate conversion at the daily USD/KRW rate from open.er-api.com. <code>priceKrw</code> is the listed KRW sale price on Hwahae.</p></details>
+  <details><summary>Do I have to use an LLM for the insight sentence?</summary><p>No. Without a key, <code>whyTrendingEn</code> is assembled strictly from scraped facts: rank movement, rating, review count, review topics, price, discount and the category median price. Supplying your own Gemini or OpenAI key only rewrites that sentence as a sharper analyst note.</p></details>
+  <details><summary>Is this affiliated with Hwahae or Olive Young?</summary><p>No. It is an independent tool built by RosyBloom Studio and is not affiliated with or endorsed by Hwahae Global or Olive Young. Every item includes a <code>productUrl</code> so you can check the source.</p></details>
+
+  <h2 id="more"><span class="num">09 — MORE</span>Keep reading</h2>
+  <div class="also">
+    <a class="item" href="https://rosybloomstudio.com/apis/">
+      <h3>Korea Data APIs hub</h3>
+      <p>All five English-first Apify Actors — K-beauty, Korean stocks, K-pop charts, kimchi premium and box office — with pricing, Python/curl/MCP examples and use cases.</p>
+    </a>
+    <a class="item" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">
+      <h3>K-Beauty Trend Radar on Apify</h3>
+      <p>Current pricing, the input form and the dataset views on the Actor page.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-crypto-kimchi-premium-api/">
+      <h3>Korea kimchi premium API guide</h3>
+      <p>Track Upbit and Bithumb KRW prices against a global USD median — and read Bithumb notices in English.</p>
+    </a>
+    <a class="item" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
+      <h3>KOSPI/KOSDAQ financials &amp; disclosures in English</h3>
+      <p>Pull Korean stock quotes, valuation, four years of annual financials, investor flows and translated exchange disclosures.</p>
+    </a>
+  </div>
+
+  <footer>
+    <p><b>RosyBloom Studio</b> — Korea data APIs and AI digests in English. Sample values are from a dataset run on 18 December 2026 and change with the source data. Hwahae, Naver, Olive Young and the named services are the property of their respective owners; RosyBloom Studio is not affiliated with or endorsed by them. Information is provided for data and research purposes.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/about/">About</a> · <a href="https://rosybloomstudio.com/services/">Custom automation</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/refund/">Refund policy</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Extract Hwahae K-Beauty Rankings & Skincare Trends in English (API, Python & MCP)",
+      "description": "How the K-Beauty Trend Radar Apify Actor turns Hwahae's daily best-seller and rising charts into English JSON — English brand and product names, translated review topics, KRW and USD prices, rank movement and a why-trending sentence — with real output, Python/curl/MCP examples and pricing.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/",
+      "author": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Korea Data APIs", "item": "https://rosybloomstudio.com/apis/"},
+        {"@type": "ListItem", "position": 3, "name": "Hwahae K-Beauty trends API guide", "item": "https://rosybloomstudio.com/guides/kbeauty-hwahae-trend-api/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do I need a Hwahae API key or account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Actor reads Hwahae's publicly accessible ranking pages and brand data. The only key you create is your Apify API token, or an OAuth sign-in for MCP."}},
+        {"@type": "Question", "name": "How fresh is the ranking data?", "acceptedAnswer": {"@type": "Answer", "text": "Hwahae refreshes its rankings daily around 05:00 KST. Each item records scrapedAt. Re-run the Actor to get fresh numbers."}},
+        {"@type": "Question", "name": "Can I get every category in one run?", "acceptedAnswer": {"@type": "Answer", "text": "One run covers one category and one rankingType. The all value is Hwahae's All Categories chart. Create one Apify Task per category and chart type; a 20-item category run is about $0.085."}},
+        {"@type": "Question", "name": "Are the English product names always exact?", "acceptedAnswer": {"@type": "Answer", "text": "Major brands and lines are mapped accurately from a curated dictionary. Niche line names in makeup, hair, fragrance and inner-beauty may fall back to romanization. The Korean original is always kept in productNameKo."}},
+        {"@type": "Question", "name": "Are USD prices exact?", "acceptedAnswer": {"@type": "Answer", "text": "No. priceUsdApprox is an approximate conversion at the daily USD/KRW rate from open.er-api.com. priceKrw is the listed KRW sale price on Hwahae."}},
+        {"@type": "Question", "name": "Do I have to use an LLM for the insight sentence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Without a key, whyTrendingEn is assembled strictly from scraped facts. Supplying your own Gemini or OpenAI key only rewrites that sentence as a sharper analyst note."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
