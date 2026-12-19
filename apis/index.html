@@ -109,6 +109,10 @@
   footer a{color:var(--accent);text-decoration:none}
   footer p{margin:0 0 6px}
   @media (max-width:640px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}.bar nav a.hide-m{display:none}.actor{padding:20px 18px 18px}.actor-icon{width:52px;height:52px}}
+  table.pv{font-size:12.6px}
+  table.pv th,table.pv td{padding:6px 9px}
+  table.pv td.num,table.pv th.num{white-space:nowrap}
+  @media (max-width:640px){table.pv{min-width:560px}}
 </style>
 </head>
 <body>
@@ -149,7 +153,7 @@
   </div>
 
   <h2 id="actors"><span class="num">01 — THE FIVE ACTORS</span>What each Actor returns</h2>
-  <p class="sub">Each card shows real fields from a December 18, 2026 dataset run — not mock data — plus the inputs you can change and the pay-per-event price. Every Actor publishes its full input/output schema on its Apify page, and every item includes a <code>sourceUrl</code> and <code>scrapedAt</code> timestamp.</p>
+  <p class="sub">Each card opens with a <b>free 3-row preview</b> of a real December 18, 2026 dataset run — not mock data — then the full sample item JSON, the inputs you can change and the pay-per-event price. Every Actor publishes its full input/output schema on its Apify page, and every item includes a <code>sourceUrl</code> and <code>scrapedAt</code> timestamp.</p>
 
   <article class="actor" id="k-beauty">
     <div class="actor-head">
@@ -161,6 +165,15 @@
     </div>
     <p class="what">Scrapes Hwahae, Korea's leading cosmetics review app, and returns its best-seller and trending charts as English product items: official English brand names, translated product names, translated review topics, KRW and USD prices, rank movement, and a grounded "why it's trending" sentence. Choose a category (suncare, skincare, mask, makeup…) and a chart type, up to 50 products per run.</p>
     <span class="sublabel">Sample item — All Categories best sellers, 2026-12-18</span>
+    <div class="sublabel">Free preview — first 3 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Brand</th><th>Product (English)</th><th class="num">KRW</th><th class="num">≈USD</th><th class="num">Rating</th><th class="num">Reviews</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>AESTURA</td><td>ATOBARRIER365 Cream 80ml 3 pcs (+Cream 30ml+Lotion 30ml Gift)</td><td class="num">69,500</td><td class="num">$51.75</td><td class="num">4.68</td><td class="num">19,810</td></tr>
+        <tr><td>2</td><td>TONYMOLY</td><td>Ceramide Mochi Toner 500ml</td><td class="num">14,400</td><td class="num">$10.72</td><td class="num">4.72</td><td class="num">19,769</td></tr>
+        <tr><td>3</td><td>Abib</td><td>[Hwahae Exclusive] Hyaluronic Boom Hydrating Serum Water Drop 50ml (+Hydrating Mask Pack 2 sheets)</td><td class="num">20,800</td><td class="num">$15.49</td><td class="num">4.64</td><td class="num">3,517</td></tr>
+      </tbody>
+    </table></div>
 <pre><code>{
   "rank": 1, "rankChange": 0, "isNew": false,
   "brandEn": "AESTURA",
@@ -195,19 +208,28 @@
     </div>
     <p class="what">Given ticker codes, or just a market and a count, it builds an English company digest: quote and valuation (P/E, P/B, dividend yield), four years of annual financials, USD conversion, recent foreign/institutional/individual flows, analyst consensus, and recent Korean exchange disclosures translated into English with category, impact hint and confidence. Pick top N by market cap (KOSPI or KOSDAQ) or pass your own tickers, up to 50 companies per run.</p>
     <span class="sublabel">Sample item — KOSPI top 5 run, 2026-12-18</span>
+    <div class="sublabel">Free preview — first 3 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Ticker</th><th>Company</th><th class="num">Price KRW</th><th class="num">≈USD</th><th class="num">Chg %</th><th class="num">Mkt cap $bn</th><th class="num">P/E</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>005930</td><td>Samsung Electronics Co., Ltd.</td><td class="num">177,800</td><td class="num">$132.30</td><td class="num">−0.67%</td><td class="num">773.44</td><td class="num">5.59</td></tr>
+        <tr><td>2</td><td>000660</td><td>SK hynix Inc.</td><td class="num">1,224,000</td><td class="num">$910.74</td><td class="num">0.00%</td><td class="num">643.71</td><td class="num">4.68</td></tr>
+        <tr><td>3</td><td>402340</td><td>SK Square Co., Ltd.</td><td class="num">713,000</td><td class="num">$530.52</td><td class="num">−1.25%</td><td class="num">69.99</td><td class="num">2.20</td></tr>
+      </tbody>
+    </table></div>
 <pre><code>{
   "rank": 1, "ticker": "005930", "exchange": "KOSPI",
   "companyNameEn": "Samsung Electronics Co., Ltd.", "sectorEn": "Technology",
-  "priceKrw": 176100.0, "priceUsd": 131.13, "changePct": -1.62,
-  "marketCapBillionUsd": 766.62, "per": 5.54, "pbr": 1.9, "dividendYieldPct": 3.3,
-  "analystTargetPriceUsd": 342.53, "analystUpsidePct": 161.22,
+  "priceKrw": 177800.0, "priceUsd": 132.3, "changePct": -0.67,
+  "marketCapBillionUsd": 773.44, "per": 5.59, "pbr": 1.91, "dividendYieldPct": 3.3,
+  "analystTargetPriceUsd": 342.27, "analystUpsidePct": 158.72,
   "analystRecommendationLabel": "Buy", "disclosureCount90d": 20,
   "disclosures": [{
     "date": "2026-12-09",
     "titleEn": "Decides to acquire shares / equity stakes in another company",
     "categoryEn": "M&A / restructuring", "impact": "mixed", "translationConfidence": "high"
   }],
-  "aiDigestEn": "Samsung Electronics Co., Ltd. (KOSPI: 005930) last traded at KRW 176,100 (≈US$131.13), down 1.62% on the day. Market cap is ≈US$766.6bn. …"
+  "aiDigestEn": "Samsung Electronics Co., Ltd. (KOSPI: 005930) last traded at KRW 177,800 (≈US$132.30), down 0.67% on the day. Market cap is ≈US$773.4bn. Valuation: trailing P/E 5.59x, P/B 1.91x, dividend yield 3.30%. …"
 }</code></pre>
     <p class="meta">Also in every item: <code>companyNameKo</code>, <code>financials.annual[]</code> (revenue, operating profit, net income, margins, ROE, debt ratio…), <code>recentFlows[]</code> (5 sessions), <code>week52High/Low</code>, <code>forwardPer</code>, <code>keySignalsEn</code>, <code>usdKrwRate</code>.</p>
     <div class="sublabel">Inputs</div>
@@ -230,6 +252,15 @@
     </div>
     <p class="what">Reads Korea's official Circle Chart — Album, Digital and Global K-pop — for the latest week or month (or any period back to 52 periods ago). Returns English artist and title names (official Latin names first, then a free iTunes lookup, then romanization), rank movement, album sales this period and cumulative, digital index points, Circle certifications, distributor and agency, plus an English digest and key signals.</p>
     <span class="sublabel">Sample item — Album Chart, weekly, 2026-12-06 ~ 2026-12-12</span>
+    <div class="sublabel">Free preview — first 3 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Artist</th><th>Album</th><th class="num">Sales this week</th><th class="num">Cumulative</th><th>Move</th><th>Cert.</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>CORTIS</td><td>GREENGREEN</td><td class="num">104,774</td><td class="num">3,101,930</td><td>up 7 from #8</td><td>2M</td></tr>
+        <tr><td>2</td><td>A2O, A2O SOUL</td><td>SUPERSTAR</td><td class="num">55,053</td><td class="num">204,053</td><td>up 4 from #6</td><td>—</td></tr>
+        <tr><td>3</td><td>Mark Lee</td><td>WINDMILL</td><td class="num">50,331</td><td class="num">498,547</td><td>down 2 from #1</td><td>—</td></tr>
+      </tbody>
+    </table></div>
 <pre><code>{
   "itemId": "album-week-202650-1", "chart": "album", "term": "week",
   "periodLabel": "2026-12-06 ~ 2026-12-12",
@@ -262,6 +293,15 @@
     </div>
     <p class="what">Three item types in one dataset: a <code>kimchi-premium</code> board (Upbit and Bithumb KRW prices vs a multi-venue global USD median, FX and USDT-implied basis, exchange spread, 24h KRW turnover, 7-day volume surge), <code>exchange-notice</code> items (Bithumb deposit/withdrawal halts, listings, delistings and trading cautions translated into English with category and impact), and <code>risk-alert</code> items (investment-warning tiers and deposit/withdrawal halts). Dataset views: <b>Kimchi premium board</b> and <b>Notices &amp; risk alerts</b>.</p>
     <span class="sublabel">Sample item — kimchi-premium (watchlist run, 2026-12-18)</span>
+    <div class="sublabel">Free preview — first 3 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Coin</th><th class="num">Upbit KRW</th><th class="num">Bithumb KRW</th><th class="num">Global USD</th><th class="num">Kimchi premium</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>BTC — Bitcoin</td><td class="num">60,988,000</td><td class="num">60,944,000</td><td class="num">$44,840.31</td><td class="num">+1.28%</td></tr>
+        <tr><td>2</td><td>XRP</td><td class="num">1,033</td><td class="num">1,032</td><td class="num">$0.7594</td><td class="num">+1.29%</td></tr>
+        <tr><td>3</td><td>ETH — Ethereum</td><td class="num">1,954,000</td><td class="num">1,953,000</td><td class="num">$1,436.94</td><td class="num">+1.26%</td></tr>
+      </tbody>
+    </table></div>
 <pre><code>{
   "itemType": "kimchi-premium", "symbol": "BTC", "coinNameEn": "Bitcoin",
   "upbitPriceKrw": 60988000.0, "bithumbPriceKrw": 60944000.0,
@@ -293,6 +333,15 @@
     </div>
     <p class="what">Korea's official KOFIC/KOBIS cinema data in English, in five item types: <code>daily-box-office</code> (yesterday's top 10 with admissions, KRW/USD gross, screens, screenings, admissions share, seat occupancy, advance-booking rank, indie rank, genre, rating, runtime), <code>advance-booking</code> (real-time booking share, rank and days until release), <code>indie-box-office</code>, <code>upcoming-release</code> (opening-soon calendar with D-day) and <code>indie-rerelease</code>. Dataset views: <b>Daily box office</b>, <b>Advance booking</b>, <b>Indie &amp; art film</b>, <b>Schedule</b>.</p>
     <span class="sublabel">Sample item — daily-box-office, 2026-12-17 (top 5 run)</span>
+    <div class="sublabel">Free preview — first 3 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Film</th><th class="num">Admissions</th><th class="num">Share</th><th class="num">Gross KRW</th><th class="num">Screens</th><th class="num">Booking share</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Avengers: Doomsday</td><td class="num">375,505</td><td class="num">68.7%</td><td class="num">3,928,588,220</td><td class="num">2,409</td><td class="num">73.0%</td></tr>
+        <tr><td>2</td><td>Dune: Part Three</td><td class="num">73,536</td><td class="num">21.0%</td><td class="num">904,462,870</td><td class="num">990</td><td class="num">21.7%</td></tr>
+        <tr><td>3</td><td>Crayon Shin-chan the Movie: Spooky! My Yokai Vacation</td><td class="num">4,408</td><td class="num">2.1%</td><td class="num">41,890,420</td><td class="num">309</td><td class="num">0.6%</td></tr>
+      </tbody>
+    </table></div>
 <pre><code>{
   "itemType": "daily-box-office", "boxOfficeDate": "2026-12-17",
   "rank": 1, "rankChangeEn": "no change", "boxOfficeSignal": "steady",
