@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Embed Widgets — K-Beauty Top 10 Ranking &amp; 1688 Landed Cost Calculator | RosyBloom Studio</title>
+<meta name="description" content="Two free, one-line widgets for K-beauty and sourcing blogs: a daily K-Beauty Top 10 ranking (Hwahae best sellers &amp; trending, updated every morning) and a 1688 landed cost calculator (CNY to KRW). No signup, no cookies, no tracking.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/widget/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Embed Widgets — K-Beauty Top 10 &amp; 1688 Landed Cost Calculator">
+<meta property="og:description" content="Embed a live K-Beauty Top 10 ranking or a 1688 landed cost calculator on your site with one line of HTML. Free, no signup.">
+<meta property="og:url" content="https://rosybloomstudio.com/widget/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Embed Widgets — K-Beauty Top 10 &amp; 1688 Landed Cost Calculator">
+<meta name="twitter:description" content="One-line embeds: daily K-Beauty Top 10 ranking (Hwahae) and a 1688 landed cost calculator. Free, no cookies.">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:52px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:66ch;margin:0 0 22px;font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:34px 0 8px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin-bottom:4px}
+  .stat span{color:#5c6058;font-size:13px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);margin:64px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:28px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:70ch}
+  p{max-width:72ch}
+  ul,ol{max-width:72ch;color:#3f423c;font-size:15px}
+  li{margin:5px 0}
+  a.inline{color:var(--accent)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;margin:22px 0}
+  .kicker{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:2px 0 6px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.3;margin:0 0 4px}
+  .card .what{color:#4a4d47;font-size:14.6px;margin:6px 0 12px;max-width:74ch}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .chip{font-family:var(--mono);font-size:12px;color:#3f423c;background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .sublabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:13px 15px;overflow-x:auto;margin:0 0 8px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#2d302b;tab-size:2;max-width:100%}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  p,li,td,th,summary{overflow-wrap:break-word}
+  [id]{scroll-margin-top:72px}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:13.9px;color:#4a4d47;max-width:100%;margin:14px 0}
+  .note b{color:var(--ink)}
+  .preview{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px;margin:10px 0 8px;display:flex;justify-content:center}
+  .preview > *{width:100%}
+  .copyrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .copy{border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:11.5px;padding:2px 10px;border-radius:999px;cursor:pointer}
+  .copy:hover{color:var(--accent);border-color:var(--accent)}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details summary{cursor:pointer;font-size:14.5px;font-weight:500}
+  details p{font-size:14px;color:#4a4d47;margin:8px 0 0}
+  footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:var(--muted);font-size:13px}
+  footer a{color:var(--accent)}
+  @media (max-width:600px){
+    .wrap{padding:0 16px 64px}
+    .bar-in{padding:10px 16px}
+    .bar nav .hide-m{display:none}
+    .card{padding:18px 16px 16px}
+    .preview{padding:10px}
+    .eyebrow{margin-top:34px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio <span>Free widgets</span></a>
+  <nav>
+    <a href="#kbeauty">K-Beauty widget</a>
+    <a class="hide-m" href="#landed-cost">1688 calculator</a>
+    <a class="hide-m" href="#faq">FAQ</a>
+    <a href="https://rosybloomstudio.com/apis/?utm_source=rosybloomstudio&amp;utm_medium=widget_hub&amp;utm_campaign=widget_page&amp;utm_content=nav">Korea Data APIs →</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <p class="eyebrow">Free embed widgets · no signup · no cookies</p>
+  <h1>Put live Korean data <em>inside your page</em> — with one line of HTML.</h1>
+  <p class="lede">Two lightweight widgets from RosyBloom Studio: a daily <b>K-Beauty Top 10</b> ranking straight from Hwahae&rsquo;s public charts, and a <b>1688 landed cost calculator</b> that turns a CNY unit price into a KRW per-unit cost. Both are free to embed, need no API key, set no cookies and track no visitors.</p>
+  <div class="cta">
+    <a class="btn" href="#kbeauty">Get the K-Beauty widget</a>
+    <a class="btn ghost" href="#landed-cost">Get the 1688 calculator</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>1 line</b><span>of &lt;script&gt; or &lt;iframe&gt; — copy and paste</span></div>
+    <div class="stat"><b>Daily</b><span>refresh at 06:00 KST from Hwahae public rankings</span></div>
+    <div class="stat"><b>0 cookies</b><span>no tracking, no signup, no API key</span></div>
+    <div class="stat"><b>EN / 한국어</b><span>set <code>data-lang</code> to switch language</span></div>
+  </div>
+  <p class="meta">Widgets by <a class="inline" href="https://rosybloomstudio.com/">RosyBloom Studio</a> · Data: Hwahae public ranking pages (unofficial, not affiliated with Hwahae) · Calculator runs 100% in the visitor&rsquo;s browser.</p>
+
+  <!-- ============ K-BEAUTY ============ -->
+  <h2 id="kbeauty"><span class="num">WIDGET 01</span>K-Beauty Top 10 ranking</h2>
+  <p class="sub">A daily Top 10 list of Hwahae&rsquo;s Best Sellers or Trending chart — rank movement (▲/▼), NEW entries, English brand and product names, KRW price with a USD approximation, star rating and review count. Fits skincare blogs, K-beauty newsletters, Shopify stores and sourcing guides.</p>
+
+  <div class="card">
+    <span class="kicker">Live preview</span>
+    <h3>K-Beauty Top 10 — Hwahae Best Sellers</h3>
+    <div class="chips"><span class="chip">data-chart="bestseller"</span><span class="chip">data-category="all"</span><span class="chip">data-limit="10"</span><span class="chip">data-lang="en"</span></div>
+    <div class="preview">
+      <script src="/widget/kbeauty-rank.js" data-chart="bestseller" data-category="all" data-limit="10" data-lang="en"></script>
+    </div>
+    <p class="meta">Updated every morning (06:00 KST) · 18 categories × Best Sellers / Trending · top 20 per chart</p>
+  </div>
+
+  <div class="card">
+    <span class="kicker">Embed code</span>
+    <div class="copyrow"><div class="sublabel" style="margin:0">Option A — one-line script (recommended)</div><button class="copy" type="button" data-copy="code-kbeauty-script">Copy</button></div>
+    <pre id="code-kbeauty-script"><code>&lt;script src="https://rosybloomstudio.com/widget/kbeauty-rank.js"
+        data-chart="bestseller" data-category="all" data-limit="10" data-lang="en"&gt;&lt;/script&gt;</code></pre>
+    <div class="copyrow"><div class="sublabel" style="margin:12px 0 0">Option B — iframe (for Shopify / WordPress / Ghost HTML blocks)</div><button class="copy" type="button" data-copy="code-kbeauty-iframe">Copy</button></div>
+    <pre id="code-kbeauty-iframe"><code>&lt;iframe src="https://rosybloomstudio.com/widget/kbeauty-rank/embed.html?chart=bestseller&amp;cat=all&amp;limit=10&amp;lang=en"
+        style="width:100%;max-width:460px;height:560px;border:0" loading="lazy"
+        title="K-Beauty Top 10 ranking — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;</code></pre>
+    <div class="sublabel">Try it in Korean &amp; for a single category</div>
+    <pre><code>&lt;script src="https://rosybloomstudio.com/widget/kbeauty-rank.js"
+        data-chart="trending" data-category="suncare" data-limit="5" data-lang="ko"&gt;&lt;/script&gt;</code></pre>
+  </div>
+
+  <h3>Options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Attribute</th><th>Values</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-chart</code></td><td><code>bestseller</code> · <code>trending</code></td><td><code>bestseller</code></td><td>Hwahae Best Sellers or Trending chart</td></tr>
+      <tr><td><code>data-category</code></td><td><code>all</code>, <code>skincare</code>, <code>cleansing</code>, <code>mask</code>, <code>suncare</code>, <code>base_makeup</code>, <code>eye_makeup</code>, <code>lip_makeup</code>, <code>body</code>, <code>hair</code>, <code>nail</code>, <code>perfume</code>, <code>inner_beauty</code>, <code>baby_kids</code>, <code>men</code>, <code>beauty_device</code>, <code>beauty_tools</code>, <code>other</code></td><td><code>all</code></td><td>Ranking category (18 to choose from)</td></tr>
+      <tr><td><code>data-limit</code></td><td>1–20</td><td><code>10</code></td><td>How many products to show</td></tr>
+      <tr><td><code>data-lang</code></td><td><code>en</code> · <code>ko</code></td><td><code>en</code></td><td>English or Korean labels and product names</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- ============ LANDED COST ============ -->
+  <h2 id="landed-cost"><span class="num">WIDGET 02</span>1688 landed cost mini calculator</h2>
+  <p class="sub">Buyers and sourcing writers can drop this next to any 1688/Alibaba article. Enter unit price (¥), quantity, international shipping, duty %, VAT %, exchange rate, platform fee and a target selling price — it returns the landed cost per unit in KRW, the break-even price including fees and the profit at the target price. Every calculation happens in the reader&rsquo;s browser: nothing is sent to a server.</p>
+
+  <div class="card">
+    <span class="kicker">Live preview</span>
+    <h3>1688 Landed Cost Calculator</h3>
+    <div class="chips"><span class="chip">CNY → KRW</span><span class="chip">duty + VAT</span><span class="chip">break-even incl. fee</span></div>
+    <div class="preview">
+      <script src="/widget/1688-landed-cost.js" data-lang="en"></script>
+    </div>
+    <p class="meta">Defaults: ¥58 × 200 pcs · ¥1,240 shipping · 8% duty · 10% VAT · 190 KRW/CNY · 15% platform fee · ₩39,900 target price</p>
+  </div>
+
+  <div class="card">
+    <span class="kicker">Embed code</span>
+    <div class="copyrow"><div class="sublabel" style="margin:0">Option A — one-line script (recommended)</div><button class="copy" type="button" data-copy="code-cost-script">Copy</button></div>
+    <pre id="code-cost-script"><code>&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js" data-lang="en"&gt;&lt;/script&gt;</code></pre>
+    <div class="copyrow"><div class="sublabel" style="margin:12px 0 0">Option B — iframe</div><button class="copy" type="button" data-copy="code-cost-iframe">Copy</button></div>
+    <pre id="code-cost-iframe"><code>&lt;iframe src="https://rosybloomstudio.com/widget/1688-landed-cost/embed.html?lang=en"
+        style="width:100%;max-width:460px;height:600px;border:0" loading="lazy"
+        title="1688 landed cost calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;</code></pre>
+    <div class="sublabel">Prefill with your own example</div>
+    <pre><code>&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js"
+        data-lang="en" data-price="58" data-qty="200" data-ship="1240"
+        data-duty="8" data-vat="10" data-fx="190" data-fee="15"&gt;&lt;/script&gt;</code></pre>
+  </div>
+
+  <h3>Options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Attribute</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-lang</code></td><td><code>en</code></td><td><code>en</code> or <code>ko</code> labels</td></tr>
+      <tr><td><code>data-price</code></td><td><code>58</code></td><td>Unit price in CNY (¥)</td></tr>
+      <tr><td><code>data-qty</code></td><td><code>200</code></td><td>Quantity</td></tr>
+      <tr><td><code>data-ship</code></td><td><code>1240</code></td><td>International shipping, total CNY (¥)</td></tr>
+      <tr><td><code>data-duty</code></td><td><code>8</code></td><td>Duty rate % (on CIF)</td></tr>
+      <tr><td><code>data-vat</code></td><td><code>10</code></td><td>VAT % (on CIF + duty)</td></tr>
+      <tr><td><code>data-fx</code></td><td><code>190</code></td><td>KRW per CNY</td></tr>
+      <tr><td><code>data-fee</code></td><td><code>15</code></td><td>Platform / marketplace fee %</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- ============ NOTES ============ -->
+  <h2 id="how"><span class="num">HOW IT WORKS</span>Fair use, attribution &amp; privacy</h2>
+  <div class="note">
+    <p><b>Free, with one attribution link.</b> Each widget shows a small &ldquo;Powered by RosyBloom Studio&rdquo; line that links back with <code>rel="nofollow"</code>. Keep it visible — that is the only thing we ask. Do not remove or hide it.</p>
+    <p><b>Privacy.</b> The ranking widget fetches one public JSON file (no cookies, no personal data, no fingerprinting). The calculator makes no network requests at all. Reviews: we do not set cookies or use localStorage.</p>
+    <p><b>Data source.</b> The ranking shows Hwahae&rsquo;s public ranking pages (<code>hwahae.co.kr</code>), ranked at 06:00 KST every day, and is an unofficial summary — not affiliated with or endorsed by Hwahae. Figures are informational, not advice; prices can change on the source site.</p>
+    <p><b>Need the full dataset?</b> Daily rankings in CSV/JSON are on Hugging Face (<code>kbeauty-daily-rankings</code>), the GitHub repo <code>kbeauty-open-data</code> and the <code>kbeauty-rankings</code> package. Programmatic access with per-item pricing, 18 categories, AI digests and ≤20 rows per chart: <a class="inline" href="https://rosybloomstudio.com/apis/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=widget_page_footer">Korea Data APIs →</a></p>
+  </div>
+
+  <h2 id="faq"><span class="num">FAQ</span>Common questions</h2>
+  <details open><summary>Where can I embed these widgets?</summary><p>Any HTML page where custom scripts or iframes are allowed: your own website, Shopify (theme HTML or custom liquid block), WordPress (custom HTML block), Ghost, Substack (via embed), Notion via embed block (iframe option), Google Sites, or a forum that allows HTML.</p></details>
+  <details><summary>Does the widget slow my page down?</summary><p>No. The script is about 1.5 KB, the iframe lazy-loads, and the ranking JSON is a few KB served with a 5-minute cache. The calculator is pure HTML/CSS/JS with no third-party requests.</p></details>
+  <details><summary>How often does the ranking update?</summary><p>Once a day — the snapshot is refreshed from 06:00 KST (21:00 UTC). The render time is shown in the widget header.</p></details>
+  <details><summary>Can I change the colours or size?</summary><p>The widget is responsive (up to 460 px wide) and uses a neutral cream/green palette that sits well on light pages. If you need a custom size or theme, use the iframe option and set your own width/height.</p></details>
+  <details><summary>Can I use the data commercially?</summary><p>The summary is derived from publicly published rankings; credit &ldquo;Hwahae&rdquo; and RosyBloom Studio, keep the attribution link, and do not present the widget as an official Hwahae product.</p></details>
+
+  <footer>
+    <p><b>Free embed widgets</b> by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">1688 Margin Pro</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Free Embed Widgets — K-Beauty Top 10 Ranking & 1688 Landed Cost Calculator","url":"https://rosybloomstudio.com/widget/","description":"Two free one-line embed widgets: a daily K-Beauty Top 10 ranking (Hwahae best sellers & trending) and a 1688 landed cost calculator (CNY to KRW).","publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"isAccessibleForFree":true}
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if(!el) return;
+      var text = el.innerText;
+      function done(){ btn.textContent='Copied'; setTimeout(function(){ btn.textContent='Copy'; }, 1600); }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+        } else { fallback(); }
+      } catch(e){ fallback(); }
+      function fallback(){
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+        } catch(e2){}
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
