@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Data Feed — Hwahae Rankings, New Entrants &amp; Risers in English ($99/month) · RosyBloom Studio</title>
+<meta name="description" content="Hwahae K-beauty Best Sellers and Trending charts for 17 categories in English, daily — new entrants and risers, review topics, KRW and USD prices. Weekly CSV + Monday PDF trend report, API/MCP. $99/month, 7-day free trial. Free sample report and 3 sample rows.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/apis/b2b/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-Beauty Data Feed — Hwahae rankings in English, daily · $99/month">
+<meta property="og:description" content="Hwahae Best Sellers + Trending for 17 categories in English: new entrants, risers, review topics, prices. Weekly CSV + Monday PDF report + API/MCP. Free sample report. $99/month, 7-day free trial.">
+<meta property="og:url" content="https://rosybloomstudio.com/apis/b2b/">
+<meta property="og:image" content="https://rosybloomstudio.com/apis/b2b/img/gumroad-kbeauty-data-feed-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-Beauty Data Feed — Hwahae rankings in English · $99/month">
+<meta name="twitter:description" content="Daily Hwahae Best Sellers &amp; Trending for 17 categories in English, with new entrants, risers, review topics and prices. Free sample report + 3 sample rows.">
+<meta name="twitter:image" content="https://rosybloomstudio.com/apis/b2b/img/gumroad-kbeauty-data-feed-cover.png">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --accent-dark:#4f6353; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --hi:#d9e3d6;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:52px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hi) 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:68ch;margin:0 0 22px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .btn.big{font-size:16px;padding:15px 24px;border-radius:12px}
+  .btn.small{font-size:13.5px;padding:9px 16px;border-radius:9px}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:34px 0 8px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2;margin-bottom:4px}
+  .stat span{color:#5c6058;font-size:13px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);margin:60px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:26px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 18px;max-width:72ch}
+  p{max-width:72ch}
+  ul,ol{max-width:72ch;color:#3f423c;font-size:15px}
+  li{margin:5px 0}
+  a.inline{color:var(--accent)}
+  .grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18.5px;margin:0 0 6px}
+  .card p{margin:0;color:#5c6058;font-size:13.9px}
+  .card ul{margin:8px 0 0;padding-left:18px;color:#5c6058;font-size:13.6px}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.2px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+  th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--fill)}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .up{color:#3f734c;font-weight:700}
+  .down{color:#a9574a;font-weight:700}
+  .new{color:#3f734c;font-weight:700;letter-spacing:.04em}
+  .tag{font-family:var(--mono);font-size:11.5px;color:#3f423c;background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+  .topics{color:#5c6058;font-size:12.6px;font-style:italic}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 8px;font-family:var(--mono);font-size:12.3px;line-height:1.55;color:#2d302b;tab-size:2}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0}
+  code{font-family:var(--mono);font-size:12.6px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  p,li,td,th,summary{overflow-wrap:break-word}
+  [id]{scroll-margin-top:72px}
+  .report{display:grid;gap:18px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:14px 0}
+  .report h3{margin:0 0 4px;font-size:21px}
+  .report .pill{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .report ul{margin:8px 0 0;padding-left:18px;color:#4a4d47;font-size:14px}
+  .report .cover{border:1px solid var(--line);border-radius:10px;background:var(--fill);padding:14px 16px;align-self:start}
+  .report .cover b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:4px}
+  .report .cover span{display:block;color:#5c6058;font-size:12.6px;line-height:1.55}
+  .pricebox{background:var(--paper);border:1.5px solid var(--accent);border-radius:18px;padding:26px 28px;margin:20px 0 6px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .pricebox .amount{font-family:var(--serif);font-size:46px;line-height:1;margin:0 0 6px}
+  .pricebox .amount small{font-family:var(--sans);font-size:14px;color:var(--muted);letter-spacing:0}
+  .pricebox p{margin:0;color:#4a4d47;font-size:14px;max-width:56ch}
+  .pricebox ul{margin:10px 0 0;padding-left:18px;font-size:13.6px;color:#4a4d47}
+  .fine{font-size:12px;color:var(--muted);margin-top:8px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  @media (max-width:720px){
+    .report{grid-template-columns:1fr;padding:20px 18px}
+    .pricebox{grid-template-columns:1fr;padding:22px 20px}
+  }
+  @media (max-width:640px){
+    .brand span{display:none}
+    .bar nav{gap:11px;font-size:12.5px}
+    .bar nav a.hide-m{display:none}
+    .pricebox .amount{font-size:40px}
+    .stat b{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>K-Beauty Data Feed</span></a>
+  <nav>
+    <a href="#inside">Inside</a>
+    <a href="#sample">Sample rows</a>
+    <a class="hide-m" href="#report">Sample report</a>
+    <a href="#pricing">Pricing</a>
+    <a class="hide-m" href="#faq">FAQ</a>
+    <a class="hide-m" href="../">All Korea Data APIs</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">K-Beauty Data Feed · B2B offer · RosyBloom Studio</p>
+  <h1>Hwahae K-beauty rankings, new entrants and risers — <em>in English</em>, every morning.</h1>
+  <p class="lede">Hwahae, Korea's #1 beauty review app, decides what Korean consumers buy next. The K-Beauty Data Feed turns its daily Best Sellers and Trending charts into one clean English feed — 17 categories, with translated review topics and a "why it's trending" line, plus a weekly CSV and a one-page PDF trend report. <b>$99 a month, 7-day free trial, cancel anytime.</b></p>
+  <p class="byline">Updated 19 December 2026 · Built and delivered by RosyBloom Studio · sample data from a live Hwahae run on 19 December 2026</p>
+
+  <div class="cta">
+    <a class="btn big" href="https://rosybloom01.gumroad.com/l/kbeauty-data-feed?utm_source=rosybloomstudio&amp;utm_medium=b2b_offer&amp;utm_campaign=kbeauty_data_feed&amp;utm_content=hero" target="_blank" rel="noopener">Start 7-day free trial — $99/month →</a>
+    <a class="btn ghost big" href="k-beauty-weekly-sample-report-2026-12-19.pdf" target="_blank" rel="noopener">Download the free sample report (PDF)</a>
+  </div>
+  <p class="meta">Checkout on Gumroad · cancel anytime · 17 categories + All Categories · up to 50 products per chart · no Korean API keys or accounts needed</p>
+
+  <div class="stats">
+    <div class="stat"><b>17 categories</b><span>Hwahae Best Sellers + Trending, every day — from Skincare and Sun Care to Lip Makeup, Hair and Beauty Devices (plus All Categories)</span></div>
+    <div class="stat"><b>Daily + weekly</b><span>Daily English rankings, new entrants &amp; risers, weekly CSV and a Monday PDF trend report</span></div>
+    <div class="stat"><b>$99/month</b><span>vs $269–$789/month for a custom Hwahae scraper (Kodrana, Dec 2026) — daily delivery, English included</span></div>
+    <div class="stat"><b>100% real data</b><span>Every row links back to its Hwahae product page and carries a <code>scrapedAt</code> timestamp</span></div>
+  </div>
+
+  <h2 id="inside"><span class="num">01 — WHAT'S INSIDE</span>One feed, every morning (KST)</h2>
+  <p class="sub">Hwahae refreshes its rankings daily around 05:00 KST. We pull the public ranking pages right after, translate them into English and flag what changed — so your team can read the Korean market before it becomes an Amazon bestseller.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="k">Daily · Rankings</span>
+      <h3>Hwahae Best Sellers + Trending</h3>
+      <p>Both charts for 17 categories (plus the All Categories chart): Skincare · Cleansing &amp; Peeling · Masks &amp; Packs · Sun Care · Base Makeup · Eye Makeup · Lip Makeup · Body Care · Hair Care · Nail · Fragrance · Other · Inner Beauty · Baby &amp; Kids · Men · Beauty Devices · Beauty Tools. Up to 50 products per chart.</p>
+    </div>
+    <div class="card">
+      <span class="k">English-first rows</span>
+      <h3>Readable without Korean</h3>
+      <p>Brand names from Hwahae's own English brand data, translated product names and review topics ("relieves inner dryness", "lightweight"), rating, review count, KRW + USD price, discount %, volume, product URL — and a grounded "why it's trending" sentence.</p>
+    </div>
+    <div class="card">
+      <span class="k">Monitor</span>
+      <h3>New entrants &amp; risers</h3>
+      <p>Only what changed since the previous snapshot: new entries, rank moves, price and discount changes — with the rank move and the reason flagged, so you skip the noise and see what is actually moving this morning.</p>
+    </div>
+    <div class="card">
+      <span class="k">Delivery</span>
+      <h3>CSV, PDF report, API/MCP</h3>
+      <p>Daily JSON/CSV data, a clean weekly CSV dump and a one-page Monday PDF report. For API or MCP access (your scripts, spreadsheet or AI agent), we connect the same feed to your stack within one business day of subscribing.</p>
+    </div>
+  </div>
+
+  <h2 id="sample"><span class="num">02 — SAMPLE ROWS</span>Three real rows from today's run</h2>
+  <p class="sub">Straight from the Hwahae Best Sellers chart, All Categories, run on 19 December 2026 (chart last updated by Hwahae on 17 December 2026, 05:00 KST). These three rows are also inside the free sample report.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Rank</th><th>Brand &amp; product</th><th>Category</th><th class="num">Price (KRW)</th><th class="num">≈ USD</th><th class="num">Off</th><th class="num">Rating</th><th class="num">Reviews</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>#1</b><br><span class="tag">steady</span></td>
+        <td><b>AESTURA</b> — ATOBARRIER365 Cream 80ml 3 pcs (+Cream 30ml+Lotion 30ml Gift)<br><span class="topics">Review topics: strengthens the skin barrier · contains exfoliating beads · relieves inner dryness</span></td>
+        <td>All Categories</td>
+        <td class="num">69,500</td><td class="num">$51.71</td><td class="num">29%</td><td class="num">4.68</td><td class="num">19,823</td>
+      </tr>
+      <tr>
+        <td><b>#12</b><br><span class="up">▲ 1</span></td>
+        <td><b>Torriden</b> — DIVE-IN Low Molecular Hyaluronic Acid Soothing Cream 100ml Set (+Toner 50ml+Mask 1 sheet)<br><span class="topics">Review topics: fresh finish · lightweight · oil-free</span></td>
+        <td>All Categories</td>
+        <td class="num">16,900</td><td class="num">$12.57</td><td class="num">29%</td><td class="num">4.68</td><td class="num">28,038</td>
+      </tr>
+      <tr>
+        <td><b>#49</b><br><span class="new">NEW</span></td>
+        <td><b>EPOCELL</b> — Core 3 Serum<br><span class="topics">Review topics: spreads easily · deeply moisturizing · non-sticky</span></td>
+        <td>All Categories</td>
+        <td class="num">28,900</td><td class="num">$21.50</td><td class="num">31%</td><td class="num">4.67</td><td class="num">387</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>What one row looks like in JSON</h3>
+<pre><code>{
+  "rank": 49, "rankChange": 0, "isNew": true,
+  "brandEn": "EPOCELL",
+  "productNameEn": "Core 3 Serum",
+  "categoryEn": "All Categories", "rankingType": "bestseller",
+  "priceKrw": 28900, "priceUsdApprox": 21.50, "discountRate": 31,
+  "rating": 4.67, "reviewCount": 387,
+  "reviewTopicsEn": ["spreads easily", "deeply moisturizing", "non-sticky"],
+  "whyTrendingEn": "New entry at #49 on Hwahae Best Sellers. 4.67★ from 387 reviews — a new entrant to watch. Review signals: spreads easily, deeply moisturizing, non-sticky. KRW 28,900 (≈$21.50), 31% off.",
+  "productUrl": "https://www.hwahae.co.kr/goods/80844",
+  "scrapedAt": "2026-12-19T08:13:06Z"
+}</code></pre>
+  <p class="note">Also in every row: Korean originals (<code>brandKo</code>, <code>productNameKo</code>, <code>reviewTopicsKo</code>), <code>volume</code>, <code>imageUrl</code>, <code>productId</code>, <code>goodsId</code>. USD converted at KRW 1,343.96/USD (open.er-api.com, 19 Dec 2026).</p>
+
+  <h2 id="report"><span class="num">03 — FREE SAMPLE REPORT</span>See the weekly report before you subscribe</h2>
+  <p class="sub">Two pages, built from the same live Hwahae run as the paid feed — not a mock-up. This is the format subscribers receive every Monday.</p>
+
+  <div class="report">
+    <div>
+      <span class="pill">Sample weekly report · PDF · 2 pages</span>
+      <h3>K-Beauty Weekly Trend Report — Week ending 19 Dec 2026</h3>
+      <ul>
+        <li><b>At a glance:</b> the day's #1, movers, promo share, median price</li>
+        <li><b>What moved:</b> Hwahae Best Sellers risers, new entrants and fallers (Top 50) and the fastest risers on the Trending chart (Top 30)</li>
+        <li><b>Category leaders:</b> #1 product in 8 categories — Skincare, Cleansing, Masks, Sun Care, Base &amp; Lip Makeup, Body, Hair</li>
+        <li><b>Top 20 Best Sellers + Top 10 Trending</b> with KRW/USD prices, discounts, ratings and review counts</li>
+        <li><b>Signals:</b> brand watch, most-cited review topics, price &amp; promo watch — plus methodology notes</li>
+      </ul>
+      <p style="margin:16px 0 0"><a class="btn" href="k-beauty-weekly-sample-report-2026-12-19.pdf" target="_blank" rel="noopener">Download the sample report (PDF) →</a></p>
+    </div>
+    <div class="cover">
+      <b>K-Beauty Weekly Trend Report</b>
+      <span>Week ending Saturday, Dec 19, 2026 · Hwahae Best Sellers &amp; Trending in English · Sample edition (free)</span>
+      <span style="margin-top:10px">Page 1 — at a glance, movers, category leaders<br>Page 2 — Top 20 Best Sellers, Top 10 Trending, signals, methodology</span>
+      <span style="margin-top:10px">Source: Hwahae public ranking pages (hwahae.co.kr/rankings), accessed 19 Dec 2026 17:13 KST. Not affiliated with or endorsed by Hwahae Global.</span>
+    </div>
+  </div>
+
+  <h2 id="pricing"><span class="num">04 — PRICING &amp; HOW IT COMPARES</span>$99/month, flat</h2>
+  <p class="sub">A custom Hwahae scraper is a bespoke project: Kodrana quotes from $269/month for weekly delivery or $789/month for daily, plus a one-time setup and a 2–5 business day build. The K-Beauty Data Feed starts the day you subscribe.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th></th><th>Kodrana — custom Hwahae scraper</th><th>Our Apify Actor — pay per event</th><th>K-Beauty Data Feed — $99/month</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Price</th>
+        <td>from <b>$269/mo</b> (weekly) or <b>$789/mo</b> (daily) + one-time setup; one-off up to 10,000 records <b>$399</b></td>
+        <td>$3.00 per 1,000 ranked items ($0.003/item) + $0.005/run — a daily 17-category, both-chart scan at list price works out to roughly $150+/month</td>
+        <td><b>$99/mo flat</b> · 7-day free trial · cancel anytime</td>
+      </tr>
+      <tr>
+        <th scope="row">Delivery</th>
+        <td>built to order, 2–5 business days; CSV, Excel, JSON, API or webhook</td>
+        <td>on-demand runs via Apify REST or MCP; you schedule it</td>
+        <td>ready on day one: daily data + weekly CSV + Monday PDF report</td>
+      </tr>
+      <tr>
+        <th scope="row">English-first</th>
+        <td>raw fields (product/brand names in Korean; translation on you)</td>
+        <td>English brand &amp; product names, translated review topics, "why it's trending"</td>
+        <td>same English-first rows + a curated weekly summary</td>
+      </tr>
+      <tr>
+        <th scope="row">New entrants &amp; risers</th>
+        <td>rank delta field in the export</td>
+        <td>monitor mode (<code>mode=changes</code>): only new or moved products, charged per returned item</td>
+        <td>flagged every day + summarised in the Monday report</td>
+      </tr>
+      <tr>
+        <th scope="row">Setup</th>
+        <td>free test sample of 50–100 records, then a build</td>
+        <td>none on our side — you need an Apify account</td>
+        <td>none — instant Gumroad checkout; API/MCP wired within 1 business day on request</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Kodrana prices and terms: kodrana.com/en/scraping/hwahae/ (checked 19 Dec 2026: one-off up to 10,000 records $399; recurring from $269/month weekly or $789/month daily plus one-time setup; built to order 2–5 days). Pay-per-event figures: our public Apify Actor <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar?utm_source=rosybloomstudio&amp;utm_medium=b2b_offer&amp;utm_campaign=kbeauty_data_feed&amp;utm_content=compare-actor" target="_blank" rel="noopener">rosybloomstudio/k-beauty-trend-radar</a> (list price, $0.003 per item).</p>
+
+  <div class="pricebox">
+    <div>
+      <p class="pill" style="margin:0 0 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">K-Beauty Data Feed — monthly membership</p>
+      <div class="amount">$99 <small>/ month · 7-day free trial</small></div>
+      <p>Everything in one place: daily Hwahae Best Sellers &amp; Trending in English (17 categories), new entrants &amp; risers, weekly CSV, the Monday PDF report, and API/MCP access on request.</p>
+      <ul>
+        <li>7-day free trial on Gumroad — cancel anytime before it ends and you pay nothing</li>
+        <li>Secure checkout, receipts and billing handled by Gumroad</li>
+        <li>Questions before you buy? Email <a class="inline" href="mailto:rosebbong@naver.com?subject=K-Beauty%20Data%20Feed%20question">rosebbong@naver.com</a> — we reply within 1 business day</li>
+      </ul>
+    </div>
+    <div>
+      <a class="btn big" href="https://rosybloom01.gumroad.com/l/kbeauty-data-feed?utm_source=rosybloomstudio&amp;utm_medium=b2b_offer&amp;utm_campaign=kbeauty_data_feed&amp;utm_content=pricing-card" target="_blank" rel="noopener">Start the 7-day free trial →</a>
+      <p class="fine" style="text-align:right">Gumroad · RosyBloom Studio</p>
+    </div>
+  </div>
+
+  <h2 id="who"><span class="num">05 — WHO IT'S FOR</span>Teams that sell, source or track K-beauty</h2>
+  <div class="grid2">
+    <div class="card"><h3>Amazon, TikTok Shop &amp; Shopify sellers</h3><p>See which Korean products are ranking today — before they appear on US storefronts — with English names, price points and review signals.</p></div>
+    <div class="card"><h3>K-beauty distributors &amp; brand teams</h3><p>Track your own brand and competitors week over week, and spot new entrants early across 17 categories.</p></div>
+    <div class="card"><h3>Sourcing agents &amp; market researchers</h3><p>Replace manual Korean-page checking with a clean daily dataset, a weekly CSV and a report you can forward internally.</p></div>
+    <div class="card"><h3>Content &amp; affiliate teams</h3><p>Get "why it's trending" blurbs and review-topic keywords in English for posts, newsletters and product pages.</p></div>
+  </div>
+
+  <h2 id="faq"><span class="num">06 — FAQ</span>Before you subscribe</h2>
+
+  <details>
+    <summary>What is Hwahae?</summary>
+    <p>Hwahae (hwahae.co.kr) is Korea's leading beauty review app and product-ranking service — the place Korean consumers check ingredient reviews, ratings and bestseller charts before buying skincare and makeup. Its Best Sellers and Trending charts are widely watched as the earliest signal of what becomes popular in K-beauty.</p>
+  </details>
+  <details>
+    <summary>Is this an official Hwahae product?</summary>
+    <p>No. The K-Beauty Data Feed is an independent product by RosyBloom Studio. It reads Hwahae's publicly accessible ranking pages only and is not affiliated with or endorsed by Hwahae Global. Every row links back to its Hwahae product page so you can verify the source. Rankings, prices and ratings belong to Hwahae and may change.</p>
+  </details>
+  <details>
+    <summary>How is the feed delivered after I subscribe?</summary>
+    <p>Immediately after checkout you get access to the member content on Gumroad (welcome guide and access instructions). Every Monday you receive the weekly CSV and the one-page PDF report. Daily data is refreshed every morning KST; API/MCP access is connected to your scripts, spreadsheet or AI agent within one business day — just reply to your receipt or email <a class="inline" href="mailto:rosebbong@naver.com?subject=K-Beauty%20Data%20Feed%20access">rosebbong@naver.com</a>.</p>
+  </details>
+  <details>
+    <summary>Do I need an Apify account or any Korean API key for the API?</summary>
+    <p>No Korean API key or account is needed — the data source is public. We set up the API/MCP connection for subscribers (our Hwahae Actor on Apify + hosted MCP server). If you prefer the self-serve route without a subscription, the same Actor is public on Apify at <a class="inline" href="https://apify.com/rosybloomstudio/k-beauty-trend-radar" target="_blank" rel="noopener">rosybloomstudio/k-beauty-trend-radar</a> and charges $0.003 per item.</p>
+  </details>
+  <details>
+    <summary>How fresh is the data, and which categories are covered?</summary>
+    <p>Hwahae updates its ranking charts daily around 05:00 KST; we run right after each update and record <code>scrapedAt</code> on every row. Covered: All Categories plus the 17 category charts — Skincare, Cleansing &amp; Peeling, Masks &amp; Packs, Sun Care, Base Makeup, Eye Makeup, Lip Makeup, Body Care, Hair Care, Nail, Fragrance, Other, Inner Beauty, Baby &amp; Kids, Men, Beauty Devices, Beauty Tools — on both Best Sellers and Trending.</p>
+  </details>
+  <details>
+    <summary>Can I cancel? What about a refund?</summary>
+    <p>Yes — the membership is monthly and you can cancel anytime from your Gumroad receipt; access continues until the end of the paid period. There is a 7-day free trial, so you can see the feed before paying. If something is wrong with your subscription, email <a class="inline" href="mailto:rosebbong@naver.com">rosebbong@naver.com</a> and we will sort it out within one business day. See the <a class="inline" href="/refund/">refund policy</a>.</p>
+  </details>
+  <details>
+    <summary>Do you cover other Korean data?</summary>
+    <p>Yes — separate pay-per-event Apify Actors cover KOSPI/KOSDAQ stock and disclosure digests, Circle K-pop charts, the Korea kimchi premium and KOFIC box office, all in English. See <a class="inline" href="../">all Korea Data APIs</a>.</p>
+  </details>
+
+  <div class="also">
+    <a class="item" href="../"><h3>All Korea Data APIs →</h3><p>Five Apify Actors turning Korean public data into English JSON — K-beauty, stocks, K-pop, kimchi premium, box office.</p></a>
+    <a class="item" href="/guides/kbeauty-hwahae-trend-api/"><h3>Hwahae K-beauty API guide →</h3><p>How to pull Hwahae rankings in English with Python, curl or MCP.</p></a>
+    <a class="item" href="k-beauty-weekly-sample-report-2026-12-19.pdf" target="_blank" rel="noopener"><h3>Free sample report (PDF) →</h3><p>The 2-page K-Beauty Weekly Trend Report for the week ending 19 Dec 2026 — real Hwahae data.</p></a>
+  </div>
+
+  <footer>
+    <p><b>RosyBloom Studio</b> · <a href="https://rosybloomstudio.com/">Home</a> · <a href="/apis/">Korea Data APIs</a> · <a href="/guides/kbeauty-hwahae-trend-api/">Hwahae API guide</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a></p>
+    <p>Contact: <a href="mailto:rosebbong@naver.com">rosebbong@naver.com</a> · reply within 1 business day · <a href="https://rosybloom01.gumroad.com/l/kbeauty-data-feed?utm_source=rosybloomstudio&amp;utm_medium=b2b_offer&amp;utm_campaign=kbeauty_data_feed&amp;utm_content=footer" target="_blank" rel="noopener">K-Beauty Data Feed on Gumroad</a></p>
+    <p>Data source: Hwahae public ranking pages (hwahae.co.kr/rankings). Rankings, prices, ratings and review counts belong to Hwahae and may change. RosyBloom Studio is not affiliated with or endorsed by Hwahae Global. For market research only — not investment or medical advice. The sample report is real, unaudited data from 19 December 2026.</p>
+    <p>© 2026 RosyBloom Studio. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://rosybloomstudio.com/apis/b2b/#product",
+      "name": "K-Beauty Data Feed — Hwahae Rankings & New Entrants (Monthly)",
+      "description": "Daily Hwahae K-beauty Best Sellers and Trending charts for 17 categories in English, with new entrants and risers, translated review topics, KRW and USD prices, a weekly CSV and a Monday PDF trend report. API/MCP access on request. $99 per month with a 7-day free trial.",
+      "image": "https://rosybloomstudio.com/apis/b2b/img/gumroad-kbeauty-data-feed-cover.png",
+      "brand": {"@type": "Brand", "name": "RosyBloom Studio"},
+      "offers": {
+        "@type": "Offer",
+        "url": "https://rosybloom01.gumroad.com/l/kbeauty-data-feed",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "eligibleQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"},
+        "seller": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rosybloomstudio.com/apis/b2b/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is Hwahae?", "acceptedAnswer": {"@type": "Answer", "text": "Hwahae (hwahae.co.kr) is Korea's leading beauty review app and product-ranking service. Its Best Sellers and Trending charts are widely watched as the earliest signal of what becomes popular in K-beauty."}},
+        {"@type": "Question", "name": "Is this an official Hwahae product?", "acceptedAnswer": {"@type": "Answer", "text": "No. The K-Beauty Data Feed is an independent product by RosyBloom Studio. It reads Hwahae's publicly accessible ranking pages only and is not affiliated with or endorsed by Hwahae Global."}},
+        {"@type": "Question", "name": "How much does the K-Beauty Data Feed cost?", "acceptedAnswer": {"@type": "Answer", "text": "$99 per month with a 7-day free trial, cancel anytime, billed through Gumroad. By comparison, a custom Hwahae scraper from Kodrana is quoted from $269 per month for weekly or $789 per month for daily delivery (checked 19 December 2026)."}},
+        {"@type": "Question", "name": "How is the feed delivered after I subscribe?", "acceptedAnswer": {"@type": "Answer", "text": "After checkout you get Gumroad member content with access instructions. Every Monday you receive the weekly CSV and a one-page PDF report; daily data is refreshed every morning KST; API/MCP access is connected within one business day on request."}},
+        {"@type": "Question", "name": "Do I need an Apify account or a Korean API key for the API?", "acceptedAnswer": {"@type": "Answer", "text": "No Korean API key or account is needed — the data source is public. We set up the API/MCP connection for subscribers. The same Hwahae Actor is also public on Apify at rosybloomstudio/k-beauty-trend-radar for $0.003 per item."}},
+        {"@type": "Question", "name": "How fresh is the data and which categories are covered?", "acceptedAnswer": {"@type": "Answer", "text": "Hwahae updates its ranking charts daily around 05:00 KST. We cover All Categories plus the 17 category charts (Skincare, Cleansing & Peeling, Masks & Packs, Sun Care, Base Makeup, Eye Makeup, Lip Makeup, Body Care, Hair Care, Nail, Fragrance, Other, Inner Beauty, Baby & Kids, Men, Beauty Devices, Beauty Tools) on both Best Sellers and Trending."}},
+        {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the membership is monthly and you can cancel anytime from your Gumroad receipt; access continues until the end of the paid period. A 7-day free trial lets you see the feed before paying."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
