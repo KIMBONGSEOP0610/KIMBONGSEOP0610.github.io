@@ -116,6 +116,7 @@
     <a href="#pricing">Pricing</a>
     <a href="#quickstart">Quick start</a>
     <a href="#mcp">MCP</a>
+    <a href="#scenarios">Use cases</a>
     <a href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Apify Store</a>
   </nav>
 </div></div>
@@ -125,7 +126,7 @@
   <p class="eyebrow">Korea data APIs · Apify Actors · English-first JSON</p>
   <h1>Korean public data, <em>in English</em>, ready for your pipeline</h1>
   <p class="lede">Five Apify Actors turn Korean-language sources — Hwahae beauty rankings, KOSPI/KOSDAQ quotes and disclosures, the Circle music chart, the Upbit/Bithumb kimchi premium, and KOFIC box office — into clean, typed English JSON with grounded AI digests. No Korean API keys, no scraping setup, no Korean required: pick an Actor, run it, read a dataset.</p>
-  <p class="byline">Updated 18 December 2026 · RosyBloom Studio</p>
+  <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
     <a class="btn" href="https://apify.com/rosybloomstudio" target="_blank" rel="noopener">Open the Apify Store profile →</a>
@@ -381,6 +382,57 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 }</code></pre>
   <p class="meta">Using OAuth instead? Drop the <code>headers</code> block and sign in to Apify in the browser window that opens. To load only one Actor, list only that slug: <code>https://mcp.apify.com?tools=rosybloomstudio/korea-box-office-radar</code>.</p>
 
+  <h3>Copy-paste setup for Claude Desktop, Cursor, Claude Code and VS Code</h3>
+  <p class="meta" style="margin-bottom:10px">The same hosted MCP server works in every MCP client. Replace <code>&lt;APIFY_TOKEN&gt;</code> with a token from <a class="inline" href="https://console.apify.com/account/integrations" target="_blank" rel="noopener">console.apify.com → API &amp; Integrations</a>, or use OAuth (omit the <code>headers</code> block / the <code>--header</code> flag) and approve access in the browser. The <code>tools</code> URL loads all five Actors as tools; shorten it to one slug for a single Actor.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="k">Claude Desktop &amp; claude.ai — no token</span>
+      <h3>Add custom connector</h3>
+      <p>Open <b>Settings → Connectors → Add custom connector</b>. Name it <code>Apify Korea Data</code> and paste the hosted URL. Sign in to Apify when prompted (OAuth). Then ask: <i>“Which K-beauty sunscreens are #1 on Hwahae today, with USD prices?”</i></p>
+<pre><code>https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar</code></pre>
+    </div>
+    <div class="card">
+      <span class="k">Cursor — <code>.cursor/mcp.json</code></span>
+      <h3>Project or global MCP config</h3>
+      <p>Save as <code>.cursor/mcp.json</code> in the project (or <code>~/.cursor/mcp.json</code> for every project), then reload Cursor → Settings → MCP. <code>url</code>-style remote servers work over Streamable HTTP.</p>
+<pre><code>{
+  "mcpServers": {
+    "apify-korea-data": {
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+    </div>
+    <div class="card">
+      <span class="k">Claude Code — one command</span>
+      <h3>Add the HTTP transport</h3>
+      <p>Run in a terminal, then start <code>claude</code> and ask <i>“Compare the kimchi premium for SOL on Upbit and Bithumb.”</i></p>
+<pre><code>claude mcp add --transport http apify-korea-data \
+  "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar" \
+  --header "Authorization: Bearer $APIFY_TOKEN"</code></pre>
+    </div>
+    <div class="card">
+      <span class="k">VS Code — <code>.vscode/mcp.json</code></span>
+      <h3>MCP config with a token prompt</h3>
+      <p>VS Code asks for your token the first time and keeps it out of the file.</p>
+<pre><code>{
+  "inputs": [
+    { "id": "apify-token", "type": "promptString",
+      "description": "Apify API token", "password": true }
+  ],
+  "servers": {
+    "apify-korea-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar",
+      "headers": { "Authorization": "Bearer ${input:apify-token}" }
+    }
+  }
+}</code></pre>
+    </div>
+  </div>
+  <p class="meta">Clients that only support stdio can bridge to the hosted server with <code>npx mcp-remote "https://mcp.apify.com?tools=rosybloomstudio/k-beauty-trend-radar,rosybloomstudio/korea-stock-disclosure-digest,rosybloomstudio/kpop-chart-album-radar,rosybloomstudio/korea-crypto-kimchi-premium-radar,rosybloomstudio/korea-box-office-radar" --header "Authorization: Bearer &lt;APIFY_TOKEN&gt;"</code>, or run the local server with <code>npx -y @apify/actors-mcp-server --tools rosybloomstudio/korea-box-office-radar</code> and <code>APIFY_TOKEN</code> set. Apify's own configurator can also write the config for your client.</p>
+
   <h3>Option 2 — let the agent discover them with the default toolset</h3>
   <p class="meta" style="margin-bottom:8px">Connect to <code>https://mcp.apify.com</code> with the default <code>actors</code> tools. The agent can call <code>search-actors</code> (try "korea box office", "kpop chart", "kimchi premium"), <code>fetch-actor-details</code> for the input schema and pricing, then <code>call-actor</code> to run it and read the dataset.</p>
 
@@ -406,13 +458,55 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     </div>
   </div>
 
-  <h2 id="faq"><span class="num">05 — FAQ</span>Before you run</h2>
+  <h2 id="scenarios"><span class="num">05 — USE CASES BY KEYWORD</span>What people build with each Actor</h2>
+  <p class="sub">Pick the question you are searching for, then either paste the prompt into an MCP client or schedule the Actor (Apify Task, cron, n8n, Make) and read the dataset. Every row of output is English-first JSON with <code>sourceUrl</code> and <code>scrapedAt</code>.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="k">K-Beauty trend monitoring</span>
+      <h3>Daily Hwahae chart → sheet or Slack</h3>
+      <p>Run <a class="inline" href="#k-beauty">K-Beauty Trend Radar</a> every morning for the skincare, suncare or mask bestseller and trending charts. Store English brand/product names, KRW and USD prices, review topics and rank movement, then flag new entries and the biggest rank jumpers for your Amazon, TikTok Shop or Shopify shortlist.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “Today's top 10 K-beauty sunscreens on Hwahae with USD prices and review topics — flag anything new.”</p>
+    </div>
+    <div class="card">
+      <span class="k">Kimchi premium bot</span>
+      <h3>Upbit / Bithumb vs global USD price</h3>
+      <p>Poll <a class="inline" href="#korea-crypto">Korea Crypto Radar</a> (e.g. every 5–15 minutes) for BTC, ETH or SOL. Alert when <code>kimchiPremiumPct</code> crosses +5% (<code>premiumSignal</code>: high / extreme), show the USDT-basis premium, <code>exchangeSpreadPct</code> and <code>volumeSurgeFlag</code>, and attach any Bithumb notice or deposit/withdrawal halt for that coin.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “Is the kimchi premium on SOL above 5% right now — and did Bithumb post any notice about SOL?”</p>
+    </div>
+    <div class="card">
+      <span class="k">Korea stock · KOSPI / KOSDAQ</span>
+      <h3>Evening watchlist digest in English</h3>
+      <p>Pull <a class="inline" href="#korea-stock">Korea Stock &amp; Disclosures English Digest</a> for the KOSPI top 5 by market cap or your own ticker list: PER/PBR, analyst target and upside, four years of financials in KRW and USD, foreign/institutional flows and the latest disclosures translated with an impact tag.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “Summarize Samsung Electronics' last three Korean disclosures in English with the impact hints.”</p>
+    </div>
+    <div class="card">
+      <span class="k">K-pop chart &amp; album sales</span>
+      <h3>Comeback week tracker (Circle Chart)</h3>
+      <p>After a Friday release, run <a class="inline" href="#kpop">K-POP Chart &amp; Album Radar</a> for the weekly Album, Digital and Global K-pop charts: first-week sales, cumulative sales, certifications, rank movement and English artist/song names — ready for a newsletter or a label report.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “Who is #1 on the Circle Album Chart this week, and how many copies did they sell?”</p>
+    </div>
+    <div class="card">
+      <span class="k">Korean box office · KOFIC / KOBIS</span>
+      <h3>Monday morning theatrical report</h3>
+      <p>Run <a class="inline" href="#korea-box-office">Korean Box Office Radar</a> for the weekend's daily top 10 with admissions, KRW/USD gross, seat occupancy and advance-booking share — plus the real-time booking chart, the indie &amp; art film chart and upcoming releases for acquisition scouting.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “What topped the Korean box office yesterday, and which film is leading advance bookings?”</p>
+    </div>
+    <div class="card">
+      <span class="k">AI agent · MCP server</span>
+      <h3>Ask from Claude, Cursor or Claude Code</h3>
+      <p>Connect the hosted MCP server once (<a class="inline" href="#mcp">setup above</a>) and every Actor is a tool your agent can call mid-conversation — no HTTP code, no scraping setup, no Korean parsing. Pay-per-event means an unused Actor costs nothing.</p>
+      <p class="meta" style="margin-top:8px">Prompt: “Draft a Korea market brief: KOSPI top 3 moves, the current kimchi premium on BTC, and yesterday's box office #1.”</p>
+    </div>
+  </div>
+
+  <h2 id="faq"><span class="num">06 — FAQ</span>Before you run</h2>
   <details><summary>Do I need any Korean API keys or accounts?</summary><p>No. The sources are public and keyless: Hwahae ranking pages, Naver Finance mobile JSON (quotes and disclosures), Circle Chart's JSON API, Upbit and Bithumb public APIs plus global venue prices (Gate.io, KuCoin, MEXC, OKX, Coinbase) and an open FX rate, and the KOFIC/KOBIS widget JSON. The only optional keys are your own Gemini or OpenAI key for LLM-upgraded digests.</p></details>
   <details><summary>How much does a run cost?</summary><p>Each run is a $0.005 actor-start event plus per-item events: $0.002–$0.01 per item depending on the Actor (see the pricing table). The optional <code>ai-digest</code> event ($0.008, or $0.015 for the stock digest) is charged only when your LLM key actually upgrades an item's digest. Apify's Free plan includes $5 of monthly usage credit, which covers dozens of default runs.</p></details>
   <details><summary>Is the data real-time?</summary><p>It is as fresh as the source at run time, and every item records <code>scrapedAt</code>. Crypto quotes and the Bithumb notices are live at run time; the box office daily chart is the previous day's official KOFIC numbers (Korean time) plus the real-time advance-booking chart; Hwahae rankings update daily; Circle Chart publishes weekly and monthly charts; stock quotes reflect the latest Korean trading session and disclosures are the most recent filings returned by the source.</p></details>
   <details><summary>Are these official APIs of Hwahae, KOFIC, Circle Chart or the exchanges?</summary><p>No. They are independent tools built by RosyBloom Studio and are not affiliated with or endorsed by those services. Each item includes a <code>sourceUrl</code> so you can verify the underlying data. Nothing here is investment advice.</p></details>
   <details><summary>What do the English fields contain — and can I see the original Korean?</summary><p>The <code>*En</code> fields are written to be Hangul-free so they can be embedded, searched or fed to a model directly. Original Korean values are kept alongside them where the source has them — <code>productNameKo</code>, <code>companyNameKo</code>, <code>titleKo</code>, <code>titleOriginal</code>, <code>titleEn</code> / <code>titleKo</code> for disclosures — and translation confidence is flagged where a rule-based translation was used.</p></details>
   <details><summary>Do I have to use a language model?</summary><p>No. Every Actor writes a deterministic, data-grounded English digest by default (the <code>aiDigestEn</code> / <code>whyTrendingEn</code> / <code>headlineEn</code> fields). Supplying your own Gemini or OpenAI key lets the Actor upgrade those sentences; the English names, numbers and signals stay the same either way.</p></details>
+  <details><summary>How do I connect these Actors to Claude, Cursor or another AI agent?</summary><p>Use Apify's hosted MCP server at <code>https://mcp.apify.com</code>. Add the comma-separated <code>tools</code> query parameter with the five Actor slugs (see the <a class="inline" href="#mcp">MCP section</a>) and connect with OAuth or an <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code> header. Claude Desktop and claude.ai can add it as a custom connector; Cursor uses <code>.cursor/mcp.json</code>; Claude Code has a one-line <code>claude mcp add</code> command; VS Code uses <code>.vscode/mcp.json</code>. Each Actor then appears as a tool named <code>rosybloomstudio--&lt;actor-name&gt;</code>.</p></details>
   <details><summary>Can I resell the data or build a product on it?</summary><p>You receive the dataset through the Apify API and can use it in your own analysis, dashboards and applications. Data ultimately comes from public sources whose own terms apply — check the <code>sourceUrl</code> linked from each item and credit the original source where you publish it.</p></details>
 
   <div class="also" style="margin-top:40px">
@@ -563,7 +657,8 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
         {"@type": "Question", "name": "Do I need any Korean API keys or accounts?", "acceptedAnswer": {"@type": "Answer", "text": "No. The sources are public and keyless: Hwahae ranking pages, Naver Finance mobile JSON, Circle Chart's JSON API, Upbit and Bithumb public APIs plus global venue prices and an open FX rate, and the KOFIC/KOBIS widget JSON. The only optional keys are your own Gemini or OpenAI key for LLM-upgraded digests."}},
         {"@type": "Question", "name": "How much does a run cost?", "acceptedAnswer": {"@type": "Answer", "text": "Each run is a $0.005 actor-start event plus per-item events of $0.002 to $0.01 per item depending on the Actor. The optional ai-digest event is charged only when your LLM key actually upgrades an item's digest. Apify's Free plan includes $5 of monthly usage credit."}},
         {"@type": "Question", "name": "Is the data real-time?", "acceptedAnswer": {"@type": "Answer", "text": "Data is as fresh as the source at run time, and every item records scrapedAt. Crypto quotes and Bithumb notices are live at run time; box office daily numbers are the previous day's official KOFIC figures plus the real-time advance booking chart; Hwahae rankings update daily; Circle Chart publishes weekly and monthly charts."}},
-        {"@type": "Question", "name": "Are these official APIs of Hwahae, KOFIC, Circle Chart or the exchanges?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are independent tools built by RosyBloom Studio and are not affiliated with or endorsed by those services. Each item includes a sourceUrl so the underlying data can be verified. Nothing is investment advice."}}
+        {"@type": "Question", "name": "Are these official APIs of Hwahae, KOFIC, Circle Chart or the exchanges?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are independent tools built by RosyBloom Studio and are not affiliated with or endorsed by those services. Each item includes a sourceUrl so the underlying data can be verified. Nothing is investment advice."}},
+        {"@type": "Question", "name": "How do I connect these Actors to Claude, Cursor or another AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "Use Apify's hosted MCP server at https://mcp.apify.com. Add the comma-separated tools query parameter with the five Actor slugs (or one slug for a single Actor) and connect with OAuth or an Authorization Bearer token header. Claude Desktop and claude.ai can add it as a custom connector, Cursor uses .cursor/mcp.json, Claude Code has a claude mcp add command, and VS Code uses .vscode/mcp.json. Each Actor then appears as a tool named rosybloomstudio--<actor-name>."}}
       ]
     }
   ]
