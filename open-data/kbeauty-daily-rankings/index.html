@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Daily Rankings — Open Dataset (Hwahae Best Sellers &amp; Trending, CSV, CC BY 4.0) | RosyBloom Studio</title>
+<meta name="description" content="Free daily CSV of Hwahae K-beauty rankings: Best Sellers and Trending across 18 categories, English + Korean names, KRW price, USD estimate, rating, reviews and rank movement. Updated every morning (06:00 KST). CC BY 4.0.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-Beauty Daily Rankings — Open Dataset (CSV, CC BY 4.0)">
+<meta property="og:description" content="Daily Hwahae Best Sellers &amp; Trending rankings, 18 categories, English + Korean, CSV. Free on Hugging Face and GitHub.">
+<meta property="og:url" content="https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:52px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:66ch;margin:0 0 22px;font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:34px 0 8px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin-bottom:4px}
+  .stat span{color:#5c6058;font-size:13px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,30px);margin:64px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:28px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:70ch}
+  p{max-width:72ch}
+  ul,ol{max-width:72ch;color:#3f423c;font-size:15px}
+  li{margin:5px 0}
+  a.inline{color:var(--accent)}
+  pre{background:#f8f8f5;border:1px solid var(--line);border-radius:12px;padding:13px 15px;overflow-x:auto;margin:0 0 8px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#2d302b;tab-size:2;max-width:100%}
+  pre code{font-family:inherit;font-size:inherit;background:none;border:0;padding:0}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  p,li,td,th,summary{overflow-wrap:break-word}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:13.4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:9px 11px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:13.9px;color:#4a4d47;max-width:100%;margin:14px 0}
+  .note b{color:var(--ink)}
+  .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:var(--accent)}
+  .card b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;margin-bottom:2px}
+  .card span{font-size:12.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:var(--muted);font-size:13px}
+  footer a{color:var(--accent)}
+  @media (max-width:600px){
+    .wrap{padding:0 16px 64px}
+    .bar-in{padding:10px 16px}
+    .bar nav .hide-m{display:none}
+    .eyebrow{margin-top:34px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio <span>Open data</span></a>
+  <nav>
+    <a href="#download">Download</a>
+    <a class="hide-m" href="#columns">Columns</a>
+    <a class="hide-m" href="#quickstart">Quick start</a>
+    <a class="hide-m" href="#license">License</a>
+    <a href="https://rosybloomstudio.com/apis/?utm_source=rosybloomstudio&amp;utm_medium=open_data&amp;utm_campaign=kbeauty_daily_rankings&amp;utm_content=nav">Korea Data APIs →</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <p class="eyebrow">Open dataset · CSV · CC BY 4.0 · updated daily</p>
+  <h1>K-Beauty Daily Rankings — <em>Hwahae Best Sellers &amp; Trending</em></h1>
+  <p class="lede">Every morning at 06:00 KST we snapshot Hwahae&rsquo;s public ranking charts — <b>Best Sellers</b> and <b>Trending</b> across <b>18 categories</b> — into one clean CSV: English and Korean brand/product names, KRW price, USD approximation, discount, star rating, review count, pack size, rank movement and NEW flags. Free for research, newsletters, dashboards and side projects.</p>
+  <div class="cta">
+    <a class="btn" href="data/latest.csv">Download latest.csv</a>
+    <a class="btn ghost" href="https://huggingface.co/datasets/rosybloomstudio/kbeauty-daily-rankings" target="_blank" rel="noopener">Hugging Face dataset →</a>
+    <a class="btn ghost" href="https://rosybloomstudio.com/widget/?utm_source=rosybloomstudio&amp;utm_medium=open_data&amp;utm_campaign=kbeauty_daily_rankings&amp;utm_content=hero">Embed the widget →</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>708 rows</b><span>2026-12-19 snapshot (top 20 per chart)</span></div>
+    <div class="stat"><b>36 charts</b><span>18 categories × Best Sellers / Trending</span></div>
+    <div class="stat"><b>Daily</b><span>snapshot from 06:00 KST</span></div>
+    <div class="stat"><b>CC BY 4.0</b><span>credit RosyBloom Studio &amp; Hwahae</span></div>
+  </div>
+  <p class="meta">Unofficial summary of Hwahae&rsquo;s publicly visible ranking pages (hwahae.co.kr) · not affiliated with or endorsed by Hwahae · informational, not advice.</p>
+
+  <h2 id="download"><span class="num">01 — DOWNLOAD</span>Files &amp; mirrors</h2>
+  <div class="cards">
+    <a class="card" href="data/latest.csv"><b>latest.csv</b><span>Newest snapshot · 189 KB · 708 rows</span></a>
+    <a class="card" href="data/2026-12-19.csv"><b>2026-12-19.csv</b><span>Dated snapshot · same content</span></a>
+    <a class="card" href="https://huggingface.co/datasets/rosybloomstudio/kbeauty-daily-rankings" target="_blank" rel="noopener"><b>Hugging Face ↗</b><span>rosybloomstudio/kbeauty-daily-rankings · dataset card + loader</span></a>
+    <a class="card" href="https://github.com/KIMBONGSEOP0610/KIMBONGSEOP0610.github.io/tree/main/open-data/kbeauty-daily-rankings" target="_blank" rel="noopener"><b>GitHub source ↗</b><span>README, build script, commit history</span></a>
+  </div>
+
+  <h3>Preview — Best Sellers · All Categories · top 5</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="num">#</th><th>Brand</th><th>Product</th><th class="num">KRW</th><th class="num">USD≈</th><th class="num">★</th><th class="num">Reviews</th><th>Size</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>AESTURA</td><td>ATOBARRIER365 Cream 80ml 3 pcs (+Cream 30ml+Lotion 30ml Gift)</td><td class="num">69,500</td><td class="num">51.71</td><td class="num">4.68</td><td class="num">19,823</td><td>80ml x 3</td></tr>
+      <tr><td class="num">2</td><td>TONYMOLY</td><td>Ceramide Mochi Toner 500ml</td><td class="num">14,400</td><td class="num">10.71</td><td class="num">4.72</td><td class="num">19,771</td><td>500ml</td></tr>
+      <tr><td class="num">3</td><td>Abib</td><td>[Hwahae Exclusive] Hyaluronic Boom Hydrating Serum Water Drop 50ml (+Hydrating Mask Pack 2 sheets)</td><td class="num">20,800</td><td class="num">15.48</td><td class="num">4.64</td><td class="num">3,520</td><td>50ml</td></tr>
+      <tr><td class="num">4</td><td>beplain</td><td>[Hwahae Exclusive] Mung Bean pH-Balanced Cleansing Foam 120ml (+120ml+20ml)</td><td class="num">24,800</td><td class="num">18.45</td><td class="num">4.63</td><td class="num">52,036</td><td>120ml+120ml+20ml</td></tr>
+      <tr><td class="num">5</td><td>S.NATURE</td><td>[Hwahae Exclusive] Aqua Oasis Toner 300ml Double Set (+Cotton Pads)</td><td class="num">18,600</td><td class="num">13.84</td><td class="num">4.75</td><td class="num">30,262</td><td>300ml+300ml</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="columns"><span class="num">02 — SCHEMA</span>Columns</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Column</th><th>Example</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>date</code></td><td>2026-12-19</td><td>Snapshot date (KST)</td></tr>
+      <tr><td><code>chart</code></td><td>bestseller / trending</td><td>Hwahae chart</td></tr>
+      <tr><td><code>category</code> / <code>category_en</code></td><td>all / All Categories</td><td>18 categories: all, skincare, cleansing, mask, suncare, base_makeup, eye_makeup, lip_makeup, body, hair, nail, perfume, other, inner_beauty, baby_kids, men, beauty_device, beauty_tools</td></tr>
+      <tr><td><code>rank</code></td><td>1</td><td>Top 20 per chart + category</td></tr>
+      <tr><td><code>rank_change</code></td><td>1, -2, 0</td><td>Positive = moved up</td></tr>
+      <tr><td><code>is_new</code></td><td>true / false</td><td>New entry flag</td></tr>
+      <tr><td><code>brand</code> / <code>brand_ko</code></td><td>AESTURA / 에스트라</td><td>English / Korean</td></tr>
+      <tr><td><code>product</code> / <code>product_ko</code></td><td>ATOBARRIER365 Cream 80ml …</td><td>English / Korean</td></tr>
+      <tr><td><code>price_krw</code> / <code>price_usd</code></td><td>69500 / 51.71</td><td>Daily USD/KRW rate applied</td></tr>
+      <tr><td><code>discount_pct</code> · <code>rating</code> · <code>reviews</code> · <code>size</code></td><td>29 · 4.68 · 19823 · 80ml x 3</td><td>As shown on Hwahae</td></tr>
+      <tr><td><code>url</code></td><td>https://www.hwahae.co.kr/goods/70740</td><td>Source product page</td></tr>
+      <tr><td><code>updated_at_utc</code></td><td>2026-12-19T08:33:58.868Z</td><td>Snapshot time (UTC)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="quickstart"><span class="num">03 — QUICK START</span>Load it in one line</h2>
+  <div class="sub">pandas / Python</div>
+  <pre><code>import pandas as pd
+df = pd.read_csv("https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/data/latest.csv")
+print(df[(df.chart == "bestseller") &amp; (df.category == "skincare")].head(10))</code></pre>
+  <div class="sub">curl</div>
+  <pre><code>curl -sL https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/data/latest.csv | head</code></pre>
+  <div class="sub">Hugging Face datasets</div>
+  <pre><code>from datasets import load_dataset
+ds = load_dataset("rosybloomstudio/kbeauty-daily-rankings")</code></pre>
+  <div class="sub">Packages (free, keyless — live top 20 per chart)</div>
+  <pre><code># Python
+pip install kbeauty-rankings
+kbeauty-rankings --chart bestseller --category skincare --limit 10
+
+# Node.js
+npm install kbeauty-rankings</code></pre>
+  <div class="sub">No-code embed</div>
+  <pre><code>&lt;script src="https://rosybloomstudio.com/widget/kbeauty-rank.js"
+        data-chart="bestseller" data-category="all" data-limit="10" data-lang="en"&gt;&lt;/script&gt;</code></pre>
+  <p class="meta">Need all 18 categories programmatically, AI digests, per-item pricing or an MCP connector for Claude / Cursor? → <a class="inline" href="https://rosybloomstudio.com/apis/?utm_source=rosybloomstudio&amp;utm_medium=open_data&amp;utm_campaign=kbeauty_daily_rankings&amp;utm_content=quickstart">Korea Data APIs</a></p>
+
+  <h2 id="license"><span class="num">04 — LICENSE</span>CC BY 4.0</h2>
+  <div class="note">
+    <p><b>Use it freely</b> — copy, remix, publish, build products — with attribution to <b>RosyBloom Studio</b> and <b>Hwahae</b> (source) and a link to <a class="inline" href="https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/">rosybloomstudio.com/open-data/kbeauty-daily-rankings/</a>.</p>
+    <p><b>Citation:</b> RosyBloom Studio (2026). <i>K-Beauty Daily Rankings — Hwahae Best Sellers &amp; Trending (Open Dataset)</i>. https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/ · CC BY 4.0</p>
+    <p><b>No warranty.</b> Data is derived from Hwahae&rsquo;s publicly visible ranking pages, captured once daily from 06:00 KST, and may lag the source. Prices and ranks change on hwahae.co.kr. Not affiliated with or endorsed by Hwahae. Informational only — not medical or investment advice. Hwahae&rsquo;s own terms apply to the underlying source data.</p>
+  </div>
+
+  <footer>
+    <p><b>K-Beauty Daily Rankings</b> — an open dataset by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/widget/">Widgets</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://huggingface.co/datasets/rosybloomstudio/kbeauty-daily-rankings" target="_blank" rel="noopener">Hugging Face</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"K-Beauty Daily Rankings — Hwahae Best Sellers & Trending","description":"Daily snapshots of Hwahae public ranking charts (Best Sellers, Trending) across 18 categories with English and Korean brand/product names, KRW price, USD approximation, discount, rating, review count, pack size and rank movement.","url":"https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/data/latest.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://rosybloomstudio.com/open-data/kbeauty-daily-rankings/data/2026-12-19.csv"}],"keywords":["K-beauty","Hwahae","skincare","rankings","Korea","cosmetics"],"variableMeasured":["rank","brand","product","price_krw","price_usd","discount_pct","rating","reviews","size","rank_change","is_new"],"dateModified":"2026-12-19"}
+</script>
+</body>
+</html>
