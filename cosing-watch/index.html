@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CosIng Watch — EU CosIng Annex II–VI lookup, change log &amp; ingredient watchlist alerts</title>
+<meta name="description" content="Free EU CosIng lookup: check whether a cosmetic ingredient is prohibited, restricted, a colorant, a preservative or a UV filter under Regulation (EC) No 1223/2009 Annexes II–VI. See the public change log, and get an email the day an ingredient on your watchlist changes. Free to look. Paid to watch.">
+<link rel="canonical" href="https://rosybloomstudio.com/cosing-watch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CosIng Watch — EU CosIng Annex II–VI lookup, change log &amp; watchlist alerts">
+<meta property="og:description" content="Free to look. Paid to watch. Search the EU CosIng cosmetic ingredient annexes for free, follow the public change log, and get same-day email alerts for the ingredients you watch.">
+<meta property="og:url" content="https://rosybloomstudio.com/cosing-watch/">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#252522; --muted:#7d8278; --accent:#677a69; --accent2:#4f6152; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --warn:#8a5a00; --bad:#a13a2f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 22px 80px}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 12px}
+  h3{font-size:16px;margin:20px 0 6px}
+  .lede{color:#4a4d47;max-width:66ch;margin:0 0 26px;font-size:17px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin:18px 0}
+  label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  textarea{min-height:92px;resize:vertical}
+  button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:9px;padding:11px 18px;background:var(--accent);color:#fff;cursor:pointer}
+  button:hover{background:var(--accent2)}
+  button.ghost{background:#fff;color:var(--accent2);border:1px solid var(--line)}
+  button:disabled{opacity:.55;cursor:default}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .row>div{flex:1;min-width:180px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .chip{font-size:12.5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--accent2)}
+  .chip:hover{border-color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--fill);font-weight:600}
+  .mono{font-family:var(--mono);font-size:12.5px}
+  .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#fff;margin-right:6px;text-transform:uppercase}
+  .b-added{background:var(--bad)} .b-removed{background:#555} .b-changed{background:var(--warn)} .b-updated{background:#2f5d8a} .b-baseline{background:#5c6058}
+  .res{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;margin:12px 0}
+  .res h4{margin:0 0 2px;font-size:16px}
+  .res dl{margin:8px 0 0;display:grid;grid-template-columns:170px 1fr;gap:2px 12px;font-size:13.5px}
+  .res dt{color:var(--muted)} .res dd{margin:0;white-space:pre-wrap;word-break:break-word}
+  .price-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .price{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .price.featured{border-color:var(--accent);box-shadow:0 0 0 2px rgba(103,122,105,.18)}
+  .price h3{margin:0 0 2px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .price .amt{font-family:var(--serif);font-size:32px;line-height:1.1;margin:4px 0 2px}
+  .price .alt{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .price ul{padding-left:18px;margin:8px 0 16px;font-size:13.5px;color:#40433d}
+  .price li{margin:4px 0}
+  .price .cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:9px}
+  .price .cta.ghost{background:#fff;color:var(--accent2);border:1px solid var(--line);margin-top:8px}
+  .price .cta:hover{background:var(--accent2);color:#fff}
+  .tabs{display:flex;gap:8px;margin:4px 0 6px;flex-wrap:wrap}
+  .tabs button.ghost.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:9px;display:none}
+  .msg.ok{display:block;background:#eef5ee;border:1px solid #bcd3bf;color:#22462b}
+  .msg.err{display:block;background:#fbeeec;border:1px solid #e2b8b1;color:#7a2a20}
+  .msg.info{display:block;background:#f2f4fa;border:1px solid #c6cfe6;color:#27385e}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:15px}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:12.5px;background:var(--fill);padding:1px 5px;border-radius:4px}
+  @media(max-width:620px){.res dl{grid-template-columns:1fr}.res dt{margin-top:6px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CosIng Watch","url":"https://rosybloomstudio.com/cosing-watch/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"19","priceCurrency":"USD","description":"$19 per month or $149 per year"},{"@type":"Offer","name":"Team","price":"49","priceCurrency":"USD","description":"$49 per month or $390 per year"}],"description":"Free EU CosIng Annex II-VI ingredient lookup and public change log; watchlist change alerts on the Pro and Team plans.","publisher":{"@type":"Organization","name":"RosyBloom Studio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is EU CosIng?","acceptedAnswer":{"@type":"Answer","text":"CosIng is the European Commission's cosmetic ingredient database. Annexes II to VI of Regulation (EC) No 1223/2009 list substances prohibited in cosmetic products (II), substances restricted under conditions (III), allowed colorants (IV), allowed preservatives (V) and allowed UV filters (VI). CosIng data is published by the European Union and reused here under CC BY 4.0."}},
+{"@type":"Question","name":"How often does CosIng Watch check for changes?","acceptedAnswer":{"@type":"Answer","text":"Every day. The Worker downloads the official European Commission CosIng Annex II-VI CSV export after it refreshes (about 06:00 KST, 21:00 UTC) and compares each row with the previous day. Alerts for watched ingredients go out the same day (KST)."}},
+{"@type":"Question","name":"What counts as a change?","acceptedAnswer":{"@type":"Answer","text":"A row added to or removed from Annexes II-VI, or any difference in a row's fields between two daily exports: chemical name, INCI name, CAS/EC numbers, product type, maximum concentration, restrictions, warnings, CMR, regulation, SCCS opinion or update date."}},
+{"@type":"Question","name":"Is CosIng Watch legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. CosIng is an informative, non-binding database of the European Commission. Only Regulation (EC) No 1223/2009 and its Annexes as published in the Official Journal are legally binding. Absence from the annexes does not establish that an ingredient is unrestricted."}},
+{"@type":"Question","name":"What data does CosIng Watch store?","acceptedAnswer":{"@type":"Answer","text":"Only the email address you enter and the ingredients on your watchlist, kept in Cloudflare Workers KV and used to send your confirmation, alerts and monthly summary. No cookies, no tracking. Every email has an unsubscribe link that deletes the record."}},
+{"@type":"Question","name":"How do I cancel a paid plan?","acceptedAnswer":{"@type":"Answer","text":"Pro and Team are Gumroad memberships. Cancel any time from the Gumroad receipt or your Gumroad library; alerts stop when the membership ends."}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">EU CosIng · Regulation (EC) No 1223/2009 · Annexes II–VI</p>
+  <h1>Free to look. Paid to watch.</h1>
+  <p class="lede">Check whether a cosmetic ingredient is <strong>prohibited</strong>, <strong>restricted</strong>, an allowed <strong>colorant</strong>, <strong>preservative</strong> or <strong>UV filter</strong> in the EU — from the European Commission CosIng Annexes II–VI. Free, no sign-up. Then let <strong>CosIng Watch</strong> email you the day an ingredient on your list changes.</p>
+
+  <section class="panel" id="lookup">
+    <h2 style="margin:0 0 4px;font-size:22px">Look up an ingredient</h2>
+    <p class="small" style="margin:0 0 12px">Search by INCI / glossary name, chemical name, CAS number (e.g. <code>68-26-8</code>) or EC number. Data: European Commission CosIng export, cosing © European Union, CC BY 4.0 — changes indicated.</p>
+    <div class="row">
+      <div style="flex:2.2">
+        <label for="q">Ingredient</label>
+        <input id="q" type="text" autocomplete="off" placeholder="RETINOL, titanium dioxide, 68-26-8, salicylic acid…" maxlength="120">
+      </div>
+      <div style="min-width:150px">
+        <label for="annex">Annex</label>
+        <select id="annex">
+          <option value="">All annexes (II–VI)</option>
+          <option value="II">II — Prohibited</option>
+          <option value="III">III — Restricted</option>
+          <option value="IV">IV — Colorants</option>
+          <option value="V">V — Preservatives</option>
+          <option value="VI">VI — UV filters</option>
+        </select>
+      </div>
+      <div style="flex:0 0 auto;min-width:0"><button id="go" type="button">Search</button></div>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" data-q="RETINOL">RETINOL</span>
+      <span class="chip" data-q="TITANIUM DIOXIDE">TITANIUM DIOXIDE</span>
+      <span class="chip" data-q="68-26-8">68-26-8</span>
+      <span class="chip" data-q="SALICYLIC ACID">SALICYLIC ACID</span>
+      <span class="chip" data-q="METHYLPARABEN">METHYLPARABEN</span>
+      <span class="chip" data-q="FORMALDEHYDE">FORMALDEHYDE</span>
+    </div>
+    <div id="searchOut" aria-live="polite"></div>
+  </section>
+
+  <section id="changesPreview">
+    <h2>Latest changes in the annexes</h2>
+    <p class="small" style="margin:0 0 8px">Reconstructed from the <em>Update Date</em> field of the European Commission export, plus the daily change check that runs every morning. <a href="/cosing-watch/changes/">Open the full public change log →</a></p>
+    <div id="changesList" class="panel" style="margin-top:8px"><p class="small" style="margin:0">Loading…</p></div>
+  </section>
+
+  <h2 id="pricing">Pricing</h2>
+  <div class="price-grid">
+    <div class="price">
+      <h3>Free</h3>
+      <div class="amt">$0</div>
+      <div class="alt">forever · no account</div>
+      <ul>
+        <li>Ingredient lookup across Annexes II–VI</li>
+        <li>Public change log (2025–today)</li>
+        <li>Watchlist of up to 5 ingredients</li>
+        <li>Monthly change summary email (when the annexes changed)</li>
+      </ul>
+      <a class="cta" href="#watch">Start free</a>
+    </div>
+    <div class="price featured">
+      <h3>Pro</h3>
+      <div class="amt">$19<span style="font-size:14px;color:var(--muted)"> / month</span></div>
+      <div class="alt">or $149 / year (save $79)</div>
+      <ul>
+        <li>Watchlist of up to 25 ingredients (names, CAS or EC numbers)</li>
+        <li><strong>Same-day email</strong> when a watched ingredient is added, removed or changed — what changed, before → after, regulation, update date</li>
+        <li>90-day CSV export of your changes</li>
+        <li>Cancel any time (Gumroad membership)</li>
+      </ul>
+      <a class="cta" href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">Subscribe monthly — $19</a>
+      <a class="cta ghost" href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">Yearly — $149</a>
+    </div>
+    <div class="price">
+      <h3>Team</h3>
+      <div class="amt">$49<span style="font-size:14px;color:var(--muted)"> / month</span></div>
+      <div class="alt">or $390 / year (save $198)</div>
+      <ul>
+        <li>Up to 3 brand / portfolio lists, 200 ingredients in total</li>
+        <li>Same-day emails labelled with the list name</li>
+        <li>Monthly PDF brief and CSV export</li>
+        <li>Cancel any time (Gumroad membership)</li>
+      </ul>
+      <a class="cta" href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">Subscribe monthly — $49</a>
+      <a class="cta ghost" href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">Yearly — $390</a>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">Payments are processed by Gumroad. Your Gumroad receipt contains the license key you enter below to activate your watchlist. <a href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">RosyBloom Studio on Gumroad</a></p>
+
+  <h2 id="watch">Your watchlist</h2>
+  <div class="panel">
+    <div id="manageBox" style="display:none;margin-bottom:10px"></div>
+    <div class="tabs" id="tierTabs">
+      <button type="button" class="ghost on" data-tier="free">Free — 5 ingredients</button>
+      <button type="button" class="ghost" data-tier="pro">Pro — 25 ingredients</button>
+      <button type="button" class="ghost" data-tier="team">Team — 3 lists, 200 ingredients</button>
+    </div>
+    <form id="watchForm" autocomplete="off">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="you@company.com" maxlength="254">
+      <div id="licWrap" style="display:none">
+        <label for="license">Gumroad license key</label>
+        <input id="license" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" maxlength="200">
+        <p class="small" style="margin:4px 0 0">Shown on your Gumroad receipt (and in the product's content). Pro and Team are activated with this key — no password.</p>
+      </div>
+      <div id="itemsWrap">
+        <label for="items">Ingredients to watch (one per line or comma separated — INCI name, chemical name, CAS or EC number)</label>
+        <textarea id="items" placeholder="Retinol&#10;Titanium Dioxide&#10;68-26-8"></textarea>
+      </div>
+      <div id="listsWrap" style="display:none">
+        <label for="lists">Brand lists — one list per line: <code>List name: ingredient 1, ingredient 2, …</code></label>
+        <textarea id="lists" placeholder="Brand A: Retinol, Salicylic Acid&#10;Brand B: Titanium Dioxide, 1310-58-3"></textarea>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" id="submitBtn">Save my watchlist</button>
+        <button type="button" class="ghost" id="unsubBtn" style="display:none">Remove my watchlist</button>
+      </div>
+    </form>
+    <div id="msg" class="msg" role="status"></div>
+    <p class="small" style="margin:14px 0 0">Free: we email a confirmation link, then a monthly summary only when the annexes changed. Pro / Team: same-day email when a watched ingredient appears in a change. We store your email and list in Cloudflare Workers KV only to send these emails; every email carries an unsubscribe link that deletes them. See the <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+
+  <h2>How CosIng Watch works</h2>
+  <details open><summary>Free lookup, no sign-up</summary><p>Every lookup runs against the same daily snapshot of the European Commission CosIng Annexes II–VI used by our free MCP tool <code>cosing_ingredient_search</code>. A zero-match answer means the ingredient is not listed in these annexes — not that it is unrestricted.</p></details>
+  <details><summary>Daily change detection</summary><p>Each morning (after about 06:00 KST / 21:00 UTC) the Worker compares every annex row with the previous day's export: rows added, rows removed, and fields that changed (chemical name, INCI name, CAS/EC, product type, maximum concentration, restrictions, warnings, CMR, regulation, SCCS opinion, update date). Changes are rare and clustered around amending regulations — when they come, you get the exact field-level difference.</p></details>
+  <details><summary>What a Pro / Team alert contains</summary><p>The annex and reference number, the ingredient names, the field-by-field before → after values, the regulation number, the update date and a link to the public change log. Team alerts are labelled with the brand list the ingredient belongs to.</p></details>
+  <details><summary>Licence, attribution and disclaimer</summary><p>CosIng, © European Union, 1995–2026. Annexes II–VI of Regulation (EC) No 1223/2009, retrieved from the European Commission CosIng export API (api.tech.ec.europa.eu/cosing20). Reused under Commission Decision 2011/833/EU (CC BY 4.0); changes are indicated (fields normalised, dates converted to ISO, English field names). CosIng Watch is an independent service by RosyBloom Studio and is not affiliated with or endorsed by the European Commission. Informational only — not legal advice; Regulation (EC) No 1223/2009 as published in the Official Journal prevails.</p></details>
+
+  <footer>
+    <p><strong>CosIng Watch</strong> — RosyBloom Studio · <a href="/cosing-watch/changes/">Public change log</a> · <a href="/apis/">Korea Data APIs &amp; MCP</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/">All free tools</a></p>
+    <p>CosIng © European Union, CC BY 4.0 — changes indicated. Not affiliated with the European Commission. Not legal advice.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var API = 'https://mcp.rosybloomstudio.com/cosing-watch/api';
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var tier = 'free';
+  var manageToken = null;
+
+  function msg(text, kind){ var m = $('msg'); m.className = 'msg ' + (kind || 'info'); m.innerHTML = text; m.style.display = 'block'; }
+  function clearMsg(){ $('msg').className = 'msg'; $('msg').style.display = 'none'; }
+
+  // ---------- lookup ----------
+  var FIELD_LABELS = [['inciName','INCI / glossary name'],['chemicalName','Chemical name'],['casNumbers','CAS number(s)'],['ecNumbers','EC number(s)'],['productType','Product type / body parts'],['maxConcentration','Maximum concentration'],['otherRestrictions','Other restrictions'],['warnings','Warnings / conditions of use'],['cmr','CMR'],['regulation','Regulation'],['otherDirectives','Other directives'],['sccsOpinion','SCCS opinion'],['updateDate','Update date']];
+  var KINDS = { II: 'prohibited', III: 'restricted', IV: 'allowed colorant', V: 'allowed preservative', VI: 'allowed UV filter' };
+  function renderResults(d){
+    var out = $('searchOut');
+    if (!d || !d.ok) { out.innerHTML = '<div class="msg err">' + esc((d && d.error) || 'Search failed.') + '</div>'; return; }
+    var html = '';
+    if (!d.totalMatches) {
+      html = '<div class="msg info" style="margin-top:14px"><strong>No match in Annexes ' + (d.annex === 'all' ? 'II–VI' : esc(d.annex)) + ' for “' + esc(d.query) + '”.</strong><br>' + esc(d.note || '') + '</div>';
+    } else {
+      html = '<p class="small" style="margin:14px 0 0">' + d.totalMatches + ' match' + (d.totalMatches === 1 ? '' : 'es') + ' · showing ' + d.count + ' · annex updated ' + esc(Object.values(d.annexUpdated || {}).join(', ')) + '</p>';
+      d.items.forEach(function(it){
+        html += '<div class="res"><span class="badge b-updated">Annex ' + esc(it.annex) + '</span><span class="small">' + esc(KINDS[it.annex] || '') + ' · Ref ' + esc(it.referenceNumber || '—') + '</span><h4>' + esc(it.inciName || it.chemicalName || '—') + '</h4>';
+        html += '<dl>';
+        FIELD_LABELS.forEach(function(f){
+          var v = it[f[0]];
+          if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
+          html += '<dt>' + esc(f[1]) + '</dt><dd>' + esc(Array.isArray(v) ? v.join(', ') : v) + '</dd>';
+        });
+        html += '</dl></div>';
+      });
+      if (d.truncated) html += '<p class="small">Showing the first ' + d.count + ' of ' + d.totalMatches + ' matches — add an annex or a longer query to narrow.</p>';
+    }
+    html += '<p class="small" style="margin-top:10px">' + esc(d.attribution || '') + ' ' + esc(d.disclaimer || '') + '</p>';
+    out.innerHTML = html;
+  }
+  function runSearch(){
+    var q = $('q').value.trim();
+    if (q.length < 2) { $('searchOut').innerHTML = '<div class="msg err" style="margin-top:12px">Type at least 2 characters (an INCI name, CAS or EC number).</div>'; return; }
+    $('searchOut').innerHTML = '<p class="small" style="margin-top:12px">Searching…</p>';
+    var a = $('annex').value;
+    fetch(API + '/search?q=' + encodeURIComponent(q) + '&annex=' + encodeURIComponent(a) + '&limit=12')
+      .then(function(r){ return r.json(); })
+      .then(renderResults)
+      .catch(function(){ $('searchOut').innerHTML = '<div class="msg err" style="margin-top:12px">Could not reach the lookup service. Please try again.</div>'; });
+  }
+  $('go').addEventListener('click', runSearch);
+  $('q').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); runSearch(); } });
+  Array.prototype.forEach.call(document.querySelectorAll('#chips .chip'), function(c){
+    c.addEventListener('click', function(){ $('q').value = c.getAttribute('data-q'); runSearch(); });
+  });
+
+  // ---------- recent changes ----------
+  function summaryText(x){
+    if (x.source === 'daily-diff') return (x.added || 0) + ' added · ' + (x.removed || 0) + ' removed · ' + (x.changed || 0) + ' changed';
+    if (x.source === 'baseline') return 'baseline recorded — daily change check started';
+    return (x.updated || 0) + ' row' + ((x.updated || 0) === 1 ? '' : 's') + ' updated (Update Date)';
+  }
+  fetch(API + '/changes?limit=8').then(function(r){ return r.json(); }).then(function(d){
+    var box = $('changesList');
+    if (!d || !d.ok || !d.index) { box.innerHTML = '<p class="small" style="margin:0">Change history is not available right now. <a href="/cosing-watch/changes/">Open the change log →</a></p>'; return; }
+    var h = '<ul style="margin:0;padding-left:18px">';
+    d.index.forEach(function(x){ h += '<li><strong>' + esc(x.date) + '</strong> — ' + esc(summaryText(x)) + '</li>'; });
+    h += '</ul>';
+    if (d.latest) h += '<p class="small" style="margin:8px 0 0">Last daily check: ' + esc((d.latest.generatedAt || '').slice(0, 16).replace('T', ' ') || '—') + ' UTC · ' + (d.latest.changed ? 'changes found' : 'no changes') + (d.latest.baseline ? ' (baseline run)' : '') + '</p>';
+    box.innerHTML = h;
+  }).catch(function(){ $('changesList').innerHTML = '<p class="small" style="margin:0">Change history is not available right now.</p>'; });
+
+  // ---------- watchlist form ----------
+  function setTier(t){
+    tier = t;
+    Array.prototype.forEach.call(document.querySelectorAll('#tierTabs button'), function(b){ b.classList.toggle('on', b.getAttribute('data-tier') === t); });
+    $('licWrap').style.display = (t === 'free') ? 'none' : 'block';
+    $('itemsWrap').style.display = (t === 'team') ? 'none' : 'block';
+    $('listsWrap').style.display = (t === 'team') ? 'block' : 'none';
+    $('submitBtn').textContent = t === 'free' ? 'Get free change alerts' : 'Activate my ' + (t === 'team' ? 'Team' : 'Pro') + ' watchlist';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tierTabs button'), function(b){
+    b.addEventListener('click', function(){ setTier(b.getAttribute('data-tier')); });
+  });
+  function parseItems(text){
+    return String(text || '').split(/[\n,;]+/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 2; });
+  }
+  function parseLists(text){
+    return String(text || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
+      var i = l.indexOf(':');
+      if (i < 0) return { name: 'List 1', items: parseItems(l) };
+      return { name: l.slice(0, i).trim().slice(0, 40) || 'List', items: parseItems(l.slice(i + 1)) };
+    });
+  }
+  function payload(){
+    var body = { email: $('email').value.trim() };
+    if (tier === 'team') { body.tier = 'team'; body.lists = parseLists($('lists').value); }
+    else { body.tier = tier; body.items = parseItems($('items').value); }
+    if (tier !== 'free') body.licenseKey = $('license').value.trim();
+    if (manageToken) body.token = manageToken;
+    return body;
+  }
+  function showResult(d){
+    if (!d || !d.ok) { msg(esc((d && d.error) || 'Something went wrong.'), 'err'); return; }
+    var t = '<strong>' + esc(d.message || (d.status === 'active' ? 'Your watchlist is active.' : 'Check your inbox.')) + '</strong>';
+    if (d.status === 'active' || d.lastAlertDate) t += ' <span class="small">Tier: ' + esc(d.tierLabel || d.tier) + ' · status: ' + esc(d.status) + ' · email: ' + esc(d.email) + '</span>';
+    if (d.manageUrl && d.status === 'active') t += '<br><a href="' + esc(d.manageUrl) + '">Manage this watchlist</a> · <a href="/cosing-watch/changes/">Change log</a>';
+    msg(t, 'ok');
+    if (d.token) { manageToken = d.token; $('manageBox').style.display = 'block'; $('manageBox').innerHTML = '<p class="small" style="margin:0">Managing watchlist <code>' + esc(d.token.slice(0, 8)) + '…</code> · <a href="/cosing-watch/?token=' + encodeURIComponent(d.token) + '#watch">bookmark this link</a></p>'; $('unsubBtn').style.display = 'inline-block'; }
+  }
+  $('watchForm').addEventListener('submit', function(e){
+    e.preventDefault(); clearMsg();
+    var body = payload();
+    if (tier !== 'free' && !body.licenseKey) { msg('Enter the Gumroad license key from your receipt, or choose the Free tab.', 'err'); return; }
+    $('submitBtn').disabled = true;
+    fetch(API + '/watch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); })
+      .then(showResult)
+      .catch(function(){ msg('Could not reach the watchlist service. Please try again.', 'err'); })
+      .then(function(){ $('submitBtn').disabled = false; });
+  });
+  $('unsubBtn').addEventListener('click', function(){
+    if (!manageToken) return;
+    if (!confirm('Remove this watchlist and stop all CosIng Watch emails?')) return;
+    fetch(API + '/unsubscribe?token=' + encodeURIComponent(manageToken)).then(function(){
+      manageToken = null; $('manageBox').style.display = 'none'; $('unsubBtn').style.display = 'none';
+      msg('Your watchlist was removed. No further emails will be sent.', 'ok');
+    }).catch(function(){ msg('Could not reach the service. Please try again.', 'err'); });
+  });
+
+  // ---------- manage existing (/?token=...) ----------
+  (function initManage(){
+    var m = location.search.match(/[?&]token=([a-f0-9]{16,64})/i);
+    if (!m) return;
+    manageToken = m[1];
+    fetch(API + '/watch?token=' + encodeURIComponent(manageToken)).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) { msg(esc((d && d.error) || 'This watchlist link is not valid.'), 'err'); manageToken = null; return; }
+      setTier(d.tier === 'team' ? 'team' : d.tier === 'pro' ? 'pro' : 'free');
+      $('email').value = ''; $('email').placeholder = d.email + ' (saved)'; $('email').required = false;
+      if (d.tier === 'team') $('lists').value = (d.lists || []).map(function(l){ return l.name + ': ' + (l.items || []).join(', '); }).join('\n');
+      else $('items').value = (d.items || []).join('\n');
+      $('licWrap').style.display = 'none';
+      $('manageBox').style.display = 'block';
+      $('manageBox').innerHTML = '<p class="small" style="margin:0">Managing <strong>' + esc(d.email) + '</strong> · ' + esc(d.tierLabel) + ' · ' + esc(d.status) + (d.lastAlertDate ? ' · last alert ' + esc(d.lastAlertDate) : '') + '</p>';
+      $('unsubBtn').style.display = 'inline-block';
+      $('submitBtn').textContent = 'Update my watchlist';
+      msg('Manage your existing watchlist below — changes are saved with the button.', 'info');
+    }).catch(function(){ msg('Could not reach the watchlist service.', 'err'); });
+  })();
+  setTier('free');
+})();
+</script>
+</body>
+</html>
