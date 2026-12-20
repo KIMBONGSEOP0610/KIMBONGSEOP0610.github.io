@@ -478,6 +478,16 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     </div>
   </div>
 
+  <h3>Option 3 — free, no token: the Korea Market Data MCP server</h3>
+  <p class="meta" style="margin-bottom:8px">RosyBloom Studio also runs a free, read-only MCP server with no sign-up and no API key: <code>https://mcp.rosybloomstudio.com/mcp</code> (Streamable HTTP, JSON-RPC 2.0). It exposes six tools: <code>circle_chart_albums</code>, <code>kofic_daily_boxoffice</code>, <code>dart_disclosure_digest</code> (OpenDART filing titles), <code>dart_company_financials</code> (OpenDART financial highlights by stock code), <code>cosing_ingredient_search</code> (EU CosIng Annexes II–VI — prohibited, restricted, colorants, preservatives, UV filters; CosIng © European Union, CC BY 4.0) and <code>korea_data_status</code>. Data is a daily snapshot refreshed from 06:00 KST. Docs: <a class="inline" href="https://mcp.rosybloomstudio.com/docs" target="_blank" rel="noopener">mcp.rosybloomstudio.com/docs</a> · Privacy: <a class="inline" href="https://mcp.rosybloomstudio.com/privacy" target="_blank" rel="noopener">mcp.rosybloomstudio.com/privacy</a>.</p>
+<pre><code>{
+  "mcpServers": {
+    "korea-market-data": {
+      "url": "https://mcp.rosybloomstudio.com/mcp"
+    }
+  }
+}</code></pre>
+
   <h2 id="scenarios"><span class="num">05 — USE CASES BY KEYWORD</span>What people build with each Actor</h2>
   <p class="sub">Pick the question you are searching for, then either paste the prompt into an MCP client or schedule the Actor (Apify Task, cron, n8n, Make) and read the dataset. Every row of output is English-first JSON with <code>sourceUrl</code> and <code>scrapedAt</code>.</p>
   <div class="grid2">
