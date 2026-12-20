@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea Data APIs &amp; AI Digests — 4 Apify Actors by RosyBloom Studio</title>
-<meta name="description" content="Four Apify Actors that turn Korean public data into English, AI-ready JSON: KOSPI/KOSDAQ stock and disclosure digests, Circle K-pop charts, the Upbit/Bithumb kimchi premium, and KOFIC box office. Pay per event from $0.003 per item (from $2.50 per 1,000 on the GOLD tier), no Korean API keys.">
+<title>Korea Data APIs &amp; China Beauty Compliance Radar — Apify Actors by RosyBloom Studio</title>
+<meta name="description" content="Apify Actors that turn Korean public data and China beauty compliance data into English, AI-ready JSON: KOSPI/KOSDAQ disclosures, Circle K-pop charts, the Upbit/Bithumb kimchi premium, KOFIC box office, and the China Beauty Compliance Radar (7,194 FDA MoCRA-registered cosmetic factories in China, FDA import refusals, EU Safety Gate alerts, IECIC lookup, 2026 NMPA rules). Pay per event from $0.003 per item, no API keys.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://rosybloomstudio.com/apis/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korea Data APIs &amp; AI Digests — 4 Apify Actors by RosyBloom Studio">
-<meta property="og:description" content="Korean public data in English JSON: KOSPI/KOSDAQ filings, Circle Chart, kimchi premium, KOFIC box office. Run on Apify, via REST, or from your AI agent with the Apify MCP server.">
+<meta property="og:title" content="Korea Data APIs &amp; China Beauty Compliance Radar — Apify Actors by RosyBloom Studio">
+<meta property="og:description" content="Korean public data and China beauty compliance in English JSON: KOSPI/KOSDAQ filings, Circle Chart, kimchi premium, KOFIC box office, plus 7,194 FDA MoCRA China factories, import refusals, Safety Gate alerts and IECIC lookup. Run on Apify, via REST, or from an AI agent.">
 <meta property="og:url" content="https://rosybloomstudio.com/apis/">
 <meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Korea Data APIs &amp; AI Digests — 4 Apify Actors">
-<meta name="twitter:description" content="Four Apify Actors that turn Korean public data into English, AI-ready JSON — stocks &amp; disclosures, K-pop charts, kimchi premium, box office.">
+<meta name="twitter:title" content="Korea Data APIs &amp; China Beauty Compliance Radar — Apify Actors">
+<meta name="twitter:description" content="Apify Actors for English, AI-ready JSON — Korean stocks &amp; disclosures, K-pop charts, kimchi premium, box office, and China beauty compliance (FDA MoCRA factories, IECIC).">
 <meta name="twitter:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="google-adsense-account" content="ca-pub-1784227380756048">
 <style>
@@ -125,6 +125,7 @@
     <a href="#quickstart">Quick start</a>
     <a href="#mcp">MCP</a>
     <a class="hide-m" href="#scenarios">Use cases</a>
+    <a class="hide-m" href="#china-beauty">China Beauty</a>
     <a class="hide-m" href="#guides">Guides</a>
     <a href="https://apify.com/rosybloomstudio?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=nav" target="_blank" rel="noopener">Apify Store</a>
   </nav>
@@ -132,9 +133,9 @@
 
 <div class="wrap">
 
-  <p class="eyebrow">Korea data APIs · Apify Actors · English-first JSON</p>
+  <p class="eyebrow">Korea data APIs · China beauty compliance · Apify Actors · English-first JSON</p>
   <h1>Korean public data, <em>in English</em>, ready for your pipeline</h1>
-  <p class="lede">Four Apify Actors turn Korean-language sources — KOSPI/KOSDAQ quotes and disclosures, the Circle music chart, the Upbit/Bithumb kimchi premium, and KOFIC box office — into clean, typed English JSON with grounded AI digests. No Korean API keys, no scraping setup, no Korean required: pick an Actor, run it, read a dataset.</p>
+  <p class="lede">Four Apify Actors turn Korean-language sources — KOSPI/KOSDAQ quotes and disclosures, the Circle music chart, the Upbit/Bithumb kimchi premium, and KOFIC box office — into clean, typed English JSON with grounded AI digests. No Korean API keys, no scraping setup, no Korean required: pick an Actor, run it, read a dataset. <b>New:</b> the <a class="inline" href="#china-beauty">China Beauty Compliance Radar</a> brings the same JSON to 7,194 FDA MoCRA-registered cosmetic factories in China plus FDA import refusals, EU Safety Gate alerts, IECIC lookup and the 2026 NMPA rule changes.</p>
   <p class="byline">Updated 20 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
@@ -144,9 +145,10 @@
   <p class="meta">Pay per event from $0.003 per item (from $2.50 per 1,000 on the GOLD tier) · optional LLM upgrade with your own Gemini/OpenAI key · runs on your Apify account (Free plan includes $5 monthly usage credit)</p>
 
   <div class="stats">
-    <div class="stat"><b>4 Actors</b><span>Korean stocks · K-pop charts · kimchi premium · box office</span></div>
+    <div class="stat"><b>4 Korea Actors + 1 China radar</b><span>Korean stocks · K-pop charts · kimchi premium · box office · China beauty compliance</span></div>
     <div class="stat"><b>0 Korean keys</b><span>Every source is public and keyless — no OpenDART, KRX or KOBIS account needed</span></div>
     <div class="stat"><b>English-first</b><span>Every text field is translated or romanized; Korean originals stay alongside for verification</span></div>
+    <div class="stat"><b>China beauty · new</b><span>7,194 FDA MoCRA China factories · FDA refusals · EU Safety Gate · IECIC lookup · 2026 NMPA rules</span></div>
     <div class="stat"><b>Pay per event</b><span>$0.003 per item, from $2.50 per 1,000 on the GOLD tier · $0.005 run start · optional $0.008–$0.015 AI digest</span></div>
   </div>
 
@@ -321,8 +323,53 @@
     <p class="meta examples"><a class="inline" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-daily-box-office-top-10?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-daily-box-office-top-10">Korean Daily Box Office Top 10 in English</a><a class="mdlink" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-daily-box-office-top-10.md?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-daily-box-office-top-10">.md</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-advance-booking-ranking?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-advance-booking-ranking">Korean Advance Booking Ranking — Real-Time Ticket Share</a><a class="mdlink" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-advance-booking-ranking.md?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-advance-booking-ranking">.md</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-indie-art-film-box-office?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-indie-art-film-box-office">Korean Indie &amp; Art Film Box Office in English</a><a class="mdlink" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-indie-art-film-box-office.md?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-indie-art-film-box-office">.md</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/upcoming-korean-movie-releases-kobis?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-upcoming-korean-movie-releases-kobis">Upcoming Korean Movie Releases &amp; Re-Releases (KOBIS)</a><a class="mdlink" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/upcoming-korean-movie-releases-kobis.md?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-upcoming-korean-movie-releases-kobis">.md</a> · <a class="inline" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-full-box-office-report?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-full-box-office-report">Korean Box Office Full Report — Daily, Booking &amp; Indie</a><a class="mdlink" href="https://apify.com/rosybloomstudio/korea-box-office-radar/examples/korea-full-box-office-report.md?utm_source=rosybloomstudio&utm_medium=apis_hub&utm_campaign=apis_v2&utm_content=example-korea-full-box-office-report">.md</a></p>
   </article>
 
+
+  <h2 id="china-beauty"><span class="num">01b — NEW · CHINA BEAUTY</span>China Beauty Compliance Radar — FDA MoCRA factories, refusals &amp; IECIC</h2>
+  <p class="sub">The China side of beauty sourcing, from public US FDA, EU Safety Gate and NMPA/NIFDC data only — no Chinese consumer-platform content is touched. Six modes, one dataset item per record, English JSON with source, as-of date and disclaimer in every row. <b>FDA facility registration does not imply FDA approval or endorsement.</b></p>
+
+  <article class="actor" id="china-beauty-card">
+    <div class="actor-head">
+      <img class="actor-icon" src="img/china-beauty-compliance-radar.png" width="64" height="64" alt="China Beauty Compliance Radar icon" loading="lazy">
+      <div>
+        <span class="kicker">05 · China beauty · FDA MoCRA · refusals · EU Safety Gate · IECIC</span>
+        <h3>China Beauty Compliance Radar — FDA MoCRA Factories &amp; IECIC</h3>
+      </div>
+    </div>
+    <p class="what">One Actor, six modes: <code>fda_china_facilities</code> (7,194 FDA MoCRA-registered cosmetic facilities in China — merged from 12,546 registration rows by FEI, province/city normalized, keyword category tags), <code>fda_import_refusals</code> (FDA Import Refusal Report lines for Chinese cosmetics, industry code 53, live archive), <code>eu_safety_gate</code> (cosmetics alerts, origin China or all, last N weekly reports), <code>iecic_lookup</code> (China IECIC List I ingredient lookup, 8,985 entries), <code>china_reg_watch</code> (2026 NMPA rule changes with 2027/2028 deadlines, GB 7916-2026) and <code>openfda_events</code> (cosmetic adverse events, CAERS). Dataset views: <b>Overview</b>, <b>FDA China facilities</b>, <b>FDA import refusals</b>, <b>EU Safety Gate alerts</b>, <b>IECIC &amp; China regulatory watch</b>, <b>openFDA adverse events</b>.</p>
+    <span class="sublabel">Sample items — Guangzhou OEM/ODM facilities run, 2026-12-20 (top 4)</span>
+    <div class="sublabel">Free preview — first 4 rows of this run (no signup)</div>
+    <div class="tablewrap"><table class="pv">
+      <thead><tr><th>#</th><th>Facility</th><th>City</th><th>Province</th><th>Category tags</th><th class="num">FEI</th><th class="num">Rows</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Guangzhou Hongge Cosmetics Co Ltd</td><td>Guangzhou</td><td>Guangdong</td><td>OEM/ODM · Cosmetics</td><td class="num">3033929206</td><td class="num">16</td></tr>
+        <tr><td>2</td><td>Guangzhou Longxian Chemical Fine Factory</td><td>Guangzhou</td><td>Guangdong</td><td>OEM/ODM · Raw Materials &amp; Chemicals</td><td class="num">3033417858</td><td class="num">8</td></tr>
+        <tr><td>3</td><td>Prettymoo Guangzhou Biotechnology Co., Ltd</td><td>Guangzhou</td><td>Guangdong</td><td>OEM/ODM · Biotech &amp; Pharma</td><td class="num">3031536839</td><td class="num">8</td></tr>
+        <tr><td>4</td><td>Guangzhou Caiyan Biotechnology Co LTD</td><td>Guangzhou</td><td>Guangdong</td><td>OEM/ODM · Biotech &amp; Pharma</td><td class="num">3041694326</td><td class="num">7</td></tr>
+      </tbody>
+    </table></div>
+<pre><code>{
+  "itemType": "fda-china-facility", "itemId": "fda-facility-3033929206", "rank": 1,
+  "fei": "3033929206", "duns": null, "name": "Guangzhou Hongge Cosmetics Co Ltd",
+  "address": "…", "city": "Guangzhou", "province": "Guangdong", "postalCode": "510545",
+  "country": "China (CHN)", "categories": ["OEM/ODM", "Cosmetics"], "primaryCategory": "Cosmetics",
+  "registrationRows": 16, "hasDuns": false, "dataAsOf": "2026-11-24",
+  "source": "US FDA Cosmetic Product Facility Registration Search Portal (MoCRA)",
+  "disclaimer": "FDA facility registration does not imply FDA approval or endorsement. …"
+}</code></pre>
+    <p class="meta">Also in every item: <code>headlineEn</code>, <code>summaryEn</code>, <code>sourceUrl</code>, <code>retrievedAt</code>. Other modes: <code>fda-import-refusal</code> (refusalDate, firmName, productCode, refusalChargeCodes, refusalCharges[]), <code>eu-safety-gate-alert</code> (caseNumber, product, riskType, riskLevel, danger, measures, countryOfOrigin), <code>china-iecic-ingredient</code> (seq, inciName, chineseName, remarkCode), <code>china-regulatory-watch</code> (titleEn, change, inci, effectiveDate, daysUntilEffective), <code>openfda-cosmetic-adverse-event</code> (products[], reactions[], outcomes[]).</p>
+    <div class="sublabel">Inputs</div>
+    <div class="chips"><span class="chip">mode · six modes</span><span class="chip">maxItems 1–500</span><span class="chip">city · province · category · keyword · fei · sortBy</span><span class="chip">inci · match (iecic_lookup)</span><span class="chip">since · until · liveRefresh</span><span class="chip">weeksBack · origin (eu_safety_gate)</span><span class="chip">type (china_reg_watch)</span><span class="chip">product · reaction (openfda_events)</span></div>
+    <div class="actor-foot">
+      <span class="price"><b>$0.004</b> per FDA China facility · <b>$0.005</b> per refusal / Safety Gate alert / openFDA event · <b>$0.005</b> per IECIC entry or rule item · $0.005 run start <span class="meta">· Guangzhou OEM 25-facility run ≈ $0.105 · Free plan: first 10 items per run</span></span>
+      <a class="btn small" href="https://rosybloomstudio.com/2027-planner-generator/china-cosmetic-factories/?utm_source=rosybloomstudio&amp;utm_medium=apis_hub&amp;utm_campaign=china_beauty&amp;utm_content=actor-card" target="_blank" rel="noopener">Open free factory search →</a>
+    </div>
+    <div class="sublabel">Apify Actor</div>
+    <p class="meta examples">Actor <code>rosybloomstudio/china-beauty-compliance-radar</code> — <a class="inline" href="https://apify.com/rosybloomstudio?utm_source=rosybloomstudio&amp;utm_medium=apis_hub&amp;utm_campaign=china_beauty&amp;utm_content=store-profile" target="_blank" rel="noopener">RosyBloom Studio on Apify Store →</a> · API description: <a class="inline" href="https://apify.com/rosybloomstudio/china-beauty-compliance-radar?utm_source=rosybloomstudio&amp;utm_medium=apis_hub&amp;utm_campaign=china_beauty&amp;utm_content=actor-link" target="_blank" rel="noopener">apify.com/rosybloomstudio/china-beauty-compliance-radar</a>. The Store listing opens with the next publication slot; the free factory search and CSV sample are live now.</p>
+    <div class="note" style="margin-top:10px"><b>Sources &amp; license.</b> FDA Cosmetic Product Facility Registration Search Portal (public domain, as of 2026-11-24) · FDA Import Refusal Report (public domain, OASIS CSV archive) · EU Safety Gate weekly reports (CC0) · openFDA CAERS (CC0) · NMPA/NIFDC IECIC List I and 2026 NMPA/SAMR announcements (processed lookup / English summary with source links — no verbatim mirror). <b>Not affiliated with US FDA, EU Commission, or NMPA.</b></div>
+  </article>
+
   <h2 id="pricing"><span class="num">02 — PRICING</span>Pay per event — you pay for what the run returns</h2>
-  <p class="sub">All four Actors use Apify's pay-per-event model. Every run starts with a $0.005 <code>apify-actor-start</code> event; after that you are charged per item pushed to the dataset. The optional <code>ai-digest</code> event is charged only for items whose digest was actually upgraded by the Gemini or OpenAI key you supplied — without a key, the deterministic English digest costs nothing extra.</p>
+  <p class="sub">All Actors use Apify's pay-per-event model. Every run starts with a $0.005 <code>apify-actor-start</code> event; after that you are charged per item pushed to the dataset. The optional <code>ai-digest</code> event is charged only for items whose digest was actually upgraded by the Gemini or OpenAI key you supplied — without a key, the deterministic English digest costs nothing extra.</p>
 
   <div class="tablewrap">
   <table>
@@ -332,6 +379,7 @@
       <tr><th>Circle Chart Scraper</th><td><code>chart-item</code> · chart entry</td><td class="num">$0.003</td><td>start $0.005 · AI digest $0.008</td><td class="num">15 items ≈ $0.050</td></tr>
       <tr><th>Kimchi Premium Tracker</th><td><code>kimchi-item</code> · kimchi quote</td><td class="num">$0.003</td><td>notice $0.003 · risk alert $0.002 · start $0.005 · AI digest $0.008</td><td class="num">default ≈ $0.225</td></tr>
       <tr><th>Korean Box Office</th><td><code>boxoffice-item</code> · daily film</td><td class="num">$0.003</td><td>booking $0.003 · indie $0.002 · schedule $0.002 · start $0.005 · AI digest $0.008</td><td class="num">daily-10 ≈ $0.035<br>default ≈ $0.125</td></tr>
+      <tr><th>China Beauty Compliance Radar</th><td><code>factory-item</code> · FDA China facility</td><td class="num">$0.004</td><td>refusal / Safety Gate / openFDA item $0.005 · IECIC or rule item $0.005 · start $0.005</td><td class="num">Guangzhou OEM 25 ≈ $0.105<br>10 refusals ≈ $0.055</td></tr>
     </tbody>
   </table>
   </div>
@@ -542,6 +590,10 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
       <h3>How to pull KOSPI/KOSDAQ financials &amp; Korean disclosures in English</h3>
       <p>Quote, PER/PBR, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows and translated exchange disclosures with impact hints.</p>
     </a>
+    <a class="item" href="https://rosybloomstudio.com/2027-planner-generator/china-cosmetic-factories/?utm_source=rosybloomstudio&amp;utm_medium=apis_hub&amp;utm_campaign=china_beauty&amp;utm_content=guide-card">
+      <h3>Free tool: FDA-registered cosmetic factories in China (MoCRA) — search 7,194</h3>
+      <p>Search the FDA MoCRA China facility list by city, province and category, see top provinces/cities and the 2027–2028 NMPA banned-ingredient dates. Free, no signup, normalized CSV sample.</p>
+    </a>
   </div>
 
   <h2 id="faq"><span class="num">07 — FAQ</span>Before you run</h2>
@@ -617,7 +669,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
       "@type": "ItemList",
       "@id": "https://rosybloomstudio.com/apis/#actor-list",
       "name": "Korea Data APIs & AI Digests — Apify Actors",
-      "numberOfItems": 4,
+      "numberOfItems": 5,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -677,6 +729,21 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
             "description": "Korea's official KOFIC/KOBIS cinema data in English: daily box office top 10 with admissions, KRW/USD gross, seat share and advance-booking share, plus booking, indie, upcoming release and re-release schedules.",
             "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
             "offers": {"@type": "Offer", "price": "0.003", "priceCurrency": "USD", "description": "Pay per event: $0.003 per daily box office item (from $3.00 per 1,000; $2.50 on the GOLD tier), $0.003 per booking item, $0.002 per indie or schedule item, $0.005 actor start, optional $0.008 AI digest. A daily top-10 run is about $0.035."}
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "China Beauty Compliance Radar — FDA MoCRA Factories & IECIC",
+            "url": "https://apify.com/rosybloomstudio/china-beauty-compliance-radar",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Data API",
+            "operatingSystem": "Cloud (Apify)",
+            "description": "China beauty compliance data in English JSON: 7,194 FDA MoCRA-registered cosmetic facilities in China, FDA import refusals of Chinese cosmetics, EU Safety Gate cosmetics alerts, China IECIC List I ingredient lookup, the 2026 NMPA rule changes and openFDA cosmetic adverse events.",
+            "provider": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+            "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "description": "Pay per event: $0.004 per FDA China facility, $0.005 per refusal / Safety Gate alert / openFDA event, $0.005 per IECIC entry or China rule item, $0.005 actor start. Free Apify plan: first 10 items per run."}
           }
         }
       ]
