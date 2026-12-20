@@ -243,7 +243,7 @@
     if (!d.totalMatches) {
       html = '<div class="msg info" style="margin-top:14px"><strong>No match in Annexes ' + (d.annex === 'all' ? 'II–VI' : esc(d.annex)) + ' for “' + esc(d.query) + '”.</strong><br>' + esc(d.note || '') + '</div>';
     } else {
-      html = '<p class="small" style="margin:14px 0 0">' + d.totalMatches + ' match' + (d.totalMatches === 1 ? '' : 'es') + ' · showing ' + d.count + ' · annex updated ' + esc(Object.values(d.annexUpdated || {}).join(', ')) + '</p>';
+      html = '<p class="small" style="margin:14px 0 0">' + d.totalMatches + ' match' + (d.totalMatches === 1 ? '' : 'es') + ' · showing ' + d.count + ' · annex updated ' + esc(Array.from(new Set(Object.values(d.annexUpdated || {}).filter(Boolean))).join(', ')) + '</p>';
       d.items.forEach(function(it){
         html += '<div class="res"><span class="badge b-updated">Annex ' + esc(it.annex) + '</span><span class="small">' + esc(KINDS[it.annex] || '') + ' · Ref ' + esc(it.referenceNumber || '—') + '</span><h4>' + esc(it.inciName || it.chemicalName || '—') + '</h4>';
         html += '<dl>';
