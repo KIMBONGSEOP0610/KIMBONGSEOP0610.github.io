@@ -1,6 +1,7 @@
 /*! RosyBloom Studio — 1688 landed cost mini calculator widget loader.
  *  Usage:  <script src="https://rosybloomstudio.com/widget/1688-landed-cost.js"
  *               data-lang="en" data-price="58" data-fx="190"></script>
+ *  Partner edition (co-branded): add data-partner="YourBrand" data-ref="<Gumroad affiliate id>"
  *  Renders an isolated iframe. All maths runs in the visitor's browser — no data is sent anywhere.
  */
 (function () {
@@ -23,6 +24,10 @@
   add('vat', d.vat);
   add('fx', d.fx);
   add('fee', d.fee);
+  add('target', d.target);
+  add('partner', d.partner);
+  add('pname', d.pname);
+  add('ref', d.ref);
 
   var iframe = document.createElement('iframe');
   iframe.src = base + '1688-landed-cost/embed.html?' + params.join('&');
@@ -30,7 +35,7 @@
   iframe.title = '1688 landed cost calculator (CNY to KRW) — powered by RosyBloom Studio';
   iframe.setAttribute('frameborder', '0');
   iframe.setAttribute('scrolling', 'no');
-  iframe.style.cssText = 'display:block;width:100%;max-width:100%;border:0;margin:0;padding:0;height:560px;background:transparent;color-scheme:light';
+  iframe.style.cssText = 'display:block;width:100%;max-width:100%;border:0;margin:0;padding:0;height:600px;background:transparent;color-scheme:light';
   s.parentNode.insertBefore(iframe, s.nextSibling);
 
   window.addEventListener('message', function (ev) {

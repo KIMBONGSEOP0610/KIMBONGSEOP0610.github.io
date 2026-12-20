@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Embed Widget — 1688 Landed Cost Calculator (CNY to KRW) | RosyBloom Studio</title>
-<meta name="description" content="One free, one-line widget for sourcing blogs: a 1688 landed cost calculator (CNY to KRW) with duty, VAT, platform fee and break-even price. No signup, no cookies, no tracking.">
+<title>Free Embed Widgets — Etsy Fee &amp; 1688 Landed Cost Calculators (co-branded partner edition) | RosyBloom Studio</title>
+<meta name="description" content="Two free, one-line embed calculators for Etsy, POD and sourcing writers: an Etsy fee & profit calculator (2026 rates, 61 countries) and a 1688 landed cost calculator (CNY to KRW). Co-brand them with ?partner=&ref= and earn 30% affiliate on every Pro tool. No signup, no cookies, no tracking.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://rosybloomstudio.com/widget/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Embed Widget — 1688 Landed Cost Calculator (CNY to KRW)">
-<meta property="og:description" content="Embed a 1688 landed cost calculator on your site with one line of HTML. Free, no signup.">
+<meta property="og:title" content="Free Embed Widgets — Etsy Fee &amp; 1688 Landed Cost Calculators">
+<meta property="og:description" content="Embed an Etsy fee or 1688 landed-cost calculator with one line of HTML. Free, no signup. Co-brand it and earn 30% affiliate.">
 <meta property="og:url" content="https://rosybloomstudio.com/widget/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Embed Widget — 1688 Landed Cost Calculator">
-<meta name="twitter:description" content="One-line embed: a 1688 landed cost calculator (CNY to KRW). Free, no cookies.">
+<meta name="twitter:title" content="Free Embed Widgets — Etsy Fee &amp; 1688 Landed Cost Calculators">
+<meta name="twitter:description" content="One-line embeds: an Etsy fee & profit calculator and a 1688 landed cost calculator. Co-branded partner edition with 30% affiliate.">
 <meta name="google-adsense-account" content="ca-pub-1784227380756048">
 <style>
   :root{
@@ -26,6 +26,9 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none!important}
+  .pbar{background:#eef2ec;border-bottom:1px solid var(--line);font-size:12.5px;color:#4a4d47;padding:7px 22px;text-align:center}
+  .pbar b{color:var(--ink);font-weight:600}
   .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
   .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -82,6 +85,9 @@
   details p{font-size:14px;color:#4a4d47;margin:8px 0 0}
   footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:var(--muted);font-size:13px}
   footer a{color:var(--accent)}
+  .steplist{counter-reset:step;list-style:none;padding:0;max-width:74ch}
+  .steplist li{counter-increment:step;position:relative;padding-left:38px;margin:14px 0}
+  .steplist li::before{content:counter(step);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
   @media (max-width:600px){
     .wrap{padding:0 16px 64px}
     .bar-in{padding:10px 16px}
@@ -89,45 +95,90 @@
     .card{padding:18px 16px 16px}
     .preview{padding:10px}
     .eyebrow{margin-top:34px}
+    .pbar{padding:7px 16px}
   }
 </style>
 </head>
 <body>
+<div class="pbar" id="pbar" hidden>Partner edition — Provided by <b id="pname"></b> × RosyBloom Studio</div>
 <div class="bar"><div class="bar-in">
   <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio <span>Free widgets</span></a>
   <nav>
+    <a class="hide-m" href="#etsy">Etsy calculator</a>
     <a class="hide-m" href="#landed-cost">1688 calculator</a>
-    <a class="hide-m" href="#faq">FAQ</a>
+    <a class="hide-m" href="#partners">Partner edition</a>
     <a href="https://rosybloomstudio.com/apis/?utm_source=rosybloomstudio&amp;utm_medium=widget_hub&amp;utm_campaign=widget_page&amp;utm_content=nav">Korea Data APIs →</a>
   </nav>
 </div></div>
 
 <main class="wrap">
-  <p class="eyebrow">Free embed widget · no signup · no cookies</p>
-  <h1>Put a 1688 landed cost calculator <em>inside your page</em> — with one line of HTML.</h1>
-  <p class="lede">One lightweight widget from RosyBloom Studio: a <b>1688 landed cost calculator</b> that turns a CNY unit price into a KRW per-unit cost, with duty, VAT, platform fee and a break-even price. Free to embed, no API key, no cookies, no tracking.</p>
+  <p class="eyebrow">Free embed widgets · no signup · no cookies</p>
+  <h1>Put an <em>Etsy fee</em> or <em>1688 landed-cost</em> calculator inside your page — with one line of HTML.</h1>
+  <p class="lede">Two lightweight widgets from RosyBloom Studio for Etsy, POD and sourcing writers: an <b>Etsy Fee &amp; Profit Mini Calculator</b> (2026 rates for 61 countries) and a <b>1688 Landed Cost Mini Calculator</b> (CNY → KRW with duty, VAT and break-even). Free to embed, no API key, no cookies, no tracking. <b>Partner edition:</b> co-brand them with your name and earn a <b>30% affiliate</b> commission on every Pro tool.</p>
   <div class="cta">
-    <a class="btn" href="#landed-cost">Get the 1688 calculator</a>
+    <a class="btn" href="#etsy">Get the Etsy calculator</a>
+    <a class="btn ghost" href="#partners">Partner edition · 30% affiliate</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>1 line</b><span>of &lt;script&gt; or &lt;iframe&gt; — copy and paste</span></div>
-    <div class="stat"><b>0 network</b><span>every calculation runs in the visitor&rsquo;s browser</span></div>
+    <div class="stat"><b>2 widgets</b><span>Etsy fees · 1688 landed cost — one line of &lt;script&gt; each</span></div>
     <div class="stat"><b>0 cookies</b><span>no tracking, no signup, no API key</span></div>
-    <div class="stat"><b>EN / 한국어</b><span>set <code>data-lang</code> to switch language</span></div>
+    <div class="stat"><b>0 server</b><span>every calculation runs in the visitor&rsquo;s browser</span></div>
+    <div class="stat"><b>Co-brand + 30%</b><span>add <code>data-partner</code> — &ldquo;Provided by <i>You</i> × RosyBloom Studio&rdquo;</span></div>
   </div>
-  <p class="meta">Widget by <a class="inline" href="https://rosybloomstudio.com/">RosyBloom Studio</a> · Calculator runs 100% in the visitor&rsquo;s browser.</p>
+  <p class="meta">Widgets by <a class="inline" href="https://rosybloomstudio.com/">RosyBloom Studio</a> · Calculators run 100% in the visitor&rsquo;s browser.</p>
+
+  <!-- ============ ETSY FEE ============ -->
+  <h2 id="etsy"><span class="num">WIDGET 01</span>Etsy Fee &amp; Profit Mini Calculator</h2>
+  <p class="sub">Drop this into any Etsy pricing, POD or &ldquo;how much does Etsy take&rdquo; article. Pick the country of the seller&rsquo;s bank account, enter item price, shipping, cost and Offsite Ads — it returns net profit, margin, the full fee breakdown (listing, 6.5% transaction, Etsy Payments, regulatory operating fee, Offsite Ads, VAT on fees) and the break-even item price. Rates: Etsy&rsquo;s 2026 published tables (61 countries, 64 rate rows). Every calculation happens in the reader&rsquo;s browser.</p>
+
+  <div class="card">
+    <span class="kicker">Live preview</span>
+    <h3>Etsy Fee &amp; Profit Calculator (2026)</h3>
+    <div class="chips"><span class="chip">61 countries</span><span class="chip">6.5% + payments</span><span class="chip">Offsite Ads 15% / 12%</span><span class="chip">break-even price</span></div>
+    <div class="preview" id="pv-etsy"><noscript>Enable JavaScript to preview the widget.</noscript></div>
+    <p class="meta">Defaults: $34.99 item + $5.00 shipping · 1 unit · $9.00 cost · US seller · no Offsite Ads · 0% VAT on fees</p>
+  </div>
+
+  <div class="card">
+    <span class="kicker">Embed code</span>
+    <div class="copyrow"><div class="sublabel" style="margin:0">Option A — one-line script (recommended)</div><button class="copy" type="button" data-copy="code-etsy-script">Copy</button></div>
+    <pre id="code-etsy-script"><code>&lt;script src="https://rosybloomstudio.com/widget/etsy-fee.js" data-lang="en"&gt;&lt;/script&gt;</code></pre>
+    <div class="copyrow"><div class="sublabel" style="margin:12px 0 0">Option B — iframe</div><button class="copy" type="button" data-copy="code-etsy-iframe">Copy</button></div>
+    <pre id="code-etsy-iframe"><code>&lt;iframe src="https://rosybloomstudio.com/widget/etsy-fee/embed.html?lang=en"
+        style="width:100%;max-width:460px;height:640px;border:0" loading="lazy"
+        title="Etsy fee &amp; profit calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;</code></pre>
+    <div class="sublabel">Prefill with your own example</div>
+    <pre><code>&lt;script src="https://rosybloomstudio.com/widget/etsy-fee.js"
+        data-lang="en" data-country="US" data-price="34.99" data-qty="1"
+        data-ship="5" data-cost="9" data-offsite="0" data-vat="0"&gt;&lt;/script&gt;</code></pre>
+  </div>
+
+  <h3>Options</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Attribute</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-lang</code></td><td><code>en</code></td><td><code>en</code> or <code>ko</code> labels</td></tr>
+      <tr><td><code>data-country</code></td><td><code>US</code></td><td>Bank-account country code for Etsy Payments: <code>US</code>, <code>GB</code>, <code>CA_D</code>/<code>CA_I</code>, <code>AU_D</code>/<code>AU_I</code>, <code>DE</code>, <code>FR</code>, <code>NL</code>, <code>IE</code>, … (64 rows, same as the full calculator)</td></tr>
+      <tr><td><code>data-price</code></td><td><code>34.99</code></td><td>Item price per unit (seller&rsquo;s listing currency for that country)</td></tr>
+      <tr><td><code>data-qty</code></td><td><code>1</code></td><td>Quantity</td></tr>
+      <tr><td><code>data-ship</code></td><td><code>5</code></td><td>Shipping charged to the buyer</td></tr>
+      <tr><td><code>data-cost</code></td><td><code>9</code></td><td>Your cost per unit (materials, production, packaging)</td></tr>
+      <tr><td><code>data-offsite</code></td><td><code>0</code></td><td>Offsite Ads: <code>0</code> no, <code>15</code> (under $10k/yr), <code>12</code> ($10k+/yr). $100 cap per order</td></tr>
+      <tr><td><code>data-vat</code></td><td><code>0</code></td><td>VAT % charged on Etsy seller fees (e.g. <code>20</code> for a UK seller without a VAT ID)</td></tr>
+    </tbody>
+  </table>
+  </div>
 
   <!-- ============ LANDED COST ============ -->
-  <h2 id="landed-cost"><span class="num">WIDGET 01</span>1688 landed cost mini calculator</h2>
+  <h2 id="landed-cost"><span class="num">WIDGET 02</span>1688 landed cost mini calculator</h2>
   <p class="sub">Buyers and sourcing writers can drop this next to any 1688/Alibaba article. Enter unit price (¥), quantity, international shipping, duty %, VAT %, exchange rate, platform fee and a target selling price — it returns the landed cost per unit in KRW, the break-even price including fees and the profit at the target price. Every calculation happens in the reader&rsquo;s browser: nothing is sent to a server.</p>
 
   <div class="card">
     <span class="kicker">Live preview</span>
     <h3>1688 Landed Cost Calculator</h3>
     <div class="chips"><span class="chip">CNY → KRW</span><span class="chip">duty + VAT</span><span class="chip">break-even incl. fee</span></div>
-    <div class="preview">
-      <script src="/widget/1688-landed-cost.js" data-lang="en"></script>
-    </div>
+    <div class="preview" id="pv-1688"><noscript>Enable JavaScript to preview the widget.</noscript></div>
     <p class="meta">Defaults: ¥58 × 200 pcs · ¥1,240 shipping · 8% duty · 10% VAT · 190 KRW/CNY · 15% platform fee · ₩39,900 target price</p>
   </div>
 
@@ -142,7 +193,7 @@
     <div class="sublabel">Prefill with your own example</div>
     <pre><code>&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js"
         data-lang="en" data-price="58" data-qty="200" data-ship="1240"
-        data-duty="8" data-vat="10" data-fx="190" data-fee="15"&gt;&lt;/script&gt;</code></pre>
+        data-duty="8" data-vat="10" data-fx="190" data-fee="15" data-target="39900"&gt;&lt;/script&gt;</code></pre>
   </div>
 
   <h3>Options</h3>
@@ -158,33 +209,116 @@
       <tr><td><code>data-vat</code></td><td><code>10</code></td><td>VAT % (on CIF + duty)</td></tr>
       <tr><td><code>data-fx</code></td><td><code>190</code></td><td>KRW per CNY</td></tr>
       <tr><td><code>data-fee</code></td><td><code>15</code></td><td>Platform / marketplace fee %</td></tr>
+      <tr><td><code>data-target</code></td><td><code>39900</code></td><td>Target selling price (₩) for the profit / margin line</td></tr>
     </tbody>
   </table>
+  </div>
+
+  <!-- ============ PARTNER EDITION ============ -->
+  <h2 id="partners"><span class="num">PARTNER EDITION</span>Co-brand the widgets with your name — and earn 30%</h2>
+  <p class="sub">For Etsy, POD, dropshipping and sourcing newsletters, blogs, YouTubers and communities. You do not need an ad budget: we give you the calculator your readers already search for, with <b>your brand on it</b> — &ldquo;Provided by <i>Your Brand</i> × RosyBloom Studio&rdquo; — and <b>30% of every sale</b> it sends to a RosyBloom Pro tool.</p>
+
+  <div class="card">
+    <span class="kicker">How the co-branding works</span>
+    <h3>Two extra attributes — <code>data-partner</code> and <code>data-ref</code></h3>
+    <p class="what">Add them to the same one-line embed. The widget shows a slim strip with your name, points its attribution link at <code>rosybloomstudio.com/widget/?utm_content=your-slug</code>, and tags every Pro link with your Gumroad affiliate ID.</p>
+    <pre><code>&lt;script src="https://rosybloomstudio.com/widget/etsy-fee.js"
+        data-lang="en" data-partner="YourBrand" data-ref="1234567"&gt;&lt;/script&gt;
+&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js"
+        data-lang="en" data-partner="YourBrand" data-ref="1234567"&gt;&lt;/script&gt;</code></pre>
+    <p class="meta">Or by URL for iframes and newsletter links: <code>/widget/etsy-fee/embed.html?lang=en&amp;partner=YourBrand&amp;ref=1234567</code> · co-branded hub: <code>/widget/?partner=YourBrand&amp;ref=1234567</code></p>
+    <ul>
+      <li><b>data-partner</b> — your brand name (or slug). Shown as &ldquo;Provided by <i>YourBrand</i> × RosyBloom Studio&rdquo;. Add <code>data-pname</code> if you want a different display capitalisation.</li>
+      <li><b>data-ref</b> — your Gumroad affiliate ID (the digits after <code>/a/</code> in your affiliate link). It is appended to the Pro links as <code>?affiliate_id=…</code> (Gumroad&rsquo;s 30-day tracking). A non-numeric slug is also accepted and resolved from our <a class="inline" href="/widget/partners.json">partner list</a>.</li>
+      <li><b>Newsletter?</b> Scripts do not run in email. Link readers to the co-branded calculator page instead — same look, same tracking: <code>https://rosybloomstudio.com/widget/etsy-fee/embed.html?partner=YourBrand&amp;ref=1234567</code></li>
+    </ul>
+    <div class="cta" style="margin:16px 0 4px">
+      <a class="btn" href="/widget/partners/">Open the partner kit →</a>
+      <a class="btn ghost" href="https://rosybloom01.gumroad.com/affiliates" target="_blank" rel="noopener">Request 30% affiliate access ↗</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><b>What the 30% covers.</b> 30% of every sale of our paid seller tools: 1688 Margin &amp; Option Pro ($7/mo), 1688 Margin Helper Pro lifetime ($4.99), 1688 Supplier Verification &amp; Margin Audit Digest ($49), Ecommerce ROAS &amp; Break-Even Toolkit ($7), Listing Lint Pro ($4.99 lifetime), TradeDocs Autofill Pro ($4.99 lifetime), TradeDocs Pro Lifetime ($19) and TradeDocs Pro ($9/mo). Paid via Gumroad on the same weekly schedule as our own payouts; a 30-day cookie credits your referral. Subscriptions keep paying commission while the customer stays subscribed. Affiliates need a (free) Gumroad account — request access at <a class="inline" href="https://rosybloom01.gumroad.com/affiliates" target="_blank" rel="noopener">rosybloom01.gumroad.com/affiliates</a> and we approve it there. Free, no minimum traffic.</p>
   </div>
 
   <!-- ============ NOTES ============ -->
   <h2 id="how"><span class="num">HOW IT WORKS</span>Fair use, attribution &amp; privacy</h2>
   <div class="note">
-    <p><b>Free, with one attribution link.</b> Each widget shows a small &ldquo;Powered by RosyBloom Studio&rdquo; line that links back with <code>rel="nofollow"</code>. Keep it visible — that is the only thing we ask. Do not remove or hide it.</p>
-    <p><b>Privacy.</b> The calculator makes no network requests at all — no cookies, no personal data, no fingerprinting, no localStorage.</p>
+    <p><b>Free, with one attribution link.</b> Each widget shows a small &ldquo;Powered by RosyBloom Studio&rdquo; line that links back with <code>rel="nofollow noopener"</code>. Keep it visible — that is the only thing we ask. Do not remove or hide it. In the partner edition it reads &ldquo;Provided by <i>YourBrand</i> × RosyBloom Studio&rdquo; and keeps the same backlink.</p>
+    <p><b>Privacy.</b> The calculators store nothing and send nothing about the visitor: no cookies, no personal data, no fingerprinting, no localStorage. They make no network requests at all — except, when a partner <code>ref</code> slug is used, one static read of <code>/widget/partners.json</code> from our own domain to look up the partner&rsquo;s affiliate ID.</p>
   </div>
 
   <h2 id="faq"><span class="num">FAQ</span>Common questions</h2>
-  <details open><summary>Where can I embed this widget?</summary><p>Any HTML page where custom scripts or iframes are allowed: your own website, Shopify (theme HTML or custom liquid block), WordPress (custom HTML block), Ghost, Substack (via embed), Notion via embed block (iframe option), Google Sites, or a forum that allows HTML.</p></details>
-  <details><summary>Does the widget slow my page down?</summary><p>No. The script is about 2 KB, the iframe lazy-loads, and the calculator is pure HTML/CSS/JS with no third-party requests.</p></details>
-  <details><summary>Can I change the colours or size?</summary><p>The widget is responsive (up to 460 px wide) and uses a neutral cream/green palette that sits well on light pages. If you need a custom size or theme, use the iframe option and set your own width/height.</p></details>
-  
+  <details open><summary>Where can I embed these widgets?</summary><p>Any HTML page where custom scripts or iframes are allowed: your own website, Shopify (theme HTML or custom liquid block), WordPress (custom HTML block), Ghost, Substack (via embed), Notion via embed block (iframe option), Google Sites, or a forum that allows HTML. In an email newsletter, link to the co-branded embed page instead — email clients strip scripts.</p></details>
+  <details><summary>Do the widgets slow my page down?</summary><p>No. Each script is about 2 KB, the iframe lazy-loads, and the calculators are pure HTML/CSS/JS with no third-party requests.</p></details>
+  <details><summary>Are the Etsy rates up to date?</summary><p>The Etsy widget uses Etsy&rsquo;s published 2026 Etsy Payments rate and regulatory operating fee tables for 61 countries (64 rows, incl. domestic/international rows for Canada, Australia and New Zealand), checked on 19 December 2026. Etsy can change rates at any time — confirm your own rate in Etsy&rsquo;s Help Center or your Payment account. The widget is an estimate, not tax or legal advice.</p></details>
+  <details><summary>How do I become a partner and get 30%?</summary><p>Request affiliate access at <a class="inline" href="https://rosybloom01.gumroad.com/affiliates" target="_blank" rel="noopener">rosybloom01.gumroad.com/affiliates</a> (a free Gumroad account is required), we approve it, and you get your affiliate link and ID. Put your brand in <code>data-partner</code> and your ID in <code>data-ref</code>. Full kit and newsletter blurb: <a class="inline" href="/widget/partners/">/widget/partners/</a>.</p></details>
+  <details><summary>Can I change the colours or size?</summary><p>The widgets are responsive (up to 460 px wide) and use a neutral cream/green palette that sits well on light pages. If you need a custom size or theme, use the iframe option and set your own width/height.</p></details>
+
   <footer>
-    <p><b>Free embed widget</b> by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
-    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">1688 Margin Pro</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
+    <p><b>Free embed widgets</b> by <a href="https://rosybloomstudio.com/">RosyBloom Studio</a>.</p>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="/widget/partners/">Partner kit</a> · <a href="https://rosybloomstudio.com/apis/">Korea Data APIs</a> · <a href="https://rosybloomstudio.com/2027-planner-generator/1688-margin-pro/">1688 Margin Pro</a> · <a href="https://rosybloomstudio.com/2027-planner-generator/etsy-fee-calculator/">Etsy Fee Calculator</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy policy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a> · <a href="https://rosybloomstudio.com/sitemap.xml">Sitemap</a></p>
   </footer>
 </main>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Free Embed Widget — 1688 Landed Cost Calculator (CNY to KRW)","url":"https://rosybloomstudio.com/widget/","description":"One free one-line embed widget: a 1688 landed cost calculator (CNY to KRW) with duty, VAT, platform fee and break-even price.","publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"WebPage","name":"Free Embed Widgets — Etsy Fee & 1688 Landed Cost Calculators (co-branded partner edition)","url":"https://rosybloomstudio.com/widget/","description":"Two free one-line embed widgets: an Etsy fee & profit calculator (2026 rates, 61 countries) and a 1688 landed cost calculator (CNY to KRW). Co-brand with ?partner=&ref= and earn 30% affiliate.","publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"isAccessibleForFree":true}
 </script>
 <script>
 (function(){
+  var q = new URLSearchParams(location.search);
+  function slugify(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32); }
+  function cleanName(s){ return String(s||'').replace(/[<>]/g,'').replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,40); }
+  var rawPartner = (q.get('partner') || '').trim();
+  var rawPname = (q.get('pname') || '').trim();
+  var rawRef = (q.get('ref') || '').trim();
+  var hasPartner = !!(rawPartner || rawPname);
+  var pname = cleanName(rawPname || (rawPartner ? rawPartner.replace(/[-_]+/g, ' ') : ''));
+  var pref = (rawRef || slugify(rawPartner || rawPname)).slice(0, 40);
+
+  if (hasPartner && pname) { document.getElementById('pname').textContent = pname; document.getElementById('pbar').hidden = false; }
+
+  // live previews (script tags need attributes set before they run, so create them here)
+  function mk(divId, src){
+    var d = document.getElementById(divId);
+    if (!d) return;
+    var sc = document.createElement('script');
+    sc.src = src;
+    sc.setAttribute('data-lang', 'en');
+    if (hasPartner) sc.setAttribute('data-partner', rawPartner || rawPname);
+    if (rawPname) sc.setAttribute('data-pname', rawPname);
+    if (rawRef) sc.setAttribute('data-ref', rawRef);
+    d.appendChild(sc);
+  }
+  mk('pv-etsy', '/widget/etsy-fee.js');
+  mk('pv-1688', '/widget/1688-landed-cost.js');
+
+  // rewrite embed code snippets for the partner edition
+  function pAttrs(){
+    var a = '';
+    if (hasPartner) a += ' data-partner="' + (rawPartner || rawPname).replace(/"/g, '') + '"';
+    if (rawPname) a += ' data-pname="' + rawPname.replace(/"/g, '') + '"';
+    if (pref) a += ' data-ref="' + pref.replace(/"/g, '') + '"';
+    return a;
+  }
+  function pQuery(){
+    var a = '';
+    if (hasPartner) a += '&amp;partner=' + encodeURIComponent(rawPartner || rawPname);
+    if (rawPname) a += '&amp;pname=' + encodeURIComponent(rawPname);
+    if (pref) a += '&amp;ref=' + encodeURIComponent(pref);
+    return a;
+  }
+  if (hasPartner || rawRef) {
+    var ids = ['code-etsy-script', 'code-etsy-iframe', 'code-cost-script', 'code-cost-iframe'];
+    var html = {};
+    html['code-etsy-script'] = '&lt;script src="https://rosybloomstudio.com/widget/etsy-fee.js" data-lang="en"' + pAttrs() + '&gt;&lt;/script&gt;';
+    html['code-etsy-iframe'] = '&lt;iframe src="https://rosybloomstudio.com/widget/etsy-fee/embed.html?lang=en' + pQuery() + '"\n        style="width:100%;max-width:460px;height:640px;border:0" loading="lazy"\n        title="Etsy fee &amp;amp; profit calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;';
+    html['code-cost-script'] = '&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js" data-lang="en"' + pAttrs() + '&gt;&lt;/script&gt;';
+    html['code-cost-iframe'] = '&lt;iframe src="https://rosybloomstudio.com/widget/1688-landed-cost/embed.html?lang=en' + pQuery() + '"\n        style="width:100%;max-width:460px;height:600px;border:0" loading="lazy"\n        title="1688 landed cost calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;';
+    ids.forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = html[id]; });
+  }
+
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var el = document.getElementById(btn.getAttribute('data-copy'));

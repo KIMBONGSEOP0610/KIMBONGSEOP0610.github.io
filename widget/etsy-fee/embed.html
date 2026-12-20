@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee &amp; Profit Calculator — RosyBloom Studio widget</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --paper:#ffffff; --fill:#f6f7f3; --neg:#b0523f;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:var(--sans);color:var(--ink);font-size:13px;line-height:1.4;-webkit-font-smoothing:antialiased}
+  .w{width:100%;max-width:460px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pbar{padding:6px 16px;background:#eef2ec;border-bottom:1px solid var(--line);font-size:10px;color:#4a4d47;letter-spacing:.02em}
+  .pbar b{color:var(--ink);font-weight:600}
+  .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:var(--fill)}
+  .eyebrow{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+  .h1{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;margin:0}
+  .reset{border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:10.5px;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .reset:hover{color:var(--accent);border-color:var(--accent)}
+  .body{padding:12px 16px 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px 10px}
+  label{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .lb{font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;overflow-wrap:anywhere}
+  input,select{width:100%;min-width:0;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;outline:none}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(103,122,105,.15)}
+  .out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--fill);padding:11px 12px}
+  .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .big .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .big .v{font-family:var(--serif);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .big .v small{font-family:var(--sans);font-size:11px;color:var(--muted);margin-left:3px}
+  .rows{display:grid;grid-template-columns:1fr;gap:4px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;min-width:0;flex-wrap:wrap}
+  .kv span:first-child{color:var(--muted)}
+  .kv b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+  .kv b.neg{color:var(--neg)}
+  .kv.sub{font-size:10.5px}
+  .kv.sub span:first-child{padding-left:8px}
+  .note{margin:9px 2px 0;font-size:10px;color:var(--muted)}
+  .cta-line{margin:9px 2px 0;font-size:10.5px;line-height:1.45}
+  .cta-line a{color:var(--accent);font-weight:600;text-decoration:none}
+  .cta-line a:hover{text-decoration:underline}
+  .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--line);background:var(--fill);font-size:10.5px}
+  .src{color:var(--muted);overflow-wrap:anywhere}
+  .fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .tool{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .tool:hover{color:var(--accent)}
+  .brand{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+  .brand:hover{text-decoration:underline}
+  @media (max-width:360px){
+    .hd,.body,.ft,.pbar{padding-left:12px;padding-right:12px}
+    .big .v{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<div class="w" id="rbw">
+  <div class="pbar" id="pbar" hidden>Provided by <b id="pname"></b> × RosyBloom Studio</div>
+  <div class="hd">
+    <div>
+      <div class="eyebrow" id="eyebrow">USD · ETSY FEES 2026</div>
+      <div class="h1" id="title">Etsy Fee &amp; Profit Calculator</div>
+    </div>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+  <div class="body">
+    <div class="grid">
+      <label style="grid-column:1/-1"><span class="lb" id="l_country">Country of your bank account (Etsy Payments)</span>
+        <select id="country">          <optgroup label="Frequently used">
+            <option value="US">United States</option>
+            <option value="GB">United Kingdom</option>
+            <option value="CA_D">Canada — domestic orders or orders from the US</option>
+            <option value="CA_I">Canada — international orders</option>
+            <option value="AU_D">Australia — domestic orders</option>
+            <option value="AU_I">Australia — international orders</option>
+            <option value="DE">Germany</option>
+            <option value="FR">France</option>
+            <option value="NL">Netherlands</option>
+            <option value="IE">Ireland</option>
+            <option value="NZ_D">New Zealand — domestic orders</option>
+            <option value="NZ_I">New Zealand — international orders</option>
+          </optgroup>
+          <optgroup label="All Etsy Payments countries">
+            <option value="AR">Argentina</option>
+            <option value="AT">Austria</option>
+            <option value="BE">Belgium</option>
+            <option value="BR">Brazil</option>
+            <option value="BG">Bulgaria</option>
+            <option value="CL">Chile</option>
+            <option value="CN">China</option>
+            <option value="HR">Croatia</option>
+            <option value="CY">Cyprus</option>
+            <option value="CZ">Czech Republic</option>
+            <option value="DK">Denmark</option>
+            <option value="EG">Egypt</option>
+            <option value="EE">Estonia</option>
+            <option value="FI">Finland</option>
+            <option value="GE">Georgia</option>
+            <option value="GR">Greece</option>
+            <option value="HK">Hong Kong</option>
+            <option value="HU">Hungary</option>
+            <option value="IN">India</option>
+            <option value="ID">Indonesia</option>
+            <option value="IL">Israel</option>
+            <option value="IT">Italy</option>
+            <option value="JP">Japan</option>
+            <option value="KZ">Kazakhstan</option>
+            <option value="LV">Latvia</option>
+            <option value="LT">Lithuania</option>
+            <option value="LU">Luxembourg</option>
+            <option value="MY">Malaysia</option>
+            <option value="MT">Malta</option>
+            <option value="MX">Mexico</option>
+            <option value="MA">Morocco</option>
+            <option value="NO">Norway</option>
+            <option value="PK">Pakistan</option>
+            <option value="PE">Peru</option>
+            <option value="PH">Philippines</option>
+            <option value="PL">Poland</option>
+            <option value="PT">Portugal</option>
+            <option value="RO">Romania</option>
+            <option value="RS">Serbia</option>
+            <option value="SG">Singapore</option>
+            <option value="SK">Slovakia</option>
+            <option value="SI">Slovenia</option>
+            <option value="ZA">South Africa</option>
+            <option value="KR">South Korea</option>
+            <option value="ES">Spain</option>
+            <option value="SE">Sweden</option>
+            <option value="CH">Switzerland</option>
+            <option value="TH">Thailand</option>
+            <option value="TR">Türkiye</option>
+            <option value="UA">Ukraine</option>
+            <option value="AE">United Arab Emirates</option>
+            <option value="VN">Vietnam</option>
+          </optgroup></select></label>
+      <label><span class="lb" id="l_price">Item price (<span class="sym" id="s_price">$</span>)</span><input id="price" type="number" inputmode="decimal" step="any" min="0" value="34.99"></label>
+      <label><span class="lb" id="l_qty">Quantity</span><input id="qty" type="number" inputmode="numeric" step="1" min="1" value="1"></label>
+      <label><span class="lb" id="l_ship">Shipping charged (<span class="sym" id="s_ship">$</span>)</span><input id="ship" type="number" inputmode="decimal" step="any" min="0" value="5"></label>
+      <label><span class="lb" id="l_cost">Cost per unit (<span class="sym" id="s_cost">$</span>)</span><input id="cost" type="number" inputmode="decimal" step="any" min="0" value="9"></label>
+      <label><span class="lb" id="l_offsite">Offsite Ads on this order</span>
+        <select id="offsite"><option value="0">No</option><option value="15">Yes — 15%</option><option value="12">Yes — 12%</option></select></label>
+      <label><span class="lb" id="l_vat">VAT on seller fees (%)</span><input id="vat" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+    </div>
+    <div class="out">
+      <div class="big">
+        <div><div class="k" id="k_profit">Net profit on this order</div><div class="v" id="v_profit">—</div></div>
+        <div style="text-align:right"><div class="k" id="k_margin">Profit margin</div><div class="v" style="font-size:16px" id="v_margin">—</div></div>
+      </div>
+      <div class="rows">
+        <div class="kv"><span id="k_rev">Revenue (item + shipping)</span><b id="v_rev">—</b></div>
+        <div class="kv"><span id="k_fees">Total Etsy fees (<span id="v_feepct">—</span> of revenue)</span><b id="v_fees">—</b></div>
+        <div class="kv sub"><span id="k_txn">Transaction fee 6.5%</span><b id="v_txn">—</b></div>
+        <div class="kv sub"><span id="k_proc">Payment processing</span><b id="v_proc">—</b></div>
+        <div class="kv sub"><span id="k_list">Listing fee</span><b id="v_list">—</b></div>
+        <div class="kv sub" id="row_reg" hidden><span id="k_reg">Regulatory operating fee</span><b id="v_reg">—</b></div>
+        <div class="kv sub" id="row_off" hidden><span id="k_off">Offsite Ads</span><b id="v_off">—</b></div>
+        <div class="kv sub" id="row_vat" hidden><span id="k_vatr">VAT on seller fees</span><b id="v_vatr">—</b></div>
+        <div class="kv"><span id="k_payout">Payout after fees</span><b id="v_payout">—</b></div>
+        <div class="kv"><span id="k_bep">Break-even item price / unit</span><b id="v_bep">—</b></div>
+      </div>
+    </div>
+    <p class="note" id="note">Estimate only, using Etsy's 2026 published rates for the country of your bank account: $0.20 listing fee, 6.5% transaction fee, Etsy Payments rate + fixed fee, the regulatory operating fee where it applies, and Offsite Ads (15% / 12%, $100 cap). Nothing you type leaves your browser.</p>
+    <p class="cta-line" id="ctaLine"><a id="cta" href="https://rosybloom01.gumroad.com/l/listing-lint-pro?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=etsy_fee_calculator" target="_blank" rel="nofollow noopener">Listing Lint Pro — score &amp; fix your Etsy listings ($4.99 lifetime) →</a></p>
+  </div>
+  <div class="ft">
+    <span class="src" id="src">Free mini tool · no signup</span>
+    <span class="fl">
+      <a class="tool" id="tool" href="https://rosybloomstudio.com/2027-planner-generator/etsy-fee-calculator/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=etsy_fee_calculator" target="_blank" rel="nofollow noopener">Full calculator</a>
+      <a class="brand" id="brand" href="https://rosybloomstudio.com/widget/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=etsy_fee_calculator" target="_blank" rel="nofollow noopener">Powered by RosyBloom Studio</a>
+    </span>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get('lang') || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  var COUNTRIES = [
+    { id: "US", name: "United States", cur: "USD", pct: 3, fixed: 0.25, reg: 0 },
+    { id: "GB", name: "United Kingdom", cur: "GBP", pct: 4, fixed: 0.2, reg: 0.48 },
+    { id: "CA_D", name: "Canada \u2014 domestic orders or orders from the US", cur: "CAD", pct: 3, fixed: 0.25, reg: 0.5 },
+    { id: "CA_I", name: "Canada \u2014 international orders", cur: "CAD", pct: 4, fixed: 0.25, reg: 0.5 },
+    { id: "AU_D", name: "Australia \u2014 domestic orders", cur: "AUD", pct: 3, fixed: 0.25, reg: 0 },
+    { id: "AU_I", name: "Australia \u2014 international orders", cur: "AUD", pct: 4, fixed: 0.25, reg: 0 },
+    { id: "NZ_D", name: "New Zealand \u2014 domestic orders", cur: "NZD", pct: 3, fixed: 0.3, reg: 0 },
+    { id: "NZ_I", name: "New Zealand \u2014 international orders", cur: "NZD", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "DE", name: "Germany", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "FR", name: "France", cur: "EUR", pct: 4, fixed: 0.3, reg: 1.14 },
+    { id: "IE", name: "Ireland", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "NL", name: "Netherlands", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "ES", name: "Spain", cur: "EUR", pct: 4, fixed: 0.3, reg: 0.88 },
+    { id: "IT", name: "Italy", cur: "EUR", pct: 4, fixed: 0.3, reg: 0.8 },
+    { id: "AT", name: "Austria", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "BE", name: "Belgium", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "BG", name: "Bulgaria", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "HR", name: "Croatia", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "CY", name: "Cyprus", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "CZ", name: "Czech Republic", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "EE", name: "Estonia", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "FI", name: "Finland", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "GR", name: "Greece", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "HU", name: "Hungary", cur: "EUR", pct: 4, fixed: 0.3, reg: 1.97 },
+    { id: "LV", name: "Latvia", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "LT", name: "Lithuania", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "LU", name: "Luxembourg", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "MT", name: "Malta", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "PL", name: "Poland", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "PT", name: "Portugal", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "RO", name: "Romania", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "SK", name: "Slovakia", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "SI", name: "Slovenia", cur: "EUR", pct: 4, fixed: 0.3, reg: 0 },
+    { id: "DK", name: "Denmark", cur: "DKK", pct: 4, fixed: 2.5, reg: 0 },
+    { id: "SE", name: "Sweden", cur: "SEK", pct: 4, fixed: 3, reg: 0 },
+    { id: "NO", name: "Norway", cur: "NOK", pct: 4, fixed: 2.5, reg: 0 },
+    { id: "CH", name: "Switzerland", cur: "CHF", pct: 4, fixed: 0.5, reg: 0 },
+    { id: "HK", name: "Hong Kong", cur: "HKD", pct: 4.4, fixed: 2, reg: 0 },
+    { id: "SG", name: "Singapore", cur: "SGD", pct: 4.4, fixed: 0.35, reg: 0 },
+    { id: "MY", name: "Malaysia", cur: "MYR", pct: 4.5, fixed: 2, reg: 0 },
+    { id: "ID", name: "Indonesia", cur: "IDR", pct: 4.5, fixed: 7000, reg: 0 },
+    { id: "PH", name: "Philippines", cur: "PHP", pct: 4.5, fixed: 25, reg: 0 },
+    { id: "IN", name: "India", cur: "INR", pct: 5, fixed: 25, reg: 0.05 },
+    { id: "VN", name: "Vietnam", cur: "VND", pct: 4.5, fixed: 11500, reg: 1.24 },
+    { id: "TR", name: "T\u00fcrkiye", cur: "TRY", pct: 6.5, fixed: 14, reg: 1.67 },
+    { id: "IL", name: "Israel", cur: "ILS", pct: 4.5, fixed: 2, reg: 0 },
+    { id: "MX", name: "Mexico", cur: "MXN", pct: 4.5, fixed: 8, reg: 0 },
+    { id: "MA", name: "Morocco", cur: "MAD", pct: 4.5, fixed: 5, reg: 0 },
+    { id: "ZA", name: "South Africa", cur: "ZAR", pct: 4.5, fixed: 8, reg: 0 },
+    { id: "JP", name: "Japan", cur: "USD", pct: 6, fixed: 0.3, reg: 0 },
+    { id: "KR", name: "South Korea", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "TH", name: "Thailand", cur: "USD", pct: 6, fixed: 0.3, reg: 0 },
+    { id: "UA", name: "Ukraine", cur: "USD", pct: 6, fixed: 0.3, reg: 0 },
+    { id: "AE", name: "United Arab Emirates", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "CN", name: "China", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "BR", name: "Brazil", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "AR", name: "Argentina", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "CL", name: "Chile", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "EG", name: "Egypt", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "GE", name: "Georgia", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "KZ", name: "Kazakhstan", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "PK", name: "Pakistan", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "PE", name: "Peru", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 },
+    { id: "RS", name: "Serbia", cur: "USD", pct: 6.5, fixed: 0.3, reg: 0 }
+  ];
+  var SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$', DKK: 'kr ', SEK: 'kr ', NOK: 'kr ', CHF: 'CHF ', HKD: 'HK$', SGD: 'S$', MYR: 'RM ', IDR: 'Rp ', PHP: '₱', INR: '₹', VND: '₫', TRY: '₺', ILS: '₪', MXN: 'MX$', MAD: 'MAD ', ZAR: 'R ' };
+  var TXN_RATE = 6.5, LISTING_FEE = 0.20, OFFSITE_CAP = 100;
+  var DEFAULTS = { country: 'US', price: 34.99, qty: 1, ship: 5, cost: 9, offsite: '0', vat: 0 };
+  var ids = ['price', 'qty', 'ship', 'cost', 'vat'];
+  var $ = function (id) { return document.getElementById(id); };
+  var CAMPAIGN = 'etsy_fee_calculator';
+
+  var T = {
+    en: {
+      eyebrow: 'USD · ETSY FEES 2026', title: 'Etsy Fee & Profit Calculator', reset: 'Reset',
+      labels: { country: 'Country of your bank account (Etsy Payments)', price: 'Item price', qty: 'Quantity', ship: 'Shipping charged', cost: 'Cost per unit', offsite: 'Offsite Ads on this order', vat: 'VAT on seller fees (%)' },
+      opts: ['No', 'Yes — 15%', 'Yes — 12%'],
+      k_profit: 'Net profit on this order', k_margin: 'Profit margin', k_rev: 'Revenue (item + shipping)',
+      k_fees: 'Total Etsy fees ({p} of revenue)', k_txn: 'Transaction fee 6.5%', k_proc: 'Payment processing', k_list: 'Listing fee',
+      k_reg: 'Regulatory operating fee', k_off: 'Offsite Ads', k_vatr: 'VAT on seller fees', k_payout: 'Payout after fees', k_bep: 'Break-even item price / unit',
+      note: "Estimate only, using Etsy's 2026 published rates for the country of your bank account: $0.20 listing fee, 6.5% transaction fee, Etsy Payments rate + fixed fee, the regulatory operating fee where it applies, and Offsite Ads (15% / 12%, $100 cap). Nothing you type leaves your browser.",
+      src: 'Free mini tool · no signup', tool: 'Full calculator', cta: 'Listing Lint Pro — score & fix your Etsy listings ($4.99 lifetime) →'
+    },
+    ko: {
+      eyebrow: 'USD · 엣시 수수료 2026', title: 'Etsy 수수료·순익 계산기', reset: '초기화',
+      labels: { country: '은행 계좌 국가 (Etsy Payments)', price: '상품 가격', qty: '수량', ship: '배송비(구매자 부담)', cost: '개당 원가', offsite: 'Offsite Ads 적용', vat: '판매자 수수료 VAT (%)' },
+      opts: ['아니오', '예 — 15%', '예 — 12%'],
+      k_profit: '이 주문 순이익', k_margin: '이익률', k_rev: '매출 (상품 + 배송비)',
+      k_fees: 'Etsy 수수료 합계 (매출의 {p})', k_txn: '거래 수수료 6.5%', k_proc: '결제 처리 수수료', k_list: '리스팅 수수료',
+      k_reg: '규제 운영 수수료', k_off: 'Offsite Ads', k_vatr: '판매자 수수료 VAT', k_payout: '수수료 차감 후 정산액', k_bep: '손익분기 상품가 / 개',
+      note: '추정치입니다. 은행 계좌 국가 기준 Etsy 2026 공개 요율(리스팅 $0.20, 거래 6.5%, Etsy Payments 요율+고정액, 해당 국가 규제 운영 수수료, Offsite Ads 15%/12%·$100 상한)을 적용합니다. 입력값은 브라우저 밖으로 나가지 않습니다.',
+      src: '무료 미니 계산기 · 가입 불필요', tool: '전체 계산기', cta: 'Listing Lint Pro — Etsy 리스팅 점수·개선 ($4.99 평생) →'
+    }
+  }[lang];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function postHeight() {
+    try { window.parent.postMessage({ type: 'rb-widget-height', height: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch (e) {}
+  }
+  function findCountry(id) {
+    for (var k = 0; k < COUNTRIES.length; k++) if (COUNTRIES[k].id === id) return COUNTRIES[k];
+    return COUNTRIES[0];
+  }
+  function symOf(cur) { return SYMBOLS[cur] || '$'; }
+  function money(n, cur) {
+    if (!isFinite(n)) return '—';
+    var neg = n < 0, x = Math.abs(n);
+    var s = x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '−' : '') + symOf(cur) + s;
+  }
+  function num(id, fallback) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+
+  // ---- Co-branded partner edition (?partner=<name or slug>&ref=<affiliate id or slug>) ----
+  var PARTNER = (function () {
+    function slugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32); }
+    function cleanName(s) { return String(s || '').replace(/[<>]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+    var rawPartner = (q.get('partner') || '').trim();
+    var rawPname = (q.get('pname') || '').trim();
+    var rawRef = (q.get('ref') || '').trim();
+    var slug = slugify(rawPartner || rawPname || rawRef);
+    var name = cleanName(rawPname || (rawPartner ? rawPartner.replace(/[-_]+/g, ' ') : ''));
+    var base = (location.pathname || '').replace(/etsy-fee\/embed\.html$/, '');
+    var P = { slug: slug, name: name, aid: /^\d{4,12}$/.test(rawRef) ? rawRef : '' };
+    P.resolve = function (done) {
+      if (P.aid || !P.slug) { done(); return; }
+      try {
+        fetch(base + 'partners.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          var e = j && (j[P.slug] || (rawRef && j[slugify(rawRef)]));
+          if (e) {
+            if (!P.aid && e.affiliate_id && /^\d{4,12}$/.test(String(e.affiliate_id))) P.aid = String(e.affiliate_id);
+            if (!rawPname && e.name) P.name = cleanName(e.name);
+          }
+          done();
+        }).catch(function () { done(); });
+      } catch (e) { done(); }
+    };
+    return P;
+  })();
+
+  function applyLinks() {
+    var content = encodeURIComponent(PARTNER.slug || 'direct');
+    var tail = '?utm_source=widget&utm_medium=embed&utm_campaign=' + CAMPAIGN + '&utm_content=' + content;
+    var aff = PARTNER.aid ? '&affiliate_id=' + encodeURIComponent(PARTNER.aid) : '';
+    $('brand').href = 'https://rosybloomstudio.com/widget/' + tail;
+    $('tool').href = 'https://rosybloomstudio.com/2027-planner-generator/etsy-fee-calculator/' + tail;
+    $('cta').href = 'https://rosybloom01.gumroad.com/l/listing-lint-pro' + tail + aff;
+    if (PARTNER.name) { $('pname').textContent = PARTNER.name; $('pbar').hidden = false; }
+  }
+
+  // Text + prefills
+  $('eyebrow').textContent = T.eyebrow;
+  $('title').textContent = T.title;
+  $('reset').textContent = T.reset;
+  $('l_country').textContent = T.labels.country;
+  $('l_qty').textContent = T.labels.qty;
+  $('l_offsite').textContent = T.labels.offsite;
+  $('l_vat').textContent = T.labels.vat;
+  $('l_price').innerHTML = esc(T.labels.price) + ' (<span class="sym" id="s_price">$</span>)';
+  $('l_ship').innerHTML = esc(T.labels.ship) + ' (<span class="sym" id="s_ship">$</span>)';
+  $('l_cost').innerHTML = esc(T.labels.cost) + ' (<span class="sym" id="s_cost">$</span>)';
+  ['k_profit', 'k_margin', 'k_rev', 'k_txn', 'k_proc', 'k_list', 'k_reg', 'k_off', 'k_vatr', 'k_payout', 'k_bep'].forEach(function (k) { $(k).textContent = T[k]; });
+  $('k_fees').innerHTML = esc(T.k_fees).replace('{p}', '<span id="v_feepct">—</span>');
+  $('note').textContent = T.note;
+  $('src').textContent = T.src;
+  $('tool').textContent = T.tool;
+  $('cta').textContent = T.cta;
+  if (lang === 'ko') document.documentElement.lang = 'ko';
+
+  // offsite options labels
+  var offSel = $('offsite');
+  for (var oi = 0; oi < offSel.options.length && oi < T.opts.length; oi++) offSel.options[oi].textContent = T.opts[oi];
+
+  // query-string prefills
+  var qCountry = q.get('country');
+  if (qCountry) {
+    var found = false;
+    for (var ci = 0; ci < COUNTRIES.length; ci++) if (COUNTRIES[ci].id === String(qCountry).toUpperCase()) { found = true; break; }
+    if (found) DEFAULTS.country = String(qCountry).toUpperCase();
+  }
+  if (q.get('offsite') !== null && ['0', '15', '12'].indexOf(String(q.get('offsite'))) >= 0) DEFAULTS.offsite = String(q.get('offsite'));
+  offSel.value = DEFAULTS.offsite;
+  $('country').value = DEFAULTS.country;
+  ids.forEach(function (k) {
+    var v = q.get(k);
+    if (v !== null && v !== '' && isFinite(Number(v))) $(k).value = Number(v);
+    else $(k).value = DEFAULTS[k];
+  });
+
+  function compute(priceIn) {
+    var c = findCountry($('country').value);
+    var P = Math.max(0, priceIn === undefined ? num('price', 0) : priceIn);
+    var qty = Math.max(1, Math.floor(num('qty', 1)));
+    var ship = Math.max(0, num('ship', 0));
+    var cost = Math.max(0, num('cost', 0));
+    var offRate = Math.max(0, parseFloat(offSel.value) || 0);
+    var vatPct = Math.max(0, num('vat', 0));
+
+    var revenue = P * qty + ship;
+    var txn = revenue * TXN_RATE / 100;
+    var proc = revenue * c.pct / 100 + c.fixed;
+    var reg = revenue * c.reg / 100;
+    var offRaw = revenue * offRate / 100;
+    var off = Math.min(offRaw, OFFSITE_CAP);
+    var listFee = LISTING_FEE;
+    var beforeVat = txn + proc + reg + off + listFee;
+    var vat = beforeVat * vatPct / 100;
+    var fees = beforeVat + vat;
+    var payout = revenue - fees;
+    var costs = cost * qty;
+    var profit = payout - costs;
+    var margin = revenue > 0 ? profit / revenue * 100 : 0;
+    return { c: c, P: P, qty: qty, ship: ship, cost: cost, offRate: offRate, vatPct: vatPct,
+      revenue: revenue, txn: txn, proc: proc, reg: reg, off: off, offCapped: offRaw > OFFSITE_CAP && offRate > 0,
+      listFee: listFee, vat: vat, fees: fees, payout: payout, costs: costs, profit: profit, margin: margin,
+      feePct: revenue > 0 ? fees / revenue * 100 : 0 };
+  }
+
+  function breakEvenPrice() {
+    var qty = Math.max(1, Math.floor(num('qty', 1)));
+    function f(P) { return compute(P).profit; }
+    var hi = Math.max(10, (num('price', 10) || 10) * 2), g = 0;
+    while (f(hi) < 0 && g < 60) { hi *= 2; g++; }
+    if (f(hi) < 0) return null;
+    var lo = 0;
+    for (var i = 0; i < 80; i++) { var mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  function calc() {
+    var r = compute();
+    var cur = r.c.cur;
+    ['s_price', 's_ship', 's_cost'].forEach(function (id) { $(id).textContent = symOf(cur); });
+
+    $('v_profit').textContent = money(r.profit, cur);
+    $('v_profit').className = 'v' + (r.profit < 0 ? ' neg' : '');
+    $('v_margin').textContent = (r.margin >= 0 ? '' : '−') + Math.abs(r.margin).toFixed(1) + '%';
+    $('v_rev').textContent = money(r.revenue, cur);
+    $('v_fees').textContent = money(r.fees, cur);
+    $('v_feepct').textContent = r.feePct.toFixed(1) + '%';
+    $('v_txn').textContent = money(r.txn, cur);
+    $('v_proc').textContent = money(r.proc, cur) + ' (' + r.c.pct + '% + ' + symOf(cur) + r.c.fixed + ')';
+    $('v_list').textContent = money(r.listFee, cur);
+
+    $('row_reg').hidden = !(r.reg > 0);
+    $('v_reg').textContent = money(r.reg, cur) + ' (' + r.c.reg + '%)';
+    $('row_off').hidden = !(r.off > 0);
+    $('v_off').textContent = money(r.off, cur) + (r.offCapped ? ' (capped at ' + symOf(cur) + '100)' : '');
+    $('row_vat').hidden = !(r.vat > 0);
+    $('v_vatr').textContent = money(r.vat, cur) + ' (' + r.vatPct + '%)';
+
+    $('v_payout').textContent = money(r.payout, cur);
+    var bep = breakEvenPrice();
+    $('v_bep').textContent = bep === null ? '—' : money(bep, cur);
+    postHeight();
+  }
+
+  ids.forEach(function (k) { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
+  $('country').addEventListener('change', calc);
+  offSel.addEventListener('change', calc);
+  $('reset').addEventListener('click', function () {
+    $('country').value = DEFAULTS.country;
+    offSel.value = DEFAULTS.offsite;
+    ids.forEach(function (k) { $(k).value = DEFAULTS[k]; });
+    calc();
+  });
+
+  applyLinks();
+  PARTNER.resolve(function () { applyLinks(); postHeight(); });
+  calc();
+  if (window.ResizeObserver) { new ResizeObserver(postHeight).observe(document.getElementById('rbw')); }
+  window.addEventListener('resize', postHeight);
+  window.addEventListener('load', postHeight);
+})();
+</script>
+</body>
+</html>
