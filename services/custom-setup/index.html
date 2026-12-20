@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Done-for-you setup from $99 — 1688 landed cost sheet · Etsy profit tracker · OpenDART &amp; CosIng data | RosyBloom Studio</title>
+<meta name="description" content="The calculators are free. If you would rather not build the spreadsheet yourself, we build it in your Google Sheets from $99 in 72 hours: 1688/Alibaba landed cost &amp; margin sheet, Etsy fee &amp; profit tracker, and OpenDART / EU CosIng data in Google Sheets or Claude (MCP).">
+<link rel="canonical" href="https://rosybloomstudio.com/services/custom-setup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Done-for-you setup from $99 — RosyBloom Studio">
+<meta property="og:description" content="1688/Alibaba landed cost sheet · Etsy fee &amp; profit tracker · OpenDART &amp; EU CosIng data in your Google Sheets or Claude. Built for you in 72 hours, from $99.">
+<meta property="og:url" content="https://rosybloomstudio.com/services/custom-setup/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","serviceType":"Done-for-you spreadsheet and data setup","provider":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"areaServed":"Worldwide","offers":[{"@type":"Offer","name":"1688 / Alibaba Landed Cost &amp; Margin Sheet — Starter","price":"99","priceCurrency":"USD"},{"@type":"Offer","name":"Etsy Fee &amp; Profit Tracker — Starter","price":"99","priceCurrency":"USD"},{"@type":"Offer","name":"Korea Data Setup (OpenDART + EU CosIng) — Starter","price":"149","priceCurrency":"USD"}]}
+</script>
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --gold:#8a6a2f; --gold-bg:#fbf7ea; --gold-line:#e4d7b4;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper);flex:0 0 auto}
+  .lang button{border:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.08em;padding:5px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:56px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 22px;font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14.5px;padding:11px 18px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease,opacity .15s ease;font-family:inherit;cursor:pointer}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .btn.gold{background:var(--gold);border-color:var(--gold)}
+  .btn.small{font-size:13px;padding:8px 14px}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:64px 0 8px;line-height:1.25}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 22px;max-width:66ch}
+  .pkg{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin-bottom:16px;scroll-margin-top:70px}
+  .pkg-top{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+  .pkg h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0}
+  .pkg .from{font-size:13px;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
+  .pkg .who{color:#5c6058;font-size:14px;margin:10px 0 16px}
+  .pkg .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .pkg .tags span{font-size:11px;letter-spacing:.06em;color:var(--accent);background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  table{width:100%;border-collapse:collapse;font-size:13.6px}
+  th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+  thead th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;padding-bottom:6px;font-weight:500;white-space:nowrap}
+  td.price{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  td.tier{white-space:nowrap;font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  td.days{white-space:nowrap;font-size:12.5px;color:var(--muted)}
+  .pkg .notes{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px}
+  .order{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;position:relative;padding:16px 20px 16px 54px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  ol.steps b{font-weight:600}
+  .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 8px}
+  .card ul{margin:0;padding-left:18px;color:#4a4d47;font-size:13.6px}
+  .card li{margin:3px 0}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p,details ul{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .note{background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:12px;padding:16px 20px;font-size:13.2px;color:#5b4a26;line-height:1.65}
+  .note b{color:#3d3117}
+  .demo-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .demo-links a{font-size:12.5px;text-decoration:none;color:var(--accent);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  [hidden]{display:none !important}
+  @media (max-width:560px){
+    .brand span{display:none}
+    .pkg{padding:20px 18px}
+    table,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 0;border-top:1px solid var(--line)}
+    td{border:0;padding:0}
+    td.tier{order:1;font-size:11.5px;letter-spacing:.12em;color:var(--muted);flex:0 0 auto}
+    td.days{order:2;font-size:12px;color:var(--muted);flex:0 0 auto}
+    td.price{order:2;margin-left:auto;flex:0 0 auto;font-size:14.5px}
+    td.scope{order:3;flex:1 1 100%;margin-top:6px;font-size:13.4px;color:#4a4d47;line-height:1.6}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="/">RosyBloom Studio<span>Done-for-you setup</span></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button type="button" id="btn-ko" aria-pressed="false" onclick="setLang('ko')">한국어</button>
+  </div>
+</div></div>
+
+<!-- ===================== ENGLISH ===================== -->
+<div id="page-en" class="wrap">
+
+  <p class="eyebrow">Done-for-you setup · from $99 · delivered in 72 hours</p>
+  <h1>You did the maths.<br><em>We build the sheet.</em></h1>
+  <p class="lede">The calculators on this site stay free. If you would rather not assemble the spreadsheet yourself, we build the same maths inside your own Google Sheets — with your SKUs, your marketplaces and your data — and hand it over ready to use. Three services, fixed scope, fixed price.</p>
+  <div class="cta">
+    <a class="btn" href="#margin-sheet">1688 / Alibaba margin sheet — $99</a>
+    <a class="btn" href="#etsy-tracker">Etsy profit tracker — $99</a>
+    <a class="btn" href="#korea-data">OpenDART &amp; CosIng data — $149</a>
+  </div>
+  <p class="meta">Prices in USD · Order on Fiverr (buyer protection) or Gumroad · 2 revision rounds included · We never ask for your login</p>
+
+  <h2><span class="num">01 — THE THREE SERVICES</span>Pick the one you need</h2>
+  <p class="sub">Every package is a live Google Sheet shared to your Google account, with formulas you can inspect and edit — not a picture, not a locked template.</p>
+
+  <!-- 1 -->
+  <div class="pkg" id="margin-sheet">
+    <div class="pkg-top">
+      <h3>① 1688 / Alibaba Landed Cost &amp; Margin Sheet</h3>
+      <span class="from">from $99 · 3–5 days</span>
+    </div>
+    <p class="who">Turns your 1688 or Alibaba supplier quotes into landed cost per unit, break-even price, target-margin price, profit per unit and units to recover your investment — in one sheet you can update every time a quote changes.</p>
+    <div class="tags"><span>Google Sheets</span><span>RMB / USD quotes</span><span>duty &amp; VAT</span><span>Amazon FBA · Shopify · Etsy</span><span>TradeDocs templates</span></div>
+    <table>
+      <thead><tr><th>Package</th><th>What is included</th><th>Delivery</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope">Up to <b>5 SKUs</b> · 1 marketplace preset. Product cost (RMB/USD → your currency), domestic and international freight (CBM vs kg, the larger), duty, VAT, platform fees → landed cost per unit, break-even price, target-margin price, profit per unit, units to recover investment. Includes the link to our free calculator and the TradeDocs PI / CI / PL templates.</td><td class="days">3 days</td><td class="price">$99</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope">Up to <b>15 SKUs</b> · 3 marketplace presets side by side · supplier comparison tab (up to 3 suppliers per SKU) · Chinese option / spec translation column (up to 50 lines).</td><td class="days">4 days</td><td class="price">$149</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope">Up to <b>30 SKUs</b> · everything in Growth · monthly FX &amp; freight refresh for 1 month (send us the new rates, we refresh) · 30-day support · 3 revision rounds.</td><td class="days">5 days</td><td class="price">$199</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/1688-landed-cost-sheet-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=margin_sheet" target="_blank" rel="noopener">Order on Gumroad — from $99 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Order on Fiverr →</a>
+      <a class="btn ghost small" href="/2027-planner-generator/1688-margin-pro/">Try the free calculator first</a>
+    </div>
+    <p class="notes">Try before you buy: the free 1688 margin calculator (KO) and Alibaba / FBA calculator (EN) use the same maths.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="pkg" id="etsy-tracker">
+    <div class="pkg-top">
+      <h3>② Etsy Fee &amp; Profit Tracker</h3>
+      <span class="from">from $99 · 3–5 days</span>
+    </div>
+    <p class="who">A 2026 Etsy fee table and order log that show what each order really pays you: fees, net payout, profit margin, break-even price and target-margin price — so you stop guessing whether a listing makes money.</p>
+    <div class="tags"><span>Google Sheets</span><span>61 countries · 64 Etsy Payments rates</span><span>6.5% transaction fee</span><span>Offsite Ads 15% / 12% · $100 cap</span><span>VAT on seller fees</span></div>
+    <table>
+      <thead><tr><th>Package</th><th>What is included</th><th>Delivery</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope">1 shop · up to <b>500 order rows</b> · 2026 Etsy fee table (61 countries / 64 Etsy Payments rates, 6.5% transaction fee, $0.20 listing fee) · dashboard per order: fees, net payout, profit, margin, break-even price, target-margin price · CSV paste / import from your order export.</td><td class="days">3 days</td><td class="price">$99</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope">2 shops or 2 currencies · up to <b>2,000 order rows</b> · Offsite Ads 15% / 12% ($100 cap) scenario columns · VAT on seller fees · monthly summary tab.</td><td class="days">4 days</td><td class="price">$149</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope">Etsy + one second channel (Shopify or Amazon FBA) in a single P&amp;L · 12-month summary dashboard · 30-day support · 3 revision rounds.</td><td class="days">5 days</td><td class="price">$199</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/etsy-fee-profit-tracker-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=etsy_tracker" target="_blank" rel="noopener">Order on Gumroad — from $99 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Order on Fiverr →</a>
+      <a class="btn ghost small" href="/2027-planner-generator/etsy-fee-calculator/">Try the free Etsy fee calculator first</a>
+    </div>
+    <p class="notes">Fee rates are our 2026 reference table (Etsy Payments by seller country, transaction fee, listing fee, Offsite Ads, currency conversion). Always confirm the current rate in your Etsy Shop Manager.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="pkg" id="korea-data">
+    <div class="pkg-top">
+      <h3>③ Korea Data into Your Workflow — OpenDART + EU CosIng</h3>
+      <span class="from">from $149 · 4–7 days</span>
+    </div>
+    <p class="who">Connect open, official data to the tools you already use: <b>OpenDART</b> (Korea's electronic disclosure system — company financials and filings) and <b>EU CosIng</b> (the European Commission's cosmetic ingredient database, Annexes II–VI, CC BY 4.0) — inside Google Sheets or as an MCP connector for Claude.</p>
+    <div class="tags"><span>Google Sheets</span><span>Claude MCP connector</span><span>OpenDART</span><span>EU CosIng · CC BY 4.0</span><span>watchlist</span></div>
+    <table>
+      <thead><tr><th>Package</th><th>What is included</th><th>Delivery</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope"><b>One source</b> (OpenDART company financials &amp; disclosures <i>or</i> EU CosIng ingredient annexes) · 1 Google Sheet tab for up to <b>25 companies / ingredients</b> · live lookup formulas + source links · setup guide · 2 weeks support.</td><td class="days">4 days</td><td class="price">$149</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope"><b>Both sources</b> · up to <b>50 rows</b> · watchlist tab with change flags and a weekly check routine · Claude MCP connector setup (<i>Korea Market Data</i>, our free read-only MCP server with OpenDART and CosIng tools) · 3 weeks support.</td><td class="days">5 days</td><td class="price">$199</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope">Up to <b>100 rows</b> · daily refresh workflow (our MCP / API + step-by-step instructions) · team-ready sheet (views, notes, disclaimer tab) · handover document · 30-day support · 3 revision rounds.</td><td class="days">7 days</td><td class="price">$299</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/korea-data-setup-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=korea_data" target="_blank" rel="noopener">Order on Gumroad — from $149 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Order on Fiverr →</a>
+      <a class="btn ghost small" href="https://mcp.rosybloomstudio.com/docs">See the free MCP server →</a>
+    </div>
+    <p class="notes">OpenDART filings are public disclosures — not investment advice. CosIng © European Union, CC BY 4.0 — changes indicated. Not legal advice; Regulation (EC) No 1223/2009 prevails. Not affiliated with the European Commission.</p>
+  </div>
+
+  <h2><span class="num">02 — HOW IT WORKS</span>From order to a working sheet</h2>
+  <ol class="steps">
+    <li><b>Order.</b> On Fiverr (order + buyer protection) or Gumroad (card, receipt by email). Prices are in USD.</li>
+    <li><b>Intake — 5 questions.</b> Reply to your receipt email or your Fiverr inbox with the short intake list we send: your SKUs or quotes, listing or order CSV, company / ingredient list, target marketplaces, and the Google account email to share the sheet with.</li>
+    <li><b>We build.</b> You share a blank Google Sheet (view access is enough to start) — we never ask for a password or a login. You receive a preview link with the formulas working on your data.</li>
+    <li><b>Revisions and handover.</b> Two revision rounds are included (three on Scale), then you approve on Fiverr or receive the final copy on Gumroad, with a one-page how-to-edit guide.</li>
+  </ol>
+
+  <h2><span class="num">03 — WHAT WE NEED FROM YOU</span>And what we never ask for</h2>
+  <div class="two">
+    <div class="card">
+      <h3>You send</h3>
+      <ul>
+        <li>SKUs / supplier quotes, or Etsy order CSV, or the company / ingredient list (a link or spreadsheet is fine)</li>
+        <li>Target marketplaces and currency</li>
+        <li>A Google account email for sharing a sheet you own</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>We never ask for</h3>
+      <ul>
+        <li>Your passwords or 2-step codes</li>
+        <li>Access to your Etsy, Amazon, Alibaba or bank account</li>
+        <li>Card details — checkout is handled by Fiverr or Gumroad</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">04 — FAQ</span>Straight answers</h2>
+  <details><summary>How fast is delivery?</summary><p>Starter: 72 hours (3 days). Growth: 4–5 days. Scale: 5–7 days. The clock starts when we have your intake answers.</p></details>
+  <details><summary>Can I see the level of work before paying?</summary><p>Yes — the calculators and the MCP server are live and free: <a href="/2027-planner-generator/1688-margin-pro/" style="color:var(--accent)">1688 margin calculator</a>, <a href="/2027-planner-generator/alibaba-fba-calculator/" style="color:var(--accent)">Alibaba / FBA calculator</a>, <a href="/2027-planner-generator/etsy-fee-calculator/" style="color:var(--accent)">Etsy fee calculator</a>, <a href="/2027-planner-generator/trade-docs-generator/" style="color:var(--accent)">TradeDocs generator</a> and <a href="https://mcp.rosybloomstudio.com/docs" style="color:var(--accent)">Korea Market Data (MCP)</a>. The paid service is the same maths, built in your own sheet with your data.</p></details>
+  <details><summary>Do you need my account passwords?</summary><p>No. We never ask for logins. You share a blank Google Sheet, or send a CSV export / a link — that is all we need.</p></details>
+  <details><summary>What happens right after I pay on Gumroad?</summary><p>You get a “Start here” PDF immediately with the intake questions. Reply to the Gumroad receipt email with your answers and we reply within one business day.</p></details>
+  <details><summary>What if I want a refund?</summary><p>Before work starts: full refund (Gumroad within 72 hours; on Fiverr, Fiverr's order protection applies). Once the sheet has been delivered and shared, sales are final. Details: <a href="/refund/" style="color:var(--accent)">Refund Policy</a>.</p></details>
+  <details><summary>Is this financial, legal or tax advice?</summary><p>No. Everything is a template and estimate for your own analysis. CosIng data: © European Union, CC BY 4.0 — changes indicated; not legal advice, Regulation (EC) No 1223/2009 prevails; not affiliated with the European Commission. OpenDART: public corporate filings, not investment advice. We are not affiliated with Etsy, Amazon, Alibaba / 1688 or DART.</p></details>
+  <details><summary>What currency are the prices in?</summary><p>US dollars. Fiverr may add its buyer service fee at checkout; Gumroad handles sales tax / VAT as merchant of record.</p></details>
+
+  <div class="note"><b>About RosyBloom Studio</b> — we build and run the free calculators, browser extensions and the Korea Market Data MCP server on rosybloomstudio.com. This service is the same work, done for you. <a href="/services/" style="color:var(--gold)">More services (KO/EN) →</a></div>
+
+  <footer>
+    <p><a href="/">Home</a> · <a href="/services/">Services</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a> · <a href="/privacy/">Privacy</a> · <a href="/2027-planner-generator/">Free tools</a> · <a href="https://mcp.rosybloomstudio.com/docs">Korea Market Data MCP</a></p>
+  </footer>
+</div>
+
+<!-- ===================== 한국어 ===================== -->
+<div id="page-ko" class="wrap" hidden>
+
+  <p class="eyebrow">대행 세팅 · $99부터 · 72시간 납품</p>
+  <h1>계산은 하셨죠.<br><em>시트는 저희가 만듭니다.</em></h1>
+  <p class="lede">이 사이트의 계산기는 계속 무료입니다. 대신 내 SKU·내 마켓·내 데이터로 돌아가는 Google Sheets를 직접 만들 엄두가 안 나신다면, 같은 계산식을 고객님 시트 안에 그대로 만들어 드립니다. 서비스 3종, 범위 고정, 가격 고정.</p>
+  <div class="cta">
+    <a class="btn" href="#margin-sheet">1688 / 알리바바 마진 시트 — $99</a>
+    <a class="btn" href="#etsy-tracker">Etsy 손익 트래커 — $99</a>
+    <a class="btn" href="#korea-data">OpenDART · CosIng 데이터 — $149</a>
+  </div>
+  <p class="meta">가격 USD · Fiverr(구매자 보호) 또는 Gumroad 결제 · 수정 2회 포함 · 비밀번호는 절대 요청하지 않습니다</p>
+
+  <h2><span class="num">01 — 서비스 3종</span>필요한 것 하나만 고르세요</h2>
+  <p class="sub">모든 패키지는 고객 Google 계정에 공유되는 살아 있는 Google Sheet입니다. 수식을 열어보고 고칠 수 있게 드리며, 그림이나 잠긴 템플릿이 아닙니다.</p>
+
+  <div class="pkg" id="margin-sheet-ko">
+    <div class="pkg-top">
+      <h3>① 1688 / 알리바바 착지원가 · 마진 시트</h3>
+      <span class="from">$99부터 · 3~5일</span>
+    </div>
+    <p class="who">1688·알리바바 공급사 견적을 개당 착지원가, 손익분기 판매가, 목표 마진 판매가, 개당 순수익, 투자금 회수 수량으로 바꿔 주는 시트. 견적이 바뀔 때마다 값만 고치면 다시 계산됩니다.</p>
+    <div class="tags"><span>Google Sheets</span><span>RMB / USD 견적</span><span>관세 · 부가세</span><span>Amazon FBA · Shopify · Etsy</span><span>TradeDocs 템플릿</span></div>
+    <table>
+      <thead><tr><th>패키지</th><th>포함 범위</th><th>납기</th><th>가격</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope"><b>SKU 5개</b>까지 · 마켓 프리셋 1개. 상품가(RMB/USD→원/달러), 중국 내륙운임·국제운임(CBM/kg 큰 값), 관세, 부가세, 플랫폼 수수료 → 개당 착지원가, 손익분기 판매가, 목표 마진 판매가, 개당 순수익, 투자금 회수 수량. 무료 계산기 링크와 TradeDocs PI·CI·PL 템플릿 포함.</td><td class="days">3일</td><td class="price">$99</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope"><b>SKU 15개</b>까지 · 마켓 프리셋 3개 나란히 비교 · 공급사 비교 탭(SKU당 공급사 최대 3곳) · 중국어 옵션·스펙 번역 칸(최대 50줄).</td><td class="days">4일</td><td class="price">$149</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope"><b>SKU 30개</b>까지 · Growth 전체 · 환율·운임 월 1회 리프레시 1개월(새 요율을 보내주시면 반영) · 30일 지원 · 수정 3회.</td><td class="days">5일</td><td class="price">$199</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/1688-landed-cost-sheet-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=margin_sheet&amp;lang=ko" target="_blank" rel="noopener">Gumroad에서 주문 — $99부터 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Fiverr에서 주문 →</a>
+      <a class="btn ghost small" href="/2027-planner-generator/1688-margin-pro/">무료 계산기 먼저 써보기</a>
+    </div>
+    <p class="notes">같은 계산식이 무료 1688 마진 계산기(국문)와 알리바바 FBA 계산기(영문)에 그대로 들어 있습니다.</p>
+  </div>
+
+  <div class="pkg" id="etsy-tracker-ko">
+    <div class="pkg-top">
+      <h3>② Etsy 수수료 · 손익 트래커</h3>
+      <span class="from">$99부터 · 3~5일</span>
+    </div>
+    <p class="who">2026 Etsy 수수료 표와 주문 로그로 주문 1건이 실제로 얼마를 남기는지(수수료, 실수령, 마진, 손익분기, 목표 마진 판매가)를 보여 주는 시트.</p>
+    <div class="tags"><span>Google Sheets</span><span>61개국 · 64개 Etsy Payments 요율</span><span>6.5% 거래수수료</span><span>Offsite Ads 15% / 12% · $100 캡</span><span>판매자 수수료 VAT</span></div>
+    <table>
+      <thead><tr><th>패키지</th><th>포함 범위</th><th>납기</th><th>가격</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope">1샵 · 주문 <b>500행</b>까지 · 2026 Etsy 수수료 표(61개국 / 64개 Etsy Payments 요율, 6.5% 거래수수료, $0.20 리스팅비) · 주문별 대시보드(수수료·실수령·순이익·마진·손익분기·목표 마진 판매가) · 주문 내역 CSV 붙여넣기/가져오기.</td><td class="days">3일</td><td class="price">$99</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope">2샵 또는 2통화 · 주문 <b>2,000행</b>까지 · Offsite Ads 15% / 12%($100 캡) 시나리오 열 · 판매자 수수료 VAT · 월 요약 탭.</td><td class="days">4일</td><td class="price">$149</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope">Etsy + 두 번째 채널(Shopify 또는 Amazon FBA) 통합 손익 · 12개월 요약 대시보드 · 30일 지원 · 수정 3회.</td><td class="days">5일</td><td class="price">$199</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/etsy-fee-profit-tracker-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=etsy_tracker&amp;lang=ko" target="_blank" rel="noopener">Gumroad에서 주문 — $99부터 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Fiverr에서 주문 →</a>
+      <a class="btn ghost small" href="/2027-planner-generator/etsy-fee-calculator/">무료 Etsy 수수료 계산기 먼저 써보기</a>
+    </div>
+    <p class="notes">요율은 2026년 기준 참고 표입니다(판매자 국가별 Etsy Payments 요율·거래수수료·리스팅비·Offsite Ads·환전 수수료). 실제 적용 요율은 Etsy Shop Manager에서 확인하세요.</p>
+  </div>
+
+  <div class="pkg" id="korea-data-ko">
+    <div class="pkg-top">
+      <h3>③ 한국 데이터 연결 — OpenDART + EU CosIng</h3>
+      <span class="from">$149부터 · 4~7일</span>
+    </div>
+    <p class="who">공개·공식 데이터를 쓰시는 도구로 연결해 드립니다. <b>OpenDART</b>(한국 전자공시 — 기업 재무·공시)와 <b>EU CosIng</b>(유럽집행위원회 화장품 성분 데이터베이스 별표 II~VI, CC BY 4.0)를 Google Sheets 또는 Claude용 MCP 커넥터로 세팅합니다.</p>
+    <div class="tags"><span>Google Sheets</span><span>Claude MCP 커넥터</span><span>OpenDART</span><span>EU CosIng · CC BY 4.0</span><span>워치리스트</span></div>
+    <table>
+      <thead><tr><th>패키지</th><th>포함 범위</th><th>납기</th><th>가격</th></tr></thead>
+      <tbody>
+        <tr><td class="tier">STARTER</td><td class="scope"><b>데이터 1종</b>(OpenDART 기업 재무·공시 <i>또는</i> EU CosIng 성분 별표) · 기업/성분 <b>25행</b>까지 Google Sheet 탭 1개 · 실시간 조회 수식·출처 링크 · 세팅 가이드 · 2주 지원.</td><td class="days">4일</td><td class="price">$149</td></tr>
+        <tr><td class="tier">GROWTH</td><td class="scope"><b>두 데이터 모두</b> · <b>50행</b>까지 · 워치리스트 탭(변경 플래그·주간 점검 절차) · Claude MCP 커넥터 세팅(<i>Korea Market Data</i> — OpenDART·CosIng 툴이 든 무료 읽기 전용 MCP 서버) · 3주 지원.</td><td class="days">5일</td><td class="price">$199</td></tr>
+        <tr><td class="tier">SCALE</td><td class="scope"><b>100행</b>까지 · 매일 갱신 워크플로(우리 MCP/API + 단계별 안내) · 팀용 시트 정리(뷰·메모·면책 탭) · 인수 문서 · 30일 지원 · 수정 3회.</td><td class="days">7일</td><td class="price">$299</td></tr>
+      </tbody>
+    </table>
+    <div class="order">
+      <a class="btn" href="https://rosybloom01.gumroad.com/l/korea-data-setup-dfy?utm_source=custom_setup&amp;utm_medium=landing&amp;utm_campaign=korea_data&amp;lang=ko" target="_blank" rel="noopener">Gumroad에서 주문 — $149부터 →</a>
+      <a class="btn ghost" href="https://www.fiverr.com/quietledge" target="_blank" rel="noopener">Fiverr에서 주문 →</a>
+      <a class="btn ghost small" href="https://mcp.rosybloomstudio.com/docs">무료 MCP 서버 보기 →</a>
+    </div>
+    <p class="notes">OpenDART 공시·재무는 투자 조언이 아닙니다. CosIng © European Union, CC BY 4.0 — changes indicated. Not legal advice; Regulation (EC) No 1223/2009 prevails. Not affiliated with the European Commission.</p>
+  </div>
+
+  <h2><span class="num">02 — 진행 방식</span>주문부터 작동하는 시트까지</h2>
+  <ol class="steps">
+    <li><b>주문.</b> Fiverr(주문·구매자 보호) 또는 Gumroad(카드 결제, 영수증 메일). 가격은 USD.</li>
+    <li><b>사전 질문 5개.</b> 영수증 메일에 회신하거나 Fiverr 메시지로 보내드린 5가지만 알려 주세요 — SKU/견적, 주문 내역 CSV, 기업·성분 목록, 타깃 마켓, 시트를 공유할 Google 계정 이메일.</li>
+    <li><b>제작.</b> 빈 Google Sheet를 공유해 주시면(시작은 보기 권한이면 충분) 그 안에 수식을 넣습니다. 비밀번호·로그인은 절대 묻지 않습니다. 고객 데이터로 계산이 돌아가는 미리보기 링크를 보내드립니다.</li>
+    <li><b>수정·인수.</b> 수정 2회(Scale 3회) 포함, Fiverr에서 승인하거나 Gumroad로 최종 사본과 1쪽 사용 안내서를 받으시면 끝납니다.</li>
+  </ol>
+
+  <h2><span class="num">03 — 준비물</span>필요한 것, 절대 묻지 않는 것</h2>
+  <div class="two">
+    <div class="card">
+      <h3>보내 주실 것</h3>
+      <ul>
+        <li>SKU·공급사 견적, 또는 Etsy 주문 CSV, 또는 기업·성분 목록 (링크·스프레드시트 모두 가능)</li>
+        <li>타깃 마켓과 통화</li>
+        <li>시트를 공유할 Google 계정 이메일</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>절대 묻지 않는 것</h3>
+      <ul>
+        <li>비밀번호·2단계 인증 코드</li>
+        <li>Etsy·Amazon·알리바바·은행 계정 접근</li>
+        <li>카드 정보 — 결제는 Fiverr 또는 Gumroad가 처리</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">04 — FAQ</span>자주 묻는 것</h2>
+  <details><summary>납품은 얼마나 걸리나요?</summary><p>Starter 72시간(3일), Growth 4~5일, Scale 5~7일. 사전 질문 5개에 답을 받은 시점부터 시작합니다.</p></details>
+  <details><summary>결제 전에 수준을 볼 수 있나요?</summary><p>네. 무료 계산기와 MCP 서버가 지금 라이브입니다 — <a href="/2027-planner-generator/1688-margin-pro/" style="color:var(--accent)">1688 마진 계산기</a>, <a href="/2027-planner-generator/alibaba-fba-calculator/" style="color:var(--accent)">알리바바 FBA 계산기</a>, <a href="/2027-planner-generator/etsy-fee-calculator/" style="color:var(--accent)">Etsy 수수료 계산기</a>, <a href="/2027-planner-generator/trade-docs-generator/" style="color:var(--accent)">무역 서류 생성기</a>, <a href="https://mcp.rosybloomstudio.com/docs" style="color:var(--accent)">Korea Market Data(MCP)</a>. 유료 서비스는 같은 계산식을 고객 시트·고객 데이터로 만들어 드리는 것입니다.</p></details>
+  <details><summary>계정 비밀번호가 필요한가요?</summary><p>아니요. 로그인은 절대 묻지 않습니다. 빈 Google Sheet 공유, 또는 CSV 내보내기·링크면 충분합니다.</p></details>
+  <details><summary>Gumroad 결제 직후에는 어떻게 되나요?</summary><p>사전 질문이 담긴 “Start here” PDF를 바로 받으시고, Gumroad 영수증 메일에 답장해 주시면 영업일 기준 1일 안에 회신드립니다.</p></details>
+  <details><summary>환불은 어떻게 되나요?</summary><p>작업 시작 전에는 전액 환불(Gumroad 72시간 이내, Fiverr는 Fiverr 주문 보호 적용). 시트를 납품·공유한 뒤에는 환불되지 않습니다. 자세한 내용은 <a href="/refund/" style="color:var(--accent)">환불 정책</a>.</p></details>
+  <details><summary>투자·법률·세무 조언인가요?</summary><p>아니요. 모두 고객 분석용 템플릿·추정치입니다. CosIng 데이터는 © European Union, CC BY 4.0 — changes indicated, 법률 조언이 아니며 Regulation (EC) No 1223/2009가 우선합니다. 유럽집행위원회·Etsy·Amazon·알리바바/1688·DART와 제휴 관계가 없습니다.</p></details>
+
+  <div class="note"><b>RosyBloom Studio 소개</b> — rosybloomstudio.com의 무료 계산기·브라우저 확장·Korea Market Data MCP 서버를 직접 만들고 운영합니다. 이 서비스는 같은 작업을 고객님 대신 해 드리는 것입니다. <a href="/services/" style="color:var(--gold)">다른 외주 서비스 보기 →</a></div>
+
+  <footer>
+    <p><a href="/">홈</a> · <a href="/services/">서비스</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불</a> · <a href="/privacy/">개인정보</a> · <a href="/2027-planner-generator/">무료 도구</a> · <a href="https://mcp.rosybloomstudio.com/docs">Korea Market Data MCP</a></p>
+  </footer>
+</div>
+
+<script>
+function setLang(l){
+  var en = document.getElementById('page-en'), ko = document.getElementById('page-ko');
+  if(!en || !ko) return;
+  var isEn = l !== 'ko';
+  en.hidden = !isEn;
+  ko.hidden = isEn;
+  document.documentElement.lang = isEn ? 'en' : 'ko';
+  document.getElementById('btn-en').setAttribute('aria-pressed', isEn ? 'true' : 'false');
+  document.getElementById('btn-ko').setAttribute('aria-pressed', isEn ? 'false' : 'true');
+  try { localStorage.setItem('custom-setup.lang', isEn ? 'en' : 'ko'); } catch(e){}
+}
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var saved = q.get('lang') || localStorage.getItem('custom-setup.lang');
+    if(saved === 'ko') setLang('ko');
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
