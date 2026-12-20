@@ -43,26 +43,7 @@ function onOpen(e) {
     .addToUi();
 }
 
-function onHomepage(e) {
-  var card = CardService.newCardBuilder()
-    .setHeader(CardService.newCardHeader()
-      .setTitle('Korea Data for Sheets')
-      .setSubtitle('Circle Chart, KOFIC box office and DART disclosures — daily'))
-    .addSection(CardService.newCardSection()
-      .addWidget(CardService.newTextParagraph().setText(
-        'Type =CIRCLE_CHART("album", "week", 10), =KOREA_BOX_OFFICE(10) or =KOREA_DISCLOSURES("", 7, 10) in any cell, or use the Korea Data menu (Extensions → Korea Data for Sheets).'))
-      .addWidget(CardService.newTextButton()
-        .setText('Insert Circle Chart top 10')
-        .setOnClickAction(CardService.newAction().setFunctionName('insertCircleChart'))))
-    .addSection(CardService.newCardSection()
-      .addWidget(CardService.newTextButton()
-        .setText('Korea Data APIs on rosybloomstudio.com')
-        .setOpenLink(CardService.newOpenLink().setUrl(SITE + '/apis/'))))
-    .build();
-  return card;
-}
-
-function onFileScopeGranted(e) {
+function onInstall(e) {
   onOpen(e);
 }
 
