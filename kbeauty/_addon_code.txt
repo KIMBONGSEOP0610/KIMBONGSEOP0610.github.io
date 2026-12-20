@@ -38,6 +38,7 @@ function onOpen(e) {
     .addItem('Insert Circle Chart top 10', 'insertCircleChart')
     .addItem('Insert daily box office top 10', 'insertBoxOffice')
     .addItem('Insert latest DART disclosures', 'insertDisclosures')
+    .addItem('Insert dataset status', 'insertStatus')
     .addSeparator()
     .addItem('About Korea Data for Sheets', 'showAbout')
     .addToUi();
@@ -73,10 +74,11 @@ function showAbout() {
 function insertCircleChart() { insertBlock('circle'); }
 function insertBoxOffice() { insertBlock('boxoffice'); }
 function insertDisclosures() { insertBlock('dart'); }
+function insertStatus() { insertBlock('status'); }
 
 /**
  * Writes a block of data into the active sheet starting at the active cell.
- * kind: 'circle' | 'boxoffice' | 'dart'
+ * kind: 'circle' | 'boxoffice' | 'dart' | 'status'
  */
 function insertBlock(kind) {
   kind = String(kind || 'circle');
@@ -92,6 +94,8 @@ function insertBlock(kind) {
     block = KOREA_BOX_OFFICE(10);
   } else if (kind === 'dart') {
     block = KOREA_DISCLOSURES('', 7, 10);
+  } else if (kind === 'status') {
+    block = KOREA_DATA_STATUS();
   } else {
     throw new Error('Unknown block: ' + kind);
   }
