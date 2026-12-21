@@ -527,7 +527,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
   </div>
 
   <h3>Option 3 — free, no token: the Korea Market Data MCP server</h3>
-  <p class="meta" style="margin-bottom:8px">RosyBloom Studio also runs a free, read-only MCP server with no sign-up and no API key: <code>https://mcp.rosybloomstudio.com/mcp</code> (Streamable HTTP, JSON-RPC 2.0). It exposes six tools: <code>circle_chart_albums</code>, <code>kofic_daily_boxoffice</code>, <code>dart_disclosure_digest</code> (OpenDART filing titles), <code>dart_company_financials</code> (OpenDART financial highlights by stock code), <code>cosing_ingredient_search</code> (EU CosIng Annexes II–VI — prohibited, restricted, colorants, preservatives, UV filters; CosIng © European Union, CC BY 4.0) and <code>korea_data_status</code>. Data is a daily snapshot refreshed from 06:00 KST. Docs: <a class="inline" href="https://mcp.rosybloomstudio.com/docs" target="_blank" rel="noopener">mcp.rosybloomstudio.com/docs</a> · Privacy: <a class="inline" href="https://mcp.rosybloomstudio.com/privacy" target="_blank" rel="noopener">mcp.rosybloomstudio.com/privacy</a>. <strong>Want alerts instead of a search?</strong> <a class="inline" href="/cosing-watch/">CosIng Watch</a> is a free EU CosIng Annex II–VI lookup and public change log, with same-day email alerts for a watchlist of ingredients on the Pro ($19/mo) and Team ($49/mo) plans.</p>
+  <p class="meta" style="margin-bottom:8px">RosyBloom Studio also runs a free, read-only MCP server with no sign-up and no API key: <code>https://mcp.rosybloomstudio.com/mcp</code> (Streamable HTTP, JSON-RPC 2.0). It exposes six tools: <code>circle_chart_albums</code>, <code>kofic_daily_boxoffice</code>, <code>dart_disclosure_digest</code> (OpenDART filing titles), <code>dart_company_financials</code> (OpenDART financial highlights by stock code), <code>cosing_ingredient_search</code> (EU CosIng Annexes II–VI — prohibited, restricted, colorants, preservatives, UV filters; CosIng © European Union, CC BY 4.0) and <code>korea_data_status</code>. Data is a daily snapshot refreshed from 06:00 KST. Docs: <a class="inline" href="https://mcp.rosybloomstudio.com/docs" target="_blank" rel="noopener">mcp.rosybloomstudio.com/docs</a> · Privacy: <a class="inline" href="https://mcp.rosybloomstudio.com/privacy" target="_blank" rel="noopener">mcp.rosybloomstudio.com/privacy</a>. Also listed as a Glama MCP connector (ownership verified, health-checked): <a class="inline" href="https://glama.ai/mcp/connectors/com.rosybloomstudio/korea-data" target="_blank" rel="noopener">glama.ai/mcp/connectors/com.rosybloomstudio/korea-data</a>. <strong>Want alerts instead of a search?</strong> <a class="inline" href="/cosing-watch/">CosIng Watch</a> is a free EU CosIng Annex II–VI lookup and public change log, with same-day email alerts for a watchlist of ingredients on the Pro ($19/mo) and Team ($49/mo) plans.</p>
 <pre><code>{
   "mcpServers": {
     "korea-market-data": {
@@ -627,6 +627,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     <p style="margin-top:10px">Sample values are from dataset runs on 18 December 2026 and change with the source data. Naver, Circle Chart, Upbit, Bithumb, KOFIC/KOBIS and the named global venues are the property of their respective owners; RosyBloom Studio is not affiliated with them. Information is provided for data and research purposes, not investment advice.</p>
     <p style="margin-top:16px"><a href="https://mcp-hunter.com/server/korea-data-mcp-server-rosybloom-studio" target="_blank" rel="noopener"><img src="https://mcp-hunter.com/server/korea-data-mcp-server-rosybloom-studio/badge.svg" alt="Listed on MCP Hunter, Week 52, 2026" width="260" height="54"></a></p>
     <p style="margin-top:10px"><a href="https://mcp-hunter.com" target="_blank" rel="noopener"><img src="https://mcp-hunter.com/badge/launching.svg?s=korea-data-mcp-server-rosybloom-studio" alt="Launching on MCP Hunter" width="260" height="54"></a></p>
+    <p style="margin-top:10px">Korea Market Data MCP on <a href="https://glama.ai/mcp/connectors/com.rosybloomstudio/korea-data" target="_blank" rel="noopener">Glama MCP Connectors</a> — 6 tools, ownership verified, health-checked.</p>
   </footer>
 </div>
 
@@ -639,7 +640,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
       "@id": "https://rosybloomstudio.com/#organization",
       "name": "RosyBloom Studio",
       "url": "https://rosybloomstudio.com/",
-      "sameAs": ["https://apify.com/rosybloomstudio"]
+      "sameAs": ["https://apify.com/rosybloomstudio", "https://glama.ai/mcp/connectors/com.rosybloomstudio/korea-data", "https://mcp-hunter.com/server/korea-data-mcp-server-rosybloom-studio"]
     },
     {
       "@type": "WebSite",
