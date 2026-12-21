@@ -396,7 +396,7 @@
     var email = $('saveEmail').value.trim();
     var name = $('saveName').value.trim();
     var key = $('license').value.trim() || state.licenseKey;
-    if (!email) { msg($('saveMsg'), 'Enter the email that should receive change alerts.', 'err'); return; }
+    if (!email && !state.token) { msg($('saveMsg'), 'Enter the email that should receive change alerts.', 'err'); return; }
     if (!key && !state.token) { msg($('saveMsg'), 'Enter your Gumroad license key above to save a formula.', 'err'); return; }
     var body = { email: email, name: name || 'My formula', text: $('inci').value.trim() };
     if (state.token && !key) body.token = state.token; else body.licenseKey = key;
