@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korea Data for Sheets | RosyBloom Studio</title>
+<meta name="description" content="A free Google Sheets add-on that puts Korean box office figures and company disclosures into your spreadsheet, in English.">
+<link rel="canonical" href="https://rosybloomstudio.com/korea-data-for-sheets/">
+<style>
+  :root{--ink:#252522;--muted:#666a60;--accent:#4f6251;--line:#d5d9d1;--bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+  a{color:var(--accent)}
+  .top{font-size:14px;color:var(--muted);margin-bottom:34px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.2;margin:0 0 12px}
+  h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:38px 0 8px}
+  p,li{font-size:16px}
+  .table{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+  code{font-size:14px}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">RosyBloom Studio</a></div>
+  <h1>Korea Data for Sheets</h1>
+  <p>A free Google Sheets add-on that puts Korean box office figures and company disclosures into your spreadsheet, in English.</p>
+
+  <h2>What it adds to your sheet</h2>
+  <div class="table"><table>
+    <tr><th>Data</th><th>Function</th><th>Source</th></tr>
+    <tr><td>Daily box office top 10 in South Korea</td><td><code>=KOREA_BOX_OFFICE(10)</code></td><td>Korean Film Council (KOBIS)</td></tr>
+    <tr><td>Recent disclosures from 20 large KOSPI companies</td><td><code>=KOREA_DISCLOSURES("005930", 7, 10)</code></td><td>Financial Supervisory Service (OpenDART)</td></tr>
+    <tr><td>When each dataset was last updated</td><td><code>=KOREA_DATA_STATUS()</code></td><td>Our data server</td></tr>
+  </table></div>
+  <p>You can also insert the same data from the menu: Extensions &gt; Korea Data for Sheets. The data is refreshed once a day, at around 06:00 Korean time.</p>
+
+  <h2>Permissions it asks for</h2>
+  <ul>
+    <li><strong>The current spreadsheet:</strong> to write the data you ask for. It asks before replacing cells that already have content.</li>
+    <li><strong>Menus and dialogs in Google Sheets:</strong> to show its menu messages.</li>
+    <li><strong>An external service:</strong> to fetch the public data from mcp.rosybloomstudio.com.</li>
+  </ul>
+  <p>It sends only your request settings, such as a stock code or a number of rows. It does not send the other contents of your spreadsheet, and we do not store, sell or share Google user data. Read the full <a href="/privacy/">privacy policy</a>.</p>
+
+  <h2>Good to know</h2>
+  <p>RosyBloom Studio is not affiliated with the Korean Film Council or the Financial Supervisory Service. Company disclosures are shown for information only and are not investment advice.</p>
+
+  <footer><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="https://rosybloom01.gumroad.com/">Contact</a></footer>
+</div>
+</body>
+</html>
