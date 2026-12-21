@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Watch — INCI formula compliance matrix for EU, US &amp; Korea | RosyBloom Studio</title>
+<meta name="description" content="Paste an INCI ingredient list and see every ingredient's status in three jurisdictions at once: EU CosIng Annexes II–VI (prohibited, restricted, max %), US FDA 21 CFR (prohibited/restricted, OTC sunscreen actives, color additives) and Korea MFDS prohibited/restricted lists — with 2025–2026 EU change history. Free for 5 ingredients; Formula Watch $39/month for the full formula, saved formula and same-day change emails.">
+<link rel="canonical" href="https://rosybloomstudio.com/cosing-watch/formula/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formula Watch — multi-region INCI compliance matrix (EU · US · KR)">
+<meta property="og:description" content="Paste your INCI list. See EU CosIng, US FDA 21 CFR and Korea MFDS status side by side, with 2025–2026 change history. Free for 5 ingredients; $39/month for the whole formula and change alerts.">
+<meta property="og:url" content="https://rosybloomstudio.com/cosing-watch/formula/">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#252522; --muted:#7d8278; --accent:#677a69; --accent2:#4f6152; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --warn:#8a5a00; --bad:#a13a2f; --ok:#2f5d8a; --pos:#3d6b47;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 22px 80px}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 12px}
+  h3{font-size:16px;margin:20px 0 6px}
+  .lede{color:#4a4d47;max-width:72ch;margin:0 0 22px;font-size:17px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin:18px 0}
+  label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:13.5px}
+  button,.btn{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:9px;padding:11px 18px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:var(--accent2)}
+  button.ghost,.btn.ghost{background:#fff;color:var(--accent2);border:1px solid var(--line)}
+  button.ghost:hover,.btn.ghost:hover{background:var(--fill)}
+  button:disabled{opacity:.55;cursor:default}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .row>div{flex:1;min-width:180px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .chip{font-size:12.5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--accent2)}
+  .chip:hover{border-color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:var(--fill);font-weight:600}
+  .mono{font-family:var(--mono);font-size:12px}
+  .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#fff;text-transform:uppercase;white-space:nowrap}
+  .p-prohibited{background:var(--bad)} .p-restricted{background:var(--warn)} .p-listed{background:var(--ok)} .p-not_listed{background:#8b9087} .p-locked{background:#444}
+  .cell small{display:block;color:var(--muted);font-size:11.5px;line-height:1.45;margin-top:2px}
+  .cell details{margin-top:4px;font-size:11.5px}
+  .cell details summary{cursor:pointer;color:var(--accent2)}
+  .price-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .price{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .price.featured{border-color:var(--accent);box-shadow:0 0 0 2px rgba(103,122,105,.18)}
+  .price h3{margin:0 0 2px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .price .amt{font-family:var(--serif);font-size:32px;line-height:1.1;margin:4px 0 2px}
+  .price .alt{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .price ul{padding-left:18px;margin:8px 0 16px;font-size:13.5px;color:#40433d}
+  .price li{margin:4px 0}
+  .price .cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:9px}
+  .price .cta:hover{background:var(--accent2)}
+  .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:9px;display:none}
+  .msg.ok{display:block;background:#eef5ee;border:1px solid #bcd3bf;color:#22462b}
+  .msg.err{display:block;background:#fbeeec;border:1px solid #e2b8b1;color:#7a2a20}
+  .msg.info{display:block;background:#f2f4fa;border:1px solid #c6cfe6;color:#27385e}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:120px}
+  .stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.1}
+  .stat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  details.faq{border-top:1px solid var(--line);padding:10px 0}
+  details.faq summary{cursor:pointer;font-weight:600;font-size:15px}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:12.5px;background:var(--fill);padding:1px 5px;border-radius:4px}
+  .notice{border-left:3px solid var(--accent);padding:6px 12px;background:var(--fill);border-radius:0 8px 8px 0;font-size:13px}
+  .tablewrap{overflow-x:auto}
+  #resultsSection{display:none}
+  #saveBox{display:none}
+  @media(max-width:720px){table{font-size:12px}.wrap{padding:32px 14px 60px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Formula Watch","url":"https://rosybloomstudio.com/cosing-watch/formula/","applicationCategory":"BusinessApplication","operatingSystem":"Web",
+ "offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"5 ingredients per scan, EU CosIng basic verdict"},
+           {"@type":"Offer","name":"Formula Watch","price":"39","priceCurrency":"USD","description":"$39 per month — full formula scan, EU + US + KR matrix, 2025–2026 change diff, saved formula with same-day change alerts, CSV export"}],
+ "description":"Multi-jurisdiction INCI formula compliance matrix: EU CosIng Annexes II–VI (CC BY 4.0), US FDA 21 CFR (public domain) and Korea MFDS 고시 [별표 1]·[별표 2] per ingredient, with 2025–2026 EU change history.",
+ "publisher":{"@type":"Organization","name":"RosyBloom Studio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Formula Watch?","acceptedAnswer":{"@type":"Answer","text":"Formula Watch takes a cosmetic ingredient list (INCI) and returns a per-ingredient regulatory matrix for three jurisdictions: the EU (CosIng Annexes II–VI of Regulation (EC) No 1223/2009), the United States (FDA 21 CFR Part 700 prohibited/restricted ingredients, 21 CFR 352.10 OTC sunscreen actives, 21 CFR 73/74/82 cosmetics color additives) and Korea (MFDS 「화장품 안전기준 등에 관한 규정」 제2026-19호 [별표 1] prohibited and [별표 2] restricted lists with limits)."}},
+{"@type":"Question","name":"What is free and what does Formula Watch cost?","acceptedAnswer":{"@type":"Answer","text":"Free: up to 5 ingredients per scan with the EU CosIng basic verdict. Formula Watch ($39 per month, Gumroad membership): the whole formula (up to 300 ingredients) with the three-jurisdiction matrix, the 2025–2026 EU change history per ingredient, a saved formula with same-day email alerts when a formula ingredient changes, and a CSV report export."}},
+{"@type":"Question","name":"Where does the data come from and is it reused legally?","acceptedAnswer":{"@type":"Answer","text":"EU: the European Commission CosIng annex export (api.tech.ec.europa.eu/cosing20), © European Union, reused under CC BY 4.0 (Commission Decision 2011/833/EU) with changes indicated. US: eCFR Title 21 and the FDA 'Prohibited & Restricted Ingredients in Cosmetics' page (US Government public domain). Korea: MFDS notice 제2026-19호 (official HWPX). No private or redistribution-restricted ingredient databases are used."}},
+{"@type":"Question","name":"How are the Korean MFDS entries matched to my INCI names?","acceptedAnswer":{"@type":"Answer","text":"The Korean notice lists ingredients under Korean names. Formula Watch links them through CAS numbers from the matched EU CosIng record (and via Latin chemical names where the notice gives one). If no CAS number is available for an ingredient, the Korean status may read 'not listed' even when a Korean-name entry exists — always confirm with the latest MFDS text."}},
+{"@type":"Question","name":"How do change alerts work?","acceptedAnswer":{"@type":"Answer","text":"Every morning (about 06:00–07:00 KST) Formula Watch compares the new European Commission CosIng Annexes II–VI export with the previous day's snapshot. When a change touches an ingredient in your saved formula you get one email that day with the field-level before → after difference. You can stop alerts from the link in every email."}},
+{"@type":"Question","name":"Is Formula Watch legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is an informational tool. CosIng is a non-binding database of the European Commission; only Regulation (EC) No 1223/2009 as published in the Official Journal, US FDA regulations and the Korean notice as officially published are legally binding. 'Not listed' means the ingredient was not found in the listed sources — it does not establish that the ingredient is unrestricted. Confirm with the official texts and a qualified regulatory professional before marketing a product."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Formula Watch · EU CosIng · US FDA · Korea MFDS · INCI formula scan</p>
+  <h1>Paste your INCI list. See three jurisdictions at once.</h1>
+  <p class="lede">Formula Watch checks every ingredient in a cosmetic formula against <strong>EU CosIng Annexes II–VI</strong> (prohibited, restricted, max %), the <strong>US FDA</strong> 21 CFR prohibited/restricted list, OTC sunscreen actives and color additive listings, and the <strong>Korean MFDS</strong> prohibited and restricted ingredient lists — with the 2025–2026 EU change history. <strong>Free for up to 5 ingredients. $39/month for the whole formula.</strong></p>
+
+  <div class="stats" aria-label="Data coverage">
+    <div class="stat"><b>2,385</b><span>EU CosIng annex rows</span></div>
+    <div class="stat"><b>1,077</b><span>KR MFDS prohibited</span></div>
+    <div class="stat"><b>248</b><span>KR MFDS restricted</span></div>
+    <div class="stat"><b>95</b><span>US color additives</span></div>
+    <div class="stat"><b>16</b><span>US OTC sunscreen actives</span></div>
+    <div class="stat"><b>71</b><span>EU 2025–26 change events</span></div>
+  </div>
+
+  <section class="panel" id="scan">
+    <h2 style="margin:0 0 4px;font-size:22px">Scan a formula</h2>
+    <p class="small" style="margin:0 0 10px">Paste an INCI ingredient list — comma separated, one per line, or semicolons. Percentages and numbering are ignored. Free scans the first 5 ingredients with the EU basic verdict; a Formula Watch license key unlocks the full list and the EU + US + KR matrix.</p>
+    <label for="inci">INCI ingredient list</label>
+    <textarea id="inci" placeholder="Aqua, Glycerin, Retinol, Hydroquinone, Titanium Dioxide, Avobenzone, Phenoxyethanol, Sodium Hydroxide"></textarea>
+    <div class="chips" id="samples">
+      <span class="chip" data-sample="Aqua, Glycerin, Niacinamide, Retinol, Phenoxyethanol, Sodium Hydroxide, Titanium Dioxide, Avobenzone, Hydroquinone, Phenoxyethanol, Sodium Hyaluronate, Tocopherol">Retinol serum</span>
+      <span class="chip" data-sample="Aqua, Zinc Oxide, Titanium Dioxide, Ethylhexyl Methoxycinnamate, Homosalate, Octocrylene, Benzophenone-3, Avobenzone, Dimethicone, Phenoxyethanol, CI 77491, Mica">Sunscreen</span>
+      <span class="chip" data-sample="Aqua, Glycerin, Methylparaben, Propylparaben, Phenoxyethanol, Salicylic Acid, Sodium Benzoate, CI 77891, CI 19140, FD&amp;C Yellow No. 5, D&amp;C Red No. 33">Preservatives &amp; colours</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:2">
+        <label for="license">Gumroad license key <span class="small" style="font-weight:400">(optional — Formula Watch, $39/month)</span></label>
+        <input id="license" type="text" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" maxlength="200">
+      </div>
+      <div style="flex:0 0 auto"><button type="button" id="scanBtn">Scan formula</button></div>
+    </div>
+    <div id="msg" class="msg" role="status"></div>
+  </section>
+
+  <section id="resultsSection">
+    <h2>Compliance matrix</h2>
+    <div id="summary" class="small" style="margin:0 0 8px"></div>
+    <div class="tablewrap panel" style="padding:0;overflow-x:auto">
+      <table id="matrixTable" style="border:0">
+        <thead><tr>
+          <th style="min-width:150px">Ingredient</th>
+          <th style="min-width:200px">EU · CosIng Annexes II–VI</th>
+          <th style="min-width:210px">US · FDA 21 CFR</th>
+          <th style="min-width:210px">KR · MFDS 고시</th>
+          <th style="min-width:150px">EU change history 2025–26</th>
+        </tr></thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+    <p class="small" id="dataLine" style="margin:4px 0 0"></p>
+    <div id="upgradeNote" class="msg info" style="margin-top:12px"></div>
+
+    <div class="panel" id="saveBox">
+      <h3 style="margin-top:0">Save this formula &amp; get same-day change alerts</h3>
+      <p class="small" style="margin:0 0 8px">Formula Watch re-checks every ingredient against the daily EU CosIng snapshot and emails you the same day an ingredient on this formula changes (field-level before → after). Saved formulas live in Cloudflare Workers KV; every email has an unsubscribe link.</p>
+      <div class="row">
+        <div><label for="saveEmail">Email</label><input id="saveEmail" type="email" placeholder="you@brand.com" maxlength="254"></div>
+        <div><label for="saveName">Formula name</label><input id="saveName" type="text" placeholder="Retinol night serum" maxlength="80"></div>
+        <div style="flex:0 0 auto"><button type="button" id="saveBtn">Save formula</button></div>
+        <div style="flex:0 0 auto"><button type="button" class="ghost" id="csvBtn">Download CSV</button></div>
+      </div>
+      <div id="saveMsg" class="msg"></div>
+      <p class="small" id="manageLink" style="margin:10px 0 0"></p>
+    </div>
+  </section>
+
+  <h2 id="pricing">Pricing</h2>
+  <div class="price-grid">
+    <div class="price">
+      <h3>Free</h3>
+      <div class="amt">$0</div>
+      <div class="alt">forever · no account</div>
+      <ul>
+        <li>Scan up to <strong>5 ingredients</strong> per formula</li>
+        <li><strong>EU CosIng</strong> basic verdict: prohibited / restricted / positive list, annex and reference number</li>
+        <li>No sign-up, no cookies</li>
+      </ul>
+      <a class="cta" href="#scan">Scan free</a>
+    </div>
+    <div class="price featured">
+      <h3>Formula Watch</h3>
+      <div class="amt">$39<span style="font-size:14px;color:var(--muted)"> / month</span></div>
+      <div class="alt">cancel any time (Gumroad membership)</div>
+      <ul>
+        <li><strong>Whole formula</strong> — up to 300 ingredients per scan, unlimited scans</li>
+        <li><strong>3-jurisdiction matrix</strong> — EU CosIng · US FDA 21 CFR · Korea MFDS, with max concentration and conditions</li>
+        <li><strong>2025–2026 change history</strong> — the EU field-level diff (before → after) for each ingredient</li>
+        <li><strong>Saved formula</strong> + <strong>same-day change email</strong> when an ingredient on it changes</li>
+        <li><strong>CSV report export</strong> for your regulatory file</li>
+      </ul>
+      <a class="cta" href="https://rosybloom01.gumroad.com/l/formula-watch" target="_blank" rel="noopener">Subscribe — $39 / month</a>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">Payments are processed by Gumroad. Your Gumroad receipt contains the license key you paste above. <a href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">RosyBloom Studio on Gumroad</a> · Looking for single-ingredient EU lookup and watchlist alerts? <a href="/cosing-watch/">CosIng Watch</a>.</p>
+
+  <h2>What Formula Watch checks</h2>
+  <div class="panel tablewrap">
+    <table>
+      <thead><tr><th>Jurisdiction</th><th>Source (official)</th><th>What the matrix shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EU</strong></td><td>European Commission <strong>CosIng</strong> Annexes II–VI of Regulation (EC) No 1223/2009 — official export API, CC BY 4.0 (changes indicated)</td><td><strong>II</strong> prohibited · <strong>III</strong> restricted (product type, max concentration, conditions, warnings) · <strong>IV</strong> allowed colorants · <strong>V</strong> allowed preservatives · <strong>VI</strong> allowed UV filters — plus every Annex II–VI field change recorded in 2025–2026.</td></tr>
+        <tr><td><strong>US</strong></td><td><strong>FDA</strong> “Prohibited &amp; Restricted Ingredients in Cosmetics” and eCFR Title 21: 21 CFR 700.11–700.27, 250.250, 352.10, 73, 74, 82 (public domain, as of 2026-12-17)</td><td>Prohibited ingredients (bithionol, chloroform, methylene chloride, vinyl chloride, mercury compounds, zirconium complexes in aerosols …), restricted actives with limits (hexachlorophene 0.1%, mercury 65 ppm eye-area only), the 16 OTC sunscreen monograph actives (21 CFR 352.10, e.g. avobenzone up to 3%, zinc oxide up to 25%) and cosmetics color additives — exempt (21 CFR 73), batch-certified (21 CFR 74) or provisionally listed (21 CFR 82).</td></tr>
+        <tr><td><strong>Korea</strong></td><td><strong>MFDS 고시 제2026-19호</strong> 「화장품 안전기준 등에 관한 규정」 (effective 2026-03-18)</td><td><strong>[별표 1]</strong> 사용할 수 없는 원료 — 1,077 prohibited entries · <strong>[별표 2]</strong> 사용상의 제한이 필요한 원료 — 248 restricted entries (preservatives, UV filters, hair dyes, other) with the Korean limit (사용한도) and note (비고).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>US MoCRA in one box</h3>
+  <div class="notice">
+    <strong>MoCRA</strong> — Modernization of Cosmetics Regulation Act of 2022 (FD&amp;C Act §§ 604–613): FDA facility registration and product listing; adequate safety substantiation; serious adverse-event records and reporting; fragrance/flavor allergen disclosure (proposed rule); asbestos testing for talc-containing products; Responsible Person for each product listing. <a href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra" target="_blank" rel="noopener">FDA MoCRA page →</a>
+  </div>
+
+  <h2>How Formula Watch works</h2>
+  <details class="faq" open><summary>1 · Paste the INCI list</summary><p>Comma separated, one per line or semicolons. Percentages (e.g. <code>Retinol 0.1%</code>) and numbering are stripped. Duplicates are removed; a formula can hold up to 300 ingredients. Names are matched against the EU glossary/INCI names, chemical names, CAS/EC numbers, identified synonyms and — for US sunscreen actives — the USAN/INCI crosswalk (e.g. Avobenzone ↔ Butyl Methoxydibenzoylmethane, Benzophenone-3 ↔ Oxybenzone). CI numbers (CI 77891, CI 77491 …) are matched to both the EU Annex IV entry and the corresponding US color additive listing.</p></details>
+  <details class="faq"><summary>2 · Read the three-jurisdiction verdict</summary><p>Each row carries a status per jurisdiction — <span class="pill p-prohibited">Prohibited</span> <span class="pill p-restricted">Restricted</span> <span class="pill p-listed">Listed</span> <span class="pill p-not_listed">Not listed</span> — plus the annex/reference and the maximum concentration where one applies. Expand the small “details” under a cell for product type, conditions, warnings, regulation number and update date.</p></details>
+  <details class="faq"><summary>3 · See what changed in the EU annexes (2025–2026)</summary><p>The change column lists every Annex II–VI update recorded in the 2025–2026 CosIng exports for that ingredient (for example Regulation (EU) 2024/996 retinol limits or the 2026-12-17 potassium/sodium hydroxide update). Expand a change to see the field-level before → after values.</p></details>
+  <details class="faq"><summary>4 · Save the formula and let the daily check email you</summary><p>With a Formula Watch license key, save the formula under a name and an email. Every morning after the European Commission export refreshes (about 06:00–07:00 KST) the Worker compares every annex row with the previous day's snapshot; if a formula ingredient appears in the diff you receive one email that day with the exact change. Cancel or remove the formula from the link in every email.</p></details>
+
+  <h2>FAQ</h2>
+  <details class="faq" open><summary>Is this legal advice?</summary><p>No. Formula Watch is informational. CosIng is a non-binding database of the European Commission; only Regulation (EC) No 1223/2009 as published in the Official Journal — and the corresponding US and Korean official texts — are legally binding. “Not listed” means the ingredient was not found in the sources shown; it does not establish that the ingredient is unrestricted.</p></details>
+  <details class="faq"><summary>How are Korean (MFDS) entries matched to English INCI names?</summary><p>The Korean notice lists ingredients under Korean names. Formula Watch links them through <strong>CAS numbers</strong> from the matched EU CosIng record (and Latin chemical names where the notice provides them). If an ingredient has no CAS number in the EU record, the Korean status can read “not listed” even when a Korean-name entry exists — confirm with the latest MFDS text.</p></details>
+  <details class="faq"><summary>What is included in the CSV report?</summary><p>One row per ingredient: overall status, EU status / annex / reference / INCI / chemical name / max concentration / regulation / update date, US status / type / name / CFR cite / max concentration, KR status / name / category / limit / note, and the 2025–2026 EU change events. Download it right after a Pro scan, or from your saved formula link.</p></details>
+  <details class="faq"><summary>Do you use Hwahae or any private ingredient database?</summary><p>No. Formula Watch uses only official, publicly reusable sources — European Commission CosIng (CC BY 4.0, attribution and changes indicated), US eCFR/FDA (public domain) and the official MFDS notice (출처 표시). No private, scraped or redistribution-restricted ingredient database is used.</p></details>
+  <details class="faq"><summary>How do I cancel?</summary><p>Formula Watch is a Gumroad membership. Cancel any time from your Gumroad receipt or Gumroad library; saved formulas stop receiving alerts when the membership ends. You can also remove a formula with the unsubscribe link in any Formula Watch email.</p></details>
+
+  <h2>Sources, licences and attribution</h2>
+  <div class="panel small" style="color:#4a4d47">
+    <p style="margin-top:0"><strong>EU</strong> — CosIng, © European Union, 1995–2026. Annexes II–VI of Regulation (EC) No 1223/2009, retrieved from the European Commission CosIng export API (<code>api.tech.ec.europa.eu/cosing20</code>). Reused under Commission Decision 2011/833/EU (CC BY 4.0); changes are indicated (fields normalised, dates converted to ISO, English field names; the full legal text is in the Official Journal). Dataset: 2,385 annex rows, last updated 2026-12-17 (II 1,758 · III 381 · IV 154 · V 58 · VI 34).</p>
+    <p><strong>US</strong> — eCFR Title 21 (parts 700, 352, 73, 74, 82) as of 2026-12-17 and the FDA “Prohibited &amp; Restricted Ingredients in Cosmetics” page. US Government works are in the public domain. 95 cosmetics color additives and 16 OTC sunscreen actives extracted from the codified text.</p>
+    <p><strong>Korea</strong> — 식품의약품안전처고시 제2026-19호 「화장품 안전기준 등에 관한 규정」 (2026-03-18 시행), [별표 1] 사용할 수 없는 원료 (1,077 entries) and [별표 2] 사용상의 제한이 필요한 원료 (248 entries), parsed from the official HWPX attached to the MFDS notice page. 대한민국 정부 공공저작물 — 출처 표시.</p>
+    <p style="margin-bottom:0">Formula Watch is an independent service by <strong>RosyBloom Studio</strong> and is not affiliated with or endorsed by the European Commission, the US FDA or the Korean MFDS. Informational only — not legal advice.</p>
+  </div>
+
+  <footer>
+    <p><strong>Formula Watch</strong> — RosyBloom Studio · <a href="/cosing-watch/">CosIng Watch (EU lookup &amp; watchlist)</a> · <a href="/cosing-watch/changes/">Public change log</a> · <a href="/apis/">Korea Data APIs &amp; MCP</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/">All free tools</a></p>
+    <p>EU data: CosIng © European Union, CC BY 4.0 — changes indicated. US data: eCFR/FDA, public domain. Korea data: MFDS 고시 제2026-19호. Not affiliated with any regulator. Not legal advice.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var API = 'https://mcp.rosybloomstudio.com/cosing-watch/api';
+  var GUMROAD = "https://rosybloom01.gumroad.com/l/formula-watch";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var state = { token: null, last: null, licenseKey: '' };
+
+  function msg(el, text, kind){ el.className = 'msg ' + (kind || 'info'); el.innerHTML = text; el.style.display = 'block'; }
+  function clearMsg(el){ el.className = 'msg'; el.style.display = 'none'; }
+
+  function pill(status){
+    var label = { prohibited:'Prohibited', restricted:'Restricted', listed:'Listed', not_listed:'Not listed' }[status] || status;
+    return '<span class="pill p-' + esc(status) + '">' + esc(label) + '</span>';
+  }
+
+  function euCell(it, pro){
+    var h = pill(it.eu.status) + '<small>' + esc(it.eu.label) + '</small>';
+    (it.eu.matches || []).forEach(function(m, idx){
+      h += '<small><strong>Annex ' + esc(m.annex) + '</strong> · Ref ' + esc(m.referenceNumber || '—') + (m.maxConcentration ? ' · max ' + esc(m.maxConcentration) : '') + '</small>';
+      h += '<small>' + esc(m.inciName || m.chemicalName || '') + '</small>';
+      if (pro && idx === 0) {
+        var extra = '';
+        if (m.productType) extra += '<div><strong>Product type:</strong> ' + esc(m.productType) + '</div>';
+        if (m.otherRestrictions) extra += '<div><strong>Other:</strong> ' + esc(m.otherRestrictions) + '</div>';
+        if (m.warnings) extra += '<div><strong>Warnings:</strong> ' + esc(m.warnings) + '</div>';
+        if (m.cmr) extra += '<div><strong>CMR:</strong> ' + esc(m.cmr) + '</div>';
+        if (m.regulation) extra += '<div><strong>Regulation:</strong> ' + esc(m.regulation) + '</div>';
+        if (m.updateDate) extra += '<div><strong>Update date:</strong> ' + esc(m.updateDate) + '</div>';
+        if (extra) h += '<details><summary>Annex details</summary>' + extra + '</details>';
+      }
+    });
+    return h;
+  }
+
+  function usCell(it){
+    if (!it.us) return '<span class="pill p-locked">Formula Watch</span><small>US FDA matrix is part of the $39/month plan.</small>';
+    var h = pill(it.us.status) + '<small>' + esc(it.us.label) + '</small>';
+    (it.us.items || []).forEach(function(x){
+      if (x.type === 'colorant') {
+        h += '<small><strong>' + esc(x.name) + '</strong> · ' + esc(x.cfr) + ' · ' + (x.listing === 'certified' ? 'batch-certified' : x.listing === 'provisional' ? 'provisionally listed' : 'exempt from certification') + '</small>';
+        if (x.uses) h += '<details><summary>Uses &amp; restrictions</summary><small>' + esc(x.uses) + '</small></details>';
+      } else {
+        h += '<small><strong>' + esc(x.name) + '</strong> · ' + esc(x.cfr) + (x.maxConcentration ? ' · max ' + esc(x.maxConcentration) : '') + (x.type === 'sunscreen_otc' ? ' · OTC sunscreen active' : '') + '</small>';
+        if (x.note) h += '<details><summary>Note</summary><small>' + esc(x.note) + '</small></details>';
+      }
+    });
+    return h;
+  }
+
+  function krCell(it){
+    if (!it.kr) return '<span class="pill p-locked">Formula Watch</span><small>Korea MFDS matrix is part of the $39/month plan.</small>';
+    var h = pill(it.kr.status) + '<small>' + esc(it.kr.label) + '</small>';
+    (it.kr.prohibited || []).forEach(function(x){
+      h += '<small><strong>' + esc(x.name) + '</strong>' + (x.chemical ? ' · ' + esc(x.chemical) : '') + (x.cas && x.cas.length ? ' · CAS ' + esc(x.cas.join(', ')) : '') + '</small>';
+    });
+    (it.kr.restricted || []).forEach(function(x){
+      h += '<small><strong>' + esc(x.name) + '</strong> · ' + esc(x.category || '') + (x.limit ? ' · limit: ' + esc(x.limit) : '') + '</small>';
+      if (x.note) h += '<details><summary>Note</summary><small>' + esc(x.note) + '</small></details>';
+    });
+    return h;
+  }
+
+  function chgCell(it){
+    if (it.eu.changes === undefined) return '<span class="pill p-locked">Formula Watch</span><small>2025–2026 change diff is part of the plan.</small>';
+    if (!it.eu.changes.length) return '<small style="color:var(--muted)">No EU annex change recorded for this ingredient (2025–2026).</small>';
+    var h = '';
+    it.eu.changes.forEach(function(c){
+      h += '<small><strong>' + esc(c.date) + '</strong> · ' + esc(c.type) + '</small>';
+      if (c.changes && c.changes.length) {
+        var inner = c.changes.map(function(x){ return '<div><strong>' + esc(x.field) + ':</strong> ' + esc(x.before || '—') + ' → ' + esc(x.after || '—') + '</div>'; }).join('');
+        h += '<details><summary>' + c.changes.length + ' field change' + (c.changes.length === 1 ? '' : 's') + '</summary><small>' + inner + '</small></details>';
+      }
+    });
+    return h;
+  }
+
+  function render(j){
+    state.last = j;
+    $('resultsSection').style.display = 'block';
+    var s = j.summary || {};
+    var o = s.overall || {};
+    $('summary').innerHTML = '<strong>' + esc(j.scanned) + '</strong> of <strong>' + esc(j.totalIngredients) + '</strong> ingredients scanned · plan <strong>' + esc(j.tierLabel) + '</strong> · ' +
+      '<span class="pill p-prohibited">Prohibited ' + (o.prohibited || 0) + '</span> ' +
+      '<span class="pill p-restricted">Restricted ' + (o.restricted || 0) + '</span> ' +
+      '<span class="pill p-listed">Listed ' + (o.listed || 0) + '</span> ' +
+      '<span class="pill p-not_listed">Not listed ' + (o.not_listed || 0) + '</span>';
+    var html = '';
+    j.items.forEach(function(it){
+      html += '<tr><td><strong>' + esc(it.input) + '</strong><br>' + pill(it.overall) + '</td>' +
+        '<td class="cell">' + euCell(it, j.plan === 'formula') + '</td>' +
+        '<td class="cell">' + usCell(it) + '</td>' +
+        '<td class="cell">' + krCell(it) + '</td>' +
+        '<td class="cell">' + chgCell(it) + '</td></tr>';
+    });
+    $('matrixBody').innerHTML = html;
+    $('dataLine').innerHTML = 'EU CosIng Annexes II–VI last update ' + esc((j.euAnnexLastUpdate && j.euAnnexLastUpdate.II) || '') + ' (CC BY 4.0, changes indicated) · US 21 CFR as of ' + esc(j.usAsOf) + ' · KR ' + esc(j.krGosi) + '. ' + esc(j.disclaimer || '');
+    var up = $('upgradeNote');
+    if (j.plan === 'free') {
+      var extra = j.truncated ? ' The free plan stopped after ' + j.freeLimit + ' ingredients (' + j.totalIngredients + ' given).' : '';
+      up.innerHTML = '<strong>EU basic verdict only.</strong>' + esc(extra) + ' <a href="' + esc(GUMROAD) + '" target="_blank" rel="noopener">Formula Watch ($39/month)</a> unlocks the whole formula, the EU + US + KR matrix, the 2025–2026 change diff, saved formulas with same-day change emails and CSV export. Already subscribed? Paste your license key above.';
+      up.style.display = 'block';
+      $('saveBox').style.display = 'none';
+    } else {
+      up.style.display = 'none';
+      $('saveBox').style.display = 'block';
+    }
+    const el = $('resultsSection');
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function scan(){
+    clearMsg($('msg'));
+    var text = $('inci').value.trim();
+    if (text.length < 2) { msg($('msg'), 'Paste at least one INCI ingredient name.', 'err'); return; }
+    var body = { text: text };
+    var key = $('license').value.trim();
+    if (key) body.licenseKey = key;
+    if (state.token) body.token = state.token;
+    $('scanBtn').disabled = true;
+    fetch(API + '/formula/scan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }); })
+      .then(function(res){
+        if (!res.j || !res.j.ok) { msg($('msg'), esc((res.j && res.j.error) || 'Scan failed.'), 'err'); return; }
+        if (key) state.licenseKey = key;
+        render(res.j);
+      })
+      .catch(function(){ msg($('msg'), 'Could not reach the Formula Watch service. Please try again.', 'err'); })
+      .then(function(){ $('scanBtn').disabled = false; });
+  }
+  $('scanBtn').addEventListener('click', scan);
+  $('inci').addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); scan(); } });
+  Array.prototype.forEach.call(document.querySelectorAll('#samples .chip'), function(c){
+    c.addEventListener('click', function(){ $('inci').value = c.getAttribute('data-sample'); scan(); });
+  });
+
+  function csvEscape(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'; }
+  function downloadCsv(){
+    var j = state.last; if (!j || j.plan !== 'formula') return;
+    var rows = ['input,overall,eu_status,eu_annex,eu_reference,eu_inci,eu_chemical,eu_max_concentration,eu_regulation,eu_update,us_status,us_type,us_name,us_cfr,us_max_concentration,kr_status,kr_name,kr_category,kr_limit,kr_note,eu_changes_2025_2026'];
+    j.items.forEach(function(it){
+      var eu = (it.eu.matches && it.eu.matches[0]) || {};
+      var us = (it.us && it.us.items && it.us.items[0]) || {};
+      var kr = ((it.kr && it.kr.prohibited && it.kr.prohibited[0]) || (it.kr && it.kr.restricted && it.kr.restricted[0]) || {});
+      var chg = (it.eu.changes || []).map(function(c){ return c.date + ':' + c.type; }).join(' ');
+      rows.push([it.input, it.overall, it.eu.status, eu.annex, eu.referenceNumber, eu.inciName, eu.chemicalName, eu.maxConcentration, eu.regulation, eu.updateDate, it.us && it.us.status, us.type, us.name, us.cfr, us.maxConcentration, it.kr && it.kr.status, kr.name, kr.category, kr.limit, kr.note, chg].map(csvEscape).join(','));
+    });
+    var blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'formula-watch-report.csv'; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('csvBtn').addEventListener('click', downloadCsv);
+
+  $('saveBtn').addEventListener('click', function(){
+    clearMsg($('saveMsg'));
+    var email = $('saveEmail').value.trim();
+    var name = $('saveName').value.trim();
+    var key = $('license').value.trim() || state.licenseKey;
+    if (!email) { msg($('saveMsg'), 'Enter the email that should receive change alerts.', 'err'); return; }
+    if (!key && !state.token) { msg($('saveMsg'), 'Enter your Gumroad license key above to save a formula.', 'err'); return; }
+    var body = { email: email, name: name || 'My formula', text: $('inci').value.trim() };
+    if (state.token && !key) body.token = state.token; else body.licenseKey = key;
+    $('saveBtn').disabled = true;
+    fetch(API + '/formula/watch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok) { msg($('saveMsg'), esc((d && d.error) || 'Could not save the formula.'), 'err'); return; }
+        state.token = d.token;
+        msg($('saveMsg'), '<strong>' + esc(d.message || 'Your formula is saved.') + '</strong> Alerts go to ' + esc(d.email) + '.', 'ok');
+        $('manageLink').innerHTML = 'Manage link (bookmark it): <a href="/cosing-watch/formula/?token=' + encodeURIComponent(d.token) + '#scan">/cosing-watch/formula/?token=' + esc(d.token.slice(0, 8)) + '…</a> · <a href="' + esc(API + '/formula/report.csv?token=' + encodeURIComponent(d.token)) + '">Download CSV report</a>';
+      })
+      .catch(function(){ msg($('saveMsg'), 'Could not reach the Formula Watch service.', 'err'); })
+      .then(function(){ $('saveBtn').disabled = false; });
+  });
+
+  // Existing saved formula (?token=...)
+  (function initToken(){
+    var m = location.search.match(/[?&]token=([a-f0-9]{16,64})/i);
+    if (!m) return;
+    state.token = m[1];
+    fetch(API + '/formula/watch?token=' + encodeURIComponent(state.token))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok) { msg($('msg'), esc((d && d.error) || 'This formula link is not valid.'), 'err'); state.token = null; return; }
+        $('inci').value = (d.items || []).join(', ');
+        $('saveName').value = d.name || '';
+        $('saveEmail').value = '';
+        $('saveEmail').placeholder = d.email + ' (saved)';
+        $('license').placeholder = 'Saved formula — license not needed while signed in through this link';
+        $('manageLink').innerHTML = 'Managing your saved formula <strong>' + esc(d.name) + '</strong> (' + esc(d.email) + ') · <a href="' + esc(API + '/formula/report.csv?token=' + encodeURIComponent(state.token)) + '">Download CSV report</a> · <a href="#" id="unsubLink">Remove this formula</a>';
+        msg($('msg'), 'Saved formula loaded — press <strong>Scan formula</strong> to re-run the matrix.', 'info');
+        var ul = $('unsubLink');
+        if (ul) ul.addEventListener('click', function(e){
+          e.preventDefault();
+          if (!confirm('Remove this saved formula and stop all Formula Watch emails?')) return;
+          fetch(API + '/formula/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: state.token }) })
+            .then(function(){ state.token = null; $('manageLink').innerHTML = 'This formula was removed. No further emails will be sent.'; msg($('msg'), 'Your formula was removed.', 'ok'); });
+        });
+        scan();
+      })
+      .catch(function(){ msg($('msg'), 'Could not load the saved formula.', 'err'); });
+  })();
+})();
+</script>
+</body>
+</html>
