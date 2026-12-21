@@ -106,6 +106,7 @@
   <nav>
     <a class="hide-m" href="#etsy">Etsy calculator</a>
     <a class="hide-m" href="#landed-cost">1688 calculator</a>
+    <a class="hide-m" href="#us-tariff">US duty calculator</a>
     <a class="hide-m" href="#partners">Partner edition</a>
     <a href="https://rosybloomstudio.com/apis/?utm_source=rosybloomstudio&amp;utm_medium=widget_hub&amp;utm_campaign=widget_page&amp;utm_content=nav">Korea Data APIs →</a>
   </nav>
@@ -113,14 +114,14 @@
 
 <main class="wrap">
   <p class="eyebrow">Free embed widgets · no signup · no cookies</p>
-  <h1>Put an <em>Etsy fee</em> or <em>1688 landed-cost</em> calculator inside your page — with one line of HTML.</h1>
-  <p class="lede">Two lightweight widgets from RosyBloom Studio for Etsy, POD and sourcing writers: an <b>Etsy Fee &amp; Profit Mini Calculator</b> (2026 rates for 61 countries) and a <b>1688 Landed Cost Mini Calculator</b> (CNY → KRW with duty, VAT and break-even). Free to embed, no API key, no cookies, no tracking. <b>Partner edition:</b> co-brand them with your name and earn a <b>30% affiliate</b> commission on every Pro tool.</p>
+  <h1>Put an <em>Etsy fee</em>, <em>1688 landed-cost</em> or <em>US import duty</em> calculator inside your page — with one line of HTML.</h1>
+  <p class="lede">Lightweight widgets from RosyBloom Studio: an <b>Etsy Fee &amp; Profit Mini Calculator</b> (2026 rates for 61 countries), a <b>1688 Landed Cost Mini Calculator</b> (CNY → KRW with duty, VAT and break-even) and — for US customs brokers — a <b>US Import Duty &amp; Landed Cost calculator</b> (Korea-origin Section 301 12.5% floor, Section 232, KORUS check, MPF/HMF). Free to embed, no API key, no cookies, no tracking. <b>Partner edition:</b> co-brand them with your name and earn a <b>30% affiliate</b> commission on every Pro tool.</p>
   <div class="cta">
     <a class="btn" href="#etsy">Get the Etsy calculator</a>
     <a class="btn ghost" href="#partners">Partner edition · 30% affiliate</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>2 widgets</b><span>Etsy fees · 1688 landed cost — one line of &lt;script&gt; each</span></div>
+    <div class="stat"><b>3 widgets</b><span>Etsy fees · 1688 landed cost · US import duty — one line of &lt;script&gt; each</span></div>
     <div class="stat"><b>0 cookies</b><span>no tracking, no signup, no API key</span></div>
     <div class="stat"><b>0 server</b><span>every calculation runs in the visitor&rsquo;s browser</span></div>
     <div class="stat"><b>Co-brand + 30%</b><span>add <code>data-partner</code> — &ldquo;Provided by <i>You</i> × RosyBloom Studio&rdquo;</span></div>
@@ -214,6 +215,30 @@
   </table>
   </div>
 
+  <!-- ============ US TARIFF BROKER ============ -->
+  <h2 id="us-tariff"><span class="num">WIDGET 03</span>US Import Duty &amp; Landed Cost — for US customs brokers</h2>
+  <p class="sub">For US customs brokers, trade advisers and Korea-origin importers: enter an HTS code and shipment value to see Column 1 duty, the South Korea-origin Section 301 <b>12.5% floor</b> (9903.05.71 / 9903.05.70), Section 232 exclusions &amp; rates, the U.S. note 52(b)/(c) exemption lists (861 + 16 HTS codes), a <b>KORUS FTA check</b> (including the $0 MPF), MPF, HMF and total landed cost. Co-brand it with your firm&rsquo;s name and logo — &ldquo;Provided by <i>Your Firm</i> × RosyBloom Studio&rdquo;. Estimate only — not a ruling. Full broker kit: <a class="inline" href="/widget/us-tariff-broker/">/widget/us-tariff-broker/</a>.</p>
+
+  <div class="card">
+    <span class="kicker">Live preview</span>
+    <h3>US Import Duty &amp; Landed Cost (Korea origin, 2026 HTS)</h3>
+    <div class="chips"><span class="chip">Section 301 12.5% floor</span><span class="chip">Section 232</span><span class="chip">note 52(b)/(c)</span><span class="chip">KORUS check</span><span class="chip">MPF · HMF</span></div>
+    <div class="preview" id="pv-us"><noscript>Enable JavaScript to preview the widget.</noscript></div>
+    <p class="meta">Defaults: cosmetics 3304.99.50 · 0% → 12.5% floor · $5,000 · 1,000 units · air · auto entry → duty $625.00 + MPF $34.58, landed $5,659.58</p>
+  </div>
+
+  <div class="card">
+    <span class="kicker">Embed code</span>
+    <div class="copyrow"><div class="sublabel" style="margin:0">Option A — one-line script (recommended)</div><button class="copy" type="button" data-copy="code-us-script">Copy</button></div>
+    <pre id="code-us-script"><code>&lt;script src="https://rosybloomstudio.com/widget/us-tariff-broker.js"
+        data-partner="Your Firm" data-logo="https://yourfirm.com/logo.png" data-ref="1234567"&gt;&lt;/script&gt;</code></pre>
+    <div class="copyrow"><div class="sublabel" style="margin:12px 0 0">Option B — iframe</div><button class="copy" type="button" data-copy="code-us-iframe">Copy</button></div>
+    <pre id="code-us-iframe"><code>&lt;iframe src="https://rosybloomstudio.com/widget/us-tariff-broker/embed.html?partner=YourFirm&amp;pname=Your+Firm&amp;logo=https%3A%2F%2Fyourfirm.com%2Flogo.png&amp;ref=1234567"
+        style="width:100%;max-width:460px;height:980px;border:0" loading="lazy"
+        title="US import duty &amp;amp; landed cost calculator — provided by Your Firm × RosyBloom Studio"&gt;&lt;/iframe&gt;</code></pre>
+    <p class="meta">Prefill an example: <code>data-hts="3304.99.50" data-rate="0" data-value="5000" data-qty="1000" data-mode="air" data-korus="1"</code> · options and broker kit at <a class="inline" href="/widget/us-tariff-broker/">/widget/us-tariff-broker/</a>.</p>
+  </div>
+
   <!-- ============ PARTNER EDITION ============ -->
   <h2 id="partners"><span class="num">PARTNER EDITION</span>Co-brand the widgets with your name — and earn 30%</h2>
   <p class="sub">For Etsy, POD, dropshipping and sourcing newsletters, blogs, YouTubers and communities. You do not need an ad budget: we give you the calculator your readers already search for, with <b>your brand on it</b> — &ldquo;Provided by <i>Your Brand</i> × RosyBloom Studio&rdquo; — and <b>30% of every sale</b> it sends to a RosyBloom Pro tool.</p>
@@ -263,7 +288,7 @@
 </main>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Free Embed Widgets — Etsy Fee & 1688 Landed Cost Calculators (co-branded partner edition)","url":"https://rosybloomstudio.com/widget/","description":"Two free one-line embed widgets: an Etsy fee & profit calculator (2026 rates, 61 countries) and a 1688 landed cost calculator (CNY to KRW). Co-brand with ?partner=&ref= and earn 30% affiliate.","publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"WebPage","name":"Free Embed Widgets — Etsy Fee, 1688 Landed Cost & US Import Duty Calculators (co-branded partner edition)","url":"https://rosybloomstudio.com/widget/","description":"Free one-line embed widgets: an Etsy fee & profit calculator (2026 rates, 61 countries), a 1688 landed cost calculator (CNY to KRW) and a US import duty & landed cost calculator for customs brokers (Korea-origin Section 301 12.5% floor, Section 232, KORUS check). Co-brand with ?partner=&ref= and earn 30% affiliate.","publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"isAccessibleForFree":true}
 </script>
 <script>
 (function(){
@@ -293,6 +318,7 @@
   }
   mk('pv-etsy', '/widget/etsy-fee.js');
   mk('pv-1688', '/widget/1688-landed-cost.js');
+  mk('pv-us', '/widget/us-tariff-broker.js');
 
   // rewrite embed code snippets for the partner edition
   function pAttrs(){
@@ -310,12 +336,14 @@
     return a;
   }
   if (hasPartner || rawRef) {
-    var ids = ['code-etsy-script', 'code-etsy-iframe', 'code-cost-script', 'code-cost-iframe'];
+    var ids = ['code-etsy-script', 'code-etsy-iframe', 'code-cost-script', 'code-cost-iframe', 'code-us-script', 'code-us-iframe'];
     var html = {};
     html['code-etsy-script'] = '&lt;script src="https://rosybloomstudio.com/widget/etsy-fee.js" data-lang="en"' + pAttrs() + '&gt;&lt;/script&gt;';
     html['code-etsy-iframe'] = '&lt;iframe src="https://rosybloomstudio.com/widget/etsy-fee/embed.html?lang=en' + pQuery() + '"\n        style="width:100%;max-width:460px;height:640px;border:0" loading="lazy"\n        title="Etsy fee &amp;amp; profit calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;';
     html['code-cost-script'] = '&lt;script src="https://rosybloomstudio.com/widget/1688-landed-cost.js" data-lang="en"' + pAttrs() + '&gt;&lt;/script&gt;';
     html['code-cost-iframe'] = '&lt;iframe src="https://rosybloomstudio.com/widget/1688-landed-cost/embed.html?lang=en' + pQuery() + '"\n        style="width:100%;max-width:460px;height:600px;border:0" loading="lazy"\n        title="1688 landed cost calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;';
+    html['code-us-script'] = '&lt;script src="https://rosybloomstudio.com/widget/us-tariff-broker.js"' + pAttrs() + '&gt;&lt;/script&gt;';
+    html['code-us-iframe'] = '&lt;iframe src="https://rosybloomstudio.com/widget/us-tariff-broker/embed.html?' + pQuery().replace(/^&amp;/, '') + '"\n        style="width:100%;max-width:460px;height:980px;border:0" loading="lazy"\n        title="US import duty &amp;amp; landed cost calculator — powered by RosyBloom Studio"&gt;&lt;/iframe&gt;';
     ids.forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = html[id]; });
   }
 

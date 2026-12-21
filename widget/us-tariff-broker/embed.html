@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Import Duty &amp; Landed Cost Calculator — RosyBloom Studio widget</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --paper:#ffffff; --fill:#f6f7f3; --neg:#b0523f;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:var(--sans);color:var(--ink);font-size:13px;line-height:1.4;-webkit-font-smoothing:antialiased}
+  .w{width:100%;max-width:460px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pbar{display:flex;align-items:center;gap:6px;padding:6px 16px;background:#eef2ec;border-bottom:1px solid var(--line);font-size:10px;color:#4a4d47;letter-spacing:.02em}
+  .pbar img{height:16px;max-width:84px;object-fit:contain;flex:0 0 auto}
+  .pbar b{color:var(--ink);font-weight:600}
+  .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:var(--fill)}
+  .eyebrow{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+  .h1{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;margin:0}
+  .reset{border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:10.5px;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .reset:hover{color:var(--accent);border-color:var(--accent)}
+  .body{padding:12px 16px 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 10px}
+  label{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .lb{font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;overflow-wrap:anywhere}
+  input,select{width:100%;min-width:0;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;outline:none}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(103,122,105,.15)}
+  input[type=checkbox]{width:auto;padding:0;margin:2px 0 0;accent-color:var(--accent)}
+  .check{flex-direction:row;align-items:flex-start;gap:7px;font-size:11px;line-height:1.35;color:#3d403b;cursor:pointer;grid-column:1/-1}
+  .check span{flex:1 1 auto}
+  .out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--fill);padding:11px 12px}
+  .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .big .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .big .v{font-family:var(--serif);font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rule{margin-top:6px;font-size:10.5px;line-height:1.45;color:#3d403b;background:#eef2ec;border:1px solid #d7e0d5;border-radius:8px;padding:6px 8px}
+  .rows{display:grid;grid-template-columns:1fr;gap:4px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;min-width:0;flex-wrap:wrap}
+  .kv span:first-child{color:var(--muted)}
+  .kv b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+  .kv.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-size:12.5px}
+  .kv.tot span:first-child{color:var(--ink);font-weight:600}
+  .korus{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.5;color:#3f423c}
+  .korus b{color:var(--ink);font-weight:600}
+  .exn{margin-top:6px;font-size:10px;line-height:1.45;color:var(--muted)}
+  .note{margin:9px 2px 0;font-size:10px;line-height:1.45;color:var(--muted)}
+  .cta-line{margin:9px 2px 0;font-size:10.5px;line-height:1.45}
+  .cta-line a{color:var(--accent);font-weight:600;text-decoration:none}
+  .cta-line a:hover{text-decoration:underline}
+  .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--line);background:var(--fill);font-size:10.5px}
+  .src{color:var(--muted);overflow-wrap:anywhere}
+  .fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .tool{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .tool:hover{color:var(--accent)}
+  .brand{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+  .brand:hover{text-decoration:underline}
+  @media (max-width:360px){
+    .hd,.body,.ft,.pbar{padding-left:12px;padding-right:12px}
+    .big .v{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="w" id="rbw">
+  <div class="pbar" id="pbar" hidden><img id="plogo" alt="" referrerpolicy="no-referrer" hidden><span>Provided by <b id="pname"></b> × RosyBloom Studio</span></div>
+  <div class="hd">
+    <div>
+      <div class="eyebrow" id="eyebrow">US IMPORT · KOREA ORIGIN · HTS 2026</div>
+      <div class="h1" id="title">US Import Duty &amp; Landed Cost</div>
+    </div>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+  <div class="body">
+    <div class="grid">
+      <label style="grid-column:1/-1"><span class="lb">Common Korea-origin items — HTS snapshot</span>
+        <select id="preset">          <option value="">Custom HTS — enter your own</option>
+          <option value="cosmetics">Cosmetics — skincare &amp; makeup (3304.99.50) — 0%</option>
+          <option value="ramen">Ramen — prepared soups &amp; broths (2104.10.00) — 3.2%</option>
+          <option value="tshirt_cotton">Cotton T-shirts (6109.10.00) — 16.5%</option>
+          <option value="tshirt_mmf">Synthetic-fibre T-shirts (6109.90.10) — 32%</option>
+          <option value="sweater">Cotton sweaters &amp; pullovers (6110.20.20) — 16.5%</option>
+          <option value="battery">Lithium-ion batteries (8507.60.00) — 3.4%</option>
+          <option value="tire">Radial passenger-car tyres (4011.10.10) — 4%</option>
+          <option value="coffee">Roasted coffee, non-decaffeinated (0901.21.00) — 0%</option>
+          <option value="smartphone">Smartphones (8517.13.00) — 0%</option>
+          <option value="laptop">Laptops &amp; portable computers (8471.30.01) — 0%</option>
+          <option value="memory">Memory semiconductors (8542.32.00) — 0%</option>
+          <option value="ev">Electric vehicles (8703.80.00) — 2.5%</option>
+          <option value="ice_car">Passenger cars 1,500–3,000 cc (8703.23.01) — 2.5%</option>
+          <option value="steel">Steel — hot-rolled plate >10mm (7208.51.00) — 0%</option>
+          <option value="aluminum">Aluminium — non-clad plate (7606.12.30) — 3%</option>
+          <option value="pharma">Patented pharmaceuticals, finished (3004.90.92) — 0%</option></select></label>
+      <label style="grid-column:1/-1"><span class="lb">HTS code (USITC HTS 2026 Rev 24)</span>
+        <input id="hts" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="3304.99.50" maxlength="14"></label>
+      <label><span class="lb">Origin</span>
+        <select id="origin"><option value="KR">Korea, South — 12.5% floor</option><option value="OTHER">Other country — no floor</option></select></label>
+      <label><span class="lb">Column 1 General duty (%)</span><input id="rate" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+      <label><span class="lb">Shipment value (USD)</span><input id="value" type="number" inputmode="decimal" step="any" min="0" value="5000"></label>
+      <label><span class="lb">Units</span><input id="qty" type="number" inputmode="numeric" step="1" min="1" value="1000"></label>
+      <label style="grid-column:1/-1"><span class="lb">Section 232 category</span>
+        <select id="cat232">          <option value="">None — apply the 12.5% floor &amp; exemption rules</option>
+          <option value="auto15">Passenger vehicles, light trucks &amp; parts — 15% total</option>
+          <option value="truck25">Medium / heavy trucks — 25% additional</option>
+          <option value="metals50">Steel, aluminium &amp; copper — 50% additional</option>
+          <option value="wood15">Wood &amp; wood products — 15% total</option>
+          <option value="pharma15">Patented pharmaceuticals — 15% total</option>
+          <option value="semi25">Semiconductors — 25% additional</option>
+          <option value="pv15">Polysilicon &amp; solar — 15% additional + minimum import price</option>
+          <option value="custom">Other Section 232 — enter the additional rate</option></select></label>
+      <label id="l_custom" hidden><span class="lb">Other 232 — additional rate (%)</span><input id="custom232" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+      <label><span class="lb">Transport mode</span><select id="mode"><option value="air">Air / express — no HMF</option><option value="ocean">Ocean — HMF 0.125%</option></select></label>
+      <label><span class="lb">Entry type</span><select id="entry"><option value="auto">Auto — formal over $2,500</option><option value="formal">Formal — MPF 0.3464%</option><option value="informal">Informal — MPF $2.77</option></select></label>
+      <label><span class="lb">Freight (USD, optional)</span><input id="freight" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+      <label><span class="lb">Broker fee (USD, optional)</span><input id="broker" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+      <label class="check"><input type="checkbox" id="korus"><span>KORUS FTA origin claim — special rate 0% assumed · MPF exempt ($0)</span></label>
+    </div>
+    <div class="out">
+      <div class="big">
+        <div><div class="k">Total duty rate</div><div class="v" id="v_rate">—</div></div>
+        <div style="text-align:right"><div class="k">Estimated duty</div><div class="v" id="v_duty">—</div></div>
+      </div>
+      <div class="rule" id="v_rule">—</div>
+      <div class="rows">
+        <div class="kv"><span id="k_base">Column 1 duty</span><b id="v_base">—</b></div>
+        <div class="kv" id="row301"><span>Section 301 floor (9903.05.71) <span id="k_301"></span></span><b id="v_301">—</b></div>
+        <div class="kv" id="row232"><span id="k_232">Section 232</span><b id="v_232">—</b></div>
+        <div class="kv"><span>MPF <span id="k_mpf"></span></span><b id="v_mpf">—</b></div>
+        <div class="kv"><span id="k_hmf">HMF (ocean 0.125%)</span><b id="v_hmf">—</b></div>
+        <div class="kv" id="row_other"><span>Freight + broker fees</span><b id="v_other">—</b></div>
+        <div class="kv tot"><span>Total landed cost <span id="k_per"></span></span><b id="v_landed">—</b></div>
+      </div>
+      <div class="korus" id="v_korus">—</div>
+      <div class="exn" id="v_ex">—</div>
+    </div>
+    <p class="note" id="note">Estimate only — not a customs ruling. Based on USITC HTS 2026HTSRev24 (Dec 7, 2026), USTR 91 FR 47318, CBP FY2027 user fees. Nothing you type leaves your browser.</p>
+    <p class="cta-line"><a id="cta" href="https://rosybloom01.gumroad.com/l/us-export-tariff-pro" target="_blank" rel="nofollow noopener">US Export Tariff Pro — unlimited HTS lookups, shipment comparison &amp; customs-prep PDF ($19 lifetime) →</a></p>
+  </div>
+  <div class="ft">
+    <span class="src">Free mini tool · no signup</span>
+    <span class="fl">
+      <a class="tool" id="tool" href="https://rosybloomstudio.com/2027-planner-generator/us-export-tariff-calculator/" target="_blank" rel="nofollow noopener">Full calculator</a>
+      <a class="brand" id="brand" href="https://rosybloomstudio.com/widget/us-tariff-broker/" target="_blank" rel="nofollow noopener">Powered by RosyBloom Studio</a>
+    </span>
+  </div>
+</div>
+<script id="data">
+window.UT_DATA = {"release": "2026HTSRev24", "releaseDate": "2026-12-07", "checked": "2026-12-20", "floor": 12.5, "deMinimis": 800, "informalLimit": 2500, "mpf": {"rate": 0.003464, "min": 34.58, "max": 670.86, "informal": 2.77, "express": 1.38}, "hmf": 0.00125, "presets": [{"id": "cosmetics", "label": "Cosmetics — skincare & makeup (3304.99.50)", "hts": "3304.99.50", "rate": 0, "cat232": "", "note": "0% → 12.5%: one of the biggest floor jumps."}, {"id": "ramen", "label": "Ramen — prepared soups & broths (2104.10.00)", "hts": "2104.10.00", "rate": 3.2, "cat232": "", "note": "3.2% → 12.5%."}, {"id": "tshirt_cotton", "label": "Cotton T-shirts (6109.10.00)", "hts": "6109.10.00", "rate": 16.5, "cat232": "", "note": "16.5% unchanged — already above the 12.5% floor (9903.05.70)."}, {"id": "tshirt_mmf", "label": "Synthetic-fibre T-shirts (6109.90.10)", "hts": "6109.90.10", "rate": 32, "cat232": "", "note": "32% unchanged. With a KORUS claim the reading of note 52(k) is disputed (12.5% vs 0%)."}, {"id": "sweater", "label": "Cotton sweaters & pullovers (6110.20.20)", "hts": "6110.20.20", "rate": 16.5, "cat232": "", "note": "16.5% unchanged."}, {"id": "battery", "label": "Lithium-ion batteries (8507.60.00)", "hts": "8507.60.00", "rate": 3.4, "cat232": "", "note": "3.4% → 12.5%."}, {"id": "tire", "label": "Radial passenger-car tyres (4011.10.10)", "hts": "4011.10.10", "rate": 4, "cat232": "", "note": "4% → 12.5%."}, {"id": "coffee", "label": "Roasted coffee, non-decaffeinated (0901.21.00)", "hts": "0901.21.00", "rate": 0, "cat232": "", "note": "U.S. note 52(b) exemption (9903.05.86) → no 12.5% floor, 0%."}, {"id": "smartphone", "label": "Smartphones (8517.13.00)", "hts": "8517.13.00", "rate": 0, "cat232": "", "note": "U.S. note 52(b) exemption (9903.05.86) → 0%."}, {"id": "laptop", "label": "Laptops & portable computers (8471.30.01)", "hts": "8471.30.01", "rate": 0, "cat232": "", "note": "U.S. note 52(b) exemption (9903.05.86) → 0%."}, {"id": "memory", "label": "Memory semiconductors (8542.32.00)", "hts": "8542.32.00", "rate": 0, "cat232": "", "note": "Note 52(b) exempt. Section 232 semiconductors (25%) apply only to certain advanced chips/uses."}, {"id": "ev", "label": "Electric vehicles (8703.80.00)", "hts": "8703.80.00", "rate": 2.5, "cat232": "auto15", "note": "Section 232 autos 15% total (9903.94.60–65) — excluded from the 12.5% floor (9903.05.90)."}, {"id": "ice_car", "label": "Passenger cars 1,500–3,000 cc (8703.23.01)", "hts": "8703.23.01", "rate": 2.5, "cat232": "auto15", "note": "Section 232 autos 15% total — excluded from the 12.5% floor."}, {"id": "steel", "label": "Steel — hot-rolled plate >10mm (7208.51.00)", "hts": "7208.51.00", "rate": 0, "cat232": "metals50", "note": "Section 232 steel 50% (9903.82.02) — not the 12.5% floor."}, {"id": "aluminum", "label": "Aluminium — non-clad plate (7606.12.30)", "hts": "7606.12.30", "rate": 3, "cat232": "metals50", "note": "Section 232 aluminium 50%."}, {"id": "pharma", "label": "Patented pharmaceuticals, finished (3004.90.92)", "hts": "3004.90.92", "rate": 0, "cat232": "pharma15", "note": "Note 52(b) exempt + patented pharma Section 232 15% total (9903.04.62)."}], "cat232": [{"id": "", "label": "None — apply the 12.5% floor & exemption rules", "rate": 0, "mode": "none", "heading": ""}, {"id": "auto15", "label": "Passenger vehicles, light trucks & parts — 15% total", "rate": 15, "mode": "total", "heading": "9903.94.60~65"}, {"id": "truck25", "label": "Medium / heavy trucks — 25% additional", "rate": 25, "mode": "add", "heading": "9903.74.01"}, {"id": "metals50", "label": "Steel, aluminium & copper — 50% additional", "rate": 50, "mode": "add", "heading": "9903.82.02 / 9903.82.09"}, {"id": "wood15", "label": "Wood & wood products — 15% total", "rate": 15, "mode": "total", "heading": "9903.76.23"}, {"id": "pharma15", "label": "Patented pharmaceuticals — 15% total", "rate": 15, "mode": "total", "heading": "9903.04.62"}, {"id": "semi25", "label": "Semiconductors — 25% additional", "rate": 25, "mode": "add", "heading": "9903.79.01"}, {"id": "pv15", "label": "Polysilicon & solar — 15% additional + minimum import price", "rate": 15, "mode": "add", "heading": "9903.45.40~42"}, {"id": "custom", "label": "Other Section 232 — enter the additional rate", "rate": 0, "mode": "add", "heading": "직접 입력"}], "note52b": "02011005 02011010 02011050 02012002 02012004 02012006 02012010 02012030 02012050 02012080 02013002 02013004 02013006 02013010 02013030 02013050 02013080 02021005 02021010 02021050 02022002 02022004 02022006 02022010 02022030 02022050 02022080 02023002 02023004 02023006 02023010 02023030 02023050 02023080 02061000 02062100 02062200 02062900 02102000 05080000 05119930 06021000 07011000 07020020 07020040 07020060 07099905 07099910 07108015 07119030 07123200 07123410 07123420 0712908550 07131010 07132010 07133110 07133210 07133310 07133410 07133420 07133440 07133911 07134010 07135010 07136010 07139011 07139050 07141010 07141020 07144020 07144050 07144060 07145010 07145020 07145060 07149042 07149044 07149046 07149048 07149061 08011100 08011200 08011901 08012100 08012200 08013100 08013200 08024100 08024200 08026100 08026200 08027010 08027020 08028010 08028020 08029110 08029190 08029210 08029290 08031010 08031020 08039000 08043020 08043040 08043060 08044000 08045040 08045060 08045080 08051000 08055030 08055040 08072000 08084020 08084040 08105000 08106000 08109027 08109046 08119010 08119025 08119030 08119040 08119050 08119052 08129040 09011100 09011200 09012100 09012200 09019010 09019020 09021010 09021090 09022010 09022090 09023000 09024000 09030000 09041100 09041200 09042120 09042140 09042160 09042180 09042220 09042240 09042273 09042276 09042280 09051000 09052000 09061100 09061900 09062000 09071000 09072000 09081100 09081200 09082100 09082220 09082240 09083100 09083200 09092100 09092200 09093100 09093200 09096100 09096200 09101100 09101200 09102000 09103000 09109100 09109907 09109910 09109920 09109940 09109950 09109960 10011100 10019100 10021000 10031000 10039040 10041000 10051000 10071000 10082100 10083000 10084000 10086000 11062090 11063020 11081400 11081900 12011000 12023005 12023040 12023080 12030000 1204000010 1205100010 1205900010 1206000031 12072100 12077000 12079100 12091000 12092100 12092220 12092240 12092300 12092400 12092500 12092910 12092991 12093000 12099110 12099120 12099140 12099150 12099160 12099180 12099920 12099941 14049090 15131100 15131900 15211000 15219020 16025005 16025007 16025008 16025021 16025060 16025090 17011210 17011310 17011410 17019110 17019910 17029010 18010000 18020000 18031000 18032000 18040000 18050000 19030020 19030040 20019045 20059160 20060040 20079940 20079950 20081915 20082000 20083035 20089100 20089913 20089915 20089940 20089945 20089991 20091100 20091225 20091245 20091900 20093920 20094940 21011121 21011129 21011290 21012020 21069044 21069048 22029930 22029935 25030000 25041010 25041050 25049000 25101000 25102000 25111010 25111050 25191000 25199010 25199020 25249000 25292100 25292200 25302010 25302020 25309010 25309020 25309080 26011100 26012000 26020000 26030000 26040000 26050000 26060000 26080000 26090000 26100000 26110030 26110060 26121000 26122000 26139000 26140030 26140060 26159030 26159060 26161000 26171000 26203000 26209950 27011100 27011200 27011900 27012000 27021000 27022000 27030000 27040000 27050000 27060000 27071000 27072000 27073000 27074000 27075000 27079100 27079910 27079920 27079940 27079951 27079955 27079959 27079990 27081000 27082000 27090010 27090020 27101215 27101218 27101225 27101245 27101290 27101906 27101911 27101916 27101924 27101925 27101926 27101930 27101935 27101940 27101945 27101990 27102005 27102010 27102015 27102025 27109100 27109905 27109910 27109916 27109921 27109931 27109932 27109939 27109945 27109990 27111100 27111200 27111300 27111400 27111900 27112100 27112900 27121000 27122000 27129010 27129020 27131100 27131200 27132000 27139000 27141000 27149000 27150000 27160000 28012000 28020000 28042900 28043000 28045000 28046100 28048000 28049000 28051910 28051920 28051990 28053000 28070000 28111100 28111910 28112910 28112920 28121900 28139010 28141000 28142000 28152000 28161000 28164010 28164020 28170000 28181010 28181020 28182000 28183000 28201000 28211000 28212000 28220000 28230000 28252000 28253000 28254000 28255030 28256000 28258000 28259015 28259020 28259030 28259090 28261200 28263000 28269090 28273100 28273925 28273945 28273960 28273990 28274100 28274950 28275951 28276010 28276051 28332100 28332400 28332500 28332700 28332910 28332945 28332951 28342100 28342910 28342920 28342951 28366000 28369100 28369200 28369910 28369950 28418000 28419020 28441010 28441020 28442000 28443020 28443050 28461000 28469020 28469040 28469080 28492010 28492020 28499030 28539010 28539090 29152930 29182975 29269030 29302010 29331923 29362100 29362200 29362300 29362401 29362500 29362600 29362700 29362800 29362910 29362916 29362920 29362950 29369001 29371100 29371200 29371900 29372100 29372200 29372310 29372325 29372350 29372910 29372990 29375000 29379005 29379010 29379020 29379040 29379045 29379090 29391100 29391910 29391920 29391950 29392000 29393000 29394100 29394200 29394400 29394500 29394903 29395900 29396200 29396300 29396900 29397200 29397900 29411010 29411020 29411030 29411050 29412010 29412050 29413000 29414000 29415000 29419010 29419030 29419050 30012000 30019001 30021200 30021300 30021400 30021500 30024100 30024200 30024900 30025100 30025900 30029010 30029052 30031000 30032000 30033910 30033950 30034100 30034200 30034900 30039001 30041010 30041050 30042000 30043100 30043200 30043900 30044100 30044200 30044900 30045010 30045020 30045030 30045040 30045050 30046000 30049010 30049092 30063010 30063050 30066000 30069310 30069320 30069350 30069360 31010000 31021000 31022100 31022900 31023000 31024000 31025000 31026000 31028000 31029001 31031100 31031900 31039001 31042000 31043000 31049001 31051000 31052000 31053000 31054000 31055100 31055900 31056000 31059000 32041720 32061100 32061900 36069030 38180000 40011000 40012100 40012200 40012900 40013000 41133030 41133060 41139030 41139060 44034200 44034902 44039800 44072100 44072200 44072301 44072500 44072600 44072700 44072800 44072902 4407990295 44083101 44083902 47031100 47032100 47032900 63090000 71069110 71081100 71081210 71081250 71081310 71081355 71081370 71082000 71101100 71101900 71102100 71102900 71103100 71103900 71104100 71104900 71123001 71129201 71159005 71159030 71189000 72011000 72012000 72015030 72021110 72021150 72021910 72021950 72023000 72024100 72024910 72024950 72025000 72026000 72028000 72029100 72029340 72029380 72031000 72039000 72041000 72042100 72042900 72043000 72044100 72044900 72045000 74010000 74020000 74031100 74031200 74031300 74031900 74032100 74032200 74032901 74040030 74040060 74050010 74050060 75011000 75021000 75022000 75030000 75040000 75089050 76020000 79011100 79011210 79011250 79012000 79020000 79039030 79070060 80011000 80012000 80020000 80070050 81011000 81019700 81032000 81033000 81039100 81039900 81041100 81041900 81042000 81043000 81049000 81052030 81052060 81052090 81053000 81059000 81061000 81069000 81082000 81083000 81089030 81089060 81101000 81102000 81109000 81110047 81110049 81122100 81122200 81122900 81124110 81124150 81124900 81125900 81129210 81129230 81129240 81129260 81129265 81129910 81129920 81129991 84713001 84714101 84714900 84715001 84716010 84716020 84716070 84716080 84716090 84717010 84717020 84717030 84717040 84717050 84717060 84717090 84718010 84718040 84718090 84719000 84733011 84733020 84733051 84733091 84861000 84862000 84863000 84864000 84869000 8505110070 85171300 85176200 85235100 85241110 85241190 85241200 85241900 85249110 85249190 85249200 85249900 85285200 85411000 85412100 85412900 85413000 85414100 85414910 85414970 85414980 85414995 85415100 85415900 85419000 85423100 85423200 85423900 85429000 85491300 90308200 90309084 90314100 90314970 90318040 90319045 90319054 90319070 96019020 97012100 97012200 97012900 97019100 97019200 97019900 97021000 97029000 97031000 97039000 97040000 97051000 97052100 97052200 97052900 97053100 97053900 97061000 97069000", "note52c": "08059001 08119080 12073000 12074000 12075000 12076000 12079903 19059010 19059090 20089921 20093160 20098970 20099040 21069099 33012951 44123357"};
+</script>
+<script id="engine">
+(function () {
+  'use strict';
+  var D = window.UT_DATA;
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = {}, NC = {}, NSK = [], NCK = [];
+  D.note52b.split(' ').forEach(function (x) { if (x && !NS[x]) { NS[x] = 1; NSK.push(x); } });
+  D.note52c.split(' ').forEach(function (x) { if (x && !NC[x]) { NC[x] = 1; NCK.push(x); } });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function digits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function fmtHts(s) {
+    var d = digits(s);
+    if (d.length === 10) return d.slice(0, 4) + '.' + d.slice(4, 6) + '.' + d.slice(6, 8) + '.' + d.slice(8);
+    if (d.length === 8) return d.slice(0, 4) + '.' + d.slice(4, 6) + '.' + d.slice(6);
+    if (d.length === 6) return d.slice(0, 4) + '.' + d.slice(4);
+    return d;
+  }
+  function listCheck(keys, raw) {
+    var d = digits(raw);
+    if (d.length < 6) return { status: 'none', match: '' };
+    var partial = '', maybe = '';
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (d.length >= k.length) {
+        if (d.indexOf(k) === 0) return { status: 'exempt', match: k };
+      } else if (k.indexOf(d) === 0) {
+        if (d.length >= 8 && k.length === 10) { if (!partial) partial = k; }
+        else if (!maybe) maybe = k;
+      }
+    }
+    if (partial) return { status: 'partial', match: partial };
+    if (maybe && d.length === 6) return { status: 'maybe', match: maybe };
+    return { status: 'none', match: '' };
+  }
+  function exemptCheck(raw) {
+    var b = listCheck(NSK, raw);
+    if (b.status === 'exempt') return { status: 'exempt', kind: '52b', match: b.match };
+    var c = listCheck(NCK, raw);
+    if (c.status === 'exempt') return { status: 'exempt', kind: '52c', match: c.match };
+    if (b.status === 'partial') return { status: 'partial', kind: '52b', match: b.match };
+    if (c.status === 'partial') return { status: 'partial', kind: '52c', match: c.match };
+    if (b.status === 'maybe') return { status: 'maybe', kind: '52b', match: b.match };
+    if (c.status === 'maybe') return { status: 'maybe', kind: '52c', match: c.match };
+    return { status: 'none', kind: '', match: '' };
+  }
+  function catById(id) {
+    for (var i = 0; i < D.cat232.length; i++) if (D.cat232[i].id === (id || '')) return D.cat232[i];
+    return D.cat232[0];
+  }
+  function money(n) {
+    if (!isFinite(n)) return '—';
+    var neg = n < 0, x = Math.abs(n);
+    var s = x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '−' : '') + '$' + s;
+  }
+  function pct(n) {
+    if (!isFinite(n)) return '—';
+    var r = Math.round(n * 1000) / 1000;
+    return String(r) + '%';
+  }
+
+  function compute(inp) {
+    var korea = inp.origin !== 'OTHER';
+    var valueUsd = Math.max(0, +inp.value || 0);
+    var qty = Math.max(1, Math.floor(+inp.qty || 1));
+    var G = Math.max(0, +inp.rate || 0);
+    var korus = !!inp.korus && korea;
+    var applicable = korus ? 0 : G;
+    var ex = korea ? exemptCheck(inp.hts) : { status: 'none', kind: '', match: '' };
+    var exempt = ex.status === 'exempt';
+    var cat = catById(inp.cat232);
+    var is232 = !!cat.id;
+    var base = 0, sec301 = 0, sec232 = 0, rule = '', heading = '';
+    if (is232) {
+      base = applicable;
+      if (cat.id === 'custom') sec232 = Math.max(0, +inp.custom232 || 0);
+      else if (cat.mode === 'total') sec232 = Math.max(cat.rate, applicable) - applicable;
+      else sec232 = cat.rate;
+      rule = korea ? '232' : '232-other';
+      heading = cat.id === 'custom' ? 'custom rate' : ('Section 232 ' + cat.heading);
+    } else if (!korea) {
+      base = applicable; rule = 'other';
+    } else if (exempt) {
+      base = applicable; rule = ex.kind === '52c' ? '9903.05.87' : '9903.05.86';
+    } else if (applicable >= D.floor - 1e-9) {
+      base = applicable; rule = '9903.05.70';
+    } else {
+      base = applicable; sec301 = D.floor - applicable; rule = '9903.05.71';
+    }
+    var totalRate = base + sec301 + sec232;
+
+    var mode = inp.mode === 'ocean' ? 'ocean' : 'air';
+    var entryIn = inp.entry || 'auto';
+    var entryType = entryIn === 'auto' ? (valueUsd > D.informalLimit ? 'formal' : 'informal') : entryIn;
+    var mpf = 0;
+    if (entryType === 'formal') mpf = Math.min(D.mpf.max, Math.max(D.mpf.min, valueUsd * D.mpf.rate));
+    else if (entryType === 'informal') mpf = D.mpf.informal;
+    var mpfKorusSaved = 0;
+    if (korus) { mpfKorusSaved = mpf; mpf = 0; }
+    var hmf = mode === 'ocean' ? valueUsd * D.hmf : 0;
+    var freight = Math.max(0, +inp.freight || 0);
+    var broker = Math.max(0, +inp.broker || 0);
+    var dutyBase = valueUsd * base / 100;
+    var duty301 = valueUsd * sec301 / 100;
+    var duty232 = valueUsd * sec232 / 100;
+    var duty = dutyBase + duty301 + duty232;
+    var fees = mpf + hmf;
+    var other = freight + broker;
+    var landed = valueUsd + duty + fees + other;
+    return {
+      korea: korea, valueUsd: valueUsd, qty: qty, G: G, korus: korus, applicable: applicable,
+      ex: ex, exempt: exempt, cat: cat, is232: is232,
+      base: base, sec301: sec301, sec232: sec232, totalRate: totalRate, rule: rule, heading: heading,
+      mode: mode, entryType: entryType, mpf: mpf, mpfKorusSaved: mpfKorusSaved, hmf: hmf,
+      freight: freight, broker: broker, other: other,
+      dutyBase: dutyBase, duty301: duty301, duty232: duty232, duty: duty, fees: fees, landed: landed,
+      perUnit: landed / qty
+    };
+  }
+
+  var DEFAULTS = {
+    preset: 'cosmetics', hts: '3304.99.50', origin: 'KR', rate: 0, value: 5000, qty: 1000,
+    cat232: '', custom232: 0, mode: 'air', entry: 'auto', korus: false, freight: 0, broker: 0
+  };
+  var NUM_IDS = ['rate', 'value', 'qty', 'custom232', 'freight', 'broker'];
+  var ALL_IDS = ['hts', 'rate', 'value', 'qty', 'custom232', 'freight', 'broker'];
+
+  function readInput() {
+    return {
+      hts: $('hts').value, origin: $('origin').value, rate: parseFloat($('rate').value) || 0,
+      value: parseFloat($('value').value) || 0, qty: parseInt($('qty').value, 10) || 1,
+      cat232: $('cat232').value, custom232: parseFloat($('custom232').value) || 0,
+      mode: $('mode').value, entry: $('entry').value, korus: $('korus').checked,
+      freight: parseFloat($('freight').value) || 0, broker: parseFloat($('broker').value) || 0
+    };
+  }
+
+  function ruleText(r) {
+    if (r.rule === '9903.05.71') return '9903.05.71 · Section 301 floor — Column 1 ' + pct(r.G) + ' + ' + pct(r.sec301) + 'p additional = 12.5% total';
+    if (r.rule === '9903.05.70') return '9903.05.70 · Column 1 is already 12.5% or higher — no additional Section 301 duty';
+    if (r.rule === '9903.05.86') return '9903.05.86 · U.S. note 52(b) exemption (HTS ' + fmtHts(r.ex.match) + ') — no 12.5% floor; Column 1 only';
+    if (r.rule === '9903.05.87') return '9903.05.87 · U.S. note 52(c) exemption (HTS ' + fmtHts(r.ex.match) + ') — no 12.5% floor; Column 1 only';
+    if (r.rule === '232') return '9903.05.90 · Section 232 applies instead of the 12.5% floor — ' + r.heading + (r.sec232 ? (r.cat.mode === 'total' && r.cat.id !== 'custom' ? ' (' + pct(Math.max(r.cat.rate, r.applicable)) + ' total, including the Column 1 / KORUS rate)' : ' (' + pct(r.sec232) + ' additional)') : '');
+    if (r.rule === '232-other') return 'Other origin · Column 1 + ' + r.heading + (r.sec232 ? ' (' + pct(r.sec232) + ')' : '') + ' — the Korea-specific 12.5% floor is not applied';
+    if (r.rule === 'other') return 'Other origin · Column 1 duty only — the Korea-specific Section 301 12.5% floor is not applied (country-specific orders may differ)';
+    return '';
+  }
+
+  function exText(r) {
+    if (!r.korea) return 'Note 52(b)/(c) exemption lists belong to the Korea-origin Section 301 action.';
+    if (r.ex.status === 'exempt') return 'U.S. note 52(b)/(c) list match: HTS ' + fmtHts(r.ex.match) + ' → 12.5% floor exempt (' + (r.ex.kind === '52c' ? '9903.05.87' : '9903.05.86') + ').';
+    if (r.ex.status === 'partial') return 'Possible note 52(' + r.ex.kind.replace('52', '') + ') match (' + fmtHts(r.ex.match) + '…) — enter the full 10-digit HTS to confirm.';
+    if (r.ex.status === 'maybe') return 'Enter the full 10-digit HTS to check the note 52(b) list (prefix ' + fmtHts(r.ex.match) + '…).';
+    return 'HTS not on the note 52(b)/(c) exemption lists (861 + 16 codes checked).';
+  }
+
+  function korusText(r, alt) {
+    if (!r.korea) return '<b>KORUS check:</b> not applicable to non-Korea origins.';
+    var withK = r.korus ? r : alt, withoutK = r.korus ? alt : r;
+    var dutySaving = withoutK.duty - withK.duty;
+    var mpfSaving = withoutK.mpf - withK.mpf;
+    var head = r.korus ? '<b>KORUS claimed</b> (special rate 0% assumed): ' : '<b>KORUS check</b> — if this shipment qualifies for KORUS: ';
+    var body = 'duty ' + money(withK.duty) + ' vs ' + money(withoutK.duty) + ' (' + (dutySaving > 0.005 ? 'saves ' + money(dutySaving) : 'no duty change') + '), MPF ' + money(withK.mpf) + (mpfSaving > 0.005 ? ' (saves ' + money(mpfSaving) + ')' : '') + '. ';
+    var tail = '';
+    if (r.rule === '9903.05.71') tail = 'Below the 12.5% floor a KORUS claim cannot lower the rate — note 52(k) sets the special rate column at 12.5%; the gain is the $0 MPF.';
+    else if (r.rule === '9903.05.70') tail = 'At or above the floor, readings differ: note 52(k) (conservative) keeps 12.5%; the USTR decision reading keeps the 0% special rate. Confirm with your broker.';
+    else if (r.rule === '9903.05.86' || r.rule === '9903.05.87') tail = 'Note 52(b)/(c) exempt items already pay Column 1 only; a KORUS claim can still zero the MPF.';
+    else if (r.rule === '232') tail = 'Section 232 applies; KORUS affects only the Column 1/KORUS portion and the MPF.';
+    return head + body + tail;
+  }
+
+  function render() {
+    var inp = readInput();
+    var r = compute(inp);
+    var altIn = {}; for (var k in inp) altIn[k] = inp[k];
+    altIn.korus = !inp.korus;
+    var alt = compute(altIn);
+
+    $('l_custom').hidden = inp.cat232 !== 'custom';
+    $('v_rate').textContent = pct(r.totalRate);
+    $('v_duty').textContent = money(r.duty);
+    $('v_rule').textContent = ruleText(r);
+
+    $('k_base').textContent = r.korus ? 'KORUS special rate (0% assumed)' : ('Column 1 duty (' + pct(r.G) + ')');
+    $('v_base').textContent = money(r.dutyBase);
+
+    $('row301').hidden = !(r.sec301 > 0);
+    $('k_301').textContent = r.sec301 > 0 ? ('+' + pct(r.sec301) + 'p') : '';
+    $('v_301').textContent = money(r.duty301);
+
+    $('row232').hidden = !r.is232;
+    $('k_232').textContent = r.is232 ? r.heading : 'Section 232';
+    $('v_232').textContent = money(r.duty232);
+
+    $('k_mpf').textContent = r.entryType === 'formal' ? '(formal 0.3464%, $34.58–$670.86)' : '(informal $2.77)';
+    if (r.korus && r.mpfKorusSaved > 0) $('k_mpf').textContent = '(KORUS exempt — was ' + money(r.mpfKorusSaved) + ')';
+    $('v_mpf').textContent = money(r.mpf);
+
+    $('k_hmf').textContent = r.mode === 'ocean' ? 'HMF (ocean 0.125%)' : 'HMF — air / express (none)';
+    $('v_hmf').textContent = money(r.hmf);
+
+    $('row_other').hidden = !(r.other > 0);
+    $('v_other').textContent = money(r.other);
+
+    $('v_landed').textContent = money(r.landed);
+    $('k_per').textContent = '· ' + money(r.perUnit) + ' / unit';
+
+    $('v_korus').innerHTML = korusText(r, alt);
+    $('v_ex').textContent = exText(r);
+    postHeight();
+  }
+
+  function postHeight() {
+    try { window.parent.postMessage({ type: 'rb-widget-height', height: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch (e) {}
+  }
+
+  // ---- Co-branded partner edition (?partner=<name or slug>&pname=&logo=&ref=<affiliate id or slug>) ----
+  var PARTNER = (function () {
+    function slugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32); }
+    function cleanName(s) { return String(s || '').replace(/[<>]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+    function cleanLogo(s) { var v = String(s || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(v) ? v.slice(0, 300) : ''; }
+    var rawPartner = (q.get('partner') || '').trim();
+    var rawPname = (q.get('pname') || '').trim();
+    var rawRef = (q.get('ref') || '').trim();
+    var rawLogo = cleanLogo(q.get('logo') || '');
+    var slug = slugify(rawPartner || rawPname || rawRef);
+    var name = cleanName(rawPname || (rawPartner ? rawPartner.replace(/[-_]+/g, ' ') : ''));
+    var base = (location.pathname || '').replace(/us-tariff-broker\/embed\.html$/, '');
+    var P = { slug: slug, name: name, aid: /^\d{4,12}$/.test(rawRef) ? rawRef : '', logo: rawLogo };
+    P.resolve = function (done) {
+      if ((P.aid && P.name) || !P.slug) { done(); return; }
+      try {
+        fetch(base + 'partners.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          var e = j && (j[P.slug] || (rawRef && j[slugify(rawRef)]));
+          if (e) {
+            if (!P.aid && e.affiliate_id && /^\d{4,12}$/.test(String(e.affiliate_id))) P.aid = String(e.affiliate_id);
+            if (!rawPname && e.name) P.name = cleanName(e.name);
+            if (!P.logo && e.logo) P.logo = cleanLogo(e.logo);
+          }
+          done();
+        }).catch(function () { done(); });
+      } catch (e) { done(); }
+    };
+    return P;
+  })();
+
+  function applyLinks() {
+    var content = encodeURIComponent(PARTNER.slug || 'direct');
+    var tail = '?utm_source=widget&utm_medium=embed&utm_campaign=us_tariff_broker&utm_content=' + content;
+    var aff = PARTNER.aid ? '&affiliate_id=' + encodeURIComponent(PARTNER.aid) : '';
+    $('brand').href = 'https://rosybloomstudio.com/widget/us-tariff-broker/' + tail;
+    $('tool').href = 'https://rosybloomstudio.com/2027-planner-generator/us-export-tariff-calculator/' + tail;
+    $('cta').href = 'https://rosybloom01.gumroad.com/l/us-export-tariff-pro' + tail + aff;
+    if (PARTNER.name) { $('pname').textContent = PARTNER.name; $('pbar').hidden = false; }
+    if (PARTNER.logo) { $('plogo').src = PARTNER.logo; $('plogo').hidden = false; }
+  }
+
+  // ---- presets ----
+  function presetById(id) {
+    for (var i = 0; i < D.presets.length; i++) if (D.presets[i].id === id) return D.presets[i];
+    return null;
+  }
+  function presetByHts(hts) {
+    var d = digits(hts);
+    if (d.length < 8) return null;
+    for (var i = 0; i < D.presets.length; i++) if (digits(D.presets[i].hts) === d) return D.presets[i];
+    return null;
+  }
+  function applyPreset(p) {
+    if (!p) return;
+    $('hts').value = p.hts;
+    $('rate').value = p.rate;
+    $('cat232').value = p.cat232 || '';
+    $('preset').value = p.id;
+  }
+
+  // ---- prefills from the query string ----
+  $('preset').value = DEFAULTS.preset;
+  var qPreset = q.get('preset');
+  if (qPreset && presetById(qPreset)) applyPreset(presetById(qPreset));
+  var qHts = q.get('hts');
+  if (qHts) { $('hts').value = qHts; var hp = presetByHts(qHts); if (hp) { $('preset').value = hp.id; if (q.get('rate') === null) $('rate').value = hp.rate; if (q.get('cat232') === null && q.get('c232') === null) $('cat232').value = hp.cat232 || ''; } else { $('preset').value = ''; } }
+  if (q.get('rate') !== null && isFinite(Number(q.get('rate')))) $('rate').value = Number(q.get('rate'));
+  if (q.get('value') !== null && isFinite(Number(q.get('value')))) $('value').value = Number(q.get('value'));
+  if (q.get('qty') !== null && isFinite(Number(q.get('qty')))) $('qty').value = Number(q.get('qty'));
+  if (q.get('freight') !== null && isFinite(Number(q.get('freight')))) $('freight').value = Number(q.get('freight'));
+  if (q.get('broker') !== null && isFinite(Number(q.get('broker')))) $('broker').value = Number(q.get('broker'));
+  if (q.get('mode') === 'ocean' || q.get('mode') === 'air') $('mode').value = q.get('mode');
+  if (q.get('entry') === 'auto' || q.get('entry') === 'formal' || q.get('entry') === 'informal') $('entry').value = q.get('entry');
+  if (q.get('origin') === 'OTHER' || q.get('origin') === 'other') $('origin').value = 'OTHER';
+  var qc = q.get('cat232') || q.get('c232');
+  if (qc !== null) { for (var ci = 0; ci < D.cat232.length; ci++) if (D.cat232[ci].id === qc) { $('cat232').value = qc; break; } }
+  if (q.get('custom232') !== null && isFinite(Number(q.get('custom232')))) $('custom232').value = Number(q.get('custom232'));
+  if (q.get('korus') === '1' || q.get('korus') === 'true') $('korus').checked = true;
+  if (!$('hts').value) $('hts').value = DEFAULTS.hts;
+
+  // ---- events ----
+  $('preset').addEventListener('change', function () { var p = presetById($('preset').value); if (p) applyPreset(p); render(); });
+  $('hts').addEventListener('input', function () { var p = presetByHts($('hts').value); $('preset').value = p ? p.id : ''; render(); });
+  $('cat232').addEventListener('change', render);
+  ALL_IDS.forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  $('origin').addEventListener('change', render);
+  $('mode').addEventListener('change', render);
+  $('entry').addEventListener('change', render);
+  $('korus').addEventListener('change', render);
+  $('reset').addEventListener('click', function () {
+    $('origin').value = DEFAULTS.origin; $('mode').value = DEFAULTS.mode; $('entry').value = DEFAULTS.entry;
+    $('korus').checked = false; $('cat232').value = ''; $('preset').value = DEFAULTS.preset;
+    $('hts').value = DEFAULTS.hts; $('rate').value = DEFAULTS.rate; $('value').value = DEFAULTS.value; $('qty').value = DEFAULTS.qty;
+    $('custom232').value = DEFAULTS.custom232; $('freight').value = DEFAULTS.freight; $('broker').value = DEFAULTS.broker;
+    render();
+  });
+
+  applyLinks();
+  PARTNER.resolve(function () { applyLinks(); postHeight(); });
+  render();
+  if (window.ResizeObserver) { new ResizeObserver(postHeight).observe(document.getElementById('rbw')); }
+  window.addEventListener('resize', postHeight);
+  window.addEventListener('load', postHeight);
+
+  window.UT = { compute: compute, readInput: readInput, exemptCheck: exemptCheck };
+})();
+</script>
+</body>
+</html>
