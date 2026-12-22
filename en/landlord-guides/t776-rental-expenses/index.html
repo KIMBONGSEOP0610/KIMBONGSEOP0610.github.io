@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T776 Line by Line: Rental Income and Expenses for Canadian Landlords | RosyBloom Studio</title>
+<meta name="description" content="A plain guide to CRA Form T776, Statement of Real Estate Rentals: gross rents on line 8141, expense lines 8521 to 9281, net income on line 9369, and what CCA on line 9936 means.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rosybloomstudio.com/en/landlord-guides/t776-rental-expenses/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="T776 Line by Line: Rental Income and Expenses for Canadian Landlords">
+<meta property="og:description" content="A plain guide to CRA Form T776, Statement of Real Estate Rentals: gross rents on line 8141, expense lines 8521 to 9281, net income on line 9369, and what CCA on line 9936 means.">
+<meta property="og:url" content="https://rosybloomstudio.com/en/landlord-guides/t776-rental-expenses/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --ink:#252522; --muted:#878b81; --accent:#677a69; --line:#d5d9d1;
+    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(242,242,237,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:var(--serif);font-size:15.5px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+  .bar nav{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.3vw,42px);line-height:1.22;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3d6 62%);padding:0 2px}
+  .lede{color:#4a4d47;max-width:64ch;margin:0 0 20px;font-size:16.5px}
+  .byline{color:var(--muted);font-size:12.5px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--paper);color:var(--accent)}
+  .meta{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,29px);margin:58px 0 8px;line-height:1.3}
+  h2 .num{font-size:12px;letter-spacing:.18em;color:var(--accent);display:block;margin-bottom:8px;font-family:var(--sans)}
+  h3{font-family:var(--serif);font-weight:500;font-size:18.5px;margin:30px 0 6px}
+  .sub{color:#5c6058;font-size:14.5px;margin:0 0 20px;max-width:66ch}
+  p{max-width:70ch}
+  ul,ol{max-width:70ch;color:#3f423c;font-size:15px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 13px;border-top:1px solid var(--line)}
+  thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--fill)}
+  tbody th{font-weight:500;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.sum td,tr.sum th{background:#fbfcf9;font-weight:600}
+  code{font-family:var(--mono);font-size:12.8px;background:var(--fill);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .note{background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:13.9px;color:#4a4d47;max-width:100%}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid #b9764f;background:#fdf7f2}
+  .formula{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:13.4px;color:#33362f;margin:14px 0;overflow-x:auto;white-space:pre-wrap}
+  .checklist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 0;margin:16px 0}
+  .checklist ol{list-style:none;counter-reset:c;padding:0;margin:0;max-width:none}
+  .checklist li{counter-increment:c;position:relative;padding:12px 22px 12px 58px;border-top:1px solid var(--line);font-size:14.3px}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:counter(c);position:absolute;left:20px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .checklist .why{display:block;color:var(--muted);font-size:12.8px;margin-top:2px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#5c6058;font-size:14px}
+  .also{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+  .also a.item{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
+  .also a.item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+  .also p{margin:0;color:#5c6058;font-size:13.8px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer p{margin:0 0 6px}
+  @media (max-width:560px){.brand span{display:none}.bar nav{gap:11px;font-size:12.5px}}
+</style>
+
+<style>
+  table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:14.5px;background:var(--paper)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  thead th{background:var(--fill);font-weight:600}
+  td.n,th.n{white-space:nowrap;font-family:var(--mono);font-size:13.5px}
+  .tablewrap{overflow-x:auto}
+  .disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:34px;padding-top:14px}
+</style>
+
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>Landlord guides</span></a>
+  <nav>
+    <a href="#lines">Lines</a>
+    <a href="#cca">CCA</a>
+    <a href="#records">Records</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Canadian landlords · T776 · 2026</p>
+  <h1>T776 line by line: <em>rental income and expenses</em></h1>
+  <p class="lede">Canadian landlords who rent out property as individuals report it on Form T776, Statement of Real Estate Rentals, with their T1 return. Knowing which line each cost belongs to makes the form a copy job.</p>
+  <p class="byline">Updated 22 December 2026 · RosyBloom Studio</p>
+
+
+  <h2 id="lines"><span class="num">01 — The lines</span>Income and expense lines</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th class="n">Line</th><th>Name</th><th>What usually goes here</th></tr></thead>
+    <tbody>
+      <tr><td class="n">8141</td><td>Gross rents</td><td>All rent for the calendar year.</td></tr>
+      <tr><td class="n">8230</td><td>Other related income</td><td>Fees charged to tenants, coin laundry, parking.</td></tr>
+      <tr><td class="n">8521</td><td>Advertising</td><td>Ads and listing fees for a vacancy.</td></tr>
+      <tr><td class="n">8690</td><td>Insurance</td><td>Insurance on the rental for the year.</td></tr>
+      <tr><td class="n">8710</td><td>Interest and bank charges</td><td>Mortgage interest on money borrowed for the rental (not principal).</td></tr>
+      <tr><td class="n">8810</td><td>Office expenses</td><td>Small office items used for the rental.</td></tr>
+      <tr><td class="n">8860</td><td>Professional fees</td><td>Legal and accounting fees for the rental.</td></tr>
+      <tr><td class="n">8871</td><td>Management and administration fees</td><td>Property manager's fees.</td></tr>
+      <tr><td class="n">8960</td><td>Repairs and maintenance</td><td>Repairs that restore the property. Improvements are capital instead.</td></tr>
+      <tr><td class="n">9060</td><td>Salaries, wages and benefits</td><td>Pay for a caretaker or cleaner you employ.</td></tr>
+      <tr><td class="n">9180</td><td>Property taxes</td><td>Municipal property tax on the rental.</td></tr>
+      <tr><td class="n">9200</td><td>Travel</td><td>Travel to collect rent or supervise repairs, within CRA limits.</td></tr>
+      <tr><td class="n">9220</td><td>Utilities</td><td>Utilities you pay and do not recover from tenants.</td></tr>
+      <tr><td class="n">9281</td><td>Motor vehicle expenses</td><td>Vehicle costs for the rental, within CRA limits.</td></tr>
+      <tr><td class="n">9270</td><td>Other expenses</td><td>Anything else, described: condo fees, software.</td></tr>
+      <tr><td class="n">9369</td><td>Net income (loss) before adjustments</td><td>Gross income minus total expenses.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="cca"><span class="num">02 — CCA</span>Capital cost allowance, line 9936</h2>
+  <p>The building and major equipment are not expensed in the year you buy them. You may claim capital cost allowance (CCA) instead, worked out on the form's CCA area and entered on line 9936. CCA is optional, and for rental property it generally cannot create or increase a rental loss. Land is never depreciable.</p>
+  <p>Personal use matters too: if you live in part of the property or a relative pays below-market rent, only the rental share of expenses can be claimed.</p>
+
+  <h2 id="records"><span class="num">03 — Records</span>What to keep</h2>
+  <div class="checklist"><ol>
+    <li><b>Rent by property for the calendar year</b><span class="why">The T776 uses January to December.</span></li>
+    <li><b>Expenses tagged to their T776 line</b><span class="why">One category per line keeps totals ready.</span></li>
+    <li><b>Mortgage statements showing the interest part</b><span class="why">Only interest goes on line 8710.</span></li>
+    <li><b>Invoices that separate repairs from improvements</b><span class="why">Improvements are added to capital cost, not line 8960.</span></li>
+    <li><b>Co-owner share</b><span class="why">The form asks for your percentage of ownership.</span></li>
+  </ol></div>
+
+
+  <h2 id="tool"><span class="num">Template</span>Keep the numbers sorted all year</h2>
+  <p>We make a Google Sheets landlord tracker that sorts every rent payment and expense into these lines as you go, per property, with rent reminders and a bank CSV import. It is a record-keeping template, not tax software, and it does not file anything for you.</p>
+  <div class="cta">
+    <a class="btn" href="https://www.etsy.com/listing/4640804187" target="_blank" rel="noopener">See the Canada landlord spreadsheet (T776) on Etsy, USD 9.99</a>
+  </div>
+  <p class="meta">Sold through our Etsy shop, QuietLedgeSheets. Sample data included so you can see how it works first.</p>
+
+  <h2 id="faq"><span class="num">FAQ</span>Questions landlords ask</h2>
+  <details><summary>Do I need one T776 per property?</summary><p>The form can report more than one property, but many landlords keep figures per property so co-ownership shares and CCA are easy to work out.</p></details>
+  <details><summary>Is the mortgage payment deductible?</summary><p>Only the interest part, on line 8710. Principal is not an expense.</p></details>
+  <details><summary>Should I claim CCA every year?</summary><p>It is optional. Claiming it lowers tax now but can lead to recapture when you sell. Many landlords ask an accountant before claiming.</p></details>
+  <details><summary>What tax year does T776 use?</summary><p>The calendar year, 1 January to 31 December, filed with your T1 return.</p></details>
+
+  <div class="also">
+    <h3 style="margin-top:30px">More landlord guides</h3>
+    <a class="item" href="https://rosybloomstudio.com/en/landlord-guides/schedule-e-rental-expenses/"><h3>US: Schedule E line by line</h3><p>Lines 3 to 21 for US landlords.</p></a>
+    <a class="item" href="https://rosybloomstudio.com/en/landlord-guides/sa105-uk-property-pages/"><h3>UK: SA105 box by box</h3><p>The UK property pages.</p></a>
+  </div>
+
+  <p class="disclaimer">This guide explains how the form is laid out so you can keep tidy records. It is general information, not tax, legal or accounting advice, and rules change. Check the official guidance or a qualified adviser for your own situation.</p>
+
+  <footer>
+    <p><a href="https://rosybloomstudio.com/">Home</a> · <a href="https://rosybloomstudio.com/en/landlord-guides/">All landlord guides</a> · <a href="https://rosybloomstudio.com/privacy/">Privacy</a> · <a href="https://rosybloomstudio.com/terms/">Terms</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "T776 Line by Line: Rental Income and Expenses for Canadian Landlords", "description": "A plain guide to CRA Form T776, Statement of Real Estate Rentals: gross rents on line 8141, expense lines 8521 to 9281, net income on line 9369, and what CCA on line 9936 means.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": "https://rosybloomstudio.com/en/landlord-guides/t776-rental-expenses/", "author": {"@type": "Organization", "name": "RosyBloom Studio"}, "publisher": {"@type": "Organization", "name": "RosyBloom Studio"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need one T776 per property?", "acceptedAnswer": {"@type": "Answer", "text": "The form can report more than one property, but many landlords keep figures per property so co-ownership shares and CCA are easy to work out."}}, {"@type": "Question", "name": "Is the mortgage payment deductible?", "acceptedAnswer": {"@type": "Answer", "text": "Only the interest part, on line 8710. Principal is not an expense."}}, {"@type": "Question", "name": "Should I claim CCA every year?", "acceptedAnswer": {"@type": "Answer", "text": "It is optional. Claiming it lowers tax now but can lead to recapture when you sell. Many landlords ask an accountant before claiming."}}, {"@type": "Question", "name": "What tax year does T776 use?", "acceptedAnswer": {"@type": "Answer", "text": "The calendar year, 1 January to 31 December, filed with your T1 return."}}]}]}</script>
+</body>
+</html>
