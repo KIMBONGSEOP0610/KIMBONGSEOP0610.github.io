@@ -4,78 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CosIng Watch — EU CosIng Annex II–VI lookup, change log &amp; ingredient watchlist alerts</title>
-<meta name="description" content="Free EU CosIng lookup: check whether a cosmetic ingredient is prohibited, restricted, a colorant, a preservative or a UV filter under Regulation (EC) No 1223/2009 Annexes II–VI. See the public change log, and get an email the day an ingredient on your watchlist changes. Free to look. Paid to watch.">
+<meta name="description" content="Free EU CosIng lookup: check whether a cosmetic ingredient is prohibited, restricted, a colorant, a preservative or a UV filter under Regulation (EC) No 1223/2009 Annexes II–VI. See the public change log, and get an email the day an ingredient on your watchlist changes. Free to look. Paid to watch. Also: Formula Watch — Founding Member first 5 seats $9/month (code FOUNDER9, regular $39/month).">
 <link rel="canonical" href="https://rosybloomstudio.com/cosing-watch/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="RosyBloom Studio — CosIng Watch">
 <meta property="og:title" content="CosIng Watch — EU CosIng Annex II–VI lookup, change log &amp; watchlist alerts">
 <meta property="og:description" content="Free to look. Paid to watch. Search the EU CosIng cosmetic ingredient annexes for free, follow the public change log, and get same-day email alerts for the ingredients you watch.">
 <meta property="og:url" content="https://rosybloomstudio.com/cosing-watch/">
 <meta name="robots" content="index,follow">
 <style>
   :root{
-    --ink:#252522; --muted:#7d8278; --accent:#677a69; --accent2:#4f6152; --line:#d5d9d1;
-    --fill:#f6f7f3; --paper:#ffffff; --bg:#f2f2ed; --warn:#8a5a00; --bad:#a13a2f;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
-    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA;
+    --accent:#A6452B; --accent-deep:#87351F;
+    --warn:#8A5A00; --bad:#A6452B;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent2)}
-  .wrap{max-width:920px;margin:0 auto;padding:48px 22px 80px}
-  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 14px}
-  h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 12px}
-  h3{font-size:16px;margin:20px 0 6px}
-  .lede{color:#4a4d47;max-width:66ch;margin:0 0 26px;font-size:17px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--accent-deep)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:1000px;margin:0 auto;padding:13px 28px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .brand{font-family:var(--serif);font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-left:10px}
+  .bar nav{display:flex;gap:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;flex:0 0 auto}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:36px 0 0;text-transform:uppercase}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs .sep{padding:0 6px;color:var(--rule-strong)}
+  .crumbs .here{color:var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:22px 0 16px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,60px);line-height:1.08;margin:0 0 20px;letter-spacing:-.025em;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{color:var(--soft);max-width:66ch;margin:0 0 20px;font-size:17px;line-height:1.75}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.1vw,34px);margin:64px 0 12px;line-height:1.2;letter-spacing:-.018em;padding-top:20px;border-top:1px solid var(--ink);text-wrap:balance}
+  h2 .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:10px;font-weight:400}
+  h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 8px;letter-spacing:-.012em}
   .small{font-size:12.5px;color:var(--muted)}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin:18px 0}
+  .sub{color:var(--soft);font-size:15px;margin:0 0 16px;max-width:70ch}
+  .panel{background:#fff;border:1px solid var(--rule-strong);padding:22px 24px;margin:18px 0}
+  .panel h2,.panel h3{margin-top:0}
+  .promo{border:1px solid var(--ink);border-left:4px solid var(--accent);background:var(--fill)}
+  .promo .k,.cta-strip .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .promo p{margin:0 0 10px;font-size:14.5px;color:var(--soft);max-width:76ch}
+  .promo p:last-child{margin-bottom:0}
   label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
-  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:0;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:2px solid rgba(166,69,43,.35);outline-offset:1px}
   textarea{min-height:92px;resize:vertical}
-  button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:9px;padding:11px 18px;background:var(--accent);color:#fff;cursor:pointer}
-  button:hover{background:var(--accent2)}
-  button.ghost{background:#fff;color:var(--accent2);border:1px solid var(--line)}
+  button,.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid var(--accent);border-radius:0;padding:12px 16px;background:var(--accent);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  button.ghost,.btn.ghost{background:transparent;color:var(--accent-deep);border-color:var(--accent)}
+  button.ghost:hover,.btn.ghost:hover{background:var(--fill)}
   button:disabled{opacity:.55;cursor:default}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
   .row>div{flex:1;min-width:180px}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
-  .chip{font-size:12.5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--accent2)}
-  .chip:hover{border-color:var(--accent)}
-  table{border-collapse:collapse;width:100%;font-size:13.5px}
-  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-  th{background:var(--fill);font-weight:600}
+  .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 10px;border:1px solid var(--rule-strong);background:var(--fill);cursor:pointer;color:var(--soft)}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--rule)}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;border-top:0;background:var(--fill)}
   .mono{font-family:var(--mono);font-size:12.5px}
-  .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#fff;margin-right:6px;text-transform:uppercase}
-  .b-added{background:var(--bad)} .b-removed{background:#555} .b-changed{background:var(--warn)} .b-updated{background:#2f5d8a} .b-baseline{background:#5c6058}
-  .res{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;margin:12px 0}
-  .res h4{margin:0 0 2px;font-size:16px}
+  .badge{display:inline-block;padding:1px 9px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;color:#fff;margin-right:6px;text-transform:uppercase}
+  .b-added{background:var(--accent)} .b-removed{background:#3f3d37} .b-changed{background:var(--warn)} .b-updated{background:#3D5A6C} .b-baseline{background:#5c6058}
+  .res{border:1px solid var(--rule-strong);padding:14px 16px;background:#fff;margin:12px 0}
+  .res h4{margin:0 0 2px;font-family:var(--serif);font-weight:400;font-size:18px}
   .res dl{margin:8px 0 0;display:grid;grid-template-columns:170px 1fr;gap:2px 12px;font-size:13.5px}
   .res dt{color:var(--muted)} .res dd{margin:0;white-space:pre-wrap;word-break:break-word}
-  .price-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .price{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
-  .price.featured{border-color:var(--accent);box-shadow:0 0 0 2px rgba(103,122,105,.18)}
-  .price h3{margin:0 0 2px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .price .amt{font-family:var(--serif);font-size:32px;line-height:1.1;margin:4px 0 2px}
-  .price .alt{font-size:13px;color:var(--muted);margin-bottom:10px}
-  .price ul{padding-left:18px;margin:8px 0 16px;font-size:13.5px;color:#40433d}
+  .cta-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;border:1px solid var(--ink);border-left:4px solid var(--accent);background:#fff;padding:18px 20px;margin:18px 0 10px}
+  .cta-strip .cta-text{max-width:66ch}
+  .cta-strip strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+  .cta-strip p{margin:0;font-size:13.5px;color:var(--soft)}
+  .price-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .price{background:#fff;border:1px solid var(--rule-strong);padding:22px 22px 20px;display:flex;flex-direction:column}
+  .price.featured{border-color:var(--ink);border-top:4px solid var(--accent)}
+  .price h3{margin:0 0 2px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .price .amt{font-family:var(--serif);font-size:40px;line-height:1.1;margin:4px 0 2px}
+  .price .amt .per{font-family:var(--sans);font-size:14px;color:var(--muted)}
+  .price .alt{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+  .price ul{padding-left:18px;margin:8px 0 16px;font-size:13.7px;color:var(--soft)}
   .price li{margin:4px 0}
-  .price .cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:9px}
-  .price .cta.ghost{background:#fff;color:var(--accent2);border:1px solid var(--line);margin-top:8px}
-  .price .cta:hover{background:var(--accent2);color:#fff}
-  .tabs{display:flex;gap:8px;margin:4px 0 6px;flex-wrap:wrap}
-  .tabs button.ghost.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:9px;display:none}
-  .msg.ok{display:block;background:#eef5ee;border:1px solid #bcd3bf;color:#22462b}
+  .price .cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--accent);color:var(--paper);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:13px 14px}
+  .price .cta:hover{background:var(--accent-deep)}
+  .price .cta.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--accent);margin-top:8px}
+  .price .cta.ghost:hover{background:var(--fill)}
+  .tabs{display:flex;gap:8px;margin:4px 0 8px;flex-wrap:wrap}
+  .tabs button.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--rule-strong);font-size:11px;padding:9px 12px}
+  .tabs button.ghost.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+  .msg{margin-top:12px;font-size:14px;padding:10px 12px;display:none}
+  .msg.ok{display:block;background:#eef3ec;border:1px solid #b9cdb6;color:#22401f}
   .msg.err{display:block;background:#fbeeec;border:1px solid #e2b8b1;color:#7a2a20}
-  .msg.info{display:block;background:#f2f4fa;border:1px solid #c6cfe6;color:#27385e}
-  details{border-top:1px solid var(--line);padding:10px 0}
-  details summary{cursor:pointer;font-weight:600;font-size:15px}
-  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
-  footer a{color:var(--accent)}
-  code{font-family:var(--mono);font-size:12.5px;background:var(--fill);padding:1px 5px;border-radius:4px}
-  @media(max-width:620px){.res dl{grid-template-columns:1fr}.res dt{margin-top:6px}}
+  .msg.info{display:block;background:var(--fill);border:1px solid var(--rule-strong);color:var(--soft)}
+  details{border-bottom:1px solid var(--rule);padding:16px 0}
+  details:first-of-type{border-top:1px solid var(--ink)}
+  details summary{cursor:pointer;font-weight:500;font-size:15.5px;font-family:var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent);font-weight:400;font-family:var(--mono)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--soft);font-size:14.3px;max-width:74ch}
+  footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--ink);color:var(--muted);font-size:12px;line-height:1.85}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  footer p{margin:0 0 6px}
+  code{font-family:var(--mono);font-size:12.5px;background:var(--fill);padding:1px 5px;border:1px solid var(--rule)}
+  @media(max-width:760px){
+    .brand span{display:none}
+    .bar-in{padding:11px 20px 9px;flex-direction:column;align-items:flex-start;gap:8px}
+    .bar nav{gap:14px;font-size:10px;letter-spacing:.09em;width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+    .bar nav::-webkit-scrollbar{display:none}
+    .wrap{padding:0 20px 64px}
+    .crumbs{margin-top:26px}
+    h2{margin-top:50px}
+    .res dl{grid-template-columns:1fr}
+    .res dt{margin-top:6px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CosIng Watch","url":"https://rosybloomstudio.com/cosing-watch/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"19","priceCurrency":"USD","description":"$19 per month or $149 per year"},{"@type":"Offer","name":"Team","price":"49","priceCurrency":"USD","description":"$49 per month or $390 per year"}],"description":"Free EU CosIng Annex II-VI ingredient lookup and public change log; watchlist change alerts on the Pro and Team plans.","publisher":{"@type":"Organization","name":"RosyBloom Studio"}}
@@ -87,20 +137,42 @@
 {"@type":"Question","name":"What counts as a change?","acceptedAnswer":{"@type":"Answer","text":"A row added to or removed from Annexes II-VI, or any difference in a row's fields between two daily exports: chemical name, INCI name, CAS/EC numbers, product type, maximum concentration, restrictions, warnings, CMR, regulation, SCCS opinion or update date."}},
 {"@type":"Question","name":"Is CosIng Watch legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. CosIng is an informative, non-binding database of the European Commission. Only Regulation (EC) No 1223/2009 and its Annexes as published in the Official Journal are legally binding. Absence from the annexes does not establish that an ingredient is unrestricted."}},
 {"@type":"Question","name":"What data does CosIng Watch store?","acceptedAnswer":{"@type":"Answer","text":"Only the email address you enter and the ingredients on your watchlist, kept in Cloudflare Workers KV and used to send your confirmation, alerts and monthly summary. No cookies, no tracking. Every email has an unsubscribe link that deletes the record."}},
-{"@type":"Question","name":"How do I cancel a paid plan?","acceptedAnswer":{"@type":"Answer","text":"Pro and Team are Gumroad memberships. Cancel any time from the Gumroad receipt or your Gumroad library; alerts stop when the membership ends."}}
-]}
+{"@type":"Question","name":"How do I cancel a paid plan?","acceptedAnswer":{"@type":"Answer","text":"Pro and Team are Gumroad memberships. Cancel any time from the Gumroad receipt or your Gumroad library; alerts stop when the membership ends."}}]}
 </script>
 </head>
 <body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio<span>CosIng Watch</span></a>
+  <nav>
+    <a href="/cosing-watch/">CosIng Watch</a>
+    <a href="/cosing-watch/formula/">Formula Watch</a>
+    <a href="/cosing-watch/ingredients/">Ingredients</a>
+    <a href="/cosing-watch/changes/">Change log</a>
+  </nav>
+</div></div>
 <div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">RosyBloom Studio</a><span class="sep">/</span><span class="here">CosIng Watch</span></nav>
   <p class="eyebrow">EU CosIng · Regulation (EC) No 1223/2009 · Annexes II–VI</p>
-  <h1>Free to look. Paid to watch.</h1>
+  <h1>Free to look. <em>Paid to watch.</em></h1>
   <p class="lede">Check whether a cosmetic ingredient is <strong>prohibited</strong>, <strong>restricted</strong>, an allowed <strong>colorant</strong>, <strong>preservative</strong> or <strong>UV filter</strong> in the EU — from the European Commission CosIng Annexes II–VI. Free, no sign-up. Then let <strong>CosIng Watch</strong> email you the day an ingredient on your list changes.</p>
 
-  <p class="panel" style="margin:0 0 18px;font-size:14.5px"><strong>New · Formula Watch</strong> — paste a full INCI ingredient list and see each ingredient's <strong>EU CosIng + US FDA + Korea MFDS</strong> status side by side, with 2025–2026 change history. <a href="/cosing-watch/formula/">Scan a formula →</a> <span class="small">(free for 5 ingredients)</span></p>
+  <div class="cta-strip">
+    <div class="cta-text">
+      <span class="k">Free watchlist · 5 ingredients · no account</span>
+      <strong>Get an email when the EU annexes change an ingredient you watch.</strong>
+      <p>Free: confirm by email, then a monthly summary when Annexes II–VI change. Same-day alerts on Pro ($19/month) and Team ($49/month).</p>
+    </div>
+    <a class="btn" href="#watch">Start free watchlist →</a>
+  </div>
+
+  <div class="panel promo">
+    <span class="k">New · Formula Watch · Founding Member pilot · first 5 seats</span>
+    <p><strong>Paste a full INCI ingredient list</strong> and see each ingredient's <strong>EU CosIng + US FDA + Korea MFDS</strong> status side by side, with 2025–2026 change history. <strong>Founding Member: first 5 seats $9/month with code <code>FOUNDER9</code></strong> (regular $39/month · $30 off applies to every monthly renewal while the membership is active · 5 seats in total).</p>
+    <p><a class="btn" href="/cosing-watch/formula/">Scan a formula — free for 5 ingredients →</a> <a class="btn ghost" href="https://rosybloom01.gumroad.com/l/formula-watch/FOUNDER9" target="_blank" rel="noopener">Claim a Founding seat — $9 / month →</a></p>
+  </div>
 
   <section class="panel" id="lookup">
-    <h2 style="margin:0 0 4px;font-size:22px">Look up an ingredient</h2>
+    <h2 style="margin:0 0 6px;padding-top:0;border-top:0;font-size:26px">Look up an ingredient</h2>
     <p class="small" style="margin:0 0 12px">Search by INCI / glossary name, chemical name, CAS number (e.g. <code>68-26-8</code>) or EC number. Data: European Commission CosIng export, cosing © European Union, CC BY 4.0 — changes indicated.</p>
     <div class="row">
       <div style="flex:2.2">
@@ -132,12 +204,12 @@
   </section>
 
   <section id="changesPreview">
-    <h2>Latest changes in the annexes</h2>
+    <h2><span class="num">CHANGE LOG</span>Latest changes in the annexes</h2>
     <p class="small" style="margin:0 0 8px">Reconstructed from the <em>Update Date</em> field of the European Commission export, plus the daily change check that runs every morning. <a href="/cosing-watch/changes/">Open the full public change log →</a></p>
     <div id="changesList" class="panel" style="margin-top:8px"><p class="small" style="margin:0">Loading…</p></div>
   </section>
 
-  <h2 id="pricing">Pricing</h2>
+  <h2 id="pricing"><span class="num">PRICING</span>Free to look. Paid to watch.</h2>
   <div class="price-grid">
     <div class="price">
       <h3>Free</h3>
@@ -146,14 +218,14 @@
       <ul>
         <li>Ingredient lookup across Annexes II–VI</li>
         <li>Public change log (2025–today)</li>
-        <li>Watchlist of up to 5 ingredients</li>
-        <li>Monthly change summary email (when the annexes changed)</li>
+        <li><strong>Watchlist of up to 5 ingredients</strong> — monthly summary when the annexes change</li>
+        <li>Confirmation by email; unsubscribe deletes the record</li>
       </ul>
-      <a class="cta" href="#watch">Start free</a>
+      <a class="cta" href="#watch">Start free watchlist →</a>
     </div>
     <div class="price featured">
       <h3>Pro</h3>
-      <div class="amt">$19<span style="font-size:14px;color:var(--muted)"> / month</span></div>
+      <div class="amt">$19<span class="per"> / month</span></div>
       <div class="alt">or $149 / year (save $79)</div>
       <ul>
         <li>Watchlist of up to 25 ingredients (names, CAS or EC numbers)</li>
@@ -166,7 +238,7 @@
     </div>
     <div class="price">
       <h3>Team</h3>
-      <div class="amt">$49<span style="font-size:14px;color:var(--muted)"> / month</span></div>
+      <div class="amt">$49<span class="per"> / month</span></div>
       <div class="alt">or $390 / year (save $198)</div>
       <ul>
         <li>Up to 3 brand / portfolio lists, 200 ingredients in total</li>
@@ -178,9 +250,11 @@
       <a class="cta ghost" href="https://rosybloom01.gumroad.com/l/cosing-watch-team" target="_blank" rel="noopener">Yearly — $390</a>
     </div>
   </div>
-  <p class="small" style="margin-top:10px">Payments are processed by Gumroad — choose the billing period (monthly or yearly) on the Gumroad page. Your Gumroad receipt contains the license key you enter below to activate your watchlist. <a href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">RosyBloom Studio on Gumroad</a></p>
+  <p class="small" style="margin-top:12px">Payments are processed by Gumroad — choose the billing period (monthly or yearly) on the Gumroad page. Your Gumroad receipt contains the license key you enter below to activate your watchlist. <a href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">RosyBloom Studio on Gumroad</a>.</p>
+  <p class="small" style="margin-top:8px">Checking a whole formula? <a href="/cosing-watch/formula/"><strong>Formula Watch</strong></a> scans a full INCI list against EU + US + KR — <strong>Founding Member: first 5 seats $9/month with code <code>FOUNDER9</code></strong> (regular $39/month). <a href="https://rosybloom01.gumroad.com/l/formula-watch/FOUNDER9" target="_blank" rel="noopener">Claim a Founding seat →</a></p>
 
-  <h2 id="watch">Your watchlist</h2>
+  <h2 id="watch"><span class="num">WATCHLIST</span>Your watchlist</h2>
+  <p class="sub"><strong>Free</strong> — up to 5 ingredients: we email a confirmation link, then a monthly summary only when the EU annexes change. <strong>Pro</strong> — 25 ingredients with a same-day email when any watched ingredient appears in a daily change. <strong>Team</strong> — 3 brand lists, 200 ingredients. No account or password: paid plans are activated with the Gumroad license key from your receipt.</p>
   <div class="panel">
     <div id="manageBox" style="display:none;margin-bottom:10px"></div>
     <div class="tabs" id="tierTabs">
@@ -205,7 +279,7 @@
         <textarea id="lists" placeholder="Brand A: Retinol, Salicylic Acid&#10;Brand B: Titanium Dioxide, 1310-58-3"></textarea>
       </div>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button type="submit" id="submitBtn">Save my watchlist</button>
+        <button type="submit" id="submitBtn">Get free change alerts</button>
         <button type="button" class="ghost" id="unsubBtn" style="display:none">Remove my watchlist</button>
       </div>
     </form>
@@ -213,14 +287,14 @@
     <p class="small" style="margin:14px 0 0">Free: we email a confirmation link, then a monthly summary only when the annexes changed. Pro / Team: same-day email when a watched ingredient appears in a change. We store your email and list in Cloudflare Workers KV only to send these emails; every email carries an unsubscribe link that deletes them. See the <a href="/privacy/">privacy policy</a>.</p>
   </div>
 
-  <h2>How CosIng Watch works</h2>
+  <h2><span class="num">HOW IT WORKS</span>One daily check, one clear email</h2>
   <details open><summary>Free lookup, no sign-up</summary><p>Every lookup runs against the same daily snapshot of the European Commission CosIng Annexes II–VI used by our free MCP tool <code>cosing_ingredient_search</code>. A zero-match answer means the ingredient is not listed in these annexes — not that it is unrestricted.</p></details>
   <details><summary>Daily change detection</summary><p>Each morning (after about 06:00 KST / 21:00 UTC) the Worker compares every annex row with the previous day's export: rows added, rows removed, and fields that changed (chemical name, INCI name, CAS/EC, product type, maximum concentration, restrictions, warnings, CMR, regulation, SCCS opinion, update date). Changes are rare and clustered around amending regulations — when they come, you get the exact field-level difference.</p></details>
   <details><summary>What a Pro / Team alert contains</summary><p>The annex and reference number, the ingredient names, the field-by-field before → after values, the regulation number, the update date and a link to the public change log. Team alerts are labelled with the brand list the ingredient belongs to.</p></details>
   <details><summary>Licence, attribution and disclaimer</summary><p>CosIng, © European Union, 1995–2026. Annexes II–VI of Regulation (EC) No 1223/2009, retrieved from the European Commission CosIng export API (api.tech.ec.europa.eu/cosing20). Reused under Commission Decision 2011/833/EU (CC BY 4.0); changes are indicated (fields normalised, dates converted to ISO, English field names). CosIng Watch is an independent service by RosyBloom Studio and is not affiliated with or endorsed by the European Commission. Informational only — not legal advice; Regulation (EC) No 1223/2009 as published in the Official Journal prevails.</p></details>
 
   <footer>
-    <p><strong>CosIng Watch</strong> — RosyBloom Studio · <a href="/cosing-watch/changes/">Public change log</a> · <a href="/cosing-watch/formula/">Formula Watch (EU·US·KR)</a> · <a href="/apis/">Korea Data APIs &amp; MCP</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/">All free tools</a></p>
+    <p><strong>CosIng Watch</strong> — RosyBloom Studio · <a href="/cosing-watch/changes/">Public change log</a> · <a href="/cosing-watch/formula/">Formula Watch (EU·US·KR)</a> · <a href="/cosing-watch/ingredients/">Ingredient briefs (30)</a> · <a href="/apis/">Korea Data APIs &amp; MCP</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/">All free tools</a></p>
     <p>CosIng © European Union, CC BY 4.0 — changes indicated. Not affiliated with the European Commission. Not legal advice.</p>
   </footer>
 </div>
@@ -320,6 +394,7 @@
     if (tier === 'team') { body.tier = 'team'; body.lists = parseLists($('lists').value); }
     else { body.tier = tier; body.items = parseItems($('items').value); }
     if (tier !== 'free') body.licenseKey = $('license').value.trim();
+    if (tier === 'free') body.source = 'cosing-page';
     if (manageToken) body.token = manageToken;
     return body;
   }
@@ -373,5 +448,8 @@
   setTier('free');
 })();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b728e42cf5be471586517ad7beeaaaa6"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
