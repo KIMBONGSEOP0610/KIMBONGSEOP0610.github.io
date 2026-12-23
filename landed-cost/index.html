@@ -717,7 +717,7 @@
           <button class="btn" type="submit" id="leadBtn">Send me the report</button>
         </div>
         <p class="lead-msg" id="leadMsg" role="status" aria-live="polite"></p>
-        <p class="small">Used once, for this report only — not added to a newsletter · <a href="/privacy/">Privacy</a></p>
+        <p class="small">Used for this report and one follow-up note about the Landed-Cost Pro Excel edition ($19) — every email has an unsubscribe link. Not a newsletter · <a href="/privacy/">Privacy</a></p>
       </form>
     </section>
   </section>
@@ -1820,6 +1820,13 @@
           msg.className = 'lead-msg ok'; msg.textContent = 'Sent — check your inbox. Today’s 3-channel comparison and CSV are unlocked.';
           try { localStorage.setItem('rwl_lead_' + SHARE_TOOL, email); } catch (e) {}
           setUnlocked('email');
+          // Free-limit conversion hook: one Landed-Cost Pro note per email (Worker guard promo_sent).
+          try {
+            fetch('https://mcp.rosybloomstudio.com/cosing-watch/api/promo/lead', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, topic: 'landed_cost', source: 'landed-cost-calculator' })
+            }).catch(function () {});
+          } catch (e) {}
         })
         .catch(function () { btn.disabled = false; btn.textContent = old; msg.className = 'lead-msg err'; msg.textContent = 'Could not send right now. Please try again in a moment.'; });
     });

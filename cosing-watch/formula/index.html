@@ -240,7 +240,7 @@
         </div>
       </form>
       <div id="freeAlertMsg" class="msg" role="status"></div>
-      <p class="lead-fine" id="freeAlertNote">We store only your email and the list in Cloudflare Workers KV to send the confirmation link, alerts and monthly summary. Every email has an unsubscribe link that deletes the record. <a href="/privacy/">Privacy policy</a>. Want the whole formula and same-day alerts? <a href="https://rosybloom01.gumroad.com/l/formula-watch/FOUNDER9" target="_blank" rel="noopener"><strong>Founding Member: first 5 seats $9/month (code FOUNDER9, regular $39/month)</strong></a>.</p>
+      <p class="lead-fine" id="freeAlertNote">We store only your email and the list in Cloudflare Workers KV to send the confirmation link, alerts and monthly summary. Every email has an unsubscribe link that deletes the record. After you confirm, we send one follow-up note about Formula Watch (the $9/month founding seat). <a href="/privacy/">Privacy policy</a>. Want the whole formula and same-day alerts? <a href="https://rosybloom01.gumroad.com/l/formula-watch/FOUNDER9" target="_blank" rel="noopener"><strong>Founding Member: first 5 seats $9/month (code FOUNDER9, regular $39/month)</strong></a>.</p>
     </section>
 
     <div id="upgradeNote" class="msg info" style="margin-top:12px"></div>
@@ -426,7 +426,7 @@
     var chips = items.map(function(n){ return '<span class="lead-chip">' + esc(n) + '</span>'; }).join('');
     $('freeAlertItems').innerHTML = chips || '<span class="small">Scan a formula first — the scanned ingredients are added here.</span>';
     var note = $('freeAlertNote');
-    var fine = 'We store only your email and the list in Cloudflare Workers KV to send the confirmation link, alerts and monthly summary. Every email has an unsubscribe link that deletes the record. <a href="/privacy/">Privacy policy</a>. Want the whole formula and same-day alerts? <a href="' + esc(GUMROAD_FOUNDER) + '" target="_blank" rel="noopener"><strong>Founding Member: first 5 seats $9/month (code FOUNDER9, regular $39/month)</strong></a>.';
+    var fine = 'We store only your email and the list in Cloudflare Workers KV to send the confirmation link, alerts and monthly summary. Every email has an unsubscribe link that deletes the record. After you confirm, we send one follow-up note about Formula Watch (the $9/month founding seat). <a href="/privacy/">Privacy policy</a>. Want the whole formula and same-day alerts? <a href="' + esc(GUMROAD_FOUNDER) + '" target="_blank" rel="noopener"><strong>Founding Member: first 5 seats $9/month (code FOUNDER9, regular $39/month)</strong></a>.';
     if (j.totalIngredients > items.length) fine = 'The free watchlist covers the first ' + items.length + ' scanned ingredient' + (items.length === 1 ? '' : 's') + ' of ' + j.totalIngredients + '. ' + fine;
     note.innerHTML = fine;
     clearMsg($('freeAlertMsg'));
@@ -456,7 +456,7 @@
     var up = $('upgradeNote');
     if (j.plan === 'free') {
       var extra = j.truncated ? ' The free plan stopped after ' + j.freeLimit + ' ingredients (' + j.totalIngredients + ' given).' : '';
-      up.innerHTML = '<strong>EU basic verdict only.</strong>' + esc(extra) + ' <a href="' + esc(GUMROAD_FOUNDER) + '" target="_blank" rel="noopener">Formula Watch — Founding Member: first 5 seats $9/month with code FOUNDER9</a> (regular <a href="' + esc(GUMROAD) + '" target="_blank" rel="noopener">$39/month</a>) unlocks the whole formula, the EU + US + KR matrix, the 2025–2026 change diff, saved formulas with same-day change emails and CSV export. Already subscribed? Paste your license key above.';
+      up.innerHTML = '<strong>EU basic verdict only.</strong>' + esc(extra) + ' <a href="' + esc(GUMROAD_FOUNDER) + '" target="_blank" rel="noopener">Formula Watch — Founding Member: first 5 seats $9/month with code FOUNDER9</a> (regular <a href="' + esc(GUMROAD) + '" target="_blank" rel="noopener">$39/month</a>) unlocks the whole formula, the EU + US + KR matrix, the 2025–2026 change diff, saved formulas with same-day change emails and CSV export. Already subscribed? Paste your license key above. Or leave your email in the free alert box below — after you confirm, we send one note about the Founding seat.';
       up.style.display = 'block';
       $('saveBox').style.display = 'none';
     } else {
