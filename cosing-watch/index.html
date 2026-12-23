@@ -82,6 +82,7 @@
   .cta-strip .cta-text{max-width:66ch}
   .cta-strip strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
   .cta-strip p{margin:0;font-size:13.5px;color:var(--soft)}
+  #watch{scroll-margin-top:70px}
   .price-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .price{background:#fff;border:1px solid var(--rule-strong);padding:22px 22px 20px;display:flex;flex-direction:column}
   .price.featured{border-color:var(--ink);border-top:4px solid var(--accent)}
@@ -305,6 +306,10 @@
   var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
   var tier = 'free';
   var manageToken = null;
+  var ALLOWED_SRC = ['ing-retinol','ing-alpha-arbutin','ing-salicylic-acid','ing-titanium-dioxide','ing-zinc-oxide'];
+  var sp = new URLSearchParams(location.search);
+  var srcParam = sp.get('src');
+  if (ALLOWED_SRC.indexOf(srcParam) < 0) srcParam = 'cosing-page';
 
   function msg(text, kind){ var m = $('msg'); m.className = 'msg ' + (kind || 'info'); m.innerHTML = text; m.style.display = 'block'; }
   function clearMsg(){ $('msg').className = 'msg'; $('msg').style.display = 'none'; }
@@ -394,7 +399,7 @@
     if (tier === 'team') { body.tier = 'team'; body.lists = parseLists($('lists').value); }
     else { body.tier = tier; body.items = parseItems($('items').value); }
     if (tier !== 'free') body.licenseKey = $('license').value.trim();
-    if (tier === 'free') body.source = 'cosing-page';
+    if (tier === 'free') body.source = srcParam;
     if (manageToken) body.token = manageToken;
     return body;
   }
@@ -445,6 +450,8 @@
       msg('Manage your existing watchlist below — changes are saved with the button.', 'info');
     }).catch(function(){ msg('Could not reach the watchlist service.', 'err'); });
   })();
+  var prefill = sp.get('items');
+  if (prefill) { $('items').value = prefill.slice(0,120); }
   setTier('free');
 })();
 </script>
