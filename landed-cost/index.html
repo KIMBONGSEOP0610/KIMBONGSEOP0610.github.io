@@ -39,7 +39,7 @@
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-25",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "featureList": [
     "Unit cost in CNY, KRW or USD with editable FX",
@@ -49,7 +49,8 @@
     "Korea: basic duty, 10% VAT, $150 / $200 de minimis list clearance",
     "Amazon referral fee schedule (2026), FBA fulfilment estimate (2026 US card + 3.5% surcharge), Shopify card/plan fees, Coupang commissions",
     "Per-unit landed cost, breakeven list price, price for target margin, net margin and ROI",
-    "Channel comparison table: Amazon FBA (US) vs Shopify DTC vs Coupang (KR), CSV export"
+    "Channel comparison table: Amazon FBA (US) vs Shopify DTC vs Coupang (KR), CSV export",
+    "Worked example: how the demo numbers add up step by step, seven common mistakes, and what the calculator does not model"
   ],
   "publisher": { "@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/" }
 }
@@ -79,7 +80,7 @@
     { "@type": "Question", "name": "How is the breakeven price and the price for a target margin calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Profit per unit = price × (net-of-VAT factor − commission % − ad %) − (landed cost + fixed channel fees + returns + other cost). Breakeven list price = fixed costs ÷ (net-of-VAT factor − commission % − ad %). Price for target margin m = fixed costs ÷ (net-of-VAT factor − commission % − ad % − m × net-of-VAT factor)." } },
     { "@type": "Question", "name": "Which numbers are official and which are estimates?", "acceptedAnswer": { "@type": "Answer", "text": "Official: US HTS rates and the Section 301 headings, CBP MPF/HMF amounts, EU VAT rates and the €3/€2 per-item rules, Korea Customs rates and de minimis thresholds, Amazon referral schedule, Shopify fees and Coupang commissions. Indicative: EU and Korea category duty presets (check your 10-digit code in TARIC/HSK), the Amazon FBA auto fee for your size tier and Coupang's category rate table. Your input: FX rate, freight quote, insurance, ad spend, return rate, monthly units and sale price." } },
     { "@type": "Question", "name": "Is this calculator customs or tax advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every result is an estimate for planning. Final classification (HTS/TARIC/HSK), anti-dumping or countervailing duties, quotas, product compliance (FDA, CE, KC), excise tax and state or local taxes are not modelled — confirm with a licensed customs broker or the official tariff before you import." } },
-    { "@type": "Question", "name": "How do I unlock the full 3-channel comparison and CSV?", "acceptedAnswer": { "@type": "Answer", "text": "The row for your selected channel is always free. Sharing the calculator once a day, or getting the report by email, unlocks all three channel rows and the CSV export for the rest of the day." } }
+    { "@type": "Question", "name": "Is everything on this page free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calculator, all three channel rows, the CSV export and the copy summary are free, with no signup, account, email, share or payment required. The optional email form only sends you a copy of your breakdown for your records." } }
   ]
 }
 </script>
@@ -202,21 +203,15 @@
   .two h3{margin-top:0}
   .tw h3,.tblwrap h3{margin:16px 0 6px;font-size:18px}
 
-  /* comparison / lock */
+  /* comparison */
   .comp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
   .comp-head h3{margin:0;font-size:20px}
   .comp-table{width:100%;border-collapse:collapse;margin-top:8px}
   .comp-table td,.comp-table th{padding:9px 8px;font-size:12.5px;border-top:1px solid var(--rule)}
   .comp-table tr.is-current td{background:var(--fill)}
   .comp-table tr.is-current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-  .comp-table tr.is-locked td{filter:blur(5px);-webkit-filter:blur(5px);user-select:none;-webkit-user-select:none;cursor:pointer}
   .comp-table td.name{font-weight:600;white-space:nowrap}
   .comp-table td.name small{display:block;font-weight:400;color:var(--muted);font-size:11px;white-space:normal}
-  .lock-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border:1px solid var(--ink);border-left:4px solid var(--accent);background:var(--fill);padding:12px 16px;margin-top:10px;font-size:13px;color:var(--soft)}
-  .lock-bar.unlocked{border-left-color:var(--pos)}
-  .lock-bar p{margin:0;max-width:60ch}
-  .lock-bar .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-  .lock-bar.unlocked .k{color:var(--pos)}
 
   /* CTA cards */
   .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
@@ -226,12 +221,21 @@
   .cta-card h3{margin:0;font-size:21px;line-height:1.3}
   .cta-card p{margin:0;font-size:13.5px;color:var(--soft)}
   .cta-card .btnrow{margin-top:6px}
-  .dfy-cta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:center;border:1px solid var(--ink);border-left:4px solid var(--accent);background:var(--fill);padding:18px 22px;margin-top:18px}
-  .dfy-cta h3{margin:0 0 4px;font-size:21px}
-  .dfy-cta p{margin:0;font-size:13.5px;color:var(--soft);max-width:66ch}
-  .dfy-cta .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+  /* worked example */
+  .worked .step{border-top:1px solid var(--rule);padding:14px 0 2px;margin:0}
+  .worked .step:first-of-type{border-top:0}
+  .worked .step h3{font-size:19px;margin:0 0 4px}
+  .worked .step .n{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+  .worked .step p{margin:0 0 8px;font-size:14px;color:var(--soft);max-width:82ch}
+  .worked ul.mistakes{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--soft);line-height:1.7}
+  .worked ul.mistakes li{margin-bottom:7px}
+  .worked ul.mistakes strong{color:var(--ink)}
+  .worked .limits{border:1px solid var(--rule-strong);background:#fff;padding:16px 20px;margin-top:22px;font-size:14px;color:var(--soft)}
+  .worked .limits h3{font-size:19px;margin:0 0 4px}
+  .worked .limits ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
+  .worked .limits li{margin-bottom:6px}
 
-  /* lead + share */
+  /* lead box */
   .lead-box{border:1px solid var(--ink);border-top:3px solid var(--accent);background:#fff;padding:22px 24px;margin-top:18px}
   .lead-box .k{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
   .lead-box h3{font-size:23px;line-height:1.25;margin:0 0 6px}
@@ -240,20 +244,6 @@
   .lead-row input{flex:1 1 240px;min-width:0}
   .lead-msg{font-size:13px;margin-top:8px}
   .lead-msg.ok{color:var(--pos)} .lead-msg.err{color:var(--bad)}
-  .share-loop{margin-top:14px;padding:14px 18px;border:1px solid var(--rule-strong);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
-  .share-loop .k{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
-  .share-loop p{margin:0}
-  .share-loop .title{font-family:var(--serif);font-size:17px;line-height:1.3}
-  .share-status{flex-basis:100%;margin:0;font-size:12px;color:var(--muted)}
-  .share-status b{color:var(--ink)}
-
-  /* modal */
-  .modal{position:fixed;inset:0;z-index:80;background:rgba(20,20,19,.55);display:flex;align-items:center;justify-content:center;padding:20px}
-  .modal-card{background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--accent);max-width:560px;width:100%;padding:26px 26px 22px;max-height:88vh;overflow:auto}
-  .modal-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
-  .modal-card h3{font-size:25px;line-height:1.22;margin:0 0 10px}
-  .modal-card p{font-size:13.5px;color:var(--soft);margin:0 0 10px}
-  .modal-card .btnrow{margin-top:14px}
 
   /* static sections */
   .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
@@ -319,6 +309,7 @@
     <a href="#basis">Data basis</a>
     <a href="#rules">Rules</a>
     <a href="#fees">Channel fees</a>
+    <a href="#worked">Worked example</a>
     <a href="#faq">FAQ</a>
     <a href="#sources">Sources</a>
   </nav>
@@ -341,7 +332,7 @@
   </dl>
 
   <div class="offer-strip">
-    <div><span class="offer-k">Free · no signup · no account</span><strong>Your selected channel’s full result is free.</strong> <span class="offer-note">The other two channel rows and the CSV export unlock when you share the calculator (once a day) or get the report by email.</span></div>
+    <div><span class="offer-k">Free · no signup · no account</span><strong>Everything is free: your result, all three channel rows and the CSV export.</strong> <span class="offer-note">No email, no share, nothing to unlock. Inputs stay in your browser.</span></div>
     <a class="btn" href="#calc">Open the calculator ↓</a>
   </div>
 
@@ -356,9 +347,10 @@
     <a href="#basis">③ Data basis</a>
     <a href="#rules">④ 2026 rules</a>
     <a href="#fees">⑤ Channel fees</a>
-    <a href="#formula">⑥ The maths</a>
-    <a href="#faq">⑦ FAQ</a>
-    <a href="#sources">⑧ Sources</a>
+    <a href="#worked">⑥ Worked example</a>
+    <a href="#formula">⑦ The maths</a>
+    <a href="#faq">⑧ FAQ</a>
+    <a href="#sources">⑨ Sources</a>
   </div>
 
   <!-- ============ 01 CALCULATOR ============ -->
@@ -574,7 +566,7 @@
         <div class="btnrow">
           <button class="btn ghost" type="button" id="resetBtn">Reset</button>
           <button class="btn ghost" type="button" id="copyBtn">Copy summary</button>
-          <button class="btn ghost" type="button" id="csvBtn">Download CSV <span aria-hidden="true">🔒</span></button>
+          <button class="btn ghost" type="button" id="csvBtn">Download CSV</button>
           <span class="small" id="copyMsg" role="status" aria-live="polite"></span>
         </div>
       </fieldset>
@@ -643,41 +635,21 @@
       </div>
       <p class="tblnote" id="compNote">Each route uses its home-market import rules — Amazon FBA: US (US FBA fee card), Coupang: KR, Shopify DTC: your selected destination. The route that matches your selected channel follows your destination so its row equals the main result above. For Coupang the KRW price is the USD list price × USD/KRW and is treated as VAT-inclusive; Amazon and Shopify use the USD list price. Net margin is VAT-exclusive revenue.</p>
 
-      <div class="lock-bar" id="lockBar">
-        <div>
-          <span class="k" id="lockKicker">Locked · 2 channels</span>
-          <p id="lockText">Your selected channel’s row is free. Share the calculator or send yourself the report to unlock all three rows and the CSV for today.</p>
-        </div>
-        <div class="btnrow" style="margin:0">
-          <button class="btn" type="button" data-open-modal id="unlockBtn">Unlock today’s comparison</button>
-          <a class="btn ghost" href="https://rosybloom01.gumroad.com/l/landed-cost-pro?utm_source=webtool&amp;utm_medium=lock_bar&amp;utm_campaign=landed-cost-calculator" target="_blank" rel="noopener">Excel edition — Landed-Cost Pro $19</a>
-        </div>
-      </div>
-
-      <div class="share-loop">
-        <div>
-          <span class="k">Share bonus · once a day</span>
-          <p class="title">Share the calculator → unlock the 3-channel comparison + CSV for today</p>
-        </div>
-        <button class="btn ghost" type="button" data-share-btn id="shareBtn">Share the link</button>
-        <p class="share-status" data-share-status role="status" aria-live="polite"></p>
-      </div>
     </div>
 
     <div class="cta-grid">
-      <div class="cta-card accent" style="grid-column:1/-1">
-        <span class="k">Excel workbook · $19 one-time · 2026 edition</span>
-        <h3>Landed-Cost Pro — the whole model in one formula-driven Excel workbook</h3>
-        <p>All three channels (Amazon FBA · Shopify DTC · Coupang) and all three markets (US · EU 27 · KR) in one live spreadsheet: duty, VAT, freight, FBA / referral / commission fees, breakeven price, target-margin price and net profit — plus the 2026 rate tables with official source links and a 7-page Quick Reference PDF. Baseline 2026-12-22. No macros, no add-ins.</p>
+      <div class="cta-card accent">
+        <span class="k">Guide · Korea → US · the 12.5% floor</span>
+        <h3>Is your HTS line on the 12.5% floor — or exempt from it?</h3>
+        <p>A step-by-step walk through the Section 301 forced-labor floor for Korean-origin goods: how to find your HTS line, the 12.5% floor (9903.05.71) and the 12.5%+ heading (9903.05.70), the U.S. note 52(b) exemption list, Section 232 goods, and where MPF and HMF fit — with 10 worked product examples. Written in Korean.</p>
         <div class="btnrow">
-          <a class="btn" href="https://rosybloom01.gumroad.com/l/landed-cost-pro?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator" target="_blank" rel="noopener">Get Landed-Cost Pro — $19 →</a>
-          <span class="small">Instant download · .xlsx + Quick Reference PDF (.md) · 3 worked examples included</span>
+          <a class="btn ghost" href="/guides/us-tariff-12-5-floor/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">Read the 12.5% floor guide (KO) →</a>
         </div>
       </div>
       <div class="cta-card accent">
         <span class="k">More depth · Korea → US</span>
         <h3>Need the full US duty stack for one HTS code?</h3>
-        <p>Our US export tariff calculator runs the 2026 HTS Rev24 rules line by line: the 12.5% floor (9903.05.71), Section 232 exceptions, the 877-HTS note 52(b) exemption list, KORUS comparison, MPF/HMF and the 12.5% / 232 timelines. Prefer a product-by-product read? <a href="/us-tariff/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">10 Korean export products, HTS by HTS (KO) →</a> · <a href="https://rosybloom01.gumroad.com/l/us-export-tariff-pro?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator" target="_blank" rel="noopener">US Export Tariff Pro — $19 lifetime</a></p>
+        <p>Our US export tariff calculator runs the 2026 HTS Rev 24 rules line by line: the 12.5% floor (9903.05.71), Section 232 exceptions, the 877-HTS note 52(b) exemption list, KORUS comparison, MPF/HMF and the 12.5% / 232 timelines. Prefer a product-by-product read? <a href="/us-tariff/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">10 Korean export products, HTS by HTS (KO) →</a></p>
         <div class="btnrow">
           <a class="btn ghost" href="/2027-planner-generator/us-export-tariff-calculator/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">US export tariff calculator →</a>
           <a class="btn ghost" href="/us-tariff/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">US tariff by product (hub) →</a>
@@ -692,24 +664,21 @@
           <a class="btn ghost" href="/2027-planner-generator/trade-docs-generator/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">PI · CI · PL generator (free)</a>
         </div>
       </div>
+      <div class="cta-card">
+        <span class="k">Free reference · guides and standards</span>
+        <h3>Guides and the data standard behind this calculator</h3>
+        <p>Long-form guides on tariffs, withholding tax, sourcing margins and property tax, plus the editorial standard this page follows: which numbers are official, which are indicative, how defaults are chosen and how errors are corrected.</p>
+        <div class="btnrow">
+          <a class="btn ghost" href="/guides/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">All guides →</a>
+          <a class="btn ghost" href="/methodology/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator">Data &amp; editorial standards →</a>
+        </div>
+      </div>
     </div>
 
-    <section class="dfy-cta" aria-label="Done-for-you landing cost sheet">
-      <div>
-        <span class="k">Done-for-you · built in your Google Sheets · 72 hours</span>
-        <h3>We build this calculator around <em>your</em> SKUs — landed cost, breakeven price and channel P&amp;L in one live sheet.</h3>
-        <p>Send your supplier quotes and SKU list. You get a live Google Sheet with your own duty rates, freight quotes, FX refresh, channel fee presets and a per-SKU breakeven price. 5 SKUs from $100 · 15 SKUs and 3 channels $150 · 30 SKUs + FX/freight refresh $200. Two revisions included — we never ask for passwords.</p>
-      </div>
-      <div class="btnrow" style="margin:0">
-        <a class="btn" href="/services/custom-setup/?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator#margin-sheet">See the set-up →</a>
-        <a class="btn ghost" href="https://rosybloom01.gumroad.com/l/1688-landed-cost-sheet-dfy?utm_source=webtool&amp;utm_medium=result_cta&amp;utm_campaign=landed-cost-calculator" target="_blank" rel="noopener">Order on Gumroad — from $100</a>
-      </div>
-    </section>
-
     <section class="lead-box" id="leadBox" aria-labelledby="leadTitle">
-      <p class="k">Free · no account · one email</p>
-      <h3 id="leadTitle">Email me this landed-cost breakdown + the 12-point import checklist</h3>
-      <p>We send your current numbers — landed cost, breakeven price, net margin and the channel comparison — plus a one-page checklist of what to confirm before you book freight (classification, origin rules, de minimis, IOSS, VAT). Sending the report also unlocks today’s comparison table on this page.</p>
+      <p class="k">Optional · no account · one email</p>
+      <h3 id="leadTitle">Email me a copy of this breakdown + the 12-point import checklist</h3>
+      <p>We send your current numbers — landed cost, breakeven price, net margin and the channel comparison — plus a one-page checklist of what to confirm before you book freight (classification, origin rules, de minimis, IOSS, VAT). Everything on this page is already free and nothing is locked: the email is just a copy for your records.</p>
       <form id="leadForm" novalidate>
         <div class="lead-row">
           <label for="leadEmail" class="sr-only">Email</label>
@@ -717,7 +686,7 @@
           <button class="btn" type="submit" id="leadBtn">Send me the report</button>
         </div>
         <p class="lead-msg" id="leadMsg" role="status" aria-live="polite"></p>
-        <p class="small">Used for this report and one follow-up note about the Landed-Cost Pro Excel edition ($19) — every email has an unsubscribe link. Not a newsletter · <a href="/privacy/">Privacy</a></p>
+        <p class="small">Used to send this report — every email has an unsubscribe link. Not a newsletter · <a href="/privacy/">Privacy</a></p>
       </form>
     </section>
   </section>
@@ -874,9 +843,84 @@
     </div>
   </section>
 
+  <!-- ============ 06 WORKED EXAMPLE ============ -->
+  <section id="worked">
+    <h2><span class="num">06 · WORKED EXAMPLE</span>How this adds up — a worked example</h2>
+    <p class="lede" style="font-size:15.5px">The demo is a Korean skincare product sold on Amazon FBA in the US: 500 units by air, CNY 20 factory cost, 120 g in a 12 × 8 × 4 cm box, $29.99 list price, 300 units a month. Here is its result worked by hand under the same 2026 rules and FX rates (USD 1,339.30 · CNY 199.52 · EUR 1,430.77 won, 2026-12-22).</p>
+
+    <div class="worked">
+      <div class="formula">
+        <div class="step">
+          <span class="n">Step 1 · product cost in USD</span>
+          <h3>CNY 20 → $2.98</h3>
+          <p>20 × 199.52 ÷ 1,339.30 = <b>$2.98</b> per unit. Convert once, at one FX rate: freight, duty and platform fees are all in USD, and mixing FX dates is an easy 2–3% error.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 2 · chargeable weight and freight</span>
+          <h3>0.12 kg billed · $0.78</h3>
+          <p>Air freight bills the greater of actual and volumetric weight. The box is 12 × 8 × 4 = 384 cm³ ÷ 6,000 = 0.064 kg volumetric, against 0.12 kg actual, so 0.12 kg is billed. 0.12 × $5.50 = $0.66, plus $60 ÷ 500 units = $0.12 fixed. Total <b>$0.78</b>.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 3 · insurance and CIF</span>
+          <h3>CIF $3.78</h3>
+          <p>Insurance 0.5% × ($2.98 + $0.78) = <b>$0.02</b>. CIF = goods + freight + insurance = <b>$3.78</b>. EU and Korean duty apply to CIF; US duty is charged on the goods value alone.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 4 · US duty — the 12.5% floor</span>
+          <h3>0% MFN → 12.5% → $0.37</h3>
+          <p>HS 3304 (skincare) has a 0% MFN rate, which looks duty-free. It is not: since 24 July 2026 the Section 301 forced-labor action (91 FR 47318) tops Korean-origin goods up to a <b>12.5% floor</b> under HTS 9903.05.71. Duty = $2.98 × 12.5% = <b>$0.37</b>. De minimis is suspended, so it runs from the first dollar. (Note 52(b)–(c) exemptions and Section 232 goods are excluded.)</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 5 · MPF, HMF and landed cost</span>
+          <h3>Landed cost $4.16</h3>
+          <p>MPF: the consignment is 500 × $2.98 = $1,489.60, under the $2,500 informal-entry line, so it pays a flat <b>$2.77 per shipment</b> = $0.0055 per unit (shown $0.01); a formal entry would be 0.3464% with a $34.58 minimum. HMF (0.125%) applies to ocean freight only — air is $0. Landed = 2.98 + 0.78 + 0.02 + 0.37 + 0.01 = <b>$4.16</b> (₩5,566).</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 6 · what the sale costs</span>
+          <h3>Fees, ads and returns: $12.25</h3>
+          <p>At $29.99: Amazon referral for Beauty above $10 is 15% = <b>$4.50</b>; FBA for a small-standard item up to 1 lb, $10–$50 band, is $3.96 × 1.035 = <b>$4.10</b>; the $39.99 plan ÷ 300 units = <b>$0.13</b>. Ads at 10% = <b>$3.00</b>. Returns 5% × (4.16 + 4.23 + 2.00) = <b>$0.52</b>. Total cost = 4.16 + 12.25 = <b>$16.41</b>.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 7 · breakeven, profit and target price</span>
+          <h3>Breakeven $11.88 · profit $13.58 · margin 45.3%</h3>
+          <p>Commission (15%) and ads (10%) are a share of the price, leaving 1 − 0.15 − 0.10 = 0.75 of each sale. Fixed cost = 4.16 + 4.23 + 0.52 = $8.91. Breakeven = 8.91 ÷ 0.75 = <b>$11.88</b>. At $29.99: profit = 0.75 × 29.99 − 8.91 = <b>$13.58</b> (₩18,192), margin <b>45.3%</b>, ROI on landed 326.8%. For a 20% margin: 8.91 ÷ (0.75 − 0.20) = <b>$16.20</b>.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 8 · the other two channels</span>
+          <h3>Same $29.99: Shopify 70.7% · Coupang 60.8%</h3>
+          <p>The table re-runs the same inputs under each route’s own rules and fees. Shopify DTC pays no referral fee (2.9% + $0.30 card fee and the $39 plan): breakeven $5.64, profit $21.21 (70.7%). Coupang runs Korean rules on a ₩40,166 VAT-inclusive price ($29.99 × 1,339.30) with a 10.5% fashion commission plus VAT on the fee (11.55%) and the ₩55,000 service fee: breakeven $6.07, profit $16.59 (60.8%). The base duty field is shared by all three rows — set the destination first.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:34px">Seven mistakes that move the answer</h3>
+      <ul class="mistakes">
+        <li><strong>Stopping at the 0% MFN rate.</strong> The 12.5% floor (9903.05.71) turns $20 of goods into $2.50 of duty — over 400 times the MPF per unit.</li>
+        <li><strong>Using the scale weight when the box is bigger.</strong> A 30 × 20 × 10 cm box at 120 g is billed at 1.0 kg — eight times its weight. Express divides by 5,000, not 6,000.</li>
+        <li><strong>Applying the $34.58 formal MPF minimum to a small shipment.</strong> Up to $2,500, informal entry is a flat $2.77 per shipment.</li>
+        <li><strong>Charging HMF on air freight.</strong> The 0.125% fee is ocean-only. Sea LCL bills per revenue ton (W/M) — the greater of CBM and tonnes.</li>
+        <li><strong>Adding commission to cost instead of dividing by (1 − commission − ads).</strong> $8.91 ÷ 0.75 = $11.88; a $9.90 price keeps only $7.43 and loses money.</li>
+        <li><strong>Using the US method on the EU.</strong> At €150 or less the TARIC rate does not apply: each item pays €3 + €2 (≈ $5.34) — more than a 12% duty on a €10 item. VAT is IOSS pass-through. The €150 test is the intrinsic value, excluding VAT.</li>
+        <li><strong>Misreading the Korean de minimis.</strong> The $150 threshold is on goods value and exempts duty and VAT; the $200 US-origin express limit ends 2026-12-31. Import VAT 10% is creditable, so it stays out of landed cost.</li>
+      </ul>
+
+      <div class="limits">
+        <h3>What this calculator does not model</h3>
+        <ul>
+          <li>Final classification and the exact 10-digit HTS / TARIC / HSK line — presets are indicative only.</li>
+          <li>Anti-dumping and countervailing duties, quotas, excise taxes.</li>
+          <li>Product compliance (FDA, EFSA, KC), US state sales tax, broker fees (put them in “Fixed per shipment”).</li>
+          <li>FTA preference (KORUS, Korea–EU, Korea–China) that can cut duty to 0% with proof of origin.</li>
+          <li>US 2024 four-year-review increases on strategic China goods, and the Section 301 overcapacity proposal of 2026-11-25 (not in force).</li>
+          <li>Your exact Coupang category rate in WING and the Amazon apparel / dangerous-goods FBA tables — type your own fee.</li>
+        </ul>
+        <p class="tblnote" style="margin-top:12px">Rules checked 2026-12-22 · sources under <a href="#sources">Sources</a> · labelling in the <a href="/methodology/">editorial standards</a> · long-form guide: <a href="/guides/us-tariff-12-5-floor/">미국 수출 관세 12.5% 바닥 — 5단계 확인법</a> · <a href="/guides/">all guides</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 05 FORMULA ============ -->
   <section id="formula">
-    <h2><span class="num">06 · THE MATHS</span>How the calculator adds it up</h2>
+    <h2><span class="num">07 · THE MATHS</span>How the calculator adds it up</h2>
     <div class="formula">
       <h4>Chargeable weight</h4>
       <p style="margin:0 0 6px">Air: <code>max(actual kg, L × W × H cm ÷ 6,000)</code> · Express: <code>max(actual kg, L × W × H cm ÷ 5,000)</code> · Sea LCL: <code>max(CBM, tonnes)</code> (1 W/M = 1 CBM or 1,000 kg). <code>Freight / unit = chargeable × rate + fixed per shipment ÷ units per shipment</code>.</p>
@@ -896,7 +940,7 @@
 
   <!-- ============ 06 FAQ ============ -->
   <section id="faq">
-    <h2><span class="num">07 · QUESTIONS</span>Frequently asked</h2>
+    <h2><span class="num">08 · QUESTIONS</span>Frequently asked</h2>
 
     <details class="faq" open><summary>What is landed cost in cross-border e-commerce?</summary>
       <p>Landed cost is the total cost of getting one unit into the customer’s market: product cost, international freight, insurance, customs duty and import fees (US MPF/HMF, the EU €3 per-item duty and €2 handling fee) and any import VAT you absorb. Platform commissions, fulfilment, payment fees, advertising and returns are shown separately — the calculator adds them under “from list price to net profit”.</p></details>
@@ -918,13 +962,13 @@
       <p>Official: the US HTS rates and Section 301 headings, CBP MPF/HMF amounts, EU VAT rates and the €3/€2 per-item rules, Korea Customs rates and de minimis thresholds, Amazon’s referral schedule, Shopify fees and Coupang commissions. Indicative: the EU and Korea category duty presets (check your 10-digit code in TARIC/HSK), the Amazon FBA auto fee for your size tier, and Coupang’s category rate table. Your input: FX rate, freight quote, insurance, ad spend, return rate, monthly units and price.</p></details>
     <details class="faq"><summary>Is this calculator customs or tax advice?</summary>
       <p>No. Every result is an estimate for planning. Final classification (HTS/TARIC/HSK), anti-dumping or countervailing duties, quotas, product compliance (FDA, CE, KC), excise tax and state or local taxes are not modelled — confirm with a licensed customs broker or the official tariff before you import.</p></details>
-    <details class="faq"><summary>How do I unlock the full 3-channel comparison and CSV?</summary>
-      <p>The row for your selected channel is always free. Sharing the calculator once a day, or getting the report by email, unlocks all three channel rows and the CSV export for the rest of the day.</p></details>
+    <details class="faq"><summary>Is everything on this page free?</summary>
+      <p>Yes. The calculator, all three channel rows, the CSV export and the copy summary are free — no signup, account, email, share or payment needed. The optional email form only sends you a copy of your breakdown for your records, and it is not required for any result on this page.</p></details>
   </section>
 
   <!-- ============ 07 SOURCES ============ -->
   <section id="sources">
-    <h2><span class="num">08 · SOURCES</span>Where every number comes from</h2>
+    <h2><span class="num">09 · SOURCES</span>Where every number comes from</h2>
     <ol class="srcs">
       <li>USTR — <a href="https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf" target="_blank" rel="noopener">Notice of Actions in Section 301 Investigations … forced labor</a>, 91 FR 47318 (2026-07-23; in force 2026-07-24) — 60 economies; floors 12.5% (KR, CH) / 10% (EU, JP, TW); China 12.5% (9903.05.31); Vietnam 12.5%; UK/IN/BD/ID/MY/MX/CA 10%.</li>
       <li>USITC — <a href="https://hts.usitc.gov/" target="_blank" rel="noopener">Harmonized Tariff Schedule 2026, Revision 24</a> (2026-12-07): headings 9903.05.70, 9903.05.71, 9903.05.86, 9903.05.90, 9903.88.01/.02/.03/.15; U.S. notes 20, 31, 52. China lists continued 2026-10-07 (91 FR 64212).</li>
@@ -943,24 +987,9 @@
 
   <footer>
     <p><strong>Landed-Cost &amp; Margin Calculator</strong> — RosyBloom Studio · <a href="/2027-planner-generator/us-export-tariff-calculator/">US export tariff calculator</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 landed-cost calculator</a> · <a href="/2027-planner-generator/trade-docs-generator/">Trade docs generator</a> · <a href="/cosing-watch/">CosIng Watch</a> · <a href="/apis/">Korea Data APIs &amp; MCP</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/guides/">Guides</a> · <a href="/methodology/">Standards</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/">All free tools</a></p>
+    <p>Need this model built around your own SKUs? <a href="/services/custom-setup/#margin-sheet">Done-for-you Google Sheet — from $100</a>.</p>
     <p>Data: USTR / USITC HTS / CBP · European Commission (customs reform, VAT) · Korea Customs Service · Amazon, Shopify and Coupang published fee schedules. Not affiliated with any of them. Estimates only — not customs, tax or legal advice.</p>
   </footer>
-</div>
-
-<!-- lock modal -->
-<div class="modal" id="lockModal" hidden role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
-  <div class="modal-card">
-    <span class="k">Free unlock · once a day</span>
-    <h3 id="lockModalTitle">Unlock today’s 3-channel comparison</h3>
-    <p>Your selected channel’s row is free. Share the calculator with one colleague, or send yourself the report by email, and all three channel rows plus the CSV export stay unlocked for the rest of today.</p>
-    <div class="btnrow">
-      <button class="btn" type="button" data-share-btn>Share the link → unlock</button>
-      <a class="btn ghost" href="#leadBox" id="modalLeadLink">Email me the report →</a>
-      <button class="btn ghost" type="button" id="modalClose">Close</button>
-    </div>
-    <p class="small" style="margin-top:12px"><strong>Want it always unlocked — with Excel?</strong> <a href="https://rosybloom01.gumroad.com/l/landed-cost-pro?utm_source=webtool&amp;utm_medium=lock_modal&amp;utm_campaign=landed-cost-calculator" target="_blank" rel="noopener">Landed-Cost Pro — the Excel workbook + 2026 Quick Reference, $19 →</a></p>
-    <p class="small" style="margin-top:12px">Need it for your whole catalogue? <a href="/services/custom-setup/?utm_source=webtool&amp;utm_medium=lock_modal&amp;utm_campaign=landed-cost-calculator#margin-sheet">Done-for-you Google Sheet from $100 →</a></p>
-  </div>
 </div>
 
 <script id="engine">
@@ -1394,8 +1423,8 @@
   'use strict';
   var D = window.LC_DATA, E = window.LCEngine;
   var $ = function (id) { return document.getElementById(id); };
-  var STORE = 'lc_input_v1', UNLOCK_KEY = 'lc_unlock_v1', SHARE_KEY = 'lc_share_bonus_used', SHARE_GLOBAL_KEY = 'share_bonus_used';
-  var SHARE_TOOL = 'landed-cost-calculator';
+  var STORE = 'lc_input_v1';
+  var TOOL_ID = 'landed-cost-calculator';
   var LEAD_API = 'https://script.google.com/macros/s/AKfycbywAGFomKtMAJHTRlhOrzko7GDEWAV7o2YilumT-of-bZOqcucLQx5bUUGMM9WKRJuwGQ/exec';
 
   var DEFAULTS = {
@@ -1419,7 +1448,7 @@
     'fbaTier', 'shopifyPlan', 'cpCat'];
   var BOOL_KEYS = ['euHandling', 'vatDDP', 'krDeMinimis'];
 
-  var state = { unlocked: false, last: null };
+  var state = { last: null };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1641,15 +1670,13 @@
     $('priceLocalHint').textContent = ph;
     $('detailNote').textContent = 'CIF ' + usd(c.cif) + ' = goods ' + usd(c.goods) + ' + freight ' + usd(c.freight) + ' + insurance ' + usd(c.insurance) + '. ' + (s.dest === 'EU' || s.dest === 'KR' ? 'EU and KR list prices are treated as VAT-inclusive; net revenue = price ÷ (1 + VAT). ' : 'US sales tax is added at checkout and is not your revenue. ') + 'Var % ' + pct(c.varPct * 100, 2) + ' · fixed ' + usd(c.fixedUnit) + ' · ads ' + pct(num(s.adPct), 1) + '.';
 
-    /* channel comparison table */
-    var unlocked = state.unlocked;
+    /* channel comparison table — all three rows are free */
     var ch = '';
     tbl.forEach(function (r) {
       var fees = r.varPct * r.price + r.fixedUnit;
-      var locked = !unlocked && r.routeId !== s.channel;
-      var cls = 'comp-row' + (r.routeId === s.channel ? ' is-current' : '') + (locked ? ' is-locked' : '');
+      var cls = 'comp-row' + (r.routeId === s.channel ? ' is-current' : '');
       var sub = r.routeId === 'amazon' ? 'referral fee + FBA + plan' : (r.routeId === 'shopify' ? 'card + plan · to ' + E.destLabel(r.dest, s.euCountry) : 'commission + VAT + service fee · KRW price');
-      ch += '<tr class="' + cls + '" data-route="' + r.routeId + '"' + (locked ? ' title="Share or get the report to unlock"' : '') + '>' +
+      ch += '<tr class="' + cls + '" data-route="' + r.routeId + '">' +
         '<td class="name">' + esc(r.routeLabel) + '<small>' + esc(sub) + '</small></td>' +
         '<td class="num">' + usd(fees) + '</td>' +
         '<td class="num">' + usd(r.landed) + '</td>' +
@@ -1658,67 +1685,12 @@
         '<td class="num">' + pct(r.marginPct) + '</td></tr>';
     });
     $('compBody').innerHTML = ch;
-
-    /* lock bar */
-    var lb = $('lockBar');
-    if (unlocked) {
-      lb.className = 'lock-bar unlocked';
-      $('lockKicker').textContent = 'Unlocked · today';
-      $('lockText').textContent = 'All three channel rows and the CSV export are unlocked for the rest of today.';
-      $('unlockBtn').hidden = true;
-    } else {
-      lb.className = 'lock-bar';
-      $('lockKicker').textContent = 'Locked · 2 channels + CSV';
-      $('lockText').textContent = 'Your selected channel’s row is free. Share the calculator or send yourself the report to unlock all three rows and the CSV for today — or get the always-unlocked Excel edition, Landed-Cost Pro ($19).';
-      $('unlockBtn').hidden = false;
-    }
-    paintShareUi();
   }
 
-  /* ---------- share / unlock ---------- */
-  function isUnlocked() { var u = load(UNLOCK_KEY, null); return !!(u && u.date === todayKey()); }
-  function setUnlocked(via) {
-    store(UNLOCK_KEY, { date: todayKey(), via: via });
-    state.unlocked = true;
-    render();
-  }
-  function buildShareUrl() { return location.href.split('#')[0].split('?')[0] + '?utm_source=tool_share&utm_medium=referral'; }
-  function fallbackShareCopy(txt) {
+  function fallbackCopy(txt) {
     var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove();
   }
-  function afterShareSuccess() {
-    try {
-      var rec = { date: todayKey(), share_bonus_used: true, bonus: 3, tool: SHARE_TOOL };
-      localStorage.setItem(SHARE_KEY, JSON.stringify(rec));
-      localStorage.setItem(SHARE_GLOBAL_KEY, JSON.stringify(rec));
-    } catch (e) {}
-    setUnlocked('share');
-    closeModal();
-  }
-  function doShare() {
-    var url = buildShareUrl();
-    if (navigator.share) {
-      navigator.share({ title: document.title, url: url }).then(afterShareSuccess, function (err) {
-        if (err && err.name === 'AbortError') return;
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(afterShareSuccess, function () { fallbackShareCopy(url); afterShareSuccess(); });
-        else { fallbackShareCopy(url); afterShareSuccess(); }
-      });
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(afterShareSuccess, function () { fallbackShareCopy(url); afterShareSuccess(); });
-    } else { fallbackShareCopy(url); afterShareSuccess(); }
-  }
-  function paintShareUi() {
-    var unlocked = state.unlocked;
-    var html = unlocked
-      ? 'Today’s 3-channel comparison and CSV are <b>unlocked</b> ✓ — comes back to locked tomorrow.'
-      : 'Share once a day to unlock the other two channel rows and the CSV: <b>free → all three rows</b>.';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-share-status]'), function (s) { s.innerHTML = html; });
-  }
-
-  /* ---------- modal ---------- */
-  function openModal() { $('lockModal').hidden = false; }
-  function closeModal() { $('lockModal').hidden = true; }
 
   /* ---------- CSV ---------- */
   function csvCell(v) { var t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
@@ -1756,7 +1728,6 @@
     return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n');
   }
   function downloadCsv() {
-    if (!state.unlocked) { openModal(); return; }
     var blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -1781,8 +1752,8 @@
   function copySummary() {
     var txt = summaryText();
     var done = function () { $('copyMsg').textContent = 'Copied ✓'; setTimeout(function () { $('copyMsg').textContent = ''; }, 2500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackShareCopy(txt); done(); });
-    else { fallbackShareCopy(txt); done(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+    else { fallbackCopy(txt); done(); }
   }
 
   /* ---------- lead form ---------- */
@@ -1811,22 +1782,14 @@
       var email = (emailEl.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'lead-msg err'; msg.textContent = 'Please check the email address.'; emailEl.focus(); return; }
       var old = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; msg.className = 'lead-msg'; msg.textContent = '';
-      var payload = { tool: SHARE_TOOL, lang: 'en', email: email, summary: leadSummary(), url: location.href.split('?')[0], ref: document.referrer || '', ua: navigator.userAgent };
+      var payload = { tool: TOOL_ID, lang: 'en', email: email, summary: leadSummary(), url: location.href.split('?')[0], ref: document.referrer || '', ua: navigator.userAgent };
       fetch(LEAD_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
         .then(function (res) { return res.json(); })
         .then(function (data) {
           if (!data || !data.ok) throw new Error((data && data.error) || 'failed');
           btn.disabled = false; btn.textContent = 'Sent ✓';
-          msg.className = 'lead-msg ok'; msg.textContent = 'Sent — check your inbox. Today’s 3-channel comparison and CSV are unlocked.';
-          try { localStorage.setItem('rwl_lead_' + SHARE_TOOL, email); } catch (e) {}
-          setUnlocked('email');
-          // Free-limit conversion hook: one Landed-Cost Pro note per email (Worker guard promo_sent).
-          try {
-            fetch('https://mcp.rosybloomstudio.com/cosing-watch/api/promo/lead', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: email, topic: 'landed_cost', source: 'landed-cost-calculator' })
-            }).catch(function () {});
-          } catch (e) {}
+          msg.className = 'lead-msg ok'; msg.textContent = 'Sent — check your inbox.';
+          try { localStorage.setItem('rwl_lead_' + TOOL_ID, email); } catch (e) {}
         })
         .catch(function () { btn.disabled = false; btn.textContent = old; msg.className = 'lead-msg err'; msg.textContent = 'Could not send right now. Please try again in a moment.'; });
     });
@@ -1856,7 +1819,6 @@
     var v = {};
     Object.keys(DEFAULTS).forEach(function (k) { v[k] = (saved && saved[k] !== undefined && saved[k] !== null) ? saved[k] : DEFAULTS[k]; });
     writeState(v);
-    state.unlocked = isUnlocked();
 
     var form = $('lcForm');
     form.addEventListener('input', onFormChanged);
@@ -1867,13 +1829,6 @@
     $('copyBtn').addEventListener('click', copySummary);
     $('csvBtn').addEventListener('click', downloadCsv);
 
-    Array.prototype.forEach.call(document.querySelectorAll('[data-open-modal]'), function (b) { b.addEventListener('click', openModal); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-share-btn]'), function (b) { b.addEventListener('click', doShare); });
-    $('modalClose').addEventListener('click', closeModal);
-    $('lockModal').addEventListener('click', function (e) { if (e.target === $('lockModal')) closeModal(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    $('compBody').addEventListener('click', function (e) { var tr = e.target.closest && e.target.closest('tr.is-locked'); if (tr) openModal(); });
-
     bindLead();
     updateVisibility(readState());
     render();
@@ -1882,8 +1837,8 @@
   }
 
   window.LCApp = {
-    readState: readState, render: render, openModal: openModal, closeModal: closeModal, buildCsv: buildCsv,
-    summaryText: summaryText, isUnlocked: isUnlocked, setUnlocked: setUnlocked, doShare: doShare, state: state
+    readState: readState, render: render, buildCsv: buildCsv,
+    summaryText: summaryText, state: state
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
