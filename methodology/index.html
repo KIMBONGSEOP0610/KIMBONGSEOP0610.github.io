@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1784227380756048">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1784227380756048" crossorigin="anonymous"></script>
+<title>데이터 기준과 편집 원칙 · Editorial standards — RosyBloom Studio</title>
+<meta name="description" content="RosyBloom Studio의 관세·조세조약·화장품 성분·착지원가 브리프와 계산기가 숫자를 어디서 가져오고, 어떤 규칙으로 기본값을 정하고, 오류를 어떻게 고치는지 공개합니다.">
+<link rel="canonical" href="https://rosybloomstudio.com/methodology/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="데이터 기준과 편집 원칙 · Editorial standards — RosyBloom Studio">
+<meta property="og:description" content="RosyBloom Studio의 관세·조세조약·화장품 성분·착지원가 브리프와 계산기가 숫자를 어디서 가져오고, 어떤 규칙으로 기본값을 정하고, 오류를 어떻게 고치는지 공개합니다.">
+<meta property="og:url" content="https://rosybloomstudio.com/methodology/">
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA;
+    --accent:#A6452B; --accent-deep:#87351F;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:1000px;margin:0 auto;padding:13px 28px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .brand{font-family:var(--serif);font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-left:10px}
+  .bar nav{display:flex;gap:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;flex-wrap:wrap}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:36px 0 0;text-transform:uppercase}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs .sep{padding:0 6px;color:var(--rule-strong)}
+  .crumbs .here{color:var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:22px 0 16px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:0 0 20px;letter-spacing:-.025em;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{color:var(--soft);max-width:68ch;margin:0 0 16px;font-size:17px;line-height:1.75}
+  .byline{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 26px;text-transform:uppercase}
+  a.inline{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(166,69,43,.32)}
+  a.inline:hover{border-bottom-color:var(--accent)}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:26px 0 6px}
+  .fact{border-left:1px solid var(--rule);padding:15px 14px 17px 16px}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .fact dd{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.4;overflow-wrap:break-word}
+  .fact dd .mini{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--muted);margin-top:4px;line-height:1.55}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.1vw,34px);margin:64px 0 10px;line-height:1.2;letter-spacing:-.018em;padding-top:20px;border-top:1px solid var(--ink);text-wrap:balance}
+  h2 .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+  h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:30px 0 8px;letter-spacing:-.012em}
+  .sub{color:var(--soft);font-size:15px;margin:0 0 20px;max-width:70ch}
+  p{max-width:74ch}
+  ul,ol{max-width:74ch;color:var(--soft);font-size:15px;padding-left:22px}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:12px 0 8px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--rule)}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:400}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto}
+  .tablewrap table{min-width:720px}
+  .note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;font-size:13.8px;color:var(--soft);max-width:74ch;margin:18px 0}
+  .note b{color:var(--ink)}
+  .box{border:1px solid var(--ink);padding:20px 22px 16px;margin:22px 0;max-width:74ch}
+  .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .box p{margin:0 0 8px}
+  details.faq{border-bottom:1px solid var(--rule);padding:16px 0}
+  details.faq:first-of-type{border-top:1px solid var(--ink)}
+  details.faq summary{cursor:pointer;font-size:15.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif)}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--accent);font-weight:400;font-family:var(--mono)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:10px 0 0;color:var(--soft);font-size:14.3px}
+  .also{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:14px}
+  .also a.item{display:block;text-decoration:none;color:inherit;padding:20px 20px 18px;border-right:1px solid var(--rule)}
+  .also a.item:last-child{border-right:0}
+  .also a.item:hover h3{color:var(--accent)}
+  .also .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;line-height:1.6}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18.5px;line-height:1.3;margin:0 0 6px}
+  .also p{margin:0;color:var(--soft);font-size:13.2px;line-height:1.55}
+  .band{background:var(--ink);color:var(--paper);padding:34px 38px 32px;margin:56px 0 0}
+  .band .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#D9A28F;margin:0 0 14px}
+  .band h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.8vw,30px);line-height:1.25;margin:0 0 10px}
+  .band p{margin:0;color:#D8D4C9;font-size:14px;line-height:1.7}
+  .band .band-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .band a.band-btn{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-decoration:none;border:1px solid #D9A28F;padding:10px 14px}
+  .band a.band-btn:hover{color:#E7B3A1;border-color:#E7B3A1}
+  .steps{counter-reset:step;list-style:none;padding:0;max-width:none}
+  .steps>li{counter-increment:step;border-top:1px solid var(--rule);padding:18px 0 14px 0}
+  .steps>li:last-child{border-bottom:1px solid var(--rule)}
+  .steps>li h3{margin-top:0}
+  .steps>li h3::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);margin-right:10px;vertical-align:2px}
+  .src{font-size:13.3px;color:var(--soft)}
+  .src p{margin:0 0 8px}
+  .lang{border-top:1px solid var(--ink);margin-top:58px;padding-top:8px}
+  footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--ink);color:var(--muted);font-size:12px;line-height:1.85}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  footer p{margin:0 0 6px;max-width:none}
+  @media(max-width:720px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}
+    .bar-in{flex-wrap:wrap}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "데이터 기준과 편집 원칙 · Editorial standards — RosyBloom Studio",
+  "description": "RosyBloom Studio의 관세·조세조약·화장품 성분·착지원가 브리프와 계산기가 숫자를 어디서 가져오고, 어떤 규칙으로 기본값을 정하고, 오류를 어떻게 고치는지 공개합니다.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ko",
+  "articleSection": "Editorial standards",
+  "mainEntityOfPage": "https://rosybloomstudio.com/methodology/",
+  "author": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+  "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"}
+}
+</script>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="/">RosyBloom Studio<span>Editorial standards</span></a>
+  <nav>
+    <a href="/">무료 도구</a>
+    <a href="/guides/">가이드</a>
+    <a href="/us-tariff/">미국 관세</a>
+    <a href="/treaty-wht/">조세조약</a>
+    <a href="/about/">소개</a>
+    <a href="/contact/">문의</a>
+  </nav>
+</div></div>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">RosyBloom Studio</a><span class="sep">/</span><span class="here">데이터 기준과 편집 원칙</span></nav>
+
+  <p class="eyebrow">데이터 기준과 편집 원칙 · Editorial standards</p>
+  <h1>숫자의 출처와 <em>편집 원칙</em></h1>
+  <p class="lede">이 사이트의 브리프와 계산기는 세율·요건·수수료처럼 틀리면 비싼 실수가 되는 숫자를 다룹니다. 그래서 모든 페이지에 <b>어느 공식 문서를, 어느 날짜에 대조했는지</b>를 적고, 해석이 갈리면 보수적인 쪽을 기본값으로 두며, 오류가 확인되면 페이지와 계산기를 함께 고칩니다. 이 페이지는 그 규칙을 공개하는 곳입니다.</p>
+  <p class="byline">최종 수정 2026-12-25 · RosyBloom Studio</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>1차 출처</dt><dd>공식 문서<span class="mini">법령·고시·HTS·CosIng·MFDS</span></dd></div>
+    <div class="fact"><dt>기준일</dt><dd>페이지마다 표기<span class="mini">기준일·발행일·개정번호</span></dd></div>
+    <div class="fact"><dt>정정</dt><dd>확인 후 즉시<span class="mini">페이지 하단에 기록</span></dd></div>
+    <div class="fact"><dt>광고와 편집</dt><dd>분리<span class="mini">광고주는 결과에 영향 없음</span></dd></div>
+  </dl>
+
+  <h2 id="order"><span class="num">01 — SOURCE ORDER</span>출처를 고르는 순서</h2>
+  <p class="sub">같은 숫자라도 문서에 따라 다르게 적혀 있을 때, 어느 쪽을 믿을지 정한 순서입니다.</p>
+  <ol>
+    <li><b>1차 공식 문서</b> — 법률·시행령·시행규칙, 국세청·관세청 안내, USITC Harmonized Tariff Schedule(HTS)과 CBP CSMS, USTR Federal Register 고시, European Commission CosIng 별표, US FDA 21 CFR, 식품의약품안전처 고시.</li>
+    <li><b>2차 공인 정리</b> — 회계법인 국제조세센터 정리, PwC Tax Summaries, 각 플랫폼(Amazon·Shopify·Coupang·Etsy·Gumroad)의 공식 수수료 페이지. 1차 문서를 직접 확인할 수 없을 때만 쓰고, 어느 판본인지 날짜와 함께 적습니다.</li>
+    <li><b>참고 자료</b> — 업계 기사·요약 글은 흐름을 잡는 데만 쓰고, 숫자의 근거로 단독 사용하지 않습니다.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>영역</th><th>주 출처</th><th>갱신 기준</th></tr></thead>
+    <tbody>
+      <tr><th>미국 수출 관세</th><td>USITC HTS 2026HTSRev24 (2026-12-07) · USTR 91 FR 47318 · CBP CSMS #69326983 · 19 CFR 24.23(c)(12)</td><td>HTS 개정 공표 때마다</td></tr>
+      <tr><th>조세조약 원천징수</th><td>조약 원문 · 법인세법 §98·§98의6(법률 제21217호) · 소득세법 §156의6 · 시행령 §138의7 · 지방세법 §103의52 · 국세청 예규 · 안세회계법인 국제조세센터(2026-10-24) · PwC Tax Summaries(2026-01)</td><td>세율·제출의무 변경 시</td></tr>
+      <tr><th>EU·미국·한국 화장품 성분</th><td>European Commission CosIng Annex II–VI · US FDA 21 CFR Part 700·352.10·73/74/82 · MFDS 고시 제2026-19호</td><td>CosIng·eCFR·고시 갱신 때마다</td></tr>
+      <tr><th>착지원가·마진</th><td>USTR·USITC·CBP · European Commission(customs reform·VAT) · 관세청 · Amazon·Shopify·Coupang·Etsy 공시 수수료</td><td>수수료·관세 변경 시</td></tr>
+      <tr><th>한국 부가세·외부감사·인바운드 일정</th><td>부가가치세법 §53-2 · 각국 회사법·감사기준 · 국세청·법령</td><td>법령 개정 시</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="asof"><span class="num">02 — AS-OF DATE</span>“기준일”을 붙이는 규칙</h2>
+  <ul>
+    <li>모든 브리프·가이드는 첫 화면에 <b>기준일</b>과 <b>발행일</b>을 적고, 데이터에 개정 번호가 있으면 함께 적습니다(예: HTS 2026HTSRev24, MFDS 고시 제2026-19호, CosIng last updated).</li>
+    <li>숫자가 바뀌면 기준일과 수정일을 함께 바꿉니다. 기준일은 “이 페이지의 숫자를 어느 날짜의 공식 문서와 대조했는지”를 뜻하며, 그 뒤의 법령 변경까지 반영됐다는 뜻은 아닙니다.</li>
+    <li>환율처럼 매일 움직이는 값은 기본값에 기준 시각과 출처를 표시하고, 이용자가 자기 거래 시점의 값으로 바꿀 수 있게 합니다.</li>
+  </ul>
+
+  <h2 id="defaults"><span class="num">03 — DEFAULTS</span>기본값을 정하는 규칙</h2>
+  <ul>
+    <li><b>미국 관세</b> — Column 1 General 세율에 Section 301 강제노동 조치(9903.05.70/71)와 Section 232를 합한 합계 세율을 씁니다. 12.5% 바닥은 “추가 12.5%”가 아니라 “합계를 12.5%로 맞춤”입니다.</li>
+    <li><b>해석이 갈릴 때</b> — 12.5% 이상 품목에 한미 FTA(KORUS)를 신청한 경우처럼 공식 문서 해석이 나뉘는 사안은 보수적 해석(12.5%)을 기본값으로 두고, 화면에 다른 해석도 함께 적습니다.</li>
+    <li><b>지방소득세</b> — 조약 제한세율에 지방소득세가 포함되는지(주요 10개국 중 미국만 별도 +10%)를 반영해 실효세율을 표시합니다.</li>
+    <li><b>수수료</b> — 플랫폼 공시 기본값을 넣되, 이용자가 바꾸면 그 값으로 계산합니다. 기본값이 틀렸다고 볼 근거가 있으면 제보를 받습니다.</li>
+    <li><b>반올림</b> — 화면 표시는 원·센트 단위로 반올림하되, 계산은 반올림 전 값으로 합니다.</li>
+  </ul>
+
+  <h2 id="build"><span class="num">04 — HOW THE TOOLS WORK</span>계산기 설계 원칙</h2>
+  <ul>
+    <li>모든 계산은 이용자의 브라우저 안에서 실행됩니다. 입력값은 서버로 보내지 않고, 브라우저의 localStorage에만 남습니다(<a class="inline" href="/privacy/">개인정보처리방침</a> 1항).</li>
+    <li>결과 화면은 어떤 가정을 썼는지(운임·보험·수수료·세율·환율)를 드러내고, “추정치”이며 “통관·신고 결정이 아니다”라는 점을 함께 적습니다.</li>
+    <li>입력값이 바뀌면 결과가 즉시 바뀌며, 저장한 값은 이용자가 언제든 지울 수 있습니다.</li>
+  </ul>
+
+  <h2 id="corrections"><span class="num">05 — CORRECTIONS</span>정정과 오류 신고</h2>
+  <ul>
+    <li>오류 제보는 <a class="inline" href="/contact/">문의 페이지</a>의 이메일로 받습니다. 페이지 URL, 입력값, 기대 결과, 근거 자료를 적어 주시면 됩니다.</li>
+    <li>확인되면 ① 해당 페이지의 숫자·문장을 고치고 ② 계산기 데이터를 같은 기준으로 고치고 ③ 기준일·수정일을 갱신하고 ④ 바뀐 내용을 페이지 개정 메모에 남깁니다.</li>
+    <li>확인에 시간이 걸리면 페이지에 “검토 중” 표시를 합니다. 같은 오류가 두 번 보고되면 같은 템플릿으로 만든 브리프 시리즈 전체를 점검합니다.</li>
+    <li>정정 요청과 무관한 편집·광고·제휴 요청은 숫자와 결론에 영향을 주지 않습니다.</li>
+  </ul>
+
+  <h2 id="ai"><span class="num">06 — AI AND AUTOMATION</span>AI와 자동화를 어떻게 쓰는가</h2>
+  <ul>
+    <li>이 사이트의 페이지 상당수는 공개 데이터를 스크립트로 정리하고 AI 도구의 도움을 받아 초안을 만든 뒤, 운영자가 공식 문서와 대조해 검수합니다.</li>
+    <li>근거 없는 통계, 사용자 수, 후기, “1위” 같은 표현은 쓰지 않습니다. 숫자는 출처가 있는 값만 싣고, 가정에 기반한 계산 예시는 “예시”라고 표시합니다.</li>
+    <li>자동화는 페이지를 만드는 속도를 높이지만, 발행과 정정의 책임은 운영자(RosyBloom Studio)에게 있습니다.</li>
+  </ul>
+
+  <h2 id="limits"><span class="num">07 — WHAT WE DO NOT DO</span>이 사이트가 하지 않는 것</h2>
+  <ul>
+    <li>법률·세무·회계·관세 자문을 하지 않습니다. 모든 브리프와 계산 결과는 참고용이며, 신고·통관·투자 결정 전에 자격을 갖춘 전문가(세무사·회계사·관세사)와 공식 문서로 확인해야 합니다.</li>
+    <li>정부 기관, 조세·관세 당국, Amazon·Shopify·Coupang·Etsy·Gumroad와 제휴 관계가 없습니다.</li>
+    <li>광고주나 제휴 파트너가 계산 결과나 결론을 바꾸지 않습니다. 수익 구조와 광고 고지는 <a class="inline" href="/about/">사이트 소개</a>와 <a class="inline" href="/privacy/">개인정보처리방침</a>에 적혀 있습니다.</li>
+  </ul>
+
+  <h2 id="sources"><span class="num">08 — SOURCES</span>주요 출처 목록</h2>
+  <div class="src">
+    <p><b>미국 관세·통관</b> — USITC Harmonized Tariff Schedule 2026HTSRev24 (2026-12-07, hts.usitc.gov) · USTR 91 FR 47318, 91 FR 66639 (federalregister.gov) · U.S. CBP CSMS #69326983 · 19 CFR 24.23(c)(12) (cbp.gov) · One Big Beautiful Bill Act, PL 119-21</p>
+    <p><b>화장품 성분</b> — European Commission CosIng, Annexes II–VI (ec.europa.eu/growth/tools-databases/cosing) · U.S. FDA 21 CFR Part 700, 352.10, 73/74/82 (ecfr.gov) · 식품의약품안전처 고시 제2026-19호 「화장품 안전기준 등에 관한 규정」</p>
+    <p><b>조세조약 원천징수</b> — 국세청 「조세조약상 이자·배당·사용료 등 제한세율 요약표」(2025-08) · 법인세법 §98·§98의6(법률 제21217호, 2026-01-01 시행) · 소득세법 §156의6 · 시행령 §138의7 · 지방세법 §103의52 · 국세청 서면-2020-국제세원-2515 · 서이46017-11633 · 안세회계법인 국제조세센터(2026-10-24) · PwC Tax Summaries — Korea corporate withholding taxes (2026-01)</p>
+    <p><b>한국 세무·규제</b> — 부가가치세법 §53-2 · 국세청 · 관세청</p>
+    <p><b>환율·수수료</b> — 하나은행 기준환율(기본값, 기준 시각 표기) · Amazon Seller Central, Shopify, Coupang, Etsy, Gumroad 공시 수수료 페이지</p>
+  </div>
+
+  <div class="band">
+    <span class="tag">Report an error</span>
+    <h3>틀린 숫자를 찾으셨나요?</h3>
+    <p>페이지 주소와 근거 자료를 <a class="band-btn" href="/contact/">문의 페이지</a>로 보내 주세요. 확인되면 페이지와 계산기를 함께 고치고 기준일을 갱신합니다.</p>
+    <div class="band-links">
+      <a class="band-btn" href="/contact/">문의 · Contact →</a>
+      <a class="band-btn" href="/about/">사이트 소개 →</a>
+      <a class="band-btn" href="/guides/">가이드 모음 →</a>
+    </div>
+  </div>
+
+  <div class="lang">
+    <h2 style="margin-top:24px"><span class="num">EDITORIAL STANDARDS — ENGLISH</span>Editorial standards (summary)</h2>
+    <p>Every brief and calculator page shows the date its figures were checked against official sources. Primary sources are: USITC HTS (2026HTSRev24, 7 Dec 2026), USTR Federal Register notices (91 FR 47318; 91 FR 66639) and CBP CSMS #69326983; European Commission CosIng Annexes II–VI; US FDA 21 CFR; Korea MFDS notice 제2026-19호; Korean statutes (Corporate Income Tax Act §98-6, Income Tax Act §156-6, VAT Act §53-2) and NTS rulings; PwC Tax Summaries (Jan 2026) and Ahnse Accounting's international tax centre notes (24 Oct 2026); and platform fee schedules from Amazon, Shopify, Coupang, Etsy and Gumroad.</p>
+    <p>Where official readings differ, we show the conservative figure as the default and note the other reading. Figures are checked, not guaranteed: pages state their “checked on” date, and corrections are recorded on the page. Some pages are assembled with scripts and AI drafting and then checked against the primary documents by the operator; no invented statistics, reviews or user counts are published. Ads and partner widgets do not change results. Nothing here is legal, tax, customs or accounting advice. To report an error, email rosebbong@naver.com with the page URL, the inputs, the result you saw and a link to the source.</p>
+  </div>
+<footer>
+  <p><strong>RosyBloom Studio</strong> — <a href="/">무료 도구 16종</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/us-tariff/">미국 수출 관세 브리프</a> · <a href="/treaty-wht/">조세조약 원천징수 브리프</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a></p>
+  <p>모든 계산은 브라우저에서만 실행되며 입력값은 서버로 전송되지 않습니다. 이 사이트의 글과 계산 결과는 정보 제공용이며 법률·세무·회계·관세 자문이 아닙니다. RosyBloom Studio는 정부·조세당국·관세당국 및 언급된 어떤 기업과도 제휴 관계가 없습니다.</p>
+</footer>
+</div>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b728e42cf5be471586517ad7beeaaaa6"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

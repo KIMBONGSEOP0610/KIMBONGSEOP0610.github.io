@@ -5,60 +5,215 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1784227380756048">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1784227380756048" crossorigin="anonymous"></script>
-<title>사이트 소개 · About — RosyBloom Tools</title>
-<meta name="description" content="RosyBloom Tools는 2027 플래너·예산·1688 마진·알리바바 FBA 계산기를 무료로 제공하는 개인 운영 사이트입니다. 만든 이유와 운영 방식, 문의처를 안내합니다.">
+<title>사이트 소개 · About — RosyBloom Studio</title>
+<meta name="description" content="RosyBloom Studio는 무역·세금·화장품 성분 규제처럼 규칙이 빽빽한 업무를 위한 브라우저 도구와 해설 브리프를 만드는 독립 스튜디오입니다. 운영자, 만든 방식, 데이터와 편집 원칙, 수익 구조, 문의처를 안내합니다.">
 <link rel="canonical" href="https://rosybloomstudio.com/about/">
 <meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사이트 소개 · About — RosyBloom Studio">
+<meta property="og:description" content="RosyBloom Studio는 무역·세금·화장품 성분 규제처럼 규칙이 빽빽한 업무를 위한 브라우저 도구와 해설 브리프를 만드는 독립 스튜디오입니다. 운영자, 만든 방식, 데이터와 편집 원칙, 수익 구조, 문의처를 안내합니다.">
+<meta property="og:url" content="https://rosybloomstudio.com/about/">
 <style>
-  :root{--ink:#252522;--muted:#878b81;--accent:#677a69;--line:#d5d9d1;--bg:#f2f2ed;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
-    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+  :root{
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA;
+    --accent:#A6452B; --accent-deep:#87351F;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75}
-  .wrap{max-width:760px;margin:0 auto;padding:56px 22px 80px}
-  a{color:var(--accent)}
-  .top{font-size:12.5px;color:var(--muted);margin-bottom:34px}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,38px);margin:0 0 6px}
-  h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:32px 0 8px}
-  p,li{font-size:15px}
-  .en{border-top:1px solid var(--line);margin-top:46px;padding-top:24px}
-  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px 88px}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:1000px;margin:0 auto;padding:13px 28px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .brand{font-family:var(--serif);font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-left:10px}
+  .bar nav{display:flex;gap:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;flex-wrap:wrap}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--accent)}
+  .crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:36px 0 0;text-transform:uppercase}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs .sep{padding:0 6px;color:var(--rule-strong)}
+  .crumbs .here{color:var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:22px 0 16px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:0 0 20px;letter-spacing:-.025em;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{color:var(--soft);max-width:68ch;margin:0 0 16px;font-size:17px;line-height:1.75}
+  .byline{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 26px;text-transform:uppercase}
+  a.inline{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(166,69,43,.32)}
+  a.inline:hover{border-bottom-color:var(--accent)}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:26px 0 6px}
+  .fact{border-left:1px solid var(--rule);padding:15px 14px 17px 16px}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .fact dd{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.4;overflow-wrap:break-word}
+  .fact dd .mini{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--muted);margin-top:4px;line-height:1.55}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.1vw,34px);margin:64px 0 10px;line-height:1.2;letter-spacing:-.018em;padding-top:20px;border-top:1px solid var(--ink);text-wrap:balance}
+  h2 .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+  h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:30px 0 8px;letter-spacing:-.012em}
+  .sub{color:var(--soft);font-size:15px;margin:0 0 20px;max-width:70ch}
+  p{max-width:74ch}
+  ul,ol{max-width:74ch;color:var(--soft);font-size:15px;padding-left:22px}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:12px 0 8px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--rule)}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:400}
+  tbody th{font-weight:500}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto}
+  .tablewrap table{min-width:720px}
+  .note{border-left:2px solid var(--accent);padding:2px 0 2px 18px;font-size:13.8px;color:var(--soft);max-width:74ch;margin:18px 0}
+  .note b{color:var(--ink)}
+  .box{border:1px solid var(--ink);padding:20px 22px 16px;margin:22px 0;max-width:74ch}
+  .box .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .box p{margin:0 0 8px}
+  details.faq{border-bottom:1px solid var(--rule);padding:16px 0}
+  details.faq:first-of-type{border-top:1px solid var(--ink)}
+  details.faq summary{cursor:pointer;font-size:15.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif)}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--accent);font-weight:400;font-family:var(--mono)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:10px 0 0;color:var(--soft);font-size:14.3px}
+  .also{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:14px}
+  .also a.item{display:block;text-decoration:none;color:inherit;padding:20px 20px 18px;border-right:1px solid var(--rule)}
+  .also a.item:last-child{border-right:0}
+  .also a.item:hover h3{color:var(--accent)}
+  .also .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;line-height:1.6}
+  .also h3{font-family:var(--serif);font-weight:400;font-size:18.5px;line-height:1.3;margin:0 0 6px}
+  .also p{margin:0;color:var(--soft);font-size:13.2px;line-height:1.55}
+  .band{background:var(--ink);color:var(--paper);padding:34px 38px 32px;margin:56px 0 0}
+  .band .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#D9A28F;margin:0 0 14px}
+  .band h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.8vw,30px);line-height:1.25;margin:0 0 10px}
+  .band p{margin:0;color:#D8D4C9;font-size:14px;line-height:1.7}
+  .band .band-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .band a.band-btn{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-decoration:none;border:1px solid #D9A28F;padding:10px 14px}
+  .band a.band-btn:hover{color:#E7B3A1;border-color:#E7B3A1}
+  .steps{counter-reset:step;list-style:none;padding:0;max-width:none}
+  .steps>li{counter-increment:step;border-top:1px solid var(--rule);padding:18px 0 14px 0}
+  .steps>li:last-child{border-bottom:1px solid var(--rule)}
+  .steps>li h3{margin-top:0}
+  .steps>li h3::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);margin-right:10px;vertical-align:2px}
+  .src{font-size:13.3px;color:var(--soft)}
+  .src p{margin:0 0 8px}
+  .lang{border-top:1px solid var(--ink);margin-top:58px;padding-top:8px}
+  footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--ink);color:var(--muted);font-size:12px;line-height:1.85}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  footer p{margin:0 0 6px;max-width:none}
+  @media(max-width:720px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}
+    .bar-in{flex-wrap:wrap}
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "사이트 소개 · About — RosyBloom Studio",
+  "url": "https://rosybloomstudio.com/about/",
+  "inLanguage": "ko",
+  "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/", "email": "rosebbong@naver.com"}
+}
+</script>
 </head>
 <body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="/">RosyBloom Studio<span>About</span></a>
+  <nav>
+    <a href="/">무료 도구</a>
+    <a href="/guides/">가이드</a>
+    <a href="/us-tariff/">미국 관세</a>
+    <a href="/treaty-wht/">조세조약</a>
+    <a href="/about/">소개</a>
+    <a href="/contact/">문의</a>
+  </nav>
+</div></div>
 <div class="wrap">
-  <div class="top"><a href="/">← RosyBloom Tools</a> · 2026-12-15</div>
-  <h1>사이트 소개</h1>
-  <p>RosyBloom Tools는 매일 쓰는 계산을 브라우저에서 한 번에 끝내려고 만든 작은 도구 모음입니다. 회원가입도, 설치도, 앱스토어 결제도 없습니다. 필요한 값을 넣고 결과를 보고, 인쇄하거나 PDF로 저장하면 끝입니다.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">RosyBloom Studio</a><span class="sep">/</span><span class="here">사이트 소개</span></nav>
 
-  <h2>지금 있는 도구</h2>
+  <p class="eyebrow">사이트 소개 · About · RosyBloom Studio</p>
+  <h1>규칙이 빽빽한 일을,<br><em>브라우저 안의 도구</em>로</h1>
+  <p class="lede">RosyBloom Studio는 무역·세금·화장품 성분 규제처럼 규칙이 빽빽한 업무를 위한 도구와 해설 브리프를 만드는 독립 소프트웨어 스튜디오입니다. 회원가입도, 설치도 없이 열면 바로 계산하고 인쇄할 수 있습니다.</p>
+  <p class="byline">최종 수정 2026-12-25 · 대한민국 · 개인 운영</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>만든 것</dt><dd>도구 16종<span class="mini">브리프 50편+ · 가이드 8편</span></dd></div>
+    <div class="fact"><dt>운영</dt><dd>RosyBloom Studio<span class="mini">개인 운영 · 독립 스튜디오</span></dd></div>
+    <div class="fact"><dt>만드는 방식</dt><dd>단일 HTML<span class="mini">브라우저 계산 · 서버 전송 없음</span></dd></div>
+    <div class="fact"><dt>데이터</dt><dd>공식 문서 대조<span class="mini">페이지마다 기준일 표기</span></dd></div>
+  </dl>
+
+  <h2 id="what"><span class="num">01 — WHAT WE MAKE</span>무엇을 만드는 곳인가</h2>
+  <p>RosyBloom Studio는 숫자와 규칙이 복잡한 일을 브라우저 안의 작은 도구로 바꾸는 스튜디오입니다. 회원가입 없이 쓰는 무료 도구 16종과, 그 도구 뒤에 있는 규칙을 설명하는 해설 브리프·가이드를 함께 만듭니다.</p>
   <ul>
-    <li><a href="/2027-planner-generator/">2027 습관 트래커 &amp; 주간 플래너</a> — 월별 습관 격자와 주간 페이지를 골라 A4·US Letter로 인쇄. 7개 언어, 3가지 색상.</li>
-    <li><a href="/2027-planner-generator/budget-calculator/">50/30/20 예산 계산기</a> — 실수령액을 필요·욕구·저축으로 나누고, 저축 목표까지 남은 개월 수를 계산.</li>
-    <li><a href="/2027-planner-generator/1688-margin-pro/">1688 셀러 마진 계산기</a> — 사입 원가를 개당 착지원가로 계산하고, 스마트스토어·쿠팡·자사몰별 손익분기 판매가를 비교. 중국어 옵션 번역 포함.</li>
-    <li><a href="/2027-planner-generator/alibaba-fba-calculator/">Alibaba / FBA Landed Cost</a> — 해상 CBM·항공 kg, 관세·VAT·프렙비를 반영한 착지원가와 Amazon FBA·Shopify·Etsy 마진(영문).</li>
+    <li><b>무료 도구</b> — 2027 습관 트래커·주간 플래너, 50/30/20 예산 계산기, 1688 셀러 마진 계산기, Alibaba/FBA 착지원가 계산기, B2B 무역 서류(PI·CI·PL) 생성기, 광고 ROAS·손익분기 계산기, Shopify ROAS 계산기, Etsy 수수료 계산기, 2026 연말정산 시뮬레이터, 미국 수출 관세 계산기, 조세조약 원천징수·Gross-up 계산기, 한국 부가세 체크, 글로벌 외부감사 의무 판정기, 한국 인바운드 컴플라이언스 달력, CosIng Watch, Landed-Cost &amp; Margin 계산기.</li>
+    <li><b>데이터 브리프</b> — 미국 수출 관세 브리프 10개 품목(프리셋 16종), 조세조약 원천징수 브리프 10개국(97개 조약국 요약표), EU·미국·한국 화장품 성분 브리프 30종.</li>
+    <li><b>해설 가이드</b> — 미국 관세 12.5% 바닥 확인법, 2026년 제한세율 적용신청서 실무, 1688 사입 마진·관부가세, 미국·영국·캐나다 임대소득 세금, Etsy 리스팅 점검, 한국 데이터 API. <a class="inline" href="/guides/">가이드·브리프 모음</a>에서 주제별로 볼 수 있습니다.</li>
   </ul>
 
-  <h2>만든 방식</h2>
-  <p>모든 페이지는 서버 없이 동작하는 단일 HTML 파일입니다. 계산은 이용자의 브라우저에서 실행되므로 입력값이 어디로도 전송되지 않고, 사이트가 느려지거나 계산이 멈추는 일도 없습니다. 페이지는 GitHub Pages로 배포되며, 데이터를 저장하거나 계정을 관리하는 백엔드는 두지 않았습니다.</p>
+  <h2 id="who"><span class="num">02 — WHO RUNS IT</span>누가 운영하는가</h2>
+  <p>RosyBloom Studio는 개인이 운영하는 독립 스튜디오입니다. 운영자는 외국계 금융기관, 상장사 중국법인 총괄, 상장사 감사팀에서 회계·감사·경영지원 업무를 해 온 실무자입니다. 관세·원천징수·착지원가·외부감사 의무처럼 이 사이트가 다루는 주제는 그 경력에서 실제로 부딪혀 온 일이라, “규칙이 어디서 바뀌고, 실무에서 어디서 틀리는지”를 기준으로 도구와 브리프를 설계했습니다.</p>
+  <p>기획·작성·검수는 운영자 한 사람이 맡고, 데이터 정리와 페이지 생성에는 스크립트와 AI 도구를 활용합니다. 그 범위와 검수 방식은 <a class="inline" href="/methodology/">데이터 기준과 편집 원칙</a>에 공개해 두었습니다.</p>
 
-  <h2>운영</h2>
-  <p>이 사이트는 개인이 운영합니다. 서버 비용을 상쇄하기 위해 Google AdSense 광고를 게재하고, 일부 고급 기능(노션 템플릿, Pro 번역·저장)은 Gumroad에서 유료로 판매합니다. 무료 계산기 기능은 계속 무료로 유지됩니다.</p>
+  <h2 id="whats-here"><span class="num">03 — WHAT IS HERE</span>사이트 구성</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>종류</th><th>내용</th><th>바로가기</th></tr></thead>
+    <tbody>
+      <tr><th>무료 도구 16종</th><td>계산기·생성기·판정기. 전부 브라우저에서 실행, 가입 없음.</td><td><a class="inline" href="/#tools">도구 목록</a></td></tr>
+      <tr><th>관세 · 조세 · 착지원가 허브 3곳</th><td>미국 수출 관세, 조세조약 원천징수, Landed-Cost &amp; Margin 계산기.</td><td><a class="inline" href="/us-tariff/">관세</a> · <a class="inline" href="/treaty-wht/">조세조약</a> · <a class="inline" href="/landed-cost/">착지원가</a></td></tr>
+      <tr><th>브리프 50편+</th><td>품목별·국가별·성분별로 공식 문서를 대조해 정리한 데이터 페이지. 기준일·출처 표기.</td><td><a class="inline" href="/guides/">가이드·브리프 모음</a></td></tr>
+      <tr><th>가이드 8편</th><td>규칙이 바뀐 지점과 실무에서 자주 틀리는 곳을 해설한 장문 글.</td><td><a class="inline" href="/guides/">가이드 모음</a></td></tr>
+      <tr><th>Korea Data APIs</th><td>한국 공개 데이터를 영문 JSON으로 바꾸는 Apify Actor 3종(개발자용).</td><td><a class="inline" href="/apis/">API 허브</a></td></tr>
+      <tr><th>업무 자동화 외주</th><td>같은 도구를 사업장에 맞춰 세팅하는 B2B 서비스.</td><td><a class="inline" href="/services/">서비스</a></td></tr>
+    </tbody>
+  </table></div>
 
-  <h2>정확성에 대해</h2>
-  <p>계산 결과는 참고용입니다. 관세율·부가세·마켓 수수료·금리는 품목, 계약, 시점에 따라 달라질 수 있으니 실제 신고·정산 전에는 관세사나 각 플랫폼의 최신 고지로 확인해 주세요. 오류를 발견하면 알려 주시면 바로 고치겠습니다.</p>
+  <h2 id="how"><span class="num">04 — HOW IT IS BUILT</span>만든 방식</h2>
+  <ul>
+    <li>모든 페이지는 서버 없이 동작하는 단일 HTML 파일입니다. 계산은 이용자의 브라우저에서 실행되므로 입력값이 어디로도 전송되지 않고, 사이트가 느려지거나 계산이 멈추는 일도 없습니다.</li>
+    <li>입력값은 페이지를 다시 열 때 기억하기 위해 브라우저의 저장소(localStorage)에만 남습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 삭제됩니다.</li>
+    <li>페이지는 GitHub Pages로 배포되며, 데이터를 저장하거나 계정을 관리하는 백엔드는 두지 않았습니다. 접속 통계는 쿠키를 쓰지 않는 Cloudflare Web Analytics로만 집계합니다.</li>
+    <li>이메일 알림(관심 성분·주제 변경 알림)은 이메일 주소와 관심 목록만 Cloudflare Workers KV에 보관하며, 메일 하단의 수신 거부 링크를 누르면 기록이 삭제됩니다.</li>
+  </ul>
 
-  <h2>문의</h2>
-  <p><a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">rosybloom01.gumroad.com</a> 스토어의 메시지로 연락해 주세요.</p>
+  <h2 id="accuracy"><span class="num">05 — ACCURACY</span>데이터와 정확성</h2>
+  <ul>
+    <li>브리프와 계산기의 숫자는 법령·고시·USITC HTS·USTR 고시·CBP CSMS·European Commission CosIng·US FDA 21 CFR·MFDS 고시·국세청 자료 같은 1차 공식 문서와 대조하고, 페이지마다 <b>기준일</b>과 출처를 적습니다.</li>
+    <li>공식 문서 해석이 갈리면 보수적인 쪽을 기본값으로 두고 다른 해석도 함께 적습니다.</li>
+    <li>오류가 확인되면 해당 페이지와 계산기 데이터를 함께 고치고 기준일·수정일을 갱신합니다. 처리 절차는 <a class="inline" href="/methodology/">데이터 기준과 편집 원칙</a>에 있습니다.</li>
+    <li>계산 결과는 참고용입니다. 관세율·부가세·마켓 수수료·금리는 품목, 계약, 시점에 따라 달라질 수 있으니 실제 신고·정산 전에는 세무사·회계사·관세사나 각 플랫폼의 최신 공지로 확인해 주세요.</li>
+    <li>RosyBloom Studio는 정부·조세당국·관세당국, 그리고 사이트에서 언급하는 어떤 기업과도 제휴 관계가 없습니다.</li>
+  </ul>
 
-  <div class="en">
-    <h2 style="margin-top:0">About (English summary)</h2>
-    <p>RosyBloom Tools is a small set of browser-only calculators: a 2027 habit tracker and weekly planner generator, a 50/30/20 budget calculator, a 1688 sourcing margin calculator, and an Alibaba / FBA landed-cost calculator. Every page is a single HTML file that runs entirely in your browser — no accounts, no backend, and nothing you type is uploaded. The site is hosted on GitHub Pages and is run by an individual; ads through Google AdSense and optional paid templates on Gumroad keep the free tools running. Results are estimates — confirm duty, tax and marketplace fees before you file or price. Contact the store at <a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">rosybloom01.gumroad.com</a>.</p>
+  <h2 id="funding"><span class="num">06 — HOW IT IS FUNDED</span>수익 구조</h2>
+  <ul>
+    <li><b>Google AdSense 광고</b> — 무료 도구와 페이지의 서버·도메인 비용을 상쇄하기 위해 게재합니다. 광고 문구와 배치는 Google이 정하며, 광고주가 계산 결과나 글의 결론에 영향을 주지 않습니다.</li>
+    <li><b>Gumroad 유료 상품</b> — 일부 고급 기능과 템플릿(플래너 PDF, 노션 템플릿, Pro 기능)을 유료로 판매합니다. 무료 도구의 기본 기능은 계속 무료로 유지됩니다.</li>
+    <li><b>파트너 임베드 위젯</b> — 다른 사이트에 계산기를 무료로 넣어 주고, 그 사이트의 이용자가 Pro 기능을 구매하면 제휴 수수료를 받습니다(<a class="inline" href="/widget/">무료 임베드 위젯</a>).</li>
+    <li><b>업무 자동화 외주</b> — 사업장 맞춤 세팅 서비스(<a class="inline" href="/services/">서비스·가격</a>).</li>
+  </ul>
+  <p>광고·제휴·외주와 편집의 경계는 <a class="inline" href="/methodology/">편집 원칙</a> 7항에 명시한 대로 유지합니다.</p>
+
+  <h2 id="contact"><span class="num">07 — CONTACT</span>문의</h2>
+  <p>오류 제보, 정정 요청, 개인정보·환불·인용·제휴 문의는 <a class="inline" href="/contact/">문의 페이지</a>와 이메일 <a class="inline" href="mailto:rosebbong@naver.com">rosebbong@naver.com</a>으로 받습니다. 결제·환불은 <a class="inline" href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">rosybloom01.gumroad.com</a> 스토어 메시지로도 연락할 수 있습니다.</p>
+
+  <div class="lang">
+    <h2 style="margin-top:24px"><span class="num">ABOUT — ENGLISH</span>About RosyBloom Studio (summary)</h2>
+    <p>RosyBloom Studio is an independent, individually operated software studio in the Republic of Korea. It builds browser-only tools and plain-language briefs for work where rules are dense: customs duties, treaty withholding tax, landed cost and margin, cosmetic ingredient regulation, and statutory audit thresholds.</p>
+    <p>There are 16 free tools (2027 habit tracker and weekly planner, 50/30/20 budget calculator, 1688 margin calculator, Alibaba/FBA landed-cost calculator, trade documents generator, ROAS calculators, Etsy fee calculator, year-end tax simulator, US export tariff calculator, treaty withholding calculator, Korea VAT check, global statutory audit check, Korea inbound compliance watch, CosIng Watch, and the Landed-Cost &amp; Margin calculator), plus more than 50 data briefs (10 Korean products for US tariffs, 10 treaty partners with a 97-partner table, 30 cosmetic ingredient briefs) and long-form guides. See the <a class="inline" href="/guides/">guides index</a>.</p>
+    <p>Every page is a single HTML file that runs entirely in your browser — no accounts, no backend, and nothing you type is uploaded; inputs stay in your browser's localStorage only. The site is hosted on GitHub Pages and uses cookieless Cloudflare Web Analytics for aggregate traffic counts. Figures are checked against primary official sources (USITC HTS, USTR, CBP, European Commission CosIng, US FDA, Korea MFDS, Korean statutes and NTS guidance) and each page states its “checked on” date. Where official readings differ we show the conservative figure. Read the <a class="inline" href="/methodology/">editorial standards</a>.</p>
+    <p>The studio is funded by Google AdSense ads, optional paid templates and Pro features on Gumroad, partner embed widgets and B2B automation services. Ads and partners do not change results. Results are estimates — confirm duty, tax and marketplace fees with a licensed professional before you file or price. Contact: <a class="inline" href="/contact/">contact page</a> or rosebbong@naver.com; payments and refunds: message the <a class="inline" href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>.</p>
   </div>
-
-  <footer>
-    <a href="/">홈</a> · <a href="/services/">업무 자동화 외주</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/budget-calculator/">예산</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/">FBA</a>
-  </footer>
+<footer>
+  <p><strong>RosyBloom Studio</strong> — <a href="/">무료 도구 16종</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/us-tariff/">미국 수출 관세 브리프</a> · <a href="/treaty-wht/">조세조약 원천징수 브리프</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a></p>
+  <p>모든 계산은 브라우저에서만 실행되며 입력값은 서버로 전송되지 않습니다. 이 사이트의 글과 계산 결과는 정보 제공용이며 법률·세무·회계·관세 자문이 아닙니다. RosyBloom Studio는 정부·조세당국·관세당국 및 언급된 어떤 기업과도 제휴 관계가 없습니다.</p>
+</footer>
 </div>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b728e42cf5be471586517ad7beeaaaa6"}'></script>
