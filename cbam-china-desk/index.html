@@ -78,7 +78,7 @@
   @media(max-width:860px){ .nav{display:none} .topbar .btn{margin-left:auto} }
 
   .hero{padding:62px 0 70px}
-  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
   .hero .subhead{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:58ch}
   .hero .subhead strong{color:var(--ink);font-weight:650}
   .trustline{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
@@ -338,20 +338,21 @@
         <h1>Your Chinese supplier's CBAM data — asked for <span class="q">in 中文</span>, checked before your verifier sees it.</h1>
         <p class="subhead">We are a <strong>Supplier Data Collection &amp; Pre-Check Desk</strong> for EU importers. We write to the Chinese installation operator in Simplified Chinese, chase the reply over email, WeChat and phone, and hand you a clean, traceable <strong>Supplier Data Desk Pack</strong> for the 2026 reporting year — in days, not quarters.</p>
         <div class="cta-row">
-          <a class="btn" href="#kit">Get the free 中文 Supplier Request Kit (PDF)</a>
+          <a class="btn" href="https://rosybloom01.gumroad.com/l/cbam-china-desk-1?wanted=true" target="_blank" rel="noopener noreferrer">Buy now — $149</a>
+          <a class="btn ghost" href="#kit">Get the free 中文 Supplier Request Kit (PDF)</a>
           <a class="link-arrow" href="#sample">See the 2-page sample pack →</a>
         </div>
-        <p class="micro">$149 per supplier · $349 for 3 suppliers · $99/month ongoing tracking · 2–4 page pack in 3–10 business days after the supplier is reachable.</p>
+        <p class="micro"><strong>Opens Gumroad checkout</strong> in a new tab (card or wallet · USD · receipt by Gumroad · <a href="/refund/">Refund policy</a>). $149 per supplier · $349 for 3 suppliers · $99/month ongoing tracking · 2–4 page pack in 3–10 business days after the supplier is reachable.</p>
         <p class="trustline"><strong>Not an accredited verifier.</strong> We collect supplier data and run a plausibility pre-check. We do not verify emissions, issue verification reports or certificates, or give legal or tax advice — that stays with your accredited verifier and advisers.</p>
       </div>
       <figure class="sample-shot">
-        <span class="pdf-tag">Sample · 2 pages</span>
+        <span class="pdf-tag">Sample · page 1 of 2</span>
         <a class="frame" href="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">
-          <img src="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.preview.png" width="1840" height="1287" alt="Preview of the two-page CBAM Supplier Data Desk Pack sample (fictional company), showing reply status, item-by-item reconciliation, plausibility check and gap log.">
+          <img src="/cbam-china-desk/downloads/cbam-sample-desk-pack-p1.png" width="910" height="1286" alt="Page 1 (summary) of the two-page CBAM Supplier Data Desk Pack sample — fictional company, showing reply status, checklist completion, request log, top risks and next actions.">
         </a>
         <figcaption>
           <span>Sample Desk Pack — fictional company, illustrative values</span>
-          <span class="mono">PDF · 2 pages</span>
+          <a class="link-arrow" href="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">Page 1 preview · View full 2-page sample PDF →</a>
         </figcaption>
       </figure>
     </div>
@@ -518,10 +519,11 @@
         </div>
       </div>
       <figure class="sample-shot">
+        <span class="pdf-tag">Sample · page 2 of 2</span>
         <a class="frame" href="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">
-          <img src="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.preview.png" width="1840" height="1287" alt="Two-page sample Supplier Data Desk Pack — page 1 summary and page 2 reconciliation table with gap log." loading="lazy">
+          <img src="/cbam-china-desk/downloads/cbam-sample-desk-pack-p2.png" width="910" height="1286" alt="Page 2 of the sample CBAM Supplier Data Desk Pack — 12-item reconciliation table with plausibility check and gap log with 中文 follow-up wording (fictional company)." loading="lazy">
         </a>
-        <figcaption><span>Sample / illustrative — fictional company</span><span class="mono">2-page PDF</span></figcaption>
+        <figcaption><span>Page 2 preview — reconciliation &amp; gap log · fictional company</span><a class="link-arrow" href="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">View full 2-page sample PDF →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -559,7 +561,8 @@
           <p class="eyebrow">Free kit · PDF · 2 pages</p>
           <h2>CBAM 中文 Supplier Request Kit</h2>
           <p class="body">Copy-paste Simplified-Chinese request templates (WeChat message + email), the 12-item data checklist in English and 中文, and a reply gap-log template you can put in a spreadsheet today.</p>
-          <a class="link-arrow" href="/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Download the kit (PDF) →</a>
+          <p class="small" style="margin-top:14px"><b>Enter your work email → the kit PDF link appears right here</b> (and is emailed to you once). No newsletter signup.</p>
+          <p class="small">Rather look first? <a href="#sample">See the 2-page sample pack →</a></p>
         </div>
         <div>
           <form class="kit-form" id="kit-form" novalidate>
@@ -647,6 +650,16 @@
   var btn = form.querySelector('button[type="submit"]');
   var sending = false, done = false;
   function show(kind, text) { msg.className = 'form-msg show ' + kind; msg.textContent = text; }
+  function showKitOk(email) {
+    msg.className = 'form-msg show ok';
+    msg.textContent = 'Done — the kit PDF link is on its way to ' + email + '. ';
+    var a = document.createElement('a');
+    a.href = '/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Open the kit PDF now (2 pages) →';
+    msg.appendChild(a);
+    msg.appendChild(document.createTextNode(' If it has not arrived in a few minutes, check your spam folder or email hello@rosybloomstudio.com.'));
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending || done) return;
@@ -678,10 +691,10 @@
       if (!data || !data.ok) throw new Error((data && data.error) || 'failed');
       sending = false; done = true;
       btn.textContent = old;
-      show('ok', 'Done — the kit PDF link is on its way to ' + email + '. If it has not arrived in a few minutes, check your spam folder or email hello@rosybloomstudio.com.');
+      showKitOk(email);
     }).catch(function () {
       sending = false; btn.disabled = false; btn.textContent = old;
-      show('warn', 'Something went wrong and nothing was stored. Please try again, or email hello@rosybloomstudio.com with “Kit” and we will send the PDF — the kit can also be opened from the download link above.');
+      show('warn', 'Something went wrong and nothing was stored. Please try again, or email hello@rosybloomstudio.com with “Kit” and we will send the PDF.');
     });
   });
 })();
