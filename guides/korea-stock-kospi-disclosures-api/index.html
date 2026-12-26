@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Pull KOSPI/KOSDAQ Financials &amp; Korean Disclosures in English (API, Python &amp; MCP) | RosyBloom Studio</title>
-<meta name="description" content="Pull KOSPI and KOSDAQ company digests in English — quote, PER/PBR, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows and translated Korean exchange disclosures — with one keyless Apify Actor. Real output, Python/curl/MCP examples and pricing.">
+<title>KOSPI/KOSDAQ Stock Data &amp; Disclosure API in English</title>
+<meta name="description" content="One Apify Actor: quote, PER/PBR, analyst consensus, 4 years of financials, English disclosures — Python, curl &amp; MCP. Up to 50 companies per run.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to Pull KOSPI/KOSDAQ Financials &amp; Korean Disclosures in English (API, Python &amp; MCP)">
-<meta property="og:description" content="Korea Stock Data API turns any KOSPI/KOSDAQ ticker — or the top N by market cap — into one English JSON item: quote, valuation, 4 years of financials, investor flows and translated exchange disclosures with impact hints.">
+<meta property="og:title" content="KOSPI/KOSDAQ Stock Data &amp; Disclosure API in English">
+<meta property="og:description" content="One Apify Actor: quote, PER/PBR, analyst consensus, 4 years of financials, English disclosures — Python, curl &amp; MCP. Up to 50 companies per run.">
 <meta property="og:url" content="https://rosybloomstudio.com/guides/korea-stock-kospi-disclosures-api/">
 <meta property="og:image" content="https://rosybloomstudio.com/apis/img/og-apis.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KOSPI/KOSDAQ Stock Data &amp; Disclosure API in English">
+<meta name="twitter:description" content="One Apify Actor: quote, PER/PBR, analyst consensus, 4 years of financials, English disclosures — Python, curl &amp; MCP. Up to 50 companies per run.">
 <meta name="google-adsense-account" content="ca-pub-1784227380756048">
 <style>
   :root{
@@ -110,7 +112,7 @@
 
   <p class="eyebrow">Korea stock data API · KOSPI · KOSDAQ · 2026 guide · keyless</p>
   <h1>How to pull <em>KOSPI/KOSDAQ</em> financials &amp; Korean disclosures in English</h1>
-  <p class="lede">Korean listed companies publish in Korean: Naver Finance's mobile JSON is the practical source for quotes, valuation, financials and filings, and DART needs its own key and Korean reading. The <b>Korea Stock Data API</b> Apify Actor bundles it into one English JSON item per company — quote, valuation, analyst consensus, four years of annual financials in KRW and USD, five sessions of investor flows, and recent exchange disclosures translated with category and impact hints. Pass tickers or ask for the top N by market cap — up to 50 companies per run, no OpenDART or KRX key.</p>
+  <p class="lede">Korean listed companies publish in Korean. The Korea Stock Data API Apify Actor turns Naver Finance quotes, valuation and disclosures into one English JSON item per company — quote, PER/PBR, analyst consensus, four years of financials in KRW and USD, five sessions of investor flows and English summaries of Korean filings. Run it from Python, curl or MCP; up to 50 companies per run.</p>
   <p class="byline">Updated 19 December 2026 · RosyBloom Studio</p>
 
   <div class="cta">
