@@ -1,0 +1,34 @@
+# RosyBloom Studio
+
+> Independent studio that builds free browser calculators and plain-English data briefs for trade, tax, landed cost and cosmetics ingredient compliance — plus paid done-for-you desks: the CBAM China Supplier Data Desk and the EU CosIng SKU Audit.
+
+Contact: hello@rosybloomstudio.com
+Site: https://rosybloomstudio.com/
+
+## Paid offers
+
+- [CBAM China Supplier Data Desk](https://rosybloomstudio.com/cbam-china-desk/): we ask your Chinese steel and aluminium suppliers for CBAM embedded-emissions data in Simplified Chinese, chase the reply over email, WeChat and phone, and deliver a 2–4 page Supplier Data Desk Pack for the 2026 reporting year. $149 per supplier · $349 for 3 suppliers · $99/month ongoing tracking. A free 中文 Supplier Request Kit (PDF) is on the page. Supplier Data Collection & Pre-Check Desk — not an accredited verifier, not legal or tax advice.
+- [EU CosIng SKU Audit](https://koreacosregwatch.com/sku-audit/): $49 per SKU (5-SKU pack $195, 10-SKU pack $349, Change Watch $29/month). A 2-page PDF screening of one product's INCI list against EU CosIng Annexes II–VI, delivered in 3 business days. Informational screening — not legal advice, not a Responsible Person service.
+- [Landed-Cost Pro](https://rosybloomstudio.com/landed-cost/): $19 one-time Excel workbook (.xlsx + Quick Reference PDF) that keeps the full landed-cost and margin model for Amazon FBA, Shopify and Coupang in one formula-driven file. The calculator on the same page is free.
+- [Services](https://rosybloomstudio.com/services/): done-for-you automation setup for trade and sourcing costs, accounting and settlement sheets, and Notion/Make workflows. From 150,000 KRW, free consultation, payment via Kmong or Soomgo escrow (Korean-language page).
+
+## Free tools
+
+- [Landed-Cost & Margin Calculator](https://rosybloomstudio.com/landed-cost/): per-unit landed cost, breakeven price, net margin and an Amazon FBA vs Shopify vs Coupang comparison. 2026 rules, no signup.
+- [2027 Planner Generator](https://rosybloomstudio.com/2027-planner-generator/): a free, printable 2027 habit tracker and weekly planner (A4 and US Letter) you build yourself — and the hub for the other free calculators (budget, 1688 margin, Alibaba FBA, ROAS breakeven, Etsy fee, US export tariff, China cosmetic factories, Korea VAT, global statutory audit check and more).
+- [Treaty withholding tax (조세조약 원천징수)](https://rosybloomstudio.com/treaty-wht/): Korean-language brief on treaty withholding rates for dividends, interest and royalties — 10-country detail plus a 97-treaty-country table (2026).
+- [US Export Tariff](https://rosybloomstudio.com/us-tariff/): HTS rates for 10 Korean export products and the 12.5% floor (2026 HTS) — Korean-language.
+- [CosIng Watch](https://rosybloomstudio.com/cosing-watch/): free EU CosIng Annex II–VI ingredient lookup and public change log; email watchlist alerts (paid Pro $19/month, Team $49/month) and Formula Watch for INCI formula scanning ($39/month).
+- [Guides](https://rosybloomstudio.com/guides/): explainers and data briefs on US export tariffs, treaty withholding, 1688 sourcing margins, US/UK/Canada rental income tax and Korea data APIs.
+- [APIs](https://rosybloomstudio.com/apis/): Korea data APIs — KOSPI/KOSDAQ disclosures, crypto kimchi premium, KOFIC box office and China beauty compliance data.
+
+## Standards and policies
+
+- [Methodology](https://rosybloomstudio.com/methodology/): where the figures come from, how default values are set, and how errors are corrected.
+- [Refund policy](https://rosybloomstudio.com/refund/): all digital sales are final except duplicate or erroneous charges and material defects.
+- [Terms](https://rosybloomstudio.com/terms/) · [Privacy](https://rosybloomstudio.com/privacy/) · [Contact](https://rosybloomstudio.com/contact/)
+
+## Disclaimers
+
+- Not legal advice. Not an accredited verifier. Nothing here is legal, tax, accounting or customs advice, and RosyBloom Studio does not act as a customs representative, Responsible Person or safety assessor.
+- Calculators and briefs are informational; only the official regulation and official texts are binding. Verify the current text before acting on it.
