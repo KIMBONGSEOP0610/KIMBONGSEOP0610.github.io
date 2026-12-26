@@ -1,0 +1,806 @@
+/**
+ * RosyBloom Studio — Webtool result email + lead capture (0-cost backend)
+ * ---------------------------------------------------------------------
+ * Apps Script Web App (Execute as: Me · Access: Anyone).
+ *
+ * POST body (text/plain JSON):
+ *   { tool: '1688-margin-pro', email: 'buyer@example.com', lang: 'ko',
+ *     summary: [["개당 착지원가", "12,345원"], ...], url: 'https://...', ref: '...' }
+ *
+ * What it does (all free, 0 KRW):
+ *   1) Appends one row to the Google Sheet named SHEET_NAME (created on first run).
+ *   2) Emails the person who asked a copy of THEIR OWN calculation summary
+ *      plus the free checklist for that tool (in their language).
+ *   3) Returns JSON { ok: true }.
+ *
+ * GET ?ping=1  -> { ok: true, service: 'rosybloom-webtool-leads' }
+ */
+
+var SHEET_NAME = 'RosyBloom Studio — Webtool Leads (2026-12)';
+var BRAND = 'RosyBloom Studio';
+var SITE = 'https://rosybloomstudio.com';
+var PACK_1688 = 'https://rosybloom01.gumroad.com/l/1688-supplier-verification-margin-audit';
+var PACK_KBEAUTY = 'https://rosybloom01.gumroad.com/l/kbeauty-export-marketplace-starter-pack';
+
+var TOOLS = {
+  '2027-planner-generator': {
+    lang: 'en',
+    subjectEn: 'Your 2027 Planner Setup Checklist (1-page PDF)',
+    subjectKo: '2027 플래너 세팅 체크리스트 (1페이지 PDF)',
+    titleEn: 'Your 2027 Planner Setup Checklist — download the 1-page PDF',
+    titleKo: '무료 2027 플래너 세팅 체크리스트 — 1페이지 PDF',
+    checklistTitleEn: 'The 2027 Planner Setup Checklist — 12 steps (print at 100%, margins None)',
+    checklistTitleKo: '2027 플래너 세팅 체크리스트 12단계 (100% 배율, 여백 없음으로 인쇄)',
+    checklistEn: [
+      'Pick the year\'s one-word theme — one word you want 2027 to be remembered by.',
+      'Choose three goals, not twelve — write each as a verb + a number + a date.',
+      'Decide how your week starts — Monday or Sunday; keep it the same all year.',
+      'Pick your months — print 1, 3, 6 or all 12 monthly habit grids.',
+      'Name 3–6 habits you will actually track — water, steps, reading, a 10-minute tidy…',
+      'Set a 2-minute habit check-in — same time, same place, one tick per day.',
+      'Add a monthly focus — one sentence: "This month I am making ___ easier."',
+      'Choose a monthly review day — last Sunday of the month, 10 minutes.',
+      'Make room for notes — keep one page at the back for ideas, receipts and phone numbers.',
+      'Print the first month before January 1 — print at 100%; margins None; headers off.',
+      'Pick where the sheet lives — desk, fridge or the inside cover of a notebook.',
+      'Plan the February reset — reprint the next month, drop one habit, keep the rest.'
+    ],
+    checklistKo: [
+      '2027년을 대표할 한 단어 테마 정하기 — 2027년을 기억할 단어 하나',
+      '목표는 12개가 아니라 3개 — 동사 + 숫자 + 날짜로 적기',
+      '한 주의 시작일 정하기 — 월요일 또는 일요일, 1년 내내 같은 요일로',
+      '인쇄할 달 고르기 — 월간 습관 그리드를 1·3·6·12개월 중 선택',
+      '실제로 기록할 습관 3~6개 정하기 — 물, 걸음 수, 독서, 10분 정리…',
+      '2분 습관 체크인 정하기 — 같은 시간, 같은 장소에서 하루 한 번 체크',
+      '월간 집중 주제 한 문장 — "이번 달은 ___을 더 쉽게 만든다."',
+      '월간 리뷰 요일 정하기 — 매달 마지막 일요일, 10분',
+      '메모 공간 만들기 — 뒤쪽 한 페이지는 아이디어·영수증·전화번호용',
+      '1월 1일 전에 첫 달 인쇄하기 — 100% 배율, 여백 없음, 머리글 끄기',
+      '인쇄물 둘 곳 정하기 — 책상, 냉장고, 노트 표지 안쪽',
+      '2월 리셋 계획 세우기 — 다음 달을 다시 인쇄하고 습관 하나만 빼기'
+    ],
+    nextTitleEn: 'Download the PDF & next steps',
+    nextTitleKo: 'PDF 내려받기 · 다음 단계',
+    nextEn: [
+      ['Download the 2027 Planner Setup Checklist — 1-page PDF (A4 + US Letter)', SITE + '/2027-planner-generator/downloads/2027-planner-setup-checklist.pdf'],
+      ['Full 20-page 2027 Minimalist Planner — $6', 'https://rosybloom01.gumroad.com/l/2027-minimalist-planner'],
+      ['Back to the free 2027 planner generator', SITE + '/2027-planner-generator/']
+    ],
+    nextKo: [
+      ['2027 플래너 세팅 체크리스트 내려받기 — 1페이지 PDF (A4 + US Letter)', SITE + '/2027-planner-generator/downloads/2027-planner-setup-checklist.pdf'],
+      ['20쪽 완성본 2027 Minimalist Planner — $6', 'https://rosybloom01.gumroad.com/l/2027-minimalist-planner'],
+      ['무료 2027 플래너 생성기로 돌아가기', SITE + '/2027-planner-generator/']
+    ]
+  },
+  '1688-margin-pro': {
+    lang: 'ko',
+    subjectKo: '1688 마진 계산 결과 + 무료 공급사 검증 체크리스트',
+    titleKo: '지금 계산한 1688 사입 마진 결과',
+    checklistTitleKo: '무료 · 1688 공급사 검증 12항목 체크리스트',
+    checklistKo: [
+      '营业执照(사업자등록증) 상호와 统一社会信用代码(18자리)가 판매 페이지 표기와 같은지',
+      '공장(工厂) 직영인지 무역상(贸易商)인지 — 공장 직영이면 단가·MOQ 협상 여지가 크다',
+      'MOQ와 혼색·혼사이즈(混批) 허용 범위를 숫자로 적어 두기',
+      '단가가 含税(부가세 13% 포함)인지 不含税인지',
+      '중국 내륙 운임(到付/预付)을 누가 내는지',
+      '샘플 단가·샘플 발송 리드타임(보통 3~7일)',
+      '대량 생산 리드타임(보통 7~30일)과 지연 시 처리',
+      '포장 방식·외박스 수량·박스당 중량/CBM 실측값 요청',
+      '원산지표기·KC 라벨 등 한국어 라벨 부착 가능 여부',
+      '검수 기준(AQL)과 불량 처리(재제작·환불) 합의',
+      '결제 방식(支付宝担保交易 / 对公转账)과 合同(계약서) 초안 받아 두기',
+      '최근 90일 재구매율·응답률·거래 리뷰 수 확인'
+    ],
+    nextTitleKo: '다음 단계',
+    nextKo: [
+      ['사입 마진·관부가세 계산 가이드 (무료)', SITE + '/guides/1688-margin-guide/'],
+      ['1688 Supplier Verification & Margin Audit Digest — $49 번들 (체크리스트 전체 + 중국어 협상 템플릿 + 마진·관세 시트)', PACK_1688],
+      ['1688 셀러 마진 계산기로 돌아가기', SITE + '/2027-planner-generator/1688-margin-pro/']
+    ]
+  },
+  'alibaba-fba-calculator': {
+    lang: 'en',
+    subjectEn: 'Your Alibaba / 1688 landed-cost result + free Supplier Verification Checklist',
+    titleEn: 'The landed-cost result you calculated',
+    checklistTitleEn: 'Free · 12-point Alibaba / 1688 Supplier Verification Checklist',
+    checklistEn: [
+      'Business licence (营业执照) company name matches the 18-digit Unified Social Credit Code on the listing',
+      'Factory-direct (工厂) or trading company (贸易商)? Factory-direct leaves more room on price and MOQ',
+      'MOQ and mixed-colour / mixed-size (混批) limits, written down as numbers',
+      'Is the unit price tax-inclusive (含税, 13% VAT) or not?',
+      'Who pays the China inland freight (到付 or 预付)?',
+      'Sample price and sample lead time (usually 3–7 days)',
+      'Mass-production lead time (usually 7–30 days) and what happens if it slips',
+      'Packing method, units per carton, measured weight and CBM per carton',
+      'Can they attach Korean origin labels or KC labels for your market?',
+      'Inspection standard (AQL) and the remedy for defects (rework or refund)',
+      'Payment via Alipay escrow (支付宝担保交易) or company transfer (对公转账) — with a written contract (合同)',
+      'Last-90-day repurchase rate, response rate and number of trade reviews'
+    ],
+    nextTitleEn: 'Next steps',
+    nextEn: [
+      ['1688 margin & duty guide (free)', SITE + '/guides/1688-margin-guide/'],
+      ['1688 Supplier Verification & Margin Audit Digest — $49 bundle (full checklist workbook, Chinese/English negotiation scripts, margin & duty sheets)', PACK_1688],
+      ['Back to the Alibaba / 1688 landed-cost calculator', SITE + '/2027-planner-generator/alibaba-fba-calculator/']
+    ]
+  },
+  'etsy-fee-calculator': {
+    lang: 'en',
+    subjectEn: 'Your Etsy fee & profit result + free Etsy Profit Checklist',
+    titleEn: 'The Etsy take-home result you calculated',
+    checklistTitleEn: 'Free · 12-point Etsy Listing & Profit Checklist',
+    checklistEn: [
+      'Every listing carries a $0.20 listing fee — count 1 per unit sold on a multi-quantity order',
+      '6.5% transaction fee applies to the full order total (item + shipping + gift wrap − discounts)',
+      'Etsy Payments processing fee is set by your bank country — re-check your country row every year',
+      'Regulatory operating fee applies to nine countries (UK, France, Italy, Spain, Turkey, India, etc.)',
+      'Offsite Ads: 15% under $10k (mandatory), 12% at $10k+ (optional), capped at $100 per order',
+      '2.5% currency conversion fee when your listing currency differs from your bank currency',
+      'VAT on seller fees if you are not VAT-registered (e.g. 20% in the UK)',
+      'Price from the break-even item price up — never below it, even on a sale',
+      'Use the 30% target-margin price as your default listing price and discount from there',
+      'All 13 tags used, each describing what the buyer actually types',
+      'Main keyword inside the first 40 characters of the title',
+      'Check every photo (square, well lit, lifestyle first) and add a short video'
+    ],
+    nextTitleEn: 'Next steps',
+    nextEn: [
+      ['Free Listing Lint Chrome extension — score any Etsy listing 0–100', 'https://chromewebstore.google.com/detail/listing-lint-for-etsy-sel/eahaohmnfbhhhmkhlpkdcejphpiglkpd'],
+      ['Listing Lint Pro — $4.99 lifetime (deep tag insights, history, bulk check)', 'https://rosybloom01.gumroad.com/l/listing-lint-pro'],
+      ['K-Beauty Export & Marketplace Starter Pack — $49 bundle (Hwahae category map, label & export checklist, margin sheets)', PACK_KBEAUTY],
+      ['Back to the Etsy Fee & Profit Calculator', SITE + '/2027-planner-generator/etsy-fee-calculator/']
+    ]
+  },
+  'shopify-roas-calculator': {
+    lang: 'en',
+    subjectEn: 'Your ROAS & profit result + free Ad Profit Guardrail Checklist',
+    titleEn: 'The ROAS result you calculated',
+    checklistTitleEn: 'Free · 10-point Ad Profit Guardrail Checklist',
+    checklistEn: [
+      'Know your break-even ROAS before you raise a bid: 1 ÷ contribution margin',
+      'Contribution margin = price − product cost − marketplace fee − fulfilment − payment fee',
+      'Max CPC = profit per order × margin you can give away ÷ conversion rate × 100',
+      'Judge campaigns on profit, not on ROAS alone — a high ROAS on a low-margin SKU can still lose money',
+      'Include VAT/GST correctly: marketplace payout is usually VAT-exclusive',
+      'Cap CPA at the profit you are willing to give up for a new customer',
+      'Watch fulfilment fees (FBA size tier, Shopify shipping) as a % of price',
+      'Re-check the break-even ROAS whenever a fee or product cost changes',
+      'Test one variable at a time (creative vs audience vs price)',
+      'Export your numbers monthly and keep them next to your P&L'
+    ],
+    nextTitleEn: 'Next steps',
+    nextEn: [
+      ['Ecommerce ROAS & Break-Even Profit Toolkit — $7 (Excel model, CSV templates, playbook)', 'https://rosybloom01.gumroad.com/l/roas-breakeven-toolkit'],
+      ['Back to the Shopify / Amazon FBA ROAS calculator', SITE + '/2027-planner-generator/shopify-roas-calculator/']
+    ]
+  },
+  'us-export-tariff-calculator': {
+    lang: 'ko',
+    subjectKo: '미국 수출 관세 계산 결과 + 무료 한국 수출 미국 통관 체크리스트 12항목',
+    titleKo: '지금 계산한 미국 수출 관세 결과',
+    checklistTitleKo: '무료 · 한국 수출 미국 통관 체크리스트 12항목',
+    checklistKo: [
+      'HTS 10자리 분류 확정 — CBP CROSS ruling·관세사(CHB) 확인',
+      'Column 1 General 세율과 HTS Special 열의 KR(한미 FTA) 세율 확인',
+      'Section 301 강제노동 12.5% 바닥(9903.05.71 / 9903.05.70) — Column 1이 12.5% 미만이면 합계 12.5%, 이상이면 추가 없이 그대로',
+      'Section 232 품목(9903.05.90 예외) — 철강·알루미늄·구리·자동차·목재·특허 의약품·반도체·태양광, 파생 품목·용도 면제 확인',
+      '주석 52(b)(9903.05.86) 면제 HTS 861개 세번 목록 — 8~10자리 전체로 대조',
+      '한미 FTA(KORUS) 원산지증명서 준비 — 12.5% 바닥 품목은 관세 유지·MPF $0(19 CFR 24.23), 12.5% 이상 품목은 세율 해석 갈림(주석 52(k))',
+      'MPF FY2027 0.3464% ($34.58~$670.86) · 간이통관 $2.77 · 우편 간이통관 MPF 없음',
+      'HMF 0.125% — 해상 화물만, 항공·특송·우편은 없음',
+      '정식통관 vs 간이통관 — 물품가액 $2,500 기준, 초과 시 원칙적으로 정식통관',
+      'de minimis $800 정지 — 2025-08-29 정지, $800 이하도 관세·수수료 부과(법률상 폐지 2027-07-01)',
+      '우편(우체국·USPS) — 2026-10-22 간이통관 제외 확대, 2027-01-20부터 정식통관 의무',
+      '통관 전 확인 — AD/CVD·쿼터·PGA(FDA·USDA 등) 해당 여부, 통관 서류(상업송장·포장명세서·B/L·Entry Summary 7501)'
+    ],
+    nextTitleKo: '다음 단계',
+    nextKo: [
+      ['1688 착지원가 계산기 — 사입 원가부터 손익분기까지', SITE + '/2027-planner-generator/1688-margin-pro/'],
+      ['무역 서류 생성기 (PI·CI·PL 무료)', SITE + '/2027-planner-generator/trade-docs-generator/'],
+      ['US Export Tariff Pro — US$19 평생 (HTS 무제한·선적 10건 비교·CSV·통관 PDF 4쪽)', 'https://rosybloom01.gumroad.com/l/us-export-tariff-pro'],
+      ['맞춤 세팅 대행 — $100부터 (Google Sheets 제작)', SITE + '/services/custom-setup/'],
+      ['미국 수출 관세 계산기로 돌아가기', SITE + '/2027-planner-generator/us-export-tariff-calculator/']
+    ]
+  },
+  'trade-docs-generator': {
+    lang: 'en',
+    subjectKo: '무역 서류(PI·CI·PL) 요약 + 무료 인코텀즈·L/C 서류 체크리스트 14항목',
+    titleKo: '지금 만든 무역 서류 요약',
+    checklistTitleKo: '무료 · 인코텀즈·L/C 서류 체크리스트 14항목',
+    checklistKo: [
+      '인코텀즈별 비용 귀속 확인 — EXW·FOB·CFR·CIF·DAP·DDP (운임·보험·통관 책임)',
+      'PI 유효기간·결제조건 — T/T 30/70, L/C at sight 등 계약 조건과 일치',
+      'HS 코드 6자리 일치 — 수입국 8/10자리 및 세율 확인',
+      '원산지 표기·원산지증명서(FTA·KORUS 등) 준비',
+      '통화·환율·금액 영문 표기 — 숫자와 영문 금액 대조',
+      '순중량·총중량·박스 수·CBM 합계 일치',
+      '마크·선적항/도착항·선명(Vessel/Voyage) 기재',
+      '은행 SWIFT·Beneficiary·계좌 정보 최신 확인',
+      '보험 — CIF는 ICC(A) 110% 기준',
+      '서명·직인 날인 및 발행인 표기',
+      '상업송장(CI)과 포장명세서(PL) 수량·금액 일치',
+      '검사·불일치 조항 — 품질·수량 이의제기 기한',
+      '통관·정산 서류 보관 — 수출신고필증·선하증권(B/L)·원산지증명서',
+      '사기 방지 — 계좌 변경은 전화·영상으로 별도 확인'
+    ],
+    nextTitleKo: '다음 단계',
+    nextKo: [
+      ['무역 서류 생성기 (PI·CI·PL)로 돌아가기', SITE + '/2027-planner-generator/trade-docs-generator/'],
+      ['TradeDocs Pro — US$9/월 또는 US$19 평생 (워터마크 제거·직인·프리셋 무제한·품목 CSV)', 'https://rosybloom01.gumroad.com/l/trade-docs-pro'],
+      ['TradeDocs Pro — Lifetime Licence US$19 (1회)', 'https://rosybloom01.gumroad.com/l/trade-docs-pro-lifetime'],
+      ['미국 수출 관세 계산기 (한국산 12.5% 바닥 · HTS)', SITE + '/2027-planner-generator/us-export-tariff-calculator/'],
+      ['맞춤 세팅 대행 — $100부터', SITE + '/services/custom-setup/']
+    ],
+    subjectEn: 'Your Trade Documents summary + free Incoterms & L/C Document Checklist (14 points)',
+    titleEn: 'The trade documents you generated',
+    checklistTitleEn: 'Free · 14-point Incoterms & L/C Document Checklist',
+    checklistEn: [
+      'Incoterms cost split confirmed — EXW / FOB / CFR / CIF / DAP / DDP (freight, insurance, clearance responsibility)',
+      'PI validity period and payment terms match the contract — T/T 30/70, L/C at sight, etc.',
+      'HS code matches at 6 digits — check the importing country 8/10-digit line and rate',
+      'Origin marking and certificate of origin (FTA / KORUS) prepared',
+      'Currency, exchange rate and amount in words match the figures',
+      'Net weight, gross weight, carton count and CBM totals agree',
+      'Shipping marks, port of loading / discharge and vessel / voyage stated',
+      'Bank SWIFT, beneficiary and account details are current',
+      'Insurance — CIF requires ICC(A) at 110% of the invoice value',
+      'Signed / stamped and issuer identified',
+      'Commercial Invoice and Packing List quantities and amounts match',
+      'Inspection / discrepancy clause — deadline to raise quality or quantity claims',
+      'Keep clearance and settlement records — export declaration, bill of lading (B/L), certificate of origin',
+      'Fraud protection — verify any bank-account change separately by phone or video'
+    ],
+    nextTitleEn: 'Next steps',
+    nextEn: [
+      ['Back to the Trade Documents Generator (PI · CI · PL)', SITE + '/2027-planner-generator/trade-docs-generator/'],
+      ['TradeDocs Pro — $9/month or $19 lifetime (no watermark, seal, unlimited presets, item CSV)', 'https://rosybloom01.gumroad.com/l/trade-docs-pro'],
+      ['TradeDocs Pro — Lifetime Licence $19 once', 'https://rosybloom01.gumroad.com/l/trade-docs-pro-lifetime'],
+      ['Korea → US Export Tariff Calculator (12.5% floor · HTS)', SITE + '/2027-planner-generator/us-export-tariff-calculator/'],
+      ['Done-for-you setup — from $100', SITE + '/services/custom-setup/']
+    ]
+  },
+  'china-cosmetic-factories': {
+    lang: 'en',
+    subjectEn: 'Your China cosmetic factory search + free China Cosmetic Sourcing & MoCRA Checklist',
+    titleEn: 'The China cosmetic factory search you ran',
+    checklistTitleEn: 'Free · 12-point China Cosmetic Sourcing & MoCRA / NMPA Checklist',
+    checklistEn: [
+      'NMPA filing / registration (备案·注册) — confirm the factory holds a valid NMPA cosmetic production licence (化妆品生产许可证)',
+      'FDA establishment registration (FEI) and US Agent — MoCRA requires renewal every 2 years (next 2027 cycle)',
+      'MoCRA product listing and ingredient list (including fragrance allergen disclosure) for each SKU',
+      'MoCRA adverse event reporting — US Agent contact ready; serious adverse event reported within 15 business days',
+      'MoCRA safety substantiation records for every product and ingredient kept on file',
+      'Good manufacturing practice — MoCRA GMP for smaller businesses; ISO 22716 for China plants',
+      'NMPA 2027-01-01 and 2028-01-01 banned-ingredient deadlines (4-MBC, ZPT, Lilial, D4...) — confirm formulation updates',
+      'Ingredient naming — INCI on US labels vs Chinese standard names on the NMPA filing, mapped one-to-one',
+      'Testing — microbial, heavy metals (Pb, As, Hg, Cd), COA per lot and stability tests',
+      'Label artwork — US ingredient list, net quantity, responsible person and country of origin',
+      'MOQ, sample lead time (3–7 days), mass production lead time (7–30 days), packing and CBM',
+      'Payment terms (Alipay escrow / T/T), written contract, and a third-party pre-shipment inspection (AQL)'
+    ],
+    nextTitleEn: 'Next steps',
+    nextEn: [
+      ['China cosmetic factories — FDA MoCRA search (7,194 facilities)', SITE + '/2027-planner-generator/china-cosmetic-factories/'],
+      ['K-Beauty Export & Marketplace Starter Pack — $49 bundle (regulatory and label checklists, margin sheets)', PACK_KBEAUTY],
+      ['Done-for-you setup — from $100', SITE + '/services/custom-setup/']
+    ]
+  },
+  'treaty-wht-calculator': {
+    lang: 'ko',
+    subjectKo: '조세조약 원천징수 계산 결과 + 무료 제출의무 체크리스트 10항목',
+    subjectEn: 'Your Korea treaty withholding result + free 10-point 2026 filing checklist',
+    titleKo: '지금 계산한 조약 제한세율·원천징수세액',
+    titleEn: 'The treaty withholding result you calculated',
+    checklistTitleKo: '무료 · 2026년 조세조약 원천징수 제출의무 체크리스트 10항목',
+    checklistTitleEn: 'Free · 10-point Korea treaty withholding & 2026 filing checklist',
+    checklistKo: [
+      '지급 전에 실질귀속자(외국 본사)에게서 제한세율 적용신청서와 실질귀속자 증빙(거주자증명서 등)을 받았는지 (법인세법 §98의6①)',
+      '서류가 없거나 미비하면 국내법 세율(배당·사용료·그 밖의 이자 22%, 국가·지자체·내국법인 채권이자 15.4%)로 원천징수하고 보완 요청 (§98의6③)',
+      '지급일이 속하는 달의 다음 달 10일까지 법인세(세무서)·지방소득세(지자체) 납부 (§98①, 지방세법 §103의52)',
+      '지급 연도의 다음 연도 2월 말일까지 신청서등·국외투자기구 신고서를 관할 세무서에 제출 — 2026-01-01 시행 (§98의6④)',
+      '신청서는 낸 날부터 3년 유효, 내용이 바뀌면 다음 지급 전에 재제출 (시행령 §138의7⑥)',
+      '지방소득세 포함 여부 — 미국은 별도(+10%) 10%→11%·12%→13.2%·15%→16.5%, 나머지 12개국은 제한세율에 포함 (서이46017-11633 등)',
+      '조약상 유형·요건 확인 — 배당 지분율·보유기간, 사용료의 저작권·장비·기술용역 구분, 국내 사용 여부',
+      '국내법 세율이 조약 상한보다 낮으면 낮은 쪽 적용 (예: 호주 이자 15% < 채권이자 15.4%)',
+      '과소 원천징수·미제출 리스크 — 서류 미제출 시 22% 원천징수, 경정청구는 원천징수한 달의 다음 달 11일부터 5년 (§98의6⑤)',
+      '지급자 서류 보관 5년 — 원천징수 납부기한 다음 날부터 (시행령 §138의7⑧)'
+    ],
+    checklistEn: [
+      'Before payment, get the reduced-rate application and beneficial-owner evidence (certificate of residence etc.) from the foreign recipient (Corporate Tax Act §98-6(1))',
+      'Without the documents, withhold at the domestic rate (dividends, royalties, other interest 22%; government / local / Korean-corporation bond interest 15.4%) and request them (§98-6(3))',
+      'Pay corporate tax (tax office) and local income tax (local government) by the 10th of the month after payment (§98(1); Local Tax Act §103-52)',
+      'File the applications and OIV reports with the competent district tax office by the end of February of the following year — in force 1 January 2026 (§98-6(4))',
+      'An application is valid for 3 years from filing; resubmit before the next payment if the facts change (Enforcement Decree §138-7(6))',
+      'Local income tax: separate +10% for the US only (10%→11%, 12%→13.2%, 15%→16.5%); the other 12 treaty partners include it in the treaty ceiling',
+      'Check the treaty category and conditions — dividend ownership and holding period, royalties (copyright / equipment / technical service), use in Korea',
+      'If the domestic rate is lower than the treaty ceiling, apply the lower rate (e.g. Australia interest 15% < bond interest 15.4%)',
+      'Under-withholding and late-document risk — 22% without documents; a refund claim is possible within 5 years from the 11th of the month after withholding (§98-6(5))',
+      'Keep the documents for 5 years from the day after the withholding due date (Enforcement Decree §138-7(8))'
+    ],
+    nextTitleKo: '다음 단계',
+    nextTitleEn: 'Next steps',
+    nextKo: [
+      ['조세조약 원천징수·Gross-up 계산기 (13개국 무료 · 97개국 비교표)', SITE + '/2027-planner-generator/treaty-wht-calculator/'],
+      ['Treaty WHT Pro — US$29 평생 (Gross-up 상세 · 지방세 분해 · 97개국 비교표 · 4쪽 리포트)', 'https://rosybloom01.gumroad.com/l/treaty-wht-pro'],
+      ['맞춤 세팅 문의 — $100부터', SITE + '/services/custom-setup/?lang=ko']
+    ],
+    nextEn: [
+      ['Korea Treaty Withholding & Gross-Up Calculator (13 treaty partners free · 97-partner matrix)', SITE + '/2027-planner-generator/treaty-wht-calculator/'],
+      ['Treaty WHT Pro — US$29 lifetime (gross-up detail, local tax split, 97-partner matrix, 4-page report)', 'https://rosybloom01.gumroad.com/l/treaty-wht-pro'],
+      ['Done-for-you setup — from $100', SITE + '/services/custom-setup/']
+    ]
+  },
+  'korea-vat-check': {
+    lang: 'en',
+    subjectEn: 'Your Korea VAT verdict + free 10-point simplified registration checklist',
+    subjectKo: '한국 부가세 판정 결과 + 무료 간편사업자등록 체크리스트 10항목',
+    titleEn: 'The Korea VAT verdict you checked',
+    titleKo: '지금 확인한 한국 부가세 판정 결과',
+    checklistTitleEn: 'Free · 10-point Korea VAT registration & filing checklist (VAT Act §53-2)',
+    checklistTitleKo: '무료 · 한국 부가세 간편사업자등록·신고 체크리스트 10항목 (부가가치세법 §53조의2)',
+    checklistEn: [
+      'Confirm you have no Korean place of business (branch, office, employees, dependent agent) — with one, register under §8 as a domestic business instead of §53-2',
+      'Confirm the service is an electronic service (VAT Act §53-2(1); Decree §96-2): games, audio, video, documents, software (SaaS, apps, AI), online ads, cloud, intermediation',
+      'Fix your Korea start date — simplified business registration is due within 20 days of it (§53-2(1))',
+      'Separate B2C from B2B and verify every business customer\'s 10-digit business registration number on the simplified Hometax system (사업자상태조회)',
+      'Check the platform rule — an app store, open marketplace or payment intermediary that collects the buyer\'s payment is the deemed supplier (§53-2(2))',
+      'Register on the simplified Hometax system (hometax.go.kr) — no paper documents; the district tax office notifies you by email (NTS guide: within 5 days)',
+      'Charge 10% VAT on Korean consumer sales and file every quarter by 25 Apr / 25 Jul / 25 Oct / 25 Jan (§53-2(4)) — no estimated notice is sent',
+      'Pay KRW into the assigned Woori Bank account (SWIFT HVBKKRSEXXX); convert foreign-currency sales at the period-end base rate (Decree §96-2(7))',
+      'Keep the transaction statement for 5 years — type of service, supply value and VAT, supply date, buyer registration number and name (§53-2(6)); no tax invoices (§33(1))',
+      'Watch the penalties: 1% unregistered penalty (§60(1)1-2) and 0.022%/day late payment (§47-4); from 2 Jan 2026 the NTS may request the transaction statement, due within 60 days (§53-2(7)–(8))'
+    ],
+    checklistKo: [
+      '한국에 사업장(지점·사무실·직원·종속대리인)이 없는지 확인 — 있으면 §53조의2가 아니라 §8로 국내 사업자 등록',
+      '서비스가 전자적 용역인지 확인(부가가치세법 §53조의2①; 시행령 §96조의2): 게임·음성·영상·전자문서·소프트웨어(SaaS·앱·AI), 온라인 광고, 클라우드, 국내 중개',
+      '한국 공급 개시일 확정 — 사업 개시일부터 20일 이내 간편사업자등록(§53조의2①)',
+      'B2C와 B2B 분리 — B2B 고객의 10자리 사업자등록번호를 받아 간편사업자용 홈택스(사업자상태조회)에서 확인',
+      '플랫폼 규칙 확인 — 앱스토어·오픈마켓·결제중개자가 구매자 대금을 받아 지급하면 그 제3자가 간주공급자(§53조의2②)',
+      '간편사업자용 홈택스(hometax.go.kr)에서 등록 — 종이 서류 없음, 관할 세무서가 이메일 통지(국세청 안내: 5일 내)',
+      '한국 소비자 매출에 10% 부가세 부과, 매 분기 4.25 / 7.25 / 10.25 / 1.25까지 신고(§53조의2④) — 예정고지서 없음',
+      '부여된 우리은행 계좌(SWIFT HVBKKRSEXXX)로 원화 납부, 외화 매출은 과세기간 종료일 기준환율로 환산(시행령 §96조의2⑦)',
+      '거래명세 5년 보관 — 용역 종류, 공급가액·부가세, 공급시기, 사업자인 공급받는 자의 등록번호·상호(§53조의2⑥), 세금계산서 없음(§33①)',
+      '가산세 주의: 미등록 1%(§60①1의2), 납부지연 0.022%/일(§47조의4). 2026-01-02부터 국세청 거래명세서 제출 요구 시 60일 내 제출(§53조의2⑦⑧)'
+    ],
+    nextTitleEn: 'Next steps',
+    nextTitleKo: '다음 단계',
+    nextEn: [
+      ['Korea VAT Check for Foreign Digital Sellers — free 5-question check', SITE + '/2027-planner-generator/korea-vat-check/'],
+      ['Korea VAT Check Pro — US$29 lifetime (VAT worksheet, 4-route comparison, Hometax walkthrough, 12-point checklist, 4-page report)', 'https://rosybloom01.gumroad.com/l/korea-vat-check-pro'],
+      ['Done-for-you setup — from $100', SITE + '/services/custom-setup/']
+    ],
+    nextKo: [
+      ['해외 디지털 셀러 한국 부가세 체크 — 무료 5문항 판정', SITE + '/2027-planner-generator/korea-vat-check/'],
+      ['Korea VAT Check Pro — US$29 평생 (부가세 계산표·4경로 비교·홈택스 절차·체크리스트 12항목·4쪽 리포트)', 'https://rosybloom01.gumroad.com/l/korea-vat-check-pro'],
+      ['맞춤 세팅 문의 — $100부터', SITE + '/services/custom-setup/']
+    ]
+  },
+  'global-statutory-audit-check': {
+    lang: 'en',
+    subjectEn: 'Your statutory audit verdict + free 10-point audit readiness checklist',
+    subjectKo: '법정 외부감사 판정 결과 + 무료 감사 준비 체크리스트 10항목',
+    titleEn: 'The statutory audit verdict you checked',
+    titleKo: '지금 확인한 법정 외부감사 판정 결과',
+    checklistTitleEn: 'Free · 10-point statutory audit readiness checklist (23 jurisdictions, law checked 21 Dec 2026)',
+    checklistTitleKo: '무료 · 법정 외부감사 준비 체크리스트 10항목 (23개 관할, 법령 확인 2026-12-21)',
+    checklistEn: [
+      'Identify the reporting entity and its legal form — listed, public-interest, bank and insurer companies are audited whatever their size; UK plc, Polish S.A., Lithuanian AB, Australian and Singapore public companies never get the small-company exemption.',
+      'Fix the reference year and figures — most countries test the preceding financial year (Korea: prior year-end; Poland: prior year; Estonia: the reporting year; France: one year is enough, obligation from the following year).',
+      'Use the right measures — balance-sheet total (gross assets, not net assets), net turnover, and the annual average number of employees (FTE).',
+      'Annualise any financial year that is not 12 months — Korea converts revenue to 12 months and treats part of a month as a full month; check the local annualisation rule elsewhere.',
+      'Count the criteria against the exact limits for your country and the right year — 2 of 3 in most countries; Korea 2 of 4 (LLC 3 of 5); Japan capital ≥ ¥500m or total liabilities ≥ ¥20bn; Norway any one limit; Estonia also a single high limit (€15m / €7.5m / 180).',
+      'Apply the two-year rule — DE, NL, LU, UK, IE, SE, DK, CZ, LV, PT, CH, SG and FI change the size class only when the limits are exceeded in two consecutive financial years (FI: the exemption fails if either year has two limits exceeded).',
+      'Test the group — consolidated totals can push the parent over the limit; check the group-exemption conditions (UK s.479A parent guarantee, NL art. 2:403, DE §264(3) HGB, FR halved limits €2.5m / €5m / 25 employees, SG small group on consolidated figures).',
+      'Convert euro thresholds at the right rate (Poland: NBP average rate on the balance-sheet date — 2025 data PLN 4.2267 → PLN 13,208,437.50 and PLN 26,416,875) and watch rounding at the boundary.',
+      'Pass the board or shareholder resolution to appoint the auditor before the deadline — Korea within 45 days of the year start (4 months for a first audit; before the year starts if an audit committee is mandatory); Singapore within 3 months of incorporation; UK 28 days after the accounts are sent; Germany before year-end, otherwise the court appoints (HGB §318(4)).',
+      'Document the exemption and the date checked — UK audit-exemption statement on the balance sheet; keep the evidence of the figures used; re-test every year as thresholds change (UK Apr 2025, EU 2024, Czechia 1 Jan 2026, Australia 1 Jul 2027, Singapore ACRA review pending).'
+    ],
+    checklistKo: [
+      '보고 법인과 법적 형태 확인 — 상장·공익법인·은행·보험은 규모와 무관하게 감사 대상이고, 영국 plc·폴란드 S.A.·리투아니아 AB·호주·싱가포르 공개회사는 공개회사 형태 자체가 소규모 면제를 받지 못합니다.',
+      '기준 연도와 수치 확정 — 대부분 직전 사업연도(한국: 직전 사업연도 말, 폴란드: 전년도, 에스토니아: 보고 연도, 프랑스: 1개 연도로 충분하나 이듬해부터 의무).',
+      '올바른 수치 사용 — 대차대조표 총액(순자산이 아닌 부채 차감 전 총자산), 순매출액, 연간 평균 종업원 수(FTE).',
+      '12개월이 아닌 사업연도는 환산 — 한국은 매출액을 12개월로 환산하고 1개월 미만도 1개월로 봅니다. 다른 국가도 현지 환산 규정 확인.',
+      '국가별·연도별 정확한 기준선으로 개수 세기 — 대부분 3개 중 2개, 한국은 4개 중 2개(유한회사 5개 중 3개), 일본 자본금 5억 엔 이상 또는 부채총액 200억 엔 이상, 노르웨이 하나라도, 에스토니아는 단일 상한(€15m/€7.5m/180) 포함.',
+      '2년 연속 규칙 적용 — 독일·네덜란드·룩셈부르크·영국·아일랜드·스웨덴·덴마크·체코·라트비아·포르투갈·스위스·싱가포르·핀란드는 2개 사업연도 연속 초과해야 등급이 바뀝니다(핀란드는 어느 한 해라도 2개 초과면 면제 실패).',
+      '그룹 판정 — 연결 합계로 모회사가 기준을 넘을 수 있으므로 그룹 면제 조건 확인(영국 §479A 모회사 보증, 네덜란드 2:403, 독일 §264③ HGB, 프랑스 절반 기준 €2.5m/€5m/25, 싱가포르 연결 기준 소규모 그룹).',
+      '유로 기준선은 올바른 환율로 환산하고 경계값 반올림 주의 — 폴란드는 대차대조표일 NBP 평균환율(2025년 데이터 PLN 4.2267 → PLN 13,208,437.50·26,416,875).',
+      '기한 전에 이사회·주주 결의로 감사인 선임 — 한국 사업연도 개시일부터 45일 이내(초도감사 4개월, 감사위원회 의무설치 회사는 개시 전), 싱가포르 설립 후 3개월, 영국 재무제표 발송 후 28일, 독일은 사업연도 종료 전 못 하면 법원이 선임(HGB §318④).',
+      '면제 증빙과 확인일 기록 — 영국은 대차대조표에 감사 면제 문구, 사용한 수치의 증빙 보관, 기준이 바뀌므로 매년 재확인(영국 2025-04, EU 2024, 체코 2026-01-01, 호주 2027-07-01, 싱가포르 ACRA 검토 중).'
+    ],
+    nextTitleEn: 'Next steps',
+    nextTitleKo: '다음 단계',
+    nextEn: [
+      ['Global Statutory Audit Check — 23 jurisdictions (free first-pass verdict, law checked 21 Dec 2026)', SITE + '/2027-planner-generator/global-statutory-audit-check/'],
+      ['Global Statutory Audit Check Pro — US$29 lifetime (group & subsidiary check, 23-country comparison table, auditor appointment deadlines, 12-point checklist, 4-page report)', 'https://rosybloom01.gumroad.com/l/global-statutory-audit-check-pro'],
+      ['Done-for-you setup — from $100', SITE + '/services/custom-setup/']
+    ],
+    nextKo: [
+      ['글로벌 외부감사 의무 판정기 — 23개국 무료 1차 판정(법령 확인 2026-12-21)', SITE + '/2027-planner-generator/global-statutory-audit-check/'],
+      ['Global Statutory Audit Check Pro — US$29 평생 (그룹·자회사 판정·23개국 비교표·감사인 선임 기한·체크리스트 12항목·4쪽 리포트)', 'https://rosybloom01.gumroad.com/l/global-statutory-audit-check-pro'],
+      ['맞춤 세팅 문의 — $100부터', SITE + '/services/custom-setup/']
+    ]
+  },
+  'korea-inbound-watch': {
+    lang: 'en',
+    subjectEn: 'Your Korea compliance calendar + free 10-point Korea inbound compliance checklist',
+    subjectKo: '한국 컴플라이언스 달력 + 무료 체크리스트 10항목',
+    titleEn: 'Your Korea inbound compliance calendar',
+    titleKo: '지금 만든 한국 컴플라이언스 달력',
+    checklistTitleEn: 'Free · 10-point Korea inbound compliance checklist (law checked 21 Dec 2026)',
+    checklistTitleKo: '무료 · 한국 인바운드 컴플라이언스 체크리스트 10항목 (법령 확인 2026-12-21)',
+    checklistEn: [
+      'Confirm your Korean footprint — a place of business (branch, office, employees, dependent agent) changes which VAT and corporate tax rules apply.',
+      'Fix your Korea start date for a digital service — simplified registration under VAT Act §53-2 is due within 20 days of starting.',
+      'Separate B2C from B2B — a business customer\'s 10-digit registration number is checked on simplified Hometax; B2B supplies are generally reverse-charged (§52).',
+      'Check the platform rule — an app store, marketplace or payment intermediary that collects the buyer\'s payment is the deemed supplier (§53-2(2)).',
+      'Diarise the four VAT dates — 25 Jan, 25 Apr, 25 Jul, 25 Oct — and the 10th of every month for withholding.',
+      'Prepare the transaction statement for §53-2 sales and keep it 5 years; from 2 Jan 2026 the NTS may request it, due within 60 days.',
+      'Keep a certificate of residence for every foreign payee and prepare the treaty-rate application — the new filing is due by the end of February of the following year (2026 payments: 2 Mar 2027).',
+      'Test the external audit thresholds on last year\'s numbers and appoint the auditor by D+45 (15 Feb 2027) — 4 months for a first audit, before the year starts for an audit committee.',
+      'Mark the AGM within 3 months of year-end; deliver financial statements to the auditor six weeks before and expect the audit report one week before.',
+      'Check the transfer-pricing thresholds: statements by 30 Jun; master/local file and CbCR by 31 Dec if revenue and cross-border related-party deals exceed KRW 100bn / KRW 50bn (or group revenue KRW 1tn / €750m).'
+    ],
+    checklistKo: [
+      '한국 내 형태(지점·사무실·직원·종속대리인) 확인 — 사업장 유무가 부가세·법인세 규칙을 바꿉니다.',
+      '디지털 서비스의 한국 개시일 확정 — 부가가치세법 §53조의2 간편사업자등록은 개시일부터 20일 이내입니다.',
+      'B2C와 B2B 분리 — 국내 사업자 고객의 10자리 사업자등록번호를 간편 홈택스에서 확인, B2B는 일반적으로 §52 대리납부.',
+      '플랫폼 규칙 확인 — 앱스토어·오픈마켓·결제중개자가 구매자 대금을 받으면 그 플랫폼이 간주공급자(§53조의2②).',
+      '부가세 네 날짜(1.25·4.25·7.25·10.25)와 매월 10일 원천세를 일정에 등록.',
+      '§53조의2 거래명세를 준비해 5년 보관 — 2026-01-02부터 국세청 요구 시 60일 내 제출.',
+      '외국인 지급처마다 거주자증명서를 확보하고 조약 적용신청서 준비 — 다음 해 2월 말일까지(2026년 지급분은 2027-03-02).',
+      '직전 연도 수치로 외부감사 기준을 확인하고 D+45(2027-02-15)까지 감사인 선임 — 초도감사 4개월, 감사위원회는 개시 전.',
+      '정기주주총회는 사업연도 종료 후 3개월 내 — 재무제표는 6주 전 감사인 제출, 감사보고서는 1주 전 수령.',
+      '이전가격 기준 확인: 국제거래명세서 등 6월 30일, 매출 1,000억·국제특수관계 거래 500억(또는 그룹 연결매출 1조/€750m) 초과 시 통합·개별기업보고서·국가별보고서 12월 31일.'
+    ],
+    nextTitleEn: 'Next steps',
+    nextTitleKo: '다음 단계',
+    nextEn: [
+      ['Korea Inbound Compliance Watch — free calendar & .ics download', SITE + '/2027-planner-generator/korea-inbound-watch/'],
+      ['Korea Inbound Compliance Watch — US$19/month (filing document matrix, board checklist, D-14/D-3 email alerts, 4-page report)', 'https://rosybloom01.gumroad.com/l/korea-inbound-compliance-watch'],
+      ['Korea VAT Check for foreign digital sellers — free', SITE + '/2027-planner-generator/korea-vat-check/'],
+      ['Done-for-you filing prep — from $150', SITE + '/services/custom-setup/']
+    ],
+    nextKo: [
+      ['Korea Inbound Compliance Watch — 무료 달력·.ics 다운로드', SITE + '/2027-planner-generator/korea-inbound-watch/'],
+      ['Korea Inbound Compliance Watch — 월 $19 (신고 서류 매트릭스·이사회 체크리스트·D-14/D-3 이메일 알림·4쪽 리포트)', 'https://rosybloom01.gumroad.com/l/korea-inbound-compliance-watch'],
+      ['해외 디지털 셀러 한국 부가세 체크 — 무료', SITE + '/2027-planner-generator/korea-vat-check/'],
+      ['맞춤 신고 준비 — $150부터', SITE + '/services/custom-setup/']
+    ]
+  },
+  'korea-inbound-watch-alerts': {
+    lang: 'en',
+    subjectEn: 'Korea compliance watch — your deadline alerts are registered (D-14 / D-3)',
+    subjectKo: '한국 컴플라이언스 워치 — D-14 / D-3 기한 알림 등록 완료',
+    titleEn: 'Your Korea compliance deadline watch is active',
+    titleKo: '한국 컴플라이언스 기한 알림이 등록되었습니다',
+    checklistTitleEn: 'What happens next',
+    checklistTitleKo: '앞으로 이렇게 진행됩니다',
+    checklistEn: [
+      'We saved the dates of the calendar you registered — you will get an email 14 days and 3 days before each deadline on it.',
+      'Each reminder names the deadline, its legal basis and a link back to the calendar so you can re-check it.',
+      'If your structure, fiscal year-end or filings change, register the new calendar again from the tool — the latest registration replaces the dates we use.',
+      'Rule or threshold changes that touch your structure are noted in the same emails.',
+      'Reference tool only — confirm each filing with your licensed Korean tax accountant (세무사) before you file.',
+      'To stop reminders, reply to any reminder email with "unsubscribe".'
+    ],
+    checklistKo: [
+      '등록하신 달력의 날짜를 저장했습니다 — 달력의 각 기한 14일 전과 3일 전에 메일을 보내드립니다.',
+      '각 알림에는 기한, 근거 법령, 달력으로 돌아가는 링크가 들어 있어 다시 확인할 수 있습니다.',
+      '형태·결산월·신고 항목이 바뀌면 도구에서 새 달력을 다시 등록하세요 — 마지막 등록값으로 알림을 보냅니다.',
+      '내 형태에 영향을 주는 규정·기준선 변경도 같은 메일에서 안내합니다.',
+      '참고 도구입니다 — 실제 신고 전 세무사와 확인하세요.',
+      '알림을 멈추려면 아무 알림 메일에나 답장으로 "unsubscribe"라고 보내 주세요.'
+    ],
+    nextTitleEn: 'Next steps',
+    nextTitleKo: '다음 단계',
+    nextEn: [
+      ['Korea Inbound Compliance Watch — calendar & .ics', SITE + '/2027-planner-generator/korea-inbound-watch/'],
+      ['Treaty WHT & Gross-Up calculator — free', SITE + '/2027-planner-generator/treaty-wht-calculator/'],
+      ['Global Statutory Audit Check — free', SITE + '/2027-planner-generator/global-statutory-audit-check/']
+    ],
+    nextKo: [
+      ['Korea Inbound Compliance Watch — 달력·.ics', SITE + '/2027-planner-generator/korea-inbound-watch/'],
+      ['조세조약 원천징수·Gross-up 계산기 — 무료', SITE + '/2027-planner-generator/treaty-wht-calculator/'],
+      ['글로벌 외부감사 의무 판정기 — 무료', SITE + '/2027-planner-generator/global-statutory-audit-check/']
+    ]
+  },
+  'cbam-china-desk': {
+    lang: 'en',
+    subjectEn: 'Your CBAM 中文 Supplier Request Kit (2-page PDF)',
+    titleEn: 'Your CBAM 中文 Supplier Request Kit — download the 2-page PDF',
+    checklistTitleEn: 'The 12-item CBAM supplier data checklist (EN / 中文) — data collection template only: RosyBloom Studio is not an accredited verifier; not legal or tax advice',
+    checklistEn: [
+      'Company name and USCC — 统一社会信用代码 (18 digits) of the installation operator',
+      'CN code(s) of the goods you import (e.g. 7318 15 42)',
+      'Installation / production site — 生产设施 name and address (not only the trading company)',
+      'Reporting period — calendar year 2026 (1 Jan – 31 Dec 2026)',
+      'Direct emissions — 直接排放 (tCO2e per tonne of product)',
+      'Indirect emissions — 间接排放 (electricity, tCO2e per tonne)',
+      'Precursors — 前体物 (wire rod 盘条, billet 钢坯, ingot 钢锭, anode 阳极…) and their embedded emissions',
+      'Electricity — annual consumption (MWh) and emission factor used',
+      'Monitoring plan — 监测计划 (method, meters, frequency)',
+      'Verifier status — accredited verifier engaged? name and date (if any)',
+      'Calculation basis — formula, system boundary, allocation method',
+      'Signatory — name, title, signature or company seal (盖章) and date'
+    ],
+    nextTitleEn: 'Download the PDF & next steps',
+    nextEn: [
+      ['Download the CBAM 中文 Supplier Request Kit — 2-page PDF (WeChat + email templates, 12-item checklist, gap log)', SITE + '/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf'],
+      ['See the 2-page sample Supplier Data Desk Pack (PDF)', SITE + '/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf'],
+      ['CBAM China Supplier Data Desk — 1 supplier ($149)', 'https://rosybloom01.gumroad.com/l/cbam-china-desk-1'],
+      ['CBAM China Supplier Data Desk — 3 suppliers ($349)', 'https://rosybloom01.gumroad.com/l/cbam-china-desk-3'],
+      ['CBAM China Supplier Data Desk — Monthly tracking ($99/month)', 'https://rosybloom01.gumroad.com/l/cbam-china-desk-monthly']
+    ]
+  },
+  'sku-audit-precheck': {
+    lang: 'en',
+    subjectEn: 'Your free 5-line INCI pre-check request — RosyBloom Studio',
+    titleEn: 'Your free 5-line INCI pre-check is in',
+    checklistTitleEn: 'What happens next — free 5-line INCI pre-check (koreacosregwatch.com/sku-audit/)',
+    checklistEn: [
+      'Within 2 business days we reply with up to 2 issues we can already see in the list you sent — the annex entry, the limit, and the article it comes from.',
+      'The reply also tells you whether the $49 SKU audit is needed. No charge and no commitment either way.',
+      'The free pre-check is a short note only. The 2-page PDF with the mandatory label wording, the placing / making-available dates and EUR-Lex sources is the $49 audit.',
+      'If you sent a product URL instead of an INCI list, we read the ingredient list published on that page.',
+      'Up to 2 issues · within 2 business days · capped at 5 pre-checks a week (first come).',
+      'Informational screening only — not legal advice, not a CPSR/PIF, not a CPNP/SCPN notification, and not a substitute for your Responsible Person or safety assessor.'
+    ],
+    nextTitleEn: 'Links & next steps',
+    nextEn: [
+      ['EU CosIng SKU Regulatory Change Audit — $49 per SKU (2-page PDF, 3 business days)', 'https://rosybloom01.gumroad.com/l/eu-sku-audit'],
+      ['Free sample audit — 2-page PDF (Retinol 0.3% Night Serum)', 'https://koreacosregwatch.com/sku-audit/assets/SKU-Regulatory-Audit-Sample-Retinol.pdf'],
+      ['The $49 audit & free pre-check page — what you get, pricing, FAQ', 'https://koreacosregwatch.com/sku-audit/'],
+      ['Questions? hello@rosybloomstudio.com', 'mailto:hello@rosybloomstudio.com']
+    ]
+  }
+};
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (e) {}
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    id = props.getProperty('SHEET_ID');
+    if (id) { try { return SpreadsheetApp.openById(id); } catch (e2) {} }
+    var ss = SpreadsheetApp.create(SHEET_NAME);
+    var sh = ss.getActiveSheet();
+    sh.setName('Leads');
+    sh.appendRow(['timestamp', 'tool', 'email', 'lang', 'summary', 'page_url', 'referrer', 'user_agent']);
+    sh.setFrozenRows(1);
+    props.setProperty('SHEET_ID', ss.getId());
+    return ss;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function esc_(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+  });
+}
+
+function buildEmail_(tool, cfg, lang, lines, pageUrl) {
+  var ko = (lang === 'ko');
+  var title = ko ? (cfg.titleKo || '요청하신 계산 결과입니다') : (cfg.titleEn || 'Your calculation result');
+  var checklistTitle = ko ? (cfg.checklistTitleKo || '무료 체크리스트') : (cfg.checklistTitleEn || 'Free checklist');
+  var checklist = (ko ? cfg.checklistKo : cfg.checklistEn) || [];
+  var nextTitle = ko ? (cfg.nextTitleKo || '다음 단계') : (cfg.nextTitleEn || 'Next steps');
+  var next = (ko ? cfg.nextKo : cfg.nextEn) || [];
+
+  var h = [];
+  h.push('<!doctype html><html><body style="margin:0;padding:24px;background:#f4f4ef;font-family:Arial,Helvetica,sans-serif;color:#1f221e">');
+  h.push('<div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #d7dbd3;border-radius:10px;overflow:hidden">');
+  h.push('<div style="padding:20px 24px;background:#2f6b57;color:#ffffff">');
+  h.push('<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">' + BRAND + ' · rosybloomstudio.com</div>');
+  h.push('<div style="font-size:22px;font-weight:bold;margin-top:6px">' + esc_(title) + '</div>');
+  h.push('</div>');
+
+  h.push('<div style="padding:20px 24px">');
+  if (lines.length) {
+    h.push('<table style="width:100%;border-collapse:collapse;font-size:14px">');
+    for (var i = 0; i < lines.length; i++) {
+      h.push('<tr><td style="padding:6px 8px;border-bottom:1px solid #e6e8e2;color:#6b7168;width:46%">' + esc_(lines[i][0]) + '</td>' +
+        '<td style="padding:6px 8px;border-bottom:1px solid #e6e8e2;font-weight:bold;text-align:right">' + esc_(lines[i][1]) + '</td></tr>');
+    }
+    h.push('</table>');
+    h.push('<p style="font-size:12px;color:#6b7168;margin:8px 0 0">' + (ko ? '위 값은 요청하신 순간에 브라우저에서 계산된 결과입니다. 환율·요금이 바뀌면 다시 계산해 보세요.' : 'These figures were calculated in your browser at the moment you asked. Rates and fees change — re-run the calculator any time.') + '</p>');
+  }
+
+  if (checklist.length) {
+    h.push('<h2 style="font-size:16px;margin:24px 0 8px;color:#2f6b57">' + esc_(checklistTitle) + '</h2>');
+    h.push('<ol style="font-size:14px;line-height:1.55;padding-left:20px;margin:0">');
+    for (var j = 0; j < checklist.length; j++) h.push('<li style="margin-bottom:4px">' + esc_(checklist[j]) + '</li>');
+    h.push('</ol>');
+  }
+
+  if (next.length) {
+    h.push('<h2 style="font-size:16px;margin:24px 0 8px;color:#2f6b57">' + esc_(nextTitle) + '</h2>');
+    h.push('<ul style="font-size:14px;line-height:1.55;padding-left:20px;margin:0">');
+    for (var k = 0; k < next.length; k++) h.push('<li style="margin-bottom:6px"><a href="' + esc_(next[k][1]) + '" style="color:#2f6b57">' + esc_(next[k][0]) + '</a></li>');
+    h.push('</ul>');
+  }
+
+  h.push('</div>');
+  h.push('<div style="padding:14px 24px;background:#f4f4ef;font-size:11px;color:#6b7168;line-height:1.5">');
+  if (tool === 'sku-audit-precheck') {
+    h.push('You received this one-time email because you asked for a free 5-line INCI pre-check on ' + (pageUrl ? '<a href="' + esc_(pageUrl) + '" style="color:#6b7168">' + esc_(pageUrl) + '</a>' : '<a href="https://koreacosregwatch.com/sku-audit/" style="color:#6b7168">koreacosregwatch.com/sku-audit/</a>') + '. You are not subscribed to a newsletter. Questions or removal: <a href="mailto:hello@rosybloomstudio.com" style="color:#6b7168">hello@rosybloomstudio.com</a>. Informational screening only — not legal advice, not a CPSR/PIF or CPNP/SCPN notification. RosyBloom Studio, koreacosregwatch.com.</div>');
+  } else {
+    h.push((ko ? '이 메일은 ' : 'You received this one-time email because you asked for your result on ') + (pageUrl ? '<a href="' + esc_(pageUrl) + '" style="color:#6b7168">' + esc_(pageUrl) + '</a>' : 'rosybloomstudio.com') + (ko ? ' 에서 결과를 요청했기 때문에 한 번만 발송되었습니다. 뉴스레터에 자동 등록되지 않습니다. 문의: ' : '. You are not subscribed to a newsletter. Reply to this email for help.') + '</div>');
+  }
+  h.push('</div></body></html>');
+  return h.join('');
+}
+
+function stripHtml_(html) {
+  return String(html)
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|tr|li|h\d|div)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
+var WATCH_SHEET = 'Watch';
+var REMIND_DAYS = [14, 3];
+
+function getWatchSheet_() {
+  var ss = getSheet_();
+  var sh = null;
+  try { sh = ss.getSheetByName(WATCH_SHEET); } catch (e) {}
+  if (!sh && ss.insertSheet) {
+    sh = ss.insertSheet(WATCH_SHEET);
+    try { sh.appendRow(['created_at', 'email', 'lang', 'profile', 'fye', 'year', 'items_json', 'active', 'last_sent']); sh.setFrozenRows(1); } catch (e1) {}
+  }
+  return sh;
+}
+
+/**
+ * Daily trigger (install from the Apps Script editor: Triggers -> sendDeadlineReminders
+ * -> Time-driven -> Day timer). Reads the Watch sheet and emails a D-14 / D-3 reminder
+ * for every deadline stored by the Korea Inbound Compliance Watch page.
+ */
+function sendDeadlineReminders() {
+  var sh = getWatchSheet_();
+  if (!sh) return { ok: false, error: 'no_watch_sheet' };
+  var last = 1;
+  try { last = sh.getLastRow(); } catch (e) { last = 1; }
+  if (last < 2) return { ok: true, sent: 0 };
+  var vals = sh.getRange(2, 1, last - 1, 9).getValues();
+  var tz = 'Asia/Seoul';
+  try { tz = Session.getScriptTimeZone() || 'Asia/Seoul'; } catch (e2) {}
+  var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var todayMs = Date.parse(today + 'T00:00:00Z');
+  var sent = 0;
+  for (var r = 0; r < vals.length; r++) {
+    var row = vals[r];
+    var email = String(row[1] || '').trim();
+    var active = row[7];
+    if (!email || active === false || String(active).toLowerCase() === 'false') continue;
+    var items = [];
+    try { items = JSON.parse(String(row[6] || '[]')); } catch (e3) { continue; }
+    if (!items || !items.length) continue;
+    var lang = String(row[2] || 'en') === 'ko' ? 'ko' : 'en';
+    var lastSent = String(row[8] || '');
+    var due = [];
+    for (var i = 0; i < items.length; i++) {
+      var d = String(items[i].d || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+      var diff = Math.round((Date.parse(d + 'T00:00:00Z') - todayMs) / 86400000);
+      if (REMIND_DAYS.indexOf(diff) >= 0) due.push({ d: d, t: String(items[i].t || ''), b: String(items[i].b || ''), days: diff });
+    }
+    if (!due.length) continue;
+    due.sort(function (a, b) { return a.days - b.days; });
+    var latest = due[due.length - 1].d;
+    var latestKey = latest + '|' + due[0].days;
+    if (lastSent && latestKey === lastSent) continue;
+    var ko = (lang === 'ko');
+    var subject = 'D-' + due[0].days + ' · ' + (ko ? due[0].t : due[0].t) + (ko ? ' — 한국 컴플라이언스 기한 알림' : ' — Korea compliance deadline reminder');
+    var rowsHtml = due.map(function (x) {
+      return '<tr><td style="padding:6px 8px;border-bottom:1px solid #e6e8e2;width:30%;font-weight:bold">D-' + x.days + ' · ' + esc_(x.d) + '</td><td style="padding:6px 8px;border-bottom:1px solid #e6e8e2">' + esc_(x.t) + (x.b ? ' <span style="color:#6b7168">(' + esc_(x.b) + ')</span>' : '') + '</td></tr>';
+    }).join('');
+    var html = '<!doctype html><html><body style="margin:0;padding:24px;background:#f4f4ef;font-family:Arial,Helvetica,sans-serif;color:#1f221e">' +
+      '<div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #d7dbd3;border-radius:10px;overflow:hidden">' +
+      '<div style="padding:20px 24px;background:#2f6b57;color:#ffffff"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">' + BRAND + ' · Korea Inbound Compliance Watch</div>' +
+      '<div style="font-size:22px;font-weight:bold;margin-top:6px">' + (ko ? '한국 기한이 다가옵니다' : 'A Korean filing deadline is coming up') + '</div></div>' +
+      '<div style="padding:20px 24px"><table style="width:100%;border-collapse:collapse;font-size:14px">' + rowsHtml + '</table>' +
+      '<p style="font-size:12px;color:#6b7168;margin:14px 0 0">' + (ko ? '이 알림은 Korea Inbound Compliance Watch에 등록하신 달력을 기준으로 보냈습니다. 받기 싫으면 이 메일에 "unsubscribe"로 답장해 주세요.' : 'You received this because you registered your Korea compliance calendar for alerts. To stop them, reply "unsubscribe" to this email.') + '</p></div>' +
+      '<div style="padding:14px 24px;background:#f4f4ef;font-size:11px;color:#6b7168">Reference tool — not tax or legal advice. ' + esc_(SITE + '/2027-planner-generator/korea-inbound-watch/') + '</div>' +
+      '</div></body></html>';
+    try {
+      MailApp.sendEmail({ to: email, name: BRAND, subject: subject, body: stripHtml_(html), htmlBody: html });
+      try { sh.getRange(r + 2, 9).setValue(latestKey); } catch (e4) {}
+      sent++;
+    } catch (e5) {}
+  }
+  return { ok: true, sent: sent, today: today };
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.ping) return json_({ ok: true, service: 'rosybloom-webtool-leads', time: new Date().toISOString() });
+  return json_({ ok: false, error: 'POST JSON to this endpoint' });
+}
+
+function doPost(e) {
+  try {
+    var raw = (e && e.postData && e.postData.contents) || '';
+    var data = {};
+    try { data = JSON.parse(raw); } catch (err) { data = (e && e.parameter) || {}; }
+    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e3) { data = {}; } }
+
+    var email = String(data.email || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
+      return json_({ ok: false, error: 'invalid_email' });
+    }
+
+    var tool = String(data.tool || 'unknown').slice(0, 60);
+    var lang = (data.lang === 'ko') ? 'ko' : 'en';
+    var lines = [];
+    if (Object.prototype.toString.call(data.summary) === '[object Array]') {
+      for (var i = 0; i < data.summary.length && i < 40; i++) {
+        var r = data.summary[i];
+        if (Object.prototype.toString.call(r) === '[object Array]' && r.length >= 2) {
+          lines.push([String(r[0]).slice(0, 120), String(r[1]).slice(0, 200)]);
+        }
+      }
+    }
+    var pageUrl = String(data.url || '').slice(0, 300);
+    var ref = String(data.ref || '').slice(0, 200);
+
+    var watchItems = [];
+    if (Object.prototype.toString.call(data.watch) === '[object Array]') {
+      for (var w = 0; w < data.watch.length && w < 80; w++) {
+        var it = data.watch[w] || {};
+        var wd = String(it.d || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(wd)) continue;
+        watchItems.push({ d: wd, t: String(it.t || '').slice(0, 160), b: String(it.b || '').slice(0, 100) });
+      }
+    }
+
+    var cache = CacheService.getScriptCache();
+    var rlKey = 'rl_' + tool + '_' + email.toLowerCase();
+    if (cache.get(rlKey)) return json_({ ok: true, throttled: true });
+    cache.put(rlKey, '1', 45);
+
+    var ss = getSheet_();
+    var sh = ss.getSheetByName('Leads') || ss.getActiveSheet();
+    var summaryText = lines.map(function (x) { return x[0] + ': ' + x[1]; }).join(' | ');
+    var note = String(data.note || '').replace(/\r/g, '').trim().slice(0, 600);
+    if (note && tool === 'sku-audit-precheck') summaryText = 'Pre-check note: ' + note.replace(/\s+/g, ' ');
+    sh.appendRow([new Date(), tool, email, lang, summaryText, pageUrl, ref, String(data.ua || '').slice(0, 180)]);
+
+    if (watchItems.length) {
+      try {
+        var wsh = getWatchSheet_();
+        if (wsh) wsh.appendRow([new Date(), email, lang, String(data.profile || '').slice(0, 30), String(data.fye || '').slice(0, 4), String(data.year || '').slice(0, 8), JSON.stringify(watchItems), true, '']);
+      } catch (e4) {}
+    }
+
+    var cfg = TOOLS[tool] || {};
+    var subject = (lang === 'ko')
+      ? (cfg.subjectKo || BRAND + ' — 요청하신 계산 결과')
+      : (cfg.subjectEn || BRAND + ' — your calculation result');
+    var emailLines = (tool === 'sku-audit-precheck') ? [] : lines;
+    var html = buildEmail_(tool, cfg, lang, emailLines, pageUrl);
+    MailApp.sendEmail({
+      to: email,
+      name: BRAND,
+      subject: subject,
+      body: stripHtml_(html),
+      htmlBody: html
+    });
+    return json_({ ok: true, sent: true });
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
