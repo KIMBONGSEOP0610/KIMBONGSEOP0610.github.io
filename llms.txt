@@ -34,6 +34,10 @@ Site: https://rosybloomstudio.com/
 
 - [EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84, the 4-hectare rule & GeoJSON format](https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/): why Amap/Gaode and Baidu pins (GCJ-02, BD-09) are 300–600 m off WGS84, what EUDR Article 9 requires (WGS84/EPSG:4326, at least 6 decimal digits, a point for plots ≤4 ha and a polygon for >4 ha, GeoJSON RFC 7946), the four China traps, and copy-paste WeChat and email requests in 中文 and English.
 
+## EU Machinery guides (China Desk)
+
+- [EU 2023/1230 Article 13: the 9-point checklist for Chinese machine suppliers](https://rosybloomstudio.com/machinery-china-desk/eu-2023-1230-article-13-china-supplier-checklist/): what changes on 20 January 2027 with no transition period (Directive 2006/42/EC repealed the same day; only products placed on the EU market before that date are saved by Art. 52(1)), the 9 documents an EU importer must verify under Article 13(2)–(5) and (8) — Annex V, Part A EU declaration of conformity, Annex IV Part A technical documentation, CE marking and notified body number, model/year/serial number, manufacturer contact, importer details, instructions in the destination language, storage and transport — the five China document traps (trading company vs manufacturer, “CE certificate”, old Directive DoC, missing notified body number, Chinese-only manual), and copy-paste 中文 and English WeChat and email requests.
+
 ## Standards and policies
 
 - [Methodology](https://rosybloomstudio.com/methodology/): where the figures come from, how default values are set, and how errors are corrected.
