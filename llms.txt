@@ -22,6 +22,11 @@ Site: https://rosybloomstudio.com/
 - [Guides](https://rosybloomstudio.com/guides/): explainers and data briefs on US export tariffs, treaty withholding, 1688 sourcing margins, US/UK/Canada rental income tax and Korea data APIs.
 - [APIs](https://rosybloomstudio.com/apis/): Korea data APIs — KOSPI/KOSDAQ disclosures, crypto kimchi premium, KOFIC box office and China beauty compliance data.
 
+## CBAM guides (China Desk)
+
+- [China steel CBAM default values vs actual supplier data (2026–2028)](https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/): China's default values for 14 steel CN codes (e.g. CN 7207 12 10: 3.169 tCO2e/t), the 10% → 20% → 30% mark-up for 2026–2028, and what a Chinese installation operator must provide for verified actual values.
+- [How to request CBAM data from Chinese suppliers — WeChat & email templates (中文/English)](https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/): copy-paste Simplified-Chinese WeChat and email templates, replies to eight common objections, a 12-item gap checklist and a light plausibility check.
+
 ## Standards and policies
 
 - [Methodology](https://rosybloomstudio.com/methodology/): where the figures come from, how default values are set, and how errors are corrected.

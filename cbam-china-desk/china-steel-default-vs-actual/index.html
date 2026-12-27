@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Steel CBAM Default Values vs Actual Supplier Data (2026–2028) | RosyBloom Studio</title>
+<meta name="description" content="China's CBAM default values by CN code (CN 7207 12 10: 3.169 tCO2e/t) with the 10% → 20% → 30% mark-up for 2026–2028, and what verified actual values need.">
+<link rel="canonical" href="https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="China steel CBAM: default values vs actual supplier data (2026–2028)">
+<meta property="og:description" content="China's CBAM default values by CN code (CN 7207 12 10: 3.169 tCO2e/t) with the 10% → 20% → 30% mark-up for 2026–2028, and what verified actual values need.">
+<meta property="og:url" content="https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/">
+<meta property="og:site_name" content="RosyBloom Studio — CBAM China Supplier Data Desk">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="China steel CBAM: default values vs actual supplier data (2026–2028)">
+<meta name="twitter:description" content="China's CBAM default values by CN code (CN 7207 12 10: 3.169 tCO2e/t) with the 10% → 20% → 30% mark-up for 2026–2028, and what verified actual values need.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c19'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fbf9f4' text-anchor='middle'%3ER%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23b04a2a'/%3E%3C/svg%3E">
+<style>
+
+  :root{
+    --ink:#1d1c19; --ink-soft:#3b3832; --muted:#6f6a60;
+    --paper:#fbf9f4; --band:#f3efe5; --card:#ffffff;
+    --line:#ded7c9; --line-strong:#c7bfad;
+    --clay:#b04a2a; --clay-dark:#8b381d; --clay-tint:#f7e9e1; --clay-soft:#e9a383;
+    --green:#3f6b4a; --gold:#a67822;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1120px; --pad:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--clay-dark);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--clay)}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  section{scroll-margin-top:76px}
+  .sec{padding:76px 0}
+  .sec-tight{padding:56px 0}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 14px}
+  .eyebrow.muted{color:var(--muted)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400}
+  h1{font-size:clamp(33px,4.3vw,56px);line-height:1.08;letter-spacing:-.012em;margin:0 0 20px}
+  h1 .q{color:var(--clay)}
+  h2{font-size:clamp(26px,3.1vw,38px);line-height:1.16;letter-spacing:-.008em;margin:0 0 14px;max-width:26ch}
+  h2.wide{max-width:34ch}
+  h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+  p{margin:0 0 16px}
+  .lede{font-size:18px;line-height:1.62;color:var(--ink-soft);max-width:62ch}
+  .body{color:var(--ink-soft);max-width:66ch}
+  .small{font-size:13px;color:var(--muted);line-height:1.55}
+  .mono{font-family:var(--mono);font-size:12px}
+  .sec-head{margin-bottom:36px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:650;line-height:1.25;padding:14px 22px;border-radius:9px;border:1px solid transparent;background:var(--clay);color:#fff;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .btn:hover{background:var(--clay-dark);color:#fff}
+  .btn.dark{background:var(--ink)}
+  .btn.dark:hover{background:#000}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--ink);background:rgba(29,28,25,.04);color:var(--ink)}
+  .btn.block{display:flex;width:100%}
+  .link-arrow{font-size:15px;font-weight:600;color:var(--clay-dark);text-decoration:none;border-bottom:1px solid rgba(176,74,42,.45);padding-bottom:2px}
+  .link-arrow:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:28px 0 0}
+  .micro{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand b{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em}
+  .brand span{font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .nav{display:flex;gap:24px;margin-left:auto}
+  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
+  .nav a:hover{color:var(--clay)}
+  .topbar .btn{padding:9px 16px;font-size:13.5px;border-radius:8px}
+  @media(max-width:860px){ .nav{display:none} .topbar .btn{margin-left:auto} }
+
+  .hero{padding:62px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .hero .subhead{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:58ch}
+  .hero .subhead strong{color:var(--ink);font-weight:650}
+  .trustline{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
+  .sample-shot{margin:0;position:relative}
+  .sample-shot .frame{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;box-shadow:0 22px 50px -24px rgba(40,32,20,.42),0 2px 6px rgba(40,32,20,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .sample-shot a.frame:hover{transform:translateY(-3px);box-shadow:0 30px 60px -24px rgba(40,32,20,.5),0 2px 6px rgba(40,32,20,.08)}
+  .sample-shot .frame img{width:100%;border-radius:2px}
+  .sample-shot figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:12px}
+  .pdf-tag{position:absolute;top:18px;right:-10px;background:var(--ink);color:#f5f1e6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+
+  .gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  .gap-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+  .gap-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
+  .gap-card p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+  .gap-card b{color:var(--ink);font-weight:650}
+  .pull{font-family:var(--serif);font-size:clamp(21px,2.5vw,28px);line-height:1.34;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 24px;margin:40px 0 0;max-width:40ch}
+  .pull small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.01em}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column}
+  .step .snum{font-family:var(--serif);font-size:32px;line-height:1;color:var(--clay);margin-bottom:12px}
+  .step h3{font-size:18px}
+  .step p{font-size:14px;color:var(--ink-soft);margin:0 0 4px}
+  .step .who{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+  .scope{font-size:13px;color:var(--muted);line-height:1.6;margin-top:22px;max-width:80ch}
+
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;display:flex;flex-direction:column}
+  .price.featured{border:2px solid var(--clay);box-shadow:0 18px 40px -28px rgba(176,74,42,.55);position:relative}
+  .price .tag{position:absolute;top:-11px;left:20px;background:var(--clay);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:4px}
+  .price .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+  .price .amt{font-family:var(--serif);font-size:40px;line-height:1.05;margin:0 0 2px;letter-spacing:-.01em}
+  .price .amt small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .price .per{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:1.4em}
+  .price ul{list-style:none;padding:0;margin:0 0 16px;font-size:13.5px;color:var(--ink-soft)}
+  .price li{position:relative;padding-left:18px;margin:7px 0;line-height:1.5}
+  .price li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
+  .price .best{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
+  .price .btn{margin-top:auto}
+  .pay-note{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
+
+  .disc-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--ink);color:#f5f1e6;border-radius:14px;padding:26px 28px;margin-top:8px}
+  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--clay-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--clay-soft)}
+  .disc-box h3{font-family:var(--serif);color:#f5f1e6;font-size:22px;margin:0 0 6px}
+  .disc-box p{margin:0;font-size:14px;line-height:1.62;color:#dcd6c7;max-width:82ch}
+  .disc-box b{color:#fff}
+
+  .white{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .white .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px}
+  .white .card h3{font-size:18px}
+  .klist{list-style:none;margin:0;padding:0}
+  .klist li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+  .klist li:first-child{border-top:0}
+  .klist b{color:var(--ink);font-weight:650}
+
+  .kit-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 34px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;box-shadow:0 18px 44px -34px rgba(40,32,20,.45)}
+  .kit-box h2{max-width:22ch}
+  .kit-form{display:flex;flex-direction:column;gap:10px}
+  .kit-form label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kit-form input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:9px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+  .kit-form input[type=email]:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
+  .form-msg{font-size:13.5px;line-height:1.55;border-radius:9px;padding:11px 13px;display:none}
+  .form-msg.show{display:block}
+  .form-msg.ok{background:#e7efe4;color:#2d4a33;border:1px solid #b9cdb4}
+  .form-msg.warn{background:var(--clay-tint);color:var(--clay-dark);border:1px solid #e7c2ae}
+  .kit-list{list-style:none;margin:14px 0 0;padding:0;font-size:13.5px;color:var(--ink-soft)}
+  .kit-list li{position:relative;padding-left:18px;margin:6px 0}
+  .kit-list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
+  .kit-preview{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+  .kit-preview img{width:100%;border-radius:4px}
+
+  .faq{max-width:860px}
+  details.faq-item{border-top:1px solid var(--line);padding:18px 0}
+  details.faq-item:last-of-type{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--clay);line-height:1}
+  details.faq-item[open] summary::after{content:"–"}
+  details.faq-item .ans{padding:12px 0 2px;color:var(--ink-soft);font-size:15px;line-height:1.62;max-width:74ch}
+
+  .contact-band .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+  .contact-band a.mail{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--clay)}
+  footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+  footer.foot .row{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:baseline}
+  footer.foot .disclaimer{margin-top:12px;max-width:100ch;line-height:1.6}
+  footer.foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  footer.foot a:hover{color:var(--clay);border-bottom-color:var(--clay)}
+
+  @media(max-width:960px){
+    .hero-grid,.white,.kit-box{grid-template-columns:1fr;gap:34px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .price-grid{grid-template-columns:1fr}
+    .sec{padding:58px 0}
+  }
+  @media(max-width:620px){
+    .gap-grid,.steps{grid-template-columns:1fr}
+    .disc-box{grid-template-columns:1fr}
+    .kit-box{padding:24px 20px 22px}
+    .pull{margin-top:30px}
+    .price .amt{font-size:34px}
+  }
+
+
+  /* ---------- guide page additions (RosyBloom Studio CBAM guides) ---------- */
+  .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);margin:22px 0 0}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--clay)}
+  .crumbs .sep{padding:0 6px;color:var(--line-strong)}
+  .crumbs .here{color:var(--ink)}
+  .article-head{padding:26px 0 30px}
+  .article-head h1{font-size:clamp(30px,3.9vw,48px);line-height:1.1;letter-spacing:-.014em;margin:0 0 18px;max-width:25ch}
+  .article-head .lede{max-width:66ch}
+  .byline{font-family:var(--mono);font-size:11.4px;letter-spacing:.03em;color:var(--muted);margin:18px 0 0;line-height:1.7}
+  .byline b{color:var(--ink-soft);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:24px 0 0}
+  .fact{border-left:1px solid var(--line);padding:14px 14px 16px}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;color:var(--ink);margin:0 0 4px}
+  .fact span{display:block;font-size:12.4px;line-height:1.5;color:var(--muted)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px 0 0;padding:0;list-style:none;font-size:13px}
+  .toc a{display:inline-block;padding:6px 11px;border:1px solid var(--line-strong);border-radius:999px;text-decoration:none;color:var(--ink-soft);background:var(--card)}
+  .toc a:hover{border-color:var(--clay);color:var(--clay-dark)}
+  .prose{max-width:74ch;color:var(--ink-soft)}
+  .prose p{margin:0 0 16px}
+  .prose ul,.prose ol{padding-left:22px;margin:0 0 16px}
+  .prose li{margin:6px 0}
+  .prose li::marker{color:var(--clay)}
+  .prose strong,.prose b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;margin:20px 0 8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  table.data{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.5;min-width:760px}
+  table.data th, table.data td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}
+  table.data thead th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:400;white-space:nowrap}
+  table.data tbody th{font-weight:650;color:var(--ink);white-space:nowrap}
+  table.data td.num, table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.code, table.data th.code{font-family:var(--mono);font-size:12.3px;white-space:nowrap}
+  table.data tbody tr:nth-child(even) td, table.data tbody tr:nth-child(even) th{background:rgba(243,239,229,.6)}
+  table.data.compact{min-width:660px}
+  .src{font-size:12.6px;color:var(--muted);line-height:1.6;margin:8px 0 0;max-width:84ch}
+  .note{border-left:3px solid var(--clay);padding:2px 0 2px 18px;font-size:14px;color:var(--ink-soft);max-width:74ch;margin:16px 0}
+  .note b{color:var(--ink)}
+  .callout{background:var(--clay-tint);border-left:3px solid var(--clay);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink);max-width:78ch}
+  .callout b{font-weight:650}
+  .tmpl{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 10px 10px 0;padding:16px 18px;margin:12px 0 6px;font-family:var(--sans);font-size:14.5px;line-height:1.78;color:var(--ink);max-width:820px}
+  .tmpl .subj{display:block;font-weight:650;background:var(--band);margin:-16px -18px 12px;padding:10px 18px;border-bottom:1px solid var(--line);border-radius:0 10px 0 0}
+  .tmpl-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--clay);margin:24px 0 0}
+  .gloss{font-size:13px;color:var(--muted);line-height:1.62;max-width:80ch;margin:0 0 8px}
+  .reply{border-top:1px solid var(--line);padding:18px 0 10px}
+  .reply:last-of-type{border-bottom:1px solid var(--line)}
+  .reply h3{font-family:var(--serif);font-weight:400;font-size:19px;margin:0 0 4px}
+  .reply .said{font-size:13.4px;color:var(--muted);margin:0 0 8px}
+  .reply .why{font-size:13.2px;color:var(--ink-soft);margin:0 0 6px;max-width:74ch}
+  .sources{font-size:13.4px;color:var(--ink-soft);line-height:1.6;max-width:84ch;padding-left:20px}
+  .sources li{margin:7px 0}
+  .sources span{color:var(--muted);font-size:12.6px}
+  .sources a{word-break:break-word}
+  .cta-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#f5f1e6;border-radius:16px;padding:30px 32px;margin:8px 0 0}
+  .cta-panel h2{color:#f5f1e6;margin:0 0 10px;max-width:24ch}
+  .cta-panel p{color:#dcd6c7;font-size:14.5px;line-height:1.62;margin:0 0 12px}
+  .cta-panel .eyebrow{color:var(--clay-soft)}
+  .cta-panel .btn.ghost-light{background:transparent;color:#f5f1e6;border-color:rgba(245,241,230,.4);text-decoration:none}
+  .cta-panel .btn.ghost-light:hover{background:rgba(245,241,230,.1);border-color:rgba(245,241,230,.75);color:#fff}
+  .cta-actions{display:flex;flex-direction:column;gap:10px}
+  .cta-actions .btn{width:100%}
+  .cta-actions .small{color:#c9c3b5}
+  .cta-actions a.link-arrow{color:#f0c3ae;border-bottom-color:rgba(240,195,174,.5)}
+  .guide-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .guide-foot a.card-link{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .guide-foot a.card-link:hover{border-color:var(--clay)}
+  .guide-foot .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:6px}
+  .guide-foot b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;margin-bottom:4px}
+  .guide-foot span.t{font-size:13px;color:var(--muted)}
+  .guide-foot-more{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .cn{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei","Malgun Gothic",sans-serif}
+  @media(max-width:860px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
+    .cta-panel{grid-template-columns:1fr;padding:26px 22px}
+    .guide-foot{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .facts{grid-template-columns:1fr}
+    .fact{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}
+    .fact:last-child{border-bottom:0}
+  }
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#article",
+      "headline": "China steel CBAM: default values vs actual supplier data (2026–2028)",
+      "description": "China's CBAM default values by CN code (CN 7207 12 10: 3.169 tCO2e/t) with the 10% → 20% → 30% mark-up for 2026–2028, and what verified actual values need.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/",
+        "email": "hello@rosybloomstudio.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://rosybloomstudio.com/#organization",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/",
+        "email": "hello@rosybloomstudio.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/"
+      },
+      "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rosybloomstudio.com/#website",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/"
+      },
+      "about": [
+        "CBAM default values",
+        "China steel",
+        "Regulation (EU) 2023/956",
+        "CBAM actual values",
+        "CBAM verification"
+      ],
+      "articleSection": "CBAM China Desk — Guides",
+      "keywords": [
+        "CBAM",
+        "China steel",
+        "CBAM default values",
+        "CBAM actual values",
+        "CBAM supplier data",
+        "Regulation (EU) 2023/956"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Short answer",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#short-answer"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "2026–2028 mark-up",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#markup"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "China default values",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#defaults"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Default vs actual",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#actual"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "12-item request",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#request"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "What the gap is worth",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#worth"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "The Desk",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#desk"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "FAQ",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#faq"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Sources",
+          "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#sources"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#faq",
+      "url": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the CBAM default values for Chinese steel in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "China's default values are country-specific and set per CN code in Annex I to Commission Implementing Regulation (EU) 2026/1740. Examples for 2026, before mark-up, in tCO2e per tonne of good: 3.169 for semi-finished slabs (CN 7207 12 10), 3.187 for hot-rolled flat products (CN 7208), 3.205 for cold-rolled flat products (CN 7209), 3.169 for rebar (CN 7214 20 00), 5.580 for stainless hot-rolled coil (CN 7219 11 00), 6.375 for threaded screws and bolts (CN 7318 15) and 8.090 for grain-oriented electrical steel (CN 7225 11 00). The 2026 mark-up of 10% is then applied to the total. Iron and steel are listed in Annex II of Regulation (EU) 2023/956, so only direct emissions are counted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much is the CBAM mark-up on default values in 2026, 2027 and 2028?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For cement, iron and steel, aluminium and hydrogen, the mark-up on the default value for total emissions is 10% for 2026, 20% for 2027 and 30% for 2028 and onwards (Annex I to Implementing Regulation (EU) 2026/1740). Fertilisers carry a 1% mark-up from 2026. On China's default for CN 7207 12 10, that turns 3.169 into 3.486 in 2026, 3.803 in 2027 and 4.120 in 2028."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do default values need to be verified by an accredited verifier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Default values are used by reference under Article 7(2)(b) of Regulation (EU) 2023/956 and need neither supplier data nor verification. Verification by an accredited verifier is required only where the embedded emissions are determined on the basis of actual emissions (Article 8(1))."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a Chinese supplier need to provide for actual values?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The installation operator prepares an operator's emissions report in English (Implementing Regulation (EU) 2025/2547, Article 10(4)) and a monitoring plan in English (Article 5(6)), for the reporting year 2026 (Article 7), covering the production volume for the CN code, attributed direct emissions and, for complex goods, the embedded emissions of precursors. An accredited verifier then verifies the emissions (Article 8(1); Implementing Regulation (EU) 2025/2546; Delegated Regulation (EU) 2025/2551). The 12-item checklist below lists what to request in English and 中文."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a Chinese trading company provide the emissions data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The emissions data belongs to the installation operator — the plant that produces the goods — not to the trading company named on the invoice. If your invoice comes from a trader, ask for the producing plant's name and contact and send the request to the operator. Under Article 10 of Regulation (EU) 2023/956 an operator may register in the CBAM registry and disclose the verified information to the authorised declarant (Article 10(7))."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the Chinese supplier does not reply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your declaration can still be made: where actual values are not available, the default value for the country and CN code applies, increased by the mark-up (10% in 2026, 20% in 2027 and 30% from 2028 for iron and steel). The cost of silence is the gap between that default and a verified actual figure — on 100 tonnes of CN 7208, the 2026 default is 3.506 tCO2e per tonne before the free-allocation adjustment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the default value the same for every Chinese mill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in the sense that the default depends only on the country of origin and the CN code, not on the individual mill. It is a country-average value. Two Chinese mills exporting the same CN code fall under the same default line, even if their actual emissions differ sharply — which is why the CN code on the customs declaration, not the invoice description, decides which default applies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this guide legal, tax or customs advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. RosyBloom Studio is a Supplier Data Collection & Pre-Check Desk — not an accredited verifier; not legal or tax advice. This guide summarises public EU texts as in force on 27 December 2026 and does not replace the official texts, your accredited verifier, customs broker or qualified adviser."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "RosyBloom Studio",
+          "item": "https://rosybloomstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CBAM China Desk",
+          "item": "https://rosybloomstudio.com/cbam-china-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "China steel: default values vs actual",
+          "item": "https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/cbam-china-desk/" aria-label="RosyBloom Studio — CBAM China Desk">
+      <b>RosyBloom Studio</b>
+      <span>CBAM CHINA SUPPLIER DATA DESK · GUIDE</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#markup">Mark-up</a>
+      <a href="#defaults">Default values</a>
+      <a href="#actual">Actual values</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="/cbam-china-desk/#kit">Get the free kit</a>
+  </div>
+</header>
+
+<main>
+  <article>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">RosyBloom Studio</a><span class="sep">/</span><a href="/cbam-china-desk/">CBAM China Desk</a><span class="sep">/</span><span class="here">Guide 01 — China steel: default values vs actual</span>
+    </nav>
+
+    <header class="article-head">
+      <p class="eyebrow">CBAM guide · Iron &amp; steel · China · 2026–2028</p>
+      <h1>China steel CBAM: default values vs actual supplier data (2026–2028)</h1>
+      <p class="lede">If your Chinese mill cannot give you verified emissions data, your CBAM declaration falls back to the EU default value for that CN code — plus a mark-up of <b>10% in 2026, 20% in 2027 and 30% from 2028</b>. This guide shows the default values the Commission has set for China, what the mark-up does to them, and what the plant has to hand over before actual values can replace them.</p>
+      <p class="byline">By <b>RosyBloom Studio</b> · CBAM China Supplier Data Desk · Published and reviewed 27 December 2026 against the EU texts in force that day · <b>Supplier Data Collection &amp; Pre-Check Desk — not an accredited verifier; not legal or tax advice.</b></p>
+
+      <dl class="facts">
+        <div class="fact"><b>10% → 20% → 30%</b><span>Default-value mark-up for iron and steel in 2026, 2027, 2028 and onwards — IR (EU) 2026/1740, Annex I</span></div>
+        <div class="fact"><b>3.169 tCO2e/t</b><span>China default, CN 7207 12 10 (slab) before mark-up → 3.486 in 2026, 3.803 in 2027</span></div>
+        <div class="fact"><b>30 Sep 2027</b><span>First annual CBAM declaration, covering calendar year 2026 — Reg (EU) 2023/956, Art. 6(1)</span></div>
+        <div class="fact"><b>5%</b><span>Materiality level for a verifier's misstatement test on total specific embedded emissions — IR (EU) 2025/2546, Art. 5</span></div>
+      </dl>
+
+      <ul class="toc">
+        <li><a href="#short-answer">Short answer</a></li>
+        <li><a href="#markup">2026–2028 mark-up</a></li>
+        <li><a href="#defaults">China default values</a></li>
+        <li><a href="#actual">Default vs actual values</a></li>
+        <li><a href="#request">What to request</a></li>
+        <li><a href="#worth">What the gap is worth</a></li>
+        <li><a href="#desk">The Desk</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <!-- ============================== SHORT ANSWER ============================== -->
+  <section id="short-answer" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">The short answer</p>
+      <h2 class="wide">Two routes for the same tonne of steel — one needs a verified paper trail from the factory</h2>
+      <div class="prose">
+        <p>Under the CBAM definitive regime (Regulation (EU) 2023/956, as amended by Regulation (EU) 2025/2083), an EU importer that imports more than the <b>single mass-based threshold of 50 tonnes</b> of CBAM goods in a calendar year is an authorised CBAM declarant (Art. 2a and Annex VII). By <b>30 September</b> of each year — first in 2027 for calendar year 2026 — it declares the embedded emissions of its CBAM goods and surrenders the corresponding certificates (Art. 6(1), Art. 22(1)).</p>
+        <p>For steel imported from China there are only two ways to determine those embedded emissions (Art. 7(2)):</p>
+        <ul>
+          <li><b>Actual values</b> — calculated from the installation's own monitored data under Annex IV, points 2 and 3 — and <b>verified by an accredited verifier</b> (Art. 8(1)); or</li>
+          <li><b>Default values</b> — the Commission's published value for the exporting country and CN code (Implementing Regulation (EU) 2025/2621, as corrected by Implementing Regulation (EU) 2026/1740), <b>increased by a mark-up</b>.</li>
+        </ul>
+        <p>For iron and steel the mark-up is <b>10% in 2026, 20% in 2027 and 30% in 2028 and onwards</b> (Annex I to IR (EU) 2026/1740). China's default value for a semi-finished slab (CN 7207 12 10) is 3.169 tCO2e per tonne; with the 2026 mark-up it becomes 3.486. A default value needs no proof — and cannot be argued down. Actual values only count once a verifier accredited under Article 18 has verified them, which is why the bottleneck is rarely the EU paperwork and almost always the Chinese factory floor.</p>
+        <p class="callout"><b>One-line rule:</b> no verified operator data → default value plus mark-up. There is no third option in Article 7(2).</p>
+        <p>Iron and steel are listed in <b>Annex II</b> of Regulation (EU) 2023/956: only <b>direct</b> emissions are calculated and taken into account (Art. 7(1)). That is why the Commission's default-value tables show “N/A” in the indirect-emissions column for steel, and why none of the figures below include purchased electricity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== MARK-UP ============================== -->
+  <section id="markup" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Step 1 — the mark-up</p>
+      <h2 class="wide">The 2026–2028 mark-up on default values, in one table</h2>
+      <p class="lede">The mark-up applies to the column “total emissions” of the default-value table. It is set in the opening paragraph of Annex I to Implementing Regulation (EU) 2026/1740.</p>
+
+      <div class="tablewrap">
+        <table class="data compact">
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Mark-up, iron &amp; steel</th><th scope="col" class="num">CN 7207 12 10 · China default after mark-up</th><th scope="col" class="num">CN 7208 · China default after mark-up</th><th scope="col">What else happens that year</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2026</th><td>+10%</td><td class="num">3.486</td><td class="num">3.506</td><td>First year of the definitive regime. Declaration for 2026 due 30 Sep 2027.</td></tr>
+            <tr><th scope="row">2027</th><td>+20%</td><td class="num">3.803</td><td class="num">3.824</td><td>Certificate sales start 1 Feb 2027; the certificate price moves to a weekly average.</td></tr>
+            <tr><th scope="row">2028 and onwards</th><td>+30%</td><td class="num">4.120</td><td class="num">4.143</td><td>The 30% rate continues for every later year.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">China default before mark-up: 3.169 tCO2e/t (CN 7207 12 10) and 3.187 tCO2e/t (CN 7208). After-mark-up columns are our arithmetic (×1.10, ×1.20, ×1.30, rounded to three decimals). Under IR (EU) 2026/1740, recital 10, the final default values including the mark-up are calculated inside the CBAM Registry; the legally binding default is the 2026/1740 Annex I “total emissions” value plus that year's mark-up.</p>
+      <p class="note"><b>Same rule for the other CBAM sectors:</b> cement, iron and steel, aluminium and hydrogen carry 10% / 20% / 30% for 2026 / 2027 / 2028 and onwards; fertilisers carry a flat 1% mark-up from 2026 (Annex I to IR (EU) 2026/1740).</p>
+    </div>
+  </section>
+
+  <!-- ============================== CHINA DEFAULT VALUES ============================== -->
+  <section id="defaults" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">Step 2 — the numbers</p>
+      <h2 class="wide">China's steel CBAM default values — 14 CN codes, verified against Annex I</h2>
+      <p class="lede">Total embedded emissions in <b>tCO2e per tonne of good</b>, taken from the China table of Annex I to Commission Implementing Regulation (EU) 2026/1740 (which replaced the original Annex I of IR (EU) 2025/2621) and cross-checked against the Commission's published default-value spreadsheet.</p>
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">CN code</th><th scope="col">What it is</th><th scope="col">Route</th><th scope="col" class="num">China default (no mark-up)</th><th scope="col" class="num">2026 (+10%)</th><th scope="col" class="num">2027 (+20%)</th><th scope="col" class="num">2028 (+30%)</th><th scope="col" class="num">Other countries (no mark-up)</th></tr>
+          </thead>
+          <tbody>
+          <tr><th class="code" scope="row">7207 12 10</th><td>Semi-finished slab (rectangular, rolled or continuously cast)</td><td>(C)</td><td class="num">3.169</td><td class="num">3.486</td><td class="num">3.803</td><td class="num">4.120</td><td class="num">3.996</td></tr>
+          <tr><th class="code" scope="row">7208</th><td>Flat-rolled, hot-rolled, width ≥ 600 mm</td><td>(C)</td><td class="num">3.187</td><td class="num">3.506</td><td class="num">3.824</td><td class="num">4.143</td><td class="num">4.049</td></tr>
+          <tr><th class="code" scope="row">7209</th><td>Flat-rolled, cold-rolled, width ≥ 600 mm</td><td>(C)</td><td class="num">3.205</td><td class="num">3.526</td><td class="num">3.846</td><td class="num">4.167</td><td class="num">4.101</td></tr>
+          <tr><th class="code" scope="row">7213</th><td>Wire rod, hot-rolled, in coils</td><td>(C)</td><td class="num">3.169</td><td class="num">3.486</td><td class="num">3.803</td><td class="num">4.120</td><td class="num">3.996</td></tr>
+          <tr><th class="code" scope="row">7214 20 00</th><td>Rebar (bars with ribs or deformations)</td><td>(C)</td><td class="num">3.169</td><td class="num">3.486</td><td class="num">3.803</td><td class="num">4.120</td><td class="num">3.996</td></tr>
+          <tr><th class="code" scope="row">7216</th><td>Angles, shapes and sections</td><td>(C)</td><td class="num">3.169</td><td class="num">3.486</td><td class="num">3.803</td><td class="num">4.120</td><td class="num">3.996</td></tr>
+          <tr><th class="code" scope="row">7219 11 00</th><td>Stainless steel, hot-rolled coil, &gt; 10 mm</td><td>—</td><td class="num">5.580</td><td class="num">6.138</td><td class="num">6.696</td><td class="num">7.254</td><td class="num">4.940</td></tr>
+          <tr><th class="code" scope="row">7225 11 00</th><td>Grain-oriented electrical steel, ≥ 600 mm</td><td>(C)</td><td class="num">8.090</td><td class="num">8.899</td><td class="num">9.708</td><td class="num">10.517</td><td class="num">7.100</td></tr>
+          <tr><th class="code" scope="row">7304 31</th><td>Seamless tubes, cold-drawn or cold-rolled</td><td>(C)</td><td class="num">2.680</td><td class="num">2.948</td><td class="num">3.216</td><td class="num">3.484</td><td class="num">3.981</td></tr>
+          <tr><th class="code" scope="row">7306 30 41</th><td>Welded gas pipe, zinc-coated</td><td>(C)</td><td class="num">3.565</td><td class="num">3.922</td><td class="num">4.278</td><td class="num">4.635</td><td class="num">4.141</td></tr>
+          <tr><th class="code" scope="row">7308</th><td>Structures and parts of structures</td><td>(C)</td><td class="num">6.035</td><td class="num">6.639</td><td class="num">7.242</td><td class="num">7.846</td><td class="num">5.064</td></tr>
+          <tr><th class="code" scope="row">7318 15</th><td>Threaded screws and bolts</td><td>(C)</td><td class="num">6.375</td><td class="num">7.013</td><td class="num">7.650</td><td class="num">8.288</td><td class="num">4.801</td></tr>
+          <tr><th class="code" scope="row">7318 16</th><td>Nuts</td><td>(C)</td><td class="num">5.045</td><td class="num">5.550</td><td class="num">6.054</td><td class="num">6.559</td><td class="num">4.693</td></tr>
+          <tr><th class="code" scope="row">7326 90 98</th><td>Other articles of iron or steel</td><td>(C)</td><td class="num">3.076</td><td class="num">3.384</td><td class="num">3.691</td><td class="num">3.999</td><td class="num">4.151</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Source: Annex I to Commission Implementing Regulation (EU) 2026/1740, China table and “Other countries and territories” table (values as published, 3 decimals). Route indicator: (C) = carbon steel based on BF/BOF; “—” = no production route indicated for that CN code in Annex I. Figures in the three mark-up columns are arithmetic on the China default (total emissions × 1.10 / 1.20 / 1.30, rounded half-up to three decimals). “Other countries” is the fallback default used where a country is not listed, or is listed with no value or “–” (Annex I, opening paragraph).</p>
+      <p class="note"><b>What jumps out:</b> the default is tied to the CN code, not to the mill. Threaded screws and bolts (CN 7318 15) carry 6.375 tCO2e/t and nuts (CN 7318 16) 5.045, while “other articles of iron or steel” (CN 7326 90 98) is 3.076 — the same Chinese plant can produce both, but the declaration uses a different default line for each. Stainless (CN 7219 11 00, 5.580) and grain-oriented electrical steel (CN 7225 11 00, 8.090) sit well above carbon steel.</p>
+      <p class="note"><b>China vs “other countries”:</b> China is listed with its own values for every row above, so the “Other countries” column is shown only for comparison. For carbon steel China's default is generally <i>lower</i> than the fallback (3.169 vs 3.996 for slabs; 3.187 vs 4.049 for CN 7208) — using China's own line already helps, and only verified actual values can move below or above it.</p>
+    </div>
+  </section>
+
+  <!-- ============================== DEFAULT VS ACTUAL ============================== -->
+  <section id="actual" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Step 3 — actual values</p>
+      <h2 class="wide">Default value vs actual value: what actually changes on the two routes</h2>
+      <div class="prose">
+        <p><b>The default route (Art. 7(2)(b))</b> uses the published default for the country of origin and CN code, plus the mark-up. It requires no supplier data — and no supplier data can reduce it.</p>
+        <p><b>The actual route (Art. 7(2)(a))</b> uses the installation's own figures, calculated under Annex IV points 2 and 3. For a simple good: <b>specific embedded emissions = attributed emissions ÷ activity level</b> (Annex IV, point 2). For a complex good — bolts made from wire rod, pipe made from coil — the embedded emissions of the precursors are added to the attributed emissions before dividing by the activity level (point 3). And the result only counts if it is verified: <i>“the authorised CBAM declarant shall ensure that the total embedded emissions declared in the CBAM declaration … are verified by a verifier accredited pursuant to Article 18”</i> (Art. 8(1)).</p>
+        <h3>What the Chinese installation operator has to produce</h3>
+        <ul>
+          <li><b>A monitoring plan in English</b> — the operator must design and implement one with at least the elements of point A.5 of Annex II to Implementing Regulation (EU) 2025/2547, and it “shall be submitted in English” (Art. 5(6)).</li>
+          <li><b>An operator's emissions report in English</b> — with its summary, for the reporting year 2026 (IR (EU) 2025/2547, Art. 10(1) and (4); Art. 7(1) sets the reporting period for goods imported during 2026 at the year 2026).</li>
+          <li><b>The numbers behind it</b> — production volume (activity level) for the same period and CN code, attributed direct emissions, and the embedded emissions of every precursor (slab, billet, wire rod, ingot …) calculated on the same basis (Annex IV, point 3).</li>
+          <li><b>Records</b> detailed enough for a verifier — kept until the end of the fourth year after the year of the CBAM declaration (Art. 7(5)–(6)).</li>
+          <li><b>A verifier accredited under Article 18</b>, working to the verification principles of Implementing Regulation (EU) 2025/2546 and Delegated Regulation (EU) 2025/2551 — materiality level 5% of the total specific embedded emissions (IR (EU) 2025/2546, Art. 5). From 1 January 2027 the verification report is issued in the CBAM registry and completed in English (DR (EU) 2025/2551, 2.17.3).</li>
+          <li><b>Optionally, a CBAM registry registration</b> — an operator in China may register under Article 10 (valid five years, Art. 10(3)) and disclose the verified information to the authorised declarant (Art. 10(7)), which the declarant may then use for Art. 8.</li>
+        </ul>
+        <p class="callout"><b>Time check:</b> the 2026 reporting year closed on 31 December 2026 and the first declaration is due <b>30 September 2027</b>. The CBAM transitional declarant portal closes on <b>4 January 2027</b>, so any 2026 data still sitting on the supplier side has to be collected now.</p>
+        <p>If the supplier will not answer an English request, the wording matters as much as the deadline. Our companion guide gives copy-paste 中文 messages, the eight replies you will hear, and the 12-item gap checklist: <a href="/cbam-china-desk/wechat-email-templates-chinese-suppliers/">How to request CBAM data from Chinese suppliers →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== WHAT TO REQUEST ============================== -->
+  <section id="request" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">The request</p>
+      <h2 class="wide">What to ask a Chinese mill for — the 12 data points, in English and 中文</h2>
+      <p class="lede">These are the same 12 items as the free <a href="/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">CBAM 中文 Supplier Request Kit (PDF, 2 pages)</a>. Send them to the installation operator — the plant — not only to the trading company on the invoice.</p>
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Item (EN)</th><th scope="col">项目（中文）</th><th scope="col">A complete answer includes</th></tr>
+          </thead>
+          <tbody>
+          <tr><td class="num">1</td><th scope="row">Legal name &amp; USCC</th><td class="cn">法人名称与统一社会信用代码</td><td>Chinese legal name of the installation operator and its 18-character USCC; check it matches the invoice or contract entity.</td></tr>
+          <tr><td class="num">2</td><th scope="row">CN code</th><td class="cn">CN 编码（8位）</td><td>The 8-digit CN code the supplier states for the exported good; confirm it against Annex I of Regulation (EU) 2023/956.</td></tr>
+          <tr><td class="num">3</td><th scope="row">Product category</th><td class="cn">产品类别（CBAM 货物类别）</td><td>CBAM goods category and production route, e.g. iron and steel → hot-rolled coil, rebar, tube, bolts; aluminium → extrusion, sheet.</td></tr>
+          <tr><td class="num">4</td><th scope="row">Production installation</th><td class="cn">生产设施（厂区）名称与地址</td><td>Plant name, full address, and whether the goods come from this plant or from a sub-contractor's plant.</td></tr>
+          <tr><td class="num">5</td><th scope="row">Reporting period</th><td class="cn">报告期（2026年度）</td><td>Confirm the data covers 1 January – 31 December 2026 (not a half-year, not 2025, not a single shipment).</td></tr>
+          <tr><td class="num">6</td><th scope="row">Direct / indirect emissions</th><td class="cn">直接排放 / 间接排放</td><td>Direct (process, on-site fuel) and indirect (electricity) emissions, with the unit stated: tCO2e or tCO2e per tonne.</td></tr>
+          <tr><td class="num">7</td><th scope="row">Precursors</th><td class="cn">前驱体（precursor）</td><td>Names, source installations and embedded emissions of precursors (e.g. hot-rolled wire rod, billet, slab, aluminium ingot, anode).</td></tr>
+          <tr><td class="num">8</td><th scope="row">Electricity</th><td class="cn">电力消耗与排放因子</td><td>Purchased electricity (kWh) for the same period and the emission factor used (grid or supplier-specific), with the source.</td></tr>
+          <tr><td class="num">9</td><th scope="row">Monitoring plan</th><td class="cn">监测计划（monitoring plan）</td><td>Whether an English monitoring plan exists, and the document itself if available.</td></tr>
+          <tr><td class="num">10</td><th scope="row">Verifier status</th><td class="cn">验证机构进展</td><td>Whether an EU-accredited verifier has been engaged, the verifier's name and the stage (planned / booked / report issued).</td></tr>
+          <tr><td class="num">11</td><th scope="row">Basis of calculation</th><td class="cn">数据来源与计算方法</td><td>Formula, factors and source documents: invoices, metering records, production and dispatch records.</td></tr>
+          <tr><td class="num">12</td><th scope="row">Signatory</th><td class="cn">负责人员及签字</td><td>Name, title, phone and signature of the person confirming the data — not only a sales contact.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">For iron and steel only direct emissions count (Annex II of Regulation (EU) 2023/956; Art. 7(1)). Keep item 8 (electricity) in the request — a verifier still looks at how the monitoring plan treats energy data, and the same list covers aluminium and the other CBAM goods — but do not expect an indirect-emissions amount to be added for steel.</p>
+      <p class="note"><b>Who answers for a trading company?</b> A trader can confirm the CN code and the invoice entity, but the emissions data belongs to the installation operator. If your invoice comes from a trader, ask it for the producing plant's name, address and a contact, and send the 12 items there.</p>
+    </div>
+  </section>
+
+  <!-- ============================== WHAT THE GAP IS WORTH ============================== -->
+  <section id="worth" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Step 4 — the size of the gap</p>
+      <h2 class="wide">What the gap between default and actual is worth — a worked example</h2>
+      <p class="lede">100 tonnes of hot-rolled flat steel (CN 7208) from China, imported in 2026. The default route is certain; the actual route is illustrative.</p>
+      <div class="tablewrap">
+        <table class="data compact">
+          <thead>
+            <tr><th scope="col">Route (CN 7208, 2026)</th><th scope="col" class="num">tCO2e per tonne</th><th scope="col" class="num">100 tonnes → tCO2e</th><th scope="col" class="num">At €82.32 per certificate (2026 Q3 price)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Default 2026 (3.187 × 1.10)</th><td class="num">3.506</td><td class="num">350.6</td><td class="num">€28,861</td></tr>
+            <tr><th scope="row">Actual — illustrative verified figure</th><td class="num">2.000</td><td class="num">200.0</td><td class="num">€16,464</td></tr>
+            <tr><th scope="row">Difference</th><td class="num">1.506</td><td class="num">150.6</td><td class="num">€12,397 (≈ 43%)</td></tr>
+            <tr><th scope="row">Default 2027 (3.187 × 1.20)</th><td class="num">3.824</td><td class="num">382.4</td><td class="num">€31,479</td></tr>
+            <tr><th scope="row">Default 2028 (3.187 × 1.30)</th><td class="num">4.143</td><td class="num">414.3</td><td class="num">€34,105</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">2.000 tCO2e/t is an invented figure to show the arithmetic — it is not a benchmark and not a claim about any mill. Certificate price used: the Commission's Q3 2026 CBAM certificate price of €82.32 per tonne of CO2e (published 5 October 2026; Q1 2026 was €75.36 and Q2 2026 €75.28; Q4 2026 is due 4 January 2027). In 2026 the price is a quarterly average of EU ETS auction clearing prices and each quarterly price applies to certificates for emissions in goods imported in that quarter; from 2027 the price is published weekly (IR (EU) 2025/2548; Commission price page).</p>
+      <p class="note"><b>This is gross exposure, not a bill.</b> The number of certificates to surrender is reduced to reflect free EU ETS allowances — the free-allocation adjustment under Article 31 of Regulation (EU) 2023/956 and Implementing Regulation (EU) 2025/2620 — and a carbon price effectively paid in China may be deducted (Art. 9). Both are computed separately in the CBAM Registry. Use the table for the size of the gap, not as a quote.</p>
+      <div class="prose">
+        <p>On the same 100 tonnes, the mark-up alone adds <b>31.8 tCO2e</b> from 2026 to 2027 (382.4 vs 350.6) and <b>63.7 tCO2e</b> from 2026 to 2028 (414.3 vs 350.6). And from 2027 the declarant must also hold certificates at the end of each quarter equal to at least <b>50%</b> of the embedded emissions of the year's imports so far — calculated on default values <i>without</i> the mark-up (Art. 22(2)).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== THE DESK ============================== -->
+  <section id="desk" class="sec-tight">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <p class="eyebrow">CBAM China Supplier Data Desk</p>
+          <h2>We ask the Chinese plant in 中文, chase the reply, and pre-check what comes back</h2>
+          <p>RosyBloom Studio is a <b>Supplier Data Collection &amp; Pre-Check Desk — not an accredited verifier; not legal or tax advice.</b> We send your Chinese installation operator the 12-item request in Simplified Chinese, chase it over email, WeChat and phone (3 follow-ups in 10 business days), and hand you a 2–4 page <b>Supplier Data Desk Pack</b>: reply status, item-by-item reconciliation, plausibility check and a gap log with copy-paste 中文 follow-up wording.</p>
+          <p>Free: the <a href="/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">CBAM 中文 Supplier Request Kit (2-page PDF)</a> · the <a href="/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">2-page sample Desk Pack (PDF)</a> · or have the kit emailed from <a href="/cbam-china-desk/#kit">/cbam-china-desk/#kit</a>.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="https://rosybloom01.gumroad.com/l/cbam-china-desk-1" target="_blank" rel="noopener noreferrer">Buy now — $149 · 1 supplier</a>
+          <a class="btn ghost-light" href="https://rosybloom01.gumroad.com/l/cbam-china-desk-3" target="_blank" rel="noopener noreferrer">Buy now — $349 · 3 suppliers</a>
+          <a class="btn ghost-light" href="https://rosybloom01.gumroad.com/l/cbam-china-desk-monthly" target="_blank" rel="noopener noreferrer">Subscribe — $99/month tracking</a>
+          <p class="small">Prices in USD · payment and receipts by Gumroad · opens in a new tab · <a class="link-arrow" href="/refund/">Refund policy</a> · <a class="link-arrow" href="/cbam-china-desk/#pricing">Compare the plans →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section id="faq" class="band sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="wide">Questions importers ask about China steel CBAM default values</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>What are the CBAM default values for Chinese steel in 2026?</summary>
+          <div class="ans">China's default values are country-specific and set per CN code in Annex I to Commission Implementing Regulation (EU) 2026/1740. Examples for 2026, before mark-up, in tCO2e per tonne of good: 3.169 for semi-finished slabs (CN 7207 12 10), 3.187 for hot-rolled flat products (CN 7208), 3.205 for cold-rolled flat products (CN 7209), 3.169 for rebar (CN 7214 20 00), 5.580 for stainless hot-rolled coil (CN 7219 11 00), 6.375 for threaded screws and bolts (CN 7318 15) and 8.090 for grain-oriented electrical steel (CN 7225 11 00). The 2026 mark-up of 10% is then applied to the total. Iron and steel are listed in Annex II of Regulation (EU) 2023/956, so only direct emissions are counted.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How much is the CBAM mark-up on default values in 2026, 2027 and 2028?</summary>
+          <div class="ans">For cement, iron and steel, aluminium and hydrogen, the mark-up on the default value for total emissions is 10% for 2026, 20% for 2027 and 30% for 2028 and onwards (Annex I to Implementing Regulation (EU) 2026/1740). Fertilisers carry a 1% mark-up from 2026. On China's default for CN 7207 12 10, that turns 3.169 into 3.486 in 2026, 3.803 in 2027 and 4.120 in 2028.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do default values need to be verified by an accredited verifier?</summary>
+          <div class="ans">No. Default values are used by reference under Article 7(2)(b) of Regulation (EU) 2023/956 and need neither supplier data nor verification. Verification by an accredited verifier is required only where the embedded emissions are determined on the basis of actual emissions (Article 8(1)).</div>
+        </details>
+        <details class="faq-item">
+          <summary>What does a Chinese supplier need to provide for actual values?</summary>
+          <div class="ans">The installation operator prepares an operator's emissions report in English (Implementing Regulation (EU) 2025/2547, Article 10(4)) and a monitoring plan in English (Article 5(6)), for the reporting year 2026 (Article 7), covering the production volume for the CN code, attributed direct emissions and, for complex goods, the embedded emissions of precursors. An accredited verifier then verifies the emissions (Article 8(1); Implementing Regulation (EU) 2025/2546; Delegated Regulation (EU) 2025/2551). The 12-item checklist below lists what to request in English and 中文.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can a Chinese trading company provide the emissions data?</summary>
+          <div class="ans">The emissions data belongs to the installation operator — the plant that produces the goods — not to the trading company named on the invoice. If your invoice comes from a trader, ask for the producing plant's name and contact and send the request to the operator. Under Article 10 of Regulation (EU) 2023/956 an operator may register in the CBAM registry and disclose the verified information to the authorised declarant (Article 10(7)).</div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if the Chinese supplier does not reply?</summary>
+          <div class="ans">Your declaration can still be made: where actual values are not available, the default value for the country and CN code applies, increased by the mark-up (10% in 2026, 20% in 2027 and 30% from 2028 for iron and steel). The cost of silence is the gap between that default and a verified actual figure — on 100 tonnes of CN 7208, the 2026 default is 3.506 tCO2e per tonne before the free-allocation adjustment.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is the default value the same for every Chinese mill?</summary>
+          <div class="ans">Yes, in the sense that the default depends only on the country of origin and the CN code, not on the individual mill. It is a country-average value. Two Chinese mills exporting the same CN code fall under the same default line, even if their actual emissions differ sharply — which is why the CN code on the customs declaration, not the invoice description, decides which default applies.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this guide legal, tax or customs advice?</summary>
+          <div class="ans">No. RosyBloom Studio is a Supplier Data Collection &amp; Pre-Check Desk — not an accredited verifier; not legal or tax advice. This guide summarises public EU texts as in force on 27 December 2026 and does not replace the official texts, your accredited verifier, customs broker or qualified adviser.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SOURCES ============================== -->
+  <section id="sources" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Sources</p>
+        <h2 class="wide">The EU texts and pages this guide was checked against (27 December 2026)</h2>
+      </div>
+      <ol class="sources">
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0956-20251020" rel="noopener">Regulation (EU) 2023/956 establishing the carbon border adjustment mechanism — consolidated text of 20 October 2025 (after Regulation (EU) 2025/2083)</a><br><span>Art. 6 (CBAM declaration, 30 September), Art. 7 (actual vs default values), Art. 8 (verification), Art. 10 (third-country operator registration), Art. 20 (sale of certificates from 1 February 2027), Art. 22 (surrender), Art. 31 (free allocation adjustment), Annex I (goods), Annex II (direct emissions only), Annex IV (calculation methods), Annex VII (50-tonne threshold).</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2083" rel="noopener">Regulation (EU) 2025/2083 of 8 October 2025 amending Regulation (EU) 2023/956 — simplification package (Omnibus I)</a><br><span>Single mass-based threshold of 50 tonnes; amended verification and declarant rules.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2621" rel="noopener">Commission Implementing Regulation (EU) 2025/2621 of 16 December 2025 — default values</a><br><span>Annex I default values for goods other than electricity; Annex IV precursor defaults.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740" rel="noopener">Commission Implementing Regulation (EU) 2026/1740 of 20 July 2026 correcting Implementing Regulation (EU) 2025/2621 as regards Annexes I and IV (Annex I replaced)</a><br><span>Opening paragraph of Annex I: mark-up 10% (2026) / 20% (2027) / 30% (2028 onwards) for cement, iron and steel, aluminium and hydrogen; China table and "Other countries and territories" table; recital 10 (final default values including mark-up calculated in the CBAM Registry).</span></li>
+<li><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en#default-values-and-benchmarks-definitive-period" rel="noopener">European Commission — CBAM default values, definitive period (Excel, 10 August 2026; file "DV correcting act_final update_06.08.xlsx")</a><br><span>Informational spreadsheet of Annex I values; China default total values used in this guide were checked against the binding Annex I text of Regulation (EU) 2026/1740.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2547" rel="noopener">Commission Implementing Regulation (EU) 2025/2547 of 10 December 2025 — methods for the calculation of emissions embedded in goods</a><br><span>Art. 5(6) monitoring plan in English; Art. 7(1) reporting period (2026 for goods imported in 2026); Art. 10(4) operator's emissions report in English; Art. 13 reporting period of precursors.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2546" rel="noopener">Commission Implementing Regulation (EU) 2025/2546 of 10 December 2025 — verification principles</a><br><span>Art. 5 materiality level: 5% of the total specific embedded emissions (and of the free allocation).</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2551" rel="noopener">Commission Delegated Regulation (EU) 2025/2551 of 20 November 2025 — accreditation and verification of verifiers</a><br><span>Section 2.17.3: from 1 January 2027 the verifier issues the verification report in the CBAM registry and completes it in English.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2548" rel="noopener">Commission Implementing Regulation (EU) 2025/2548 of 10 December 2025 — calculation and publication of the CBAM certificate price</a><br><span>Quarterly certificate price in 2026 = quarterly average of EU ETS auction clearing prices; each quarterly price applies to certificates for emissions of goods imported in that quarter.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2620" rel="noopener">Commission Implementing Regulation (EU) 2025/2620 of 16 December 2025 — free allocation adjustment</a><br><span>Calculation of the adjustment to the number of CBAM certificates to be surrendered (Art. 31 of Regulation (EU) 2023/956).</span></li>
+<li><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en" rel="noopener">European Commission — Price of CBAM certificates (quarterly prices in 2026)</a><br><span>Q1 2026 €75.36 (published 7 April 2026), Q2 2026 €75.28 (6 July 2026), Q3 2026 €82.32 (5 October 2026), Q4 2026 due 4 January 2027; weekly prices from 2027; certificates purchased on the common central platform from February 2027.</span></li>
+<li><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en" rel="noopener">European Commission — CBAM definitive regime</a><br><span>Definitive regime applies from 1 January 2026; single mass-based threshold of 50 tonnes; authorised CBAM declarant; certificate price as quarterly average in 2026, weekly from 2027.</span></li>
+<li><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en" rel="noopener">European Commission — CBAM legislation and guidance (guidance for non-EU operators, operator emissions report template)</a><br><span>Guidance documents for non-EU installation operators (August 2026), including Guidance No. 5d on iron and steel; operator emissions report template (V1.0, 18 December 2026).</span></li>
+      </ol>
+      <div class="guide-foot">
+        <a class="card-link" href="/cbam-china-desk/wechat-email-templates-chinese-suppliers/">
+          <span class="k">Guide 02</span>
+          <b>How to request CBAM data from Chinese suppliers — WeChat &amp; email templates</b>
+          <span class="t">中文 templates, eight objections and replies, 12-item gap checklist, plausibility check →</span>
+        </a>
+        <a class="card-link" href="/cbam-china-desk/">
+          <span class="k">CBAM China Supplier Data Desk</span>
+          <b>Your Chinese supplier's CBAM data — asked for in 中文, checked before your verifier sees it</b>
+          <span class="t">How the desk works, pricing, sample Desk Pack and the free 中文 request kit →</span>
+        </a>
+      </div>
+      <p class="guide-foot-more">More explainers and data briefs: <a href="/guides/">RosyBloom Studio guides →</a></p>
+    </div>
+  </section>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 RosyBloom Studio · hello@rosybloomstudio.com</div>
+      <div><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/contact/">Contact</a> · <a href="/">All RosyBloom Studio tools</a></div>
+    </div>
+    <p class="disclaimer"><b>Supplier Data Collection &amp; Pre-Check Desk — not an accredited verifier; not legal or tax advice.</b> Regulatory dates, default values, mark-ups and prices on this page are quoted from the public EU sources listed above as in force on 27 December 2026; confirm them against the official texts before relying on them. Nothing here is legal, tax, accounting or customs advice, and we do not act as a customs representative.</p>
+  </div>
+</footer>
+</body>
+</html>
