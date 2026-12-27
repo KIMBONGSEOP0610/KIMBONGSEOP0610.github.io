@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUDR Geolocation: GCJ-02 vs WGS84, the 4-Hectare Rule &amp; GeoJSON (China) | RosyBloom Studio</title>
+<meta name="description" content="Chinese map pins are GCJ-02, 300–600 m off WGS84. What EUDR Article 9 needs from a Chinese supplier: WGS84 (EPSG:4326), 6 decimals, ≤4 ha point, &gt;4 ha polygon, GeoJSON.">
+<link rel="canonical" href="https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84, the 4-hectare rule and GeoJSON">
+<meta property="og:description" content="Chinese map pins are GCJ-02, 300–600 m off WGS84. What EUDR Article 9 needs from a Chinese supplier: WGS84 (EPSG:4326), 6 decimals, ≤4 ha point, &gt;4 ha polygon, GeoJSON.">
+<meta property="og:url" content="https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/">
+<meta property="og:site_name" content="RosyBloom Studio — EUDR China Supplier Data Desk">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84, the 4-hectare rule and GeoJSON">
+<meta name="twitter:description" content="Chinese map pins are GCJ-02, 300–600 m off WGS84. What EUDR Article 9 needs from a Chinese supplier: WGS84 (EPSG:4326), 6 decimals, ≤4 ha point, &gt;4 ha polygon, GeoJSON.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c19'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fbf9f4' text-anchor='middle'%3ER%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23b04a2a'/%3E%3C/svg%3E">
+<style>
+
+  :root{
+    --ink:#1d1c19; --ink-soft:#3b3832; --muted:#6f6a60;
+    --paper:#fbf9f4; --band:#f3efe5; --card:#ffffff;
+    --line:#ded7c9; --line-strong:#c7bfad;
+    --clay:#b04a2a; --clay-dark:#8b381d; --clay-tint:#f7e9e1; --clay-soft:#e9a383;
+    --green:#3f6b4a; --gold:#a67822;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1120px; --pad:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--clay-dark);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--clay)}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  section{scroll-margin-top:76px}
+  .sec{padding:76px 0}
+  .sec-tight{padding:56px 0}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 14px}
+  .eyebrow.muted{color:var(--muted)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400}
+  h1{font-size:clamp(33px,4.3vw,56px);line-height:1.08;letter-spacing:-.012em;margin:0 0 20px}
+  h1 .q{color:var(--clay)}
+  h2{font-size:clamp(26px,3.1vw,38px);line-height:1.16;letter-spacing:-.008em;margin:0 0 14px;max-width:26ch}
+  h2.wide{max-width:34ch}
+  h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+  p{margin:0 0 16px}
+  .lede{font-size:18px;line-height:1.62;color:var(--ink-soft);max-width:62ch}
+  .body{color:var(--ink-soft);max-width:66ch}
+  .small{font-size:13px;color:var(--muted);line-height:1.55}
+  .mono{font-family:var(--mono);font-size:12px}
+  .sec-head{margin-bottom:36px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:650;line-height:1.25;padding:14px 22px;border-radius:9px;border:1px solid transparent;background:var(--clay);color:#fff;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .btn:hover{background:var(--clay-dark);color:#fff}
+  .btn.dark{background:var(--ink)}
+  .btn.dark:hover{background:#000}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--ink);background:rgba(29,28,25,.04);color:var(--ink)}
+  .btn.block{display:flex;width:100%}
+  .link-arrow{font-size:15px;font-weight:600;color:var(--clay-dark);text-decoration:none;border-bottom:1px solid rgba(176,74,42,.45);padding-bottom:2px}
+  .link-arrow:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:28px 0 0}
+  .micro{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand b{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em}
+  .brand span{font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .nav{display:flex;gap:24px;margin-left:auto}
+  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
+  .nav a:hover{color:var(--clay)}
+  .topbar .btn{padding:9px 16px;font-size:13.5px;border-radius:8px}
+  @media(max-width:860px){ .nav{display:none} .topbar .btn{margin-left:auto} }
+
+  .hero{padding:62px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .hero .subhead{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:58ch}
+  .hero .subhead strong{color:var(--ink);font-weight:650}
+  .trustline{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
+  .sample-shot{margin:0;position:relative}
+  .sample-shot .frame{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;box-shadow:0 22px 50px -24px rgba(40,32,20,.42),0 2px 6px rgba(40,32,20,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .sample-shot a.frame:hover{transform:translateY(-3px);box-shadow:0 30px 60px -24px rgba(40,32,20,.5),0 2px 6px rgba(40,32,20,.08)}
+  .sample-shot .frame img{width:100%;border-radius:2px}
+  .sample-shot figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:12px}
+  .pdf-tag{position:absolute;top:18px;right:-10px;background:var(--ink);color:#f5f1e6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+
+  .gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  .gap-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+  .gap-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
+  .gap-card p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+  .gap-card b{color:var(--ink);font-weight:650}
+  .pull{font-family:var(--serif);font-size:clamp(21px,2.5vw,28px);line-height:1.34;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 24px;margin:40px 0 0;max-width:40ch}
+  .pull small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.01em}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column}
+  .step .snum{font-family:var(--serif);font-size:32px;line-height:1;color:var(--clay);margin-bottom:12px}
+  .step h3{font-size:18px}
+  .step p{font-size:14px;color:var(--ink-soft);margin:0 0 4px}
+  .step .who{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+  .scope{font-size:13px;color:var(--muted);line-height:1.6;margin-top:22px;max-width:80ch}
+
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;display:flex;flex-direction:column}
+  .price.featured{border:2px solid var(--clay);box-shadow:0 18px 40px -28px rgba(176,74,42,.55);position:relative}
+  .price .tag{position:absolute;top:-11px;left:20px;background:var(--clay);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:4px}
+  .price .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+  .price .amt{font-family:var(--serif);font-size:40px;line-height:1.05;margin:0 0 2px;letter-spacing:-.01em}
+  .price .amt small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .price .per{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:1.4em}
+  .price ul{list-style:none;padding:0;margin:0 0 16px;font-size:13.5px;color:var(--ink-soft)}
+  .price li{position:relative;padding-left:18px;margin:7px 0;line-height:1.5}
+  .price li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
+  .price .best{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
+  .price .btn{margin-top:auto}
+  .pay-note{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
+
+  .disc-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--ink);color:#f5f1e6;border-radius:14px;padding:26px 28px;margin-top:8px}
+  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--clay-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--clay-soft)}
+  .disc-box h3{font-family:var(--serif);color:#f5f1e6;font-size:22px;margin:0 0 6px}
+  .disc-box p{margin:0;font-size:14px;line-height:1.62;color:#dcd6c7;max-width:82ch}
+  .disc-box b{color:#fff}
+
+  .white{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .white .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px}
+  .white .card h3{font-size:18px}
+  .klist{list-style:none;margin:0;padding:0}
+  .klist li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+  .klist li:first-child{border-top:0}
+  .klist b{color:var(--ink);font-weight:650}
+
+  .kit-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 34px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;box-shadow:0 18px 44px -34px rgba(40,32,20,.45)}
+  .kit-box h2{max-width:22ch}
+  .kit-form{display:flex;flex-direction:column;gap:10px}
+  .kit-form label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kit-form input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:9px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+  .kit-form input[type=email]:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
+  .form-msg{font-size:13.5px;line-height:1.55;border-radius:9px;padding:11px 13px;display:none}
+  .form-msg.show{display:block}
+  .form-msg.ok{background:#e7efe4;color:#2d4a33;border:1px solid #b9cdb4}
+  .form-msg.warn{background:var(--clay-tint);color:var(--clay-dark);border:1px solid #e7c2ae}
+  .kit-list{list-style:none;margin:14px 0 0;padding:0;font-size:13.5px;color:var(--ink-soft)}
+  .kit-list li{position:relative;padding-left:18px;margin:6px 0}
+  .kit-list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
+  .kit-preview{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+  .kit-preview img{width:100%;border-radius:4px}
+
+  .faq{max-width:860px}
+  details.faq-item{border-top:1px solid var(--line);padding:18px 0}
+  details.faq-item:last-of-type{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--clay);line-height:1}
+  details.faq-item[open] summary::after{content:"–"}
+  details.faq-item .ans{padding:12px 0 2px;color:var(--ink-soft);font-size:15px;line-height:1.62;max-width:74ch}
+
+  .contact-band .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+  .contact-band a.mail{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--clay)}
+  footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+  footer.foot .row{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:baseline}
+  footer.foot .disclaimer{margin-top:12px;max-width:100ch;line-height:1.6}
+  footer.foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  footer.foot a:hover{color:var(--clay);border-bottom-color:var(--clay)}
+
+  @media(max-width:960px){
+    .hero-grid,.white,.kit-box{grid-template-columns:1fr;gap:34px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .price-grid{grid-template-columns:1fr}
+    .sec{padding:58px 0}
+  }
+  .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  a.guide-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  a.guide-card:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 18px 40px -30px rgba(40,32,20,.5)}
+  .guide-card .gk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+  .guide-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+  .guide-card p{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
+  .guide-card .ga{font-size:13.5px;font-weight:650;color:var(--clay-dark);margin-top:auto}
+  @media(max-width:960px){ .guide-grid{grid-template-columns:1fr} }
+  @media(max-width:620px){
+    .gap-grid,.steps{grid-template-columns:1fr}
+    .disc-box{grid-template-columns:1fr}
+    .kit-box{padding:24px 20px 22px}
+    .pull{margin-top:30px}
+    .price .amt{font-size:34px}
+  }
+  /* EUDR extras — identical tokens to the CBAM China Desk page */
+  .kit-dl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px}
+  .kit-dl .small{margin:0}
+  ol.legal-list{margin:0;padding-left:20px;font-size:14px;color:var(--ink-soft);line-height:1.65}
+  ol.legal-list li{margin:0 0 8px}
+
+
+  /* ---------- guide page additions (RosyBloom Studio EUDR guides) ---------- */
+  .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);margin:22px 0 0}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--clay)}
+  .crumbs .sep{padding:0 6px;color:var(--line-strong)}
+  .crumbs .here{color:var(--ink)}
+  .article-head{padding:26px 0 30px}
+  .article-head h1{font-size:clamp(29px,3.8vw,47px);line-height:1.1;letter-spacing:-.014em;margin:0 0 18px;max-width:28ch}
+  .article-head .lede{max-width:68ch}
+  .byline{font-family:var(--mono);font-size:11.4px;letter-spacing:.03em;color:var(--muted);margin:18px 0 0;line-height:1.7}
+  .byline b{color:var(--ink-soft);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:24px 0 0}
+  .fact{border-left:1px solid var(--line);padding:14px 14px 16px}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;color:var(--ink);margin:0 0 4px}
+  .fact span{display:block;font-size:12.4px;line-height:1.5;color:var(--muted)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px 0 0;padding:0;list-style:none;font-size:13px}
+  .toc a{display:inline-block;padding:6px 11px;border:1px solid var(--line-strong);border-radius:999px;text-decoration:none;color:var(--ink-soft);background:var(--card)}
+  .toc a:hover{border-color:var(--clay);color:var(--clay-dark)}
+  .prose{max-width:74ch;color:var(--ink-soft)}
+  .prose p{margin:0 0 16px}
+  .prose ul,.prose ol{padding-left:22px;margin:0 0 16px}
+  .prose li{margin:6px 0}
+  .prose li::marker{color:var(--clay)}
+  .prose strong,.prose b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;margin:20px 0 8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  table.data{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.5;min-width:760px}
+  table.data th, table.data td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}
+  table.data thead th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:400;white-space:nowrap}
+  table.data tbody th{font-weight:650;color:var(--ink);white-space:nowrap}
+  table.data td.num, table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.code, table.data th.code{font-family:var(--mono);font-size:12.3px;white-space:nowrap}
+  table.data tbody tr:nth-child(even) td, table.data tbody tr:nth-child(even) th{background:rgba(243,239,229,.6)}
+  table.data.compact{min-width:660px}
+  .src{font-size:12.6px;color:var(--muted);line-height:1.6;margin:8px 0 0;max-width:84ch}
+  .note{border-left:3px solid var(--clay);padding:2px 0 2px 18px;font-size:14px;color:var(--ink-soft);max-width:74ch;margin:16px 0}
+  .note b{color:var(--ink)}
+  .callout{background:var(--clay-tint);border-left:3px solid var(--clay);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:15px;color:var(--ink);max-width:78ch}
+  .callout b{font-weight:650}
+  .lawquote{font-size:14px;line-height:1.7;color:var(--ink-soft);background:var(--band);border-left:3px solid var(--ink);padding:14px 18px;margin:14px 0;max-width:82ch}
+  .lawquote cite{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+  .tmpl{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 10px 10px 0;padding:16px 18px;margin:12px 0 6px;font-family:var(--sans);font-size:14.5px;line-height:1.78;color:var(--ink);max-width:840px}
+  .tmpl .subj{display:block;font-weight:650;background:var(--band);margin:-16px -18px 12px;padding:10px 18px;border-bottom:1px solid var(--line);border-radius:0 10px 0 0}
+  .tmpl-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--clay);margin:26px 0 0}
+  .gloss{font-size:13px;color:var(--muted);line-height:1.62;max-width:80ch;margin:0 0 8px}
+  pre.code{background:var(--ink);color:#f5f1e6;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.6;margin:12px 0 6px;max-width:860px}
+  .checklist{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+  .checklist li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 42px;position:relative;font-size:14px;line-height:1.58;color:var(--ink-soft);margin:0}
+  .checklist li::before{content:"";position:absolute;left:14px;top:15px;width:16px;height:16px;border:1.5px solid var(--clay);border-radius:3px}
+  .checklist b{color:var(--ink)}
+  .traps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  .trap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px}
+  .trap .tn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
+  .trap h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 10px}
+  .trap p{font-size:14.3px;line-height:1.62;color:var(--ink-soft);margin:0 0 10px}
+  .trap .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:12px 0 2px}
+  .trap .ask{white-space:pre-wrap;background:var(--band);border-radius:8px;padding:10px 12px;font-size:13.6px;line-height:1.65;color:var(--ink);margin:4px 0 0}
+  .steps-list{counter-reset:st;list-style:none;padding:0;margin:22px 0 0;max-width:80ch}
+  .steps-list li{counter-increment:st;position:relative;padding:0 0 16px 44px;color:var(--ink-soft);font-size:14.8px;line-height:1.62}
+  .steps-list li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#f5f1e6;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+  .steps-list b{color:var(--ink)}
+  .sources{font-size:13.4px;color:var(--ink-soft);line-height:1.6;max-width:84ch;padding-left:20px}
+  .sources li{margin:7px 0}
+  .sources span{color:var(--muted);font-size:12.6px}
+  .sources a{word-break:break-word}
+  .cta-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#f5f1e6;border-radius:16px;padding:30px 32px;margin:8px 0 0}
+  .cta-panel h2{color:#f5f1e6;margin:0 0 10px;max-width:24ch}
+  .cta-panel p{color:#dcd6c7;font-size:14.5px;line-height:1.62;margin:0 0 12px}
+  .cta-panel .eyebrow{color:var(--clay-soft)}
+  .cta-panel a{color:#f0c3ae}
+  .cta-panel .btn.ghost-light{background:transparent;color:#f5f1e6;border-color:rgba(245,241,230,.4);text-decoration:none}
+  .cta-panel .btn.ghost-light:hover{background:rgba(245,241,230,.1);border-color:rgba(245,241,230,.75);color:#fff}
+  .cta-actions{display:flex;flex-direction:column;gap:10px}
+  .cta-actions .btn{width:100%}
+  .cta-actions .small{color:#c9c3b5}
+  .cta-actions a.link-arrow{color:#f0c3ae;border-bottom-color:rgba(240,195,174,.5)}
+  .guide-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .guide-foot a.card-link{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .guide-foot a.card-link:hover{border-color:var(--clay)}
+  .guide-foot .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:6px}
+  .guide-foot b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;margin-bottom:4px}
+  .guide-foot span.t{font-size:13px;color:var(--muted)}
+  .guide-foot-more{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .cn{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei","Malgun Gothic",sans-serif}
+  @media(max-width:860px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
+    .cta-panel{grid-template-columns:1fr;padding:26px 22px}
+    .guide-foot{grid-template-columns:1fr}
+    .checklist{grid-template-columns:1fr}
+    .traps{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .facts{grid-template-columns:1fr}
+    .fact{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}
+    .fact:last-child{border-bottom:0}
+  }
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#article",
+      "headline": "EUDR Geolocation for Chinese Suppliers: GCJ-02 vs WGS84, the 4-Hectare Rule & GeoJSON Format",
+      "description": "Chinese map pins are GCJ-02, 300–600 m off WGS84. What EUDR Article 9 needs from a Chinese supplier: WGS84 (EPSG:4326), 6 decimals, ≤4 ha point, >4 ha polygon, GeoJSON.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/",
+        "email": "hello@rosybloomstudio.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://rosybloomstudio.com/#organization",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/",
+        "email": "hello@rosybloomstudio.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/"
+      },
+      "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rosybloomstudio.com/#website",
+        "name": "RosyBloom Studio",
+        "url": "https://rosybloomstudio.com/"
+      },
+      "about": [
+        "EUDR",
+        "Geolocation",
+        "Regulation (EU) 2023/1115",
+        "GCJ-02",
+        "WGS84",
+        "GeoJSON",
+        "Chinese suppliers"
+      ],
+      "articleSection": "EUDR China Desk — Guides",
+      "keywords": [
+        "EUDR geolocation",
+        "GCJ-02",
+        "WGS84",
+        "EPSG:4326",
+        "GeoJSON",
+        "EUDR Article 9",
+        "4 hectares",
+        "Chinese suppliers",
+        "Regulation (EU) 2023/1115"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Short answer",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#short-answer"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "GCJ-02 vs WGS84",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#gcj02"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "WGS84 checklist",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#checklist"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "The 4-hectare rule",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#four-hectares"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "GeoJSON format",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#geojson"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Four China traps",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#china-traps"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "WeChat & email requests",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#templates"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "When there is only a pin",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#pin"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Dates and low-risk",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#dates"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "The Desk",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#desk"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "FAQ",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#faq"
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Sources",
+          "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#sources"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#faq",
+      "url": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What coordinate system does the EUDR require for a Chinese supplier's geolocation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WGS84 (EPSG:4326) with longitude and latitude in decimal degrees — the only coordinate reference system the EUDR Information System accepts for GeoJSON uploads. Under Article 2(28) of Regulation (EU) 2023/1115 the coordinates must use at least six decimal digits, and GeoJSON positions are written longitude first, then latitude (RFC 7946). GCJ-02 and BD-09 are not accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Amap (Gaode) or Baidu coordinates acceptable under EUDR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Amap/Gaode and Tencent maps publish GCJ-02 coordinates, and Baidu Maps publishes BD-09 (GCJ-02 with a further Baidu offset). Both are displaced from WGS84 by hundreds of metres — commonly quoted as 300–600 m and measured between about 170 m and 700 m depending on location — so a plot boundary drawn from them lands on a different parcel. A map link, pin or screenshot from these apps cannot be used. Ask the supplier for the original WGS84 file from a GPS or survey device, or for a documented conversion from the original data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does an EUDR plot need a polygon instead of a single point?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Article 2(28) and Article 9(1)(d) of Regulation (EU) 2023/1115, a plot of land of four hectares or less may be given as a single latitude/longitude point; a plot of more than four hectares must be given as a polygon with enough latitude and longitude points to describe the perimeter of the plot. The threshold is per plot of land — land within a single real-estate property with homogeneous conditions for risk evaluation (Article 2(27)) — not per supplier, shipment or farm. Exactly four hectares may still be a point; in the Information System a point with an area above four hectares raises an error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many decimal places do EUDR coordinates need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least six decimal digits (Article 2(28)). The EUDR Information System truncates coordinates to six decimal places — roughly 10 cm of latitude — so extra digits add nothing and can even create invalid geometry after truncation. Five decimals is about 1.1 m, four about 11 m and three about 111 m. Six-decimal precision does not fix a wrong datum: a six-decimal GCJ-02 point is still 300–600 m off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "China is classified as low-risk — is geolocation still required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Commission Implementing Regulation (EU) 2025/1093 lists China as low-risk, which allows simplified due diligence under Article 13 (no risk assessment or risk mitigation steps). It does not remove the Article 9 information requirements: the geolocation of every plot of land must still be collected and submitted with the due diligence statement. The Commission states that there is no exception for sourcing from low-risk countries — the place of production must always be provided. If the wood was harvested in a high-risk country such as the Russian Federation, processing it in China does not make it Chinese origin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The supplier says the factory address is the production place. Is that enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. For wood, the geolocation must be the plot of land where the wood was harvested (Article 9(1)(d)), not the factory, warehouse or office registered as the supplier's address. If your supplier buys timber from a sawmill, trader or forestry company, ask for that upstream supplier's name, postal address and email (Article 9(1)(e)) and for the harvest plot behind each shipment lot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What GeoJSON format does the EUDR Information System accept?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GeoJSON as defined in RFC 7946, using WGS84 (EPSG:4326) and decimal degrees. A FeatureCollection contains one Feature per production place, with geometry Point, MultiPoint, Polygon or MultiPolygon (LineString and MultiLineString are rejected) and properties such as ProductionPlace, ProducerName, ProducerCountry (ISO two-letter code, e.g. CN) and Area in hectares for a point. Polygon rings must be closed (first and last coordinate identical), have at least four positions, and must not self-intersect or contain holes. Uploads are capped at 25 MB per due diligence statement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this guide legal advice, and can RosyBloom Studio convert our coordinates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. RosyBloom Studio is a Supplier Data Collection & Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm. We do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)). We do not invent, estimate or convert coordinates: we ask your Chinese supplier for the WGS84 data in 中文, chase the reply, and flag what is missing. Nothing on this page is legal, tax or customs advice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "RosyBloom Studio",
+          "item": "https://rosybloomstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EUDR China Desk",
+          "item": "https://rosybloomstudio.com/eudr-china-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EUDR geolocation: GCJ-02 vs WGS84, the 4-hectare rule and GeoJSON",
+          "item": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/eudr-china-desk/" aria-label="RosyBloom Studio — EUDR China Desk">
+      <b>RosyBloom Studio</b>
+      <span>EUDR CHINA SUPPLIER DATA DESK · GUIDE</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#gcj02">GCJ-02 vs WGS84</a>
+      <a href="#four-hectares">4 ha rule</a>
+      <a href="#geojson">GeoJSON</a>
+      <a href="#china-traps">China traps</a>
+      <a href="#templates">Templates</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="/eudr-china-desk/#kit">Get the free kit</a>
+  </div>
+</header>
+
+<main>
+  <article>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">RosyBloom Studio</a><span class="sep">/</span><a href="/eudr-china-desk/">EUDR China Desk</a><span class="sep">/</span><span class="here">Guide — EUDR geolocation: GCJ-02 vs WGS84</span>
+    </nav>
+
+    <header class="article-head">
+      <p class="eyebrow">EUDR guide · Wood &amp; wood products · China · 2026</p>
+      <h1>EUDR Geolocation for Chinese Suppliers: GCJ-02 vs WGS84, the 4-Hectare Rule &amp; GeoJSON Format</h1>
+      <p class="lede">Chinese map apps (Amap/Gaode, Tencent, Baidu) give coordinates that are <b>300–600 m away</b> from where the plot really is. EUDR Article 9 needs the <b>WGS84</b> geolocation of the harvest plot itself — at least <b>six decimal digits</b>, a <b>point</b> for a plot of <b>4 hectares or less</b>, a <b>polygon</b> for anything larger, delivered as <b>GeoJSON</b>. This guide shows what to ask your Chinese supplier for, in 中文 and English, and how to check the file before it goes into your due diligence statement.</p>
+      <p class="byline">By <b>RosyBloom Studio</b> · EUDR China Supplier Data Desk · Published and reviewed 27 December 2026 against the EU texts in force that day · <b>Supplier Data Collection &amp; Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm. We do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)).</b></p>
+
+      <dl class="facts">
+        <div class="fact"><b>WGS84 · EPSG:4326</b><span>The only coordinate reference system the EUDR Information System accepts for GeoJSON — decimal degrees, longitude first</span></div>
+        <div class="fact"><b>≥ 6 decimal digits</b><span>Latitude and longitude — Reg. (EU) 2023/1115, Art. 2(28); the system truncates anything beyond 6 (≈ 10 cm)</span></div>
+        <div class="fact"><b>≤4 ha → point · &gt;4 ha → polygon</b><span>One latitude/longitude point for a plot of 4 ha or less; a polygon of the perimeter above 4 ha — Art. 2(28), Art. 9(1)(d)</span></div>
+        <div class="fact"><b>30 Dec 2026</b><span>EUDR applies to large and medium operators, and to EUTR-annex wood products at every size — Art. 38(2)–(3)</span></div>
+      </dl>
+
+      <ul class="toc">
+        <li><a href="#short-answer">Short answer</a></li>
+        <li><a href="#gcj02">GCJ-02 vs WGS84</a></li>
+        <li><a href="#checklist">WGS84 checklist</a></li>
+        <li><a href="#four-hectares">4-hectare rule</a></li>
+        <li><a href="#geojson">GeoJSON format</a></li>
+        <li><a href="#china-traps">Four China traps</a></li>
+        <li><a href="#templates">WeChat &amp; email templates</a></li>
+        <li><a href="#pin">Only a map pin</a></li>
+        <li><a href="#dates">Dates &amp; low-risk</a></li>
+        <li><a href="#desk">The Desk</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <!-- ============================== SHORT ANSWER ============================== -->
+  <section id="short-answer" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">The short answer</p>
+      <h2 class="wide">What EUDR geolocation a Chinese supplier must give you — in one paragraph</h2>
+      <div class="prose">
+        <p class="callout"><b>Short answer:</b> the <b>WGS84 (EPSG:4326)</b> latitude and longitude of every plot of land where the wood was harvested — not the factory address and not an Amap or Baidu pin — with <b>at least six decimal digits</b>; <b>one point</b> for a plot of <b>4 ha or less</b>, a <b>polygon</b> for a plot <b>over 4 ha</b>; uploaded as <b>GeoJSON (RFC 7946)</b>, longitude first.</p>
+        <p>Article 9(1)(d) of Regulation (EU) 2023/1115 (EUDR) requires the operator to collect “the geolocation of all plots of land where the relevant commodities that the relevant product contains, or has been made using, were produced, as well as the date or time range of production”. Where a product contains wood from different plots, <b>every plot</b> must be included. Article 2(28) fixes the format: latitude and longitude with at least six decimal digits, and polygons for plots of more than four hectares.</p>
+        <p>The EUDR Information System (the EUDR module of TRACES) accepts geolocation as GeoJSON built on <b>WGS84 (EPSG:4326)</b> with decimal degrees. The Commission’s GeoJSON file description (updated 17 August 2026) says the system supports that standard exclusively, that coordinates in another coordinate reference system must be converted to WGS84 before upload, and that the system truncates coordinates to six decimal places (about 10 cm).</p>
+        <p>Where the Chinese supplier’s data usually comes from is Amap/Gaode, Tencent, Baidu, a WeChat location share, a screenshot — or the factory’s postal address. <b>None of these is a harvest-plot geolocation in WGS84.</b> A GCJ-02 pin is displaced 300–600 m from WGS84 (published measurements range from roughly 170 m to 700 m depending on location), so a boundary drawn from it can land in a different parcel, on a neighbour’s land or inside forest.</p>
+        <p>China’s low-risk classification does not change this. Implementing Regulation (EU) 2025/1093 lists China as low risk, which allows simplified due diligence under Article 13 — no risk assessment or risk mitigation steps — but the Article 9 information, geolocation included, must still be collected and submitted with the due diligence statement.</p>
+        <p class="callout"><b>One-line rule:</b> if the coordinate came from a Chinese map app, a factory pin or a screenshot, it is not an EUDR geolocation yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GCJ-02 vs WGS84 ============================== -->
+  <section id="gcj02" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">1 — The coordinate systems</p>
+      <h2 class="wide">WGS84, GCJ-02 and BD-09: why a Chinese map pin is 300–600 m from the plot</h2>
+      <p class="lede">A GPS chip, a BeiDou receiver and an EU satellite image all speak WGS84. The map app on your supplier’s phone usually speaks something else.</p>
+      <div class="prose">
+        <p><b>WGS84</b> is the datum that GNSS satellites — GPS, BeiDou, GLONASS, Galileo — broadcast. A handheld GPS, an RTK rover, a drone, OpenStreetMap and the Google Earth satellite layer all record WGS84 coordinates in decimal degrees (EPSG:4326). This is the system the EUDR Information System accepts.</p>
+        <p><b>GCJ-02</b> (“Mars coordinates”) is what Chinese regulations require approved map services to publish instead of WGS84: a non-linear obfuscation applied to WGS84 by the mapping authority. Amap/Gaode (高德), Tencent (腾讯) and most domestic map SDKs store GCJ-02; a WeChat “location” share usually carries it too. <b>BD-09</b> is Baidu Maps’ own system: a further offset applied on top of GCJ-02.</p>
+        <p>The shift is not a fixed number you can subtract. It varies with position and direction, and the official formula is not public. Open-source implementations of the de facto formula, sampled across 100,000 points, give WGS84→GCJ-02 offsets of <b>19.84–709.42 m</b> (mean 387.61 m); a provincial-capital survey gives about 170 m in Qinghai to 666 m in Hunan. The rule of thumb “300–600 m” is useful for explaining the problem, not for correcting a coordinate.</p>
+      </div>
+
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">Coordinate system</th><th scope="col">Where it comes from</th><th scope="col">Distance from WGS84</th><th scope="col">Accepted by the EUDR Information System?</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">WGS84 · EPSG:4326</th><td>GPS / BeiDou handhelds, RTK, drone and GIS exports, OpenStreetMap, Google Earth satellite layer</td><td>0</td><td><b>Yes</b> — the only CRS the system accepts</td></tr>
+            <tr><th scope="row">GCJ-02 (“Mars”)</th><td>Amap/Gaode 高德, Tencent 腾讯, most Chinese map SDKs, WeChat location shares, Google Maps street layer in China</td><td>Typically 300–600 m; measured 19.84–709.42 m, location-dependent</td><td><b>No</b> — convert from original source data, never from a screenshot</td></tr>
+            <tr><th scope="row">BD-09</th><td>Baidu Maps 百度地图</td><td>GCJ-02 plus a second Baidu offset — further hundreds of metres</td><td><b>No</b></td></tr>
+            <tr><th scope="row">CGCS2000</th><td>Chinese national survey datum (测绘成果)</td><td>Centimetre-level difference from WGS84</td><td>Only after a documented conversion to EPSG:4326</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Offsets are a property of the GCJ-02 and BD-09 algorithms, not survey error. Sources: Wikipedia, “Restrictions on geographic data in China” (offsets can result in a 100–700 m error); wandergis/coordtransform accuracy note (100,000-point sample, 19.84–709.42 m, mean 387.61 m); GMap toolbox provincial measurements (about 170–666 m). Third-party measurements; treat them as indicative, not as a conversion formula.</p>
+
+      <h3 style="margin-top:34px">What the EU text actually asks for</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">Requirement</th><th scope="col">Where it is set</th><th scope="col">What it means for your Chinese supplier</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Geolocation of all plots</th><td>Art. 9(1)(d), Reg. (EU) 2023/1115</td><td>Every plot that produced the wood in the product; if components come from different plots, all plots; plus the date or time range of production.</td></tr>
+            <tr><th scope="row">Plot of land</th><td>Art. 2(27)</td><td>Land within a single real-estate property, as recognised by the law of the country of production, with sufficiently homogeneous conditions for a risk evaluation.</td></tr>
+            <tr><th scope="row">Coordinate format</th><td>Art. 2(28)</td><td>Latitude and longitude, at least one point, using at least six decimal digits; plots of more than 4 ha as polygons with enough points to describe the perimeter.</td></tr>
+            <tr><th scope="row">Species names</th><td>Art. 9(1)(a)</td><td>For wood: the common name of the species and its full scientific name, plus the list of relevant commodities or products the product contains.</td></tr>
+            <tr><th scope="row">Country of production</th><td>Art. 9(1)(c)</td><td>The country — and, where relevant, the parts of it — where the wood was produced (grown or harvested), not where it was processed.</td></tr>
+            <tr><th scope="row">WGS84 in the system</th><td>EUDR IS GeoJSON File Description, 17 Aug 2026</td><td>WGS84 (EPSG:4326), decimal degrees, longitude then latitude; other CRSs must be converted; the system truncates to six decimal places.</td></tr>
+            <tr><th scope="row">Keep the record</th><td>Art. 9(1)</td><td>The operator collects, organises and keeps the information, with evidence, for five years from placing on the market or export.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>The easiest way to lose an EUDR file</b> is to accept the coordinate the supplier already has. Ask for the source file — not a pin.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CHECKLIST ============================== -->
+  <section id="checklist" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">2 — The check</p>
+      <h2 class="wide">The 10-point WGS84 check before you accept a supplier’s coordinate file</h2>
+      <p class="lede">Run this on every file, however official it looks. One failed line is a follow-up question, not a rounding error.</p>
+      <ul class="checklist">
+        <li><b>Source.</b> Was the coordinate exported from a GPS/BeiDou handheld, RTK, drone or GIS boundary file (WGS84) — or picked in Amap, Baidu or Tencent?</li>
+        <li><b>Datum declared.</b> WGS84 / EPSG:4326, decimal degrees. No “crs” member in the GeoJSON — RFC 7946 fixes the CRS to WGS84.</li>
+        <li><b>Order.</b> Longitude first, then latitude: [110.123456, 22.123456] — not latitude, longitude.</li>
+        <li><b>Six decimals.</b> At least six decimal digits on both values; the system truncates anything beyond six (≈ 10 cm).</li>
+        <li><b>Plausible range.</b> Latitude −90 to 90, longitude −180 to 180; mainland China sits roughly 18–54° N, 73–135° E.</li>
+        <li><b>Right geometry.</b> Plot ≤4 ha: one point. Plot &gt;4 ha: a closed polygon (first vertex = last, at least four positions, no holes, no crossing lines).</li>
+        <li><b>Area.</b> Area in hectares for a point (defaults to 4 ha if omitted; a non-cattle point above 4 ha raises an error); check the area against the polygon.</li>
+        <li><b>All plots.</b> Every plot for every species and every layer of the product; one plot can supply several components, but each plot must appear.</li>
+        <li><b>It is the harvest plot.</b> Put the point on WGS84 satellite imagery: inside the plot, not on the factory roof, the warehouse or a road.</li>
+        <li><b>Source kept.</b> Keep the raw export (GeoJSON/GPX/KML/SHP), the harvest date range and the supplier’s name, address and email for five years (Art. 9(1)).</li>
+      </ul>
+      <p class="note"><b>Two things this check cannot fix:</b> a coordinate rounded to four decimals, and a GCJ-02 coordinate. Neither is a WGS84 geolocation, however precise it looks.</p>
+    </div>
+  </section>
+
+  <!-- ============================== THE 4-HECTARE RULE ============================== -->
+  <section id="four-hectares" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">3 — The 4-hectare rule</p>
+      <h2 class="wide">One point or a polygon? The 4-hectare rule is per plot, not per supplier</h2>
+      <p class="lede">The threshold is written into the definition of “geolocation” itself. It is the size of the plot of land, not the size of the order, the farm or the supplier.</p>
+      <div class="lawquote">“geolocation” means the geographical location of a plot of land described by means of latitude and longitude coordinates corresponding to at least one latitude and one longitude point and using at least six decimal digits; for plots of land of more than four hectares used for the production of the relevant commodities other than cattle, this shall be provided using polygons with sufficient latitude and longitude points to describe the perimeter of each plot of land.<cite>Regulation (EU) 2023/1115, Article 2(28) — consolidated text of 18 September 2026</cite></div>
+      <div class="lawquote">the geolocation of all plots of land where the relevant commodities that the relevant product contains, or has been made using, were produced, as well as the date or time range of production; where a relevant product contains or has been made with relevant commodities produced on different plots of land, the geolocation of all different plots of land shall be included.<cite>Regulation (EU) 2023/1115, Article 9(1)(d)</cite></div>
+
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">Plot size</th><th scope="col">What to provide</th><th scope="col">What the EUDR Information System checks</th><th scope="col">Typical case in China</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">≤ 4 ha<br>(including exactly 4.000 ha)</th><td><b>One latitude/longitude point</b>, at least six decimal digits. Area in hectares in the “Area” property.</td><td>If a point is given, the area is mandatory and defaults to 4 ha if omitted; a non-cattle point with an area above 4 ha raises an error; minimum 0.0001 ha.</td><td>A small eucalyptus or poplar plot, a family plot, a plantation block next to the factory.</td></tr>
+            <tr><th scope="row">&gt; 4 ha<br>(4.0001 ha and above)</th><td><b>A polygon of the perimeter</b> — all boundary vertices, the first position repeated at the end to close the ring.</td><td>At least four positions; closed ring; no holes, no self-intersection, no side crossing; no two vertices that become identical after truncation to six decimals.</td><td>A forestry farm or state forest parcel, a plantation company’s contiguous block, a co-operative’s plantation.</td></tr>
+            <tr><th scope="row">Several plots for one product</th><td><b>Every plot</b>: each ≤4 ha plot as its own point; each &gt;4 ha plot as its own polygon.</td><td>Each production place has its own Country of Production; multiple producers can be grouped (Type II file).</td><td>A furniture factory sourcing poplar from three provinces and eucalyptus from two.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Sources: Regulation (EU) 2023/1115 Art. 2(27), 2(28), 9(1)(d); EUDR Information System Validation Rules and FAQ; EUDR IS GeoJSON File Description (17 August 2026).</p>
+
+      <h3 style="margin-top:34px">How the threshold applies</h3>
+      <div class="prose">
+        <ul>
+          <li><b>Per plot of land.</b> Article 2(27) defines a plot of land as land within a single real-estate property, as recognised by the law of the country of production, which enjoys sufficiently homogeneous conditions for a risk evaluation. That property — the cadastral or forestry parcel — is the unit, not the supplier, the purchase order, the container or the farm as a whole.</li>
+          <li><b>A farm can be many plots.</b> A 12 ha farm that consists of six separate 2 ha plots can be given as six points (one per plot). One contiguous 12 ha block must be one polygon. Do not split a single large plot into three 4 ha points to avoid a polygon: the boundary of the plot is the fact, and the threshold is not a loophole.</li>
+          <li><b>The system’s guardrails.</b> For a point, the area field is mandatory (the system sets 4 ha if it is empty); a non-cattle point with an area above 4 ha raises an error; the minimum area is 0.0001 ha (EUDR IS Validation Rules).</li>
+          <li><b>Wood is always the plot.</b> The exception for cattle — geolocating the establishments where the cattle were kept (Art. 2(28), Art. 9(1)(d)) — does not apply here.</li>
+          <li><b>Postal address is not an option for you.</b> The simplified declaration lets micro or small primary operators give the postal address of the plot instead of coordinates (Art. 4a(5); IS FAQ). A Chinese export factory is not an EU primary operator, so your due diligence statement still needs the coordinates.</li>
+        </ul>
+        <p class="callout"><b>Rule of thumb:</b> the land registry decides where the plot ends, not the spreadsheet. One point inside a plot of 4 ha or less; the perimeter ring for anything larger.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GEOJSON ============================== -->
+  <section id="geojson" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">4 — The file</p>
+      <h2 class="wide">The GeoJSON the EUDR Information System accepts — structure, properties and what gets rejected</h2>
+      <p class="lede">GeoJSON is the only file format the EUDR Information System imports for geolocation in bulk. It is strict about geometry and precise about coordinate order.</p>
+      <div class="prose">
+        <p>The system uses <b>GeoJSON as defined in IETF RFC 7946</b>: WGS84, decimal degrees, <b>longitude then latitude</b>. You can also enter coordinates by hand or draw them in the GeoEditor map tool (User Guide v3.0, section 2.2), but for more than a handful of plots a GeoJSON file is the practical route. Two variants exist: <b>Type I</b> for a single producer (API and producer-level UI import) and <b>Type II</b> for multiple producers grouped by ProducerName and ProducerCountry (commodity-level UI import, with ProducerCountry on every Feature).</p>
+      </div>
+
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">Part of the file</th><th scope="col">Required?</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">type: FeatureCollection / Feature / geometry</th><td>Yes</td><td>A FeatureCollection holds one Feature per production place. Use geometry Point, MultiPoint, Polygon or MultiPolygon; LineString and MultiLineString are rejected.</td></tr>
+            <tr><th scope="row">geometry.coordinates</th><td>Yes</td><td>[longitude, latitude] in decimal degrees, WGS84 (EPSG:4326). A polygon is an array of rings; each ring closes on its first position.</td></tr>
+            <tr><th scope="row">properties.ProductionPlace</th><td>Optional — recommended</td><td>A name for the production place (plot name, 中文 or pinyin). The system truncates coordinates to six decimals before storing.</td></tr>
+            <tr><th scope="row">properties.ProducerName</th><td>Optional</td><td>The producer’s name. Type II files group multiple producers by ProducerName and ProducerCountry.</td></tr>
+            <tr><th scope="row">properties.ProducerCountry</th><td>Type II: per Feature</td><td>ISO two-letter country code of production, e.g. CN.</td></tr>
+            <tr><th scope="row">properties.Area</th><td>Optional (Point)</td><td>Area in hectares of a Point. If omitted, the system sets 4 ha; a non-cattle point above 4 ha raises an error.</td></tr>
+            <tr><th scope="row">Other properties</th><td>Ignored</td><td>Syntactically valid but unrecognised properties are ignored — they do not add information the system uses.</td></tr>
+            <tr><th scope="row">Country of Production</th><td>Separate field in the UI</td><td>Selected per production place after the import; each production place needs a valid country.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Source: EUDR Information System — GeoJSON File Description (updated 17 August 2026); Validation Rules (operator API documentation).</p>
+
+      <p class="tmpl-label">Example A — a plot of 4 ha or less (Point; all values fictitious)</p>
+      <pre class="code">{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ProductionPlace": "Plot A — illustrative example",
+        "ProducerName": "Example Timber Co., Ltd. (illustrative)",
+        "ProducerCountry": "CN",
+        "Area": 1.85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.123456, 22.123456]
+      }
+    }
+  ]
+}</pre>
+      <p class="gloss">ProductionPlace, ProducerName and the coordinates are invented for this guide and describe no real plot. In a real file, write the plot name your supplier gave you.</p>
+
+      <p class="tmpl-label">Example B — a plot of more than 4 ha (Polygon; all values fictitious)</p>
+      <pre class="code">{
+  "type": "Feature",
+  "properties": {
+    "ProductionPlace": "Plot B — illustrative example",
+    "ProducerName": "Example Timber Co., Ltd. (illustrative)",
+    "ProducerCountry": "CN"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [110.123456, 22.123456],
+        [110.125756, 22.123456],
+        [110.125756, 22.125956],
+        [110.123456, 22.125956],
+        [110.123456, 22.123456]
+      ]
+    ]
+  }
+}</pre>
+      <p class="gloss">The ring lists four corner positions and repeats the first one to close it. The coordinate order is longitude, latitude; every value has six decimal digits. The example rectangle is roughly 6.6 ha (our arithmetic) and is not a real plot.</p>
+
+      <h3 style="margin-top:34px">Why GeoJSON files get rejected</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">What the file looks like</th><th scope="col">What the system does</th><th scope="col">The fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ring not closed</th><td>Invalid geometry — the first and last coordinate pairs must be identical.</td><td>Repeat the first position at the end of the ring.</td></tr>
+            <tr><th scope="row">Figure-eight, crossing or folded sides</th><td>Invalid geometry — not accepted.</td><td>Re-trace the boundary in order; no side may cross another.</td></tr>
+            <tr><th scope="row">Hole (donut shape)</th><td>Not supported or processed.</td><td>Split it into two half-donut polygons.</td></tr>
+            <tr><th scope="row">LineString / MultiLineString</th><td>Not accepted as a production place.</td><td>Use Point, MultiPoint, Polygon or MultiPolygon.</td></tr>
+            <tr><th scope="row">Two vertices that become identical at six decimals</th><td>Invalid geometry after truncation.</td><td>Remove the duplicate vertex or re-survey with more spacing.</td></tr>
+            <tr><th scope="row">Coordinates written latitude first, or out of range</th><td>Invalid coordinates.</td><td>Write [longitude, latitude]; check latitude −90 to 90, longitude −180 to 180.</td></tr>
+            <tr><th scope="row">A point with Area above 4 ha</th><td>Error for non-cattle commodities.</td><td>Supply the plot as a polygon instead.</td></tr>
+            <tr><th scope="row">More than six decimals that round into an invalid shape</th><td>Possible invalid geometry.</td><td>Round to six decimals before checking the geometry.</td></tr>
+            <tr><th scope="row">File over 25 MB per DDS</th><td>Rejected.</td><td>Simplify straight edges (two points per straight line); use points for plots of 4 ha or less.</td></tr>
+            <tr><th scope="row">Over 1,000 producers per commodity or 10,000 per DDS</th><td>Rejected.</td><td>Split the declaration or group producers.</td></tr>
+            <tr><th scope="row">Comma decimal separator, BOM or trailing text</th><td>Invalid JSON.</td><td>Use a dot; save UTF-8 without BOM; parse the file before upload.</td></tr>
+            <tr><th scope="row">The same point reused for many plots</th><td>Not a format error — a red flag.</td><td>One production place per real plot; ask for the boundary of each.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Source: EUDR Information System — GeoJSON File Description, “Common GeoJSON file errors” (updated 17 August 2026); Validation Rules. Described for practical checking; the Information System’s own validation is the final word.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CHINA TRAPS ============================== -->
+  <section id="china-traps" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">5 — The four China traps</p>
+      <h2 class="wide">Four mistakes Chinese suppliers make with EUDR coordinates — and the 中文 to fix each one</h2>
+      <p class="lede">These four account for most of the unusable geolocation files described in Chinese supplier replies. Each card says what arrives, why it fails, and what to ask instead.</p>
+      <div class="traps">
+        <div class="trap">
+          <div class="tn">TRAP 01</div>
+          <h3>The factory address is handed over as the production place</h3>
+          <span class="lbl">What arrives</span>
+          <p>A pin on the industrial estate in Foshan, Dongguan or Linyi — or the registered address on the business licence — labelled 产地. It arrives as a map link, a photo of the gate or a line in an Excel sheet.</p>
+          <span class="lbl">Why it fails under EUDR</span>
+          <p>Article 9(1)(d) asks for the plots of land where the wood was produced. Under Article 2(14), “produced” means grown, harvested, obtained from or raised on the plot. The factory is a supplier detail (Article 9(1)(e): name, postal address, email), not a production place. A factory pin also says nothing about whether the logs came from Guangxi, from a trader — or from the Russian Federation, which Implementing Regulation (EU) 2025/1093 classifies as high risk.</p>
+          <span class="lbl">Ask instead (中文)</span>
+          <div class="ask cn">请提供木材实际采伐或种植的地块坐标，不是工厂、仓库或办公室地址。如木材购自贸易商、锯木厂或林场，请同时提供上游供应商的名称、地址和邮箱。</div>
+        </div>
+        <div class="trap">
+          <div class="tn">TRAP 02</div>
+          <h3>An Amap or Baidu link is pasted instead of coordinates</h3>
+          <span class="lbl">What arrives</span>
+          <p>An amap.com or baidu.com share link, a screenshot with a pin, or a WeChat “location” bubble. It looks precise because the map is centred on the right building.</p>
+          <span class="lbl">Why it fails under EUDR</span>
+          <p>Amap/Gaode and Tencent store GCJ-02; Baidu stores BD-09 — 300–600 m (measured roughly 170–700 m) from WGS84, and the offset changes with location. A screenshot carries no coordinate at all, and a link is not a file the EUDR Information System can import. The offset is non-linear and the official formula is not public, so “subtracting 500 m” or nudging a pin by eye on a satellite map is not a correction.</p>
+          <span class="lbl">Ask instead (中文)</span>
+          <div class="ask cn">高德、百度、腾讯地图的链接或截图属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟系统不能使用。请提供 GPS / 北斗设备或测绘导出的 WGS84 文件（GeoJSON、GPX、KML、SHP 或 Excel）。</div>
+        </div>
+        <div class="trap">
+          <div class="tn">TRAP 03</div>
+          <h3>Mixed-fibre boards arrive without every species’ plot</h3>
+          <span class="lbl">What arrives</span>
+          <p>MDF or HDF (CN 4411), particleboard or OSB (CN 4410), plywood (CN 4412), joinery (CN 4418) or wooden furniture (CN 9403 30/40/50/60/91) described only as “plywood” or “MDF”, with one plot — or none.</p>
+          <span class="lbl">Why it fails under EUDR</span>
+          <p>A board is usually a blend: for example poplar face veneer (Populus spp.), eucalyptus core (Eucalyptus spp.) and pine strips (Pinus spp.) from different provinces, or imported veneer. Article 9(1)(a) requires the common name and full scientific name of the species for wood, and Article 9(1)(d) requires the geolocation of all plots of all the commodities the product contains. Mixing with products of unknown origin is an explicit risk factor (Article 10(2)(j)), and Article 13 simplified due diligence also requires an assessment of the risk of mixing. Bamboo and rattan are outside the regulation (Annex I, footnote 4) — a “bamboo” board with a wood core is not.</p>
+          <span class="lbl">Ask instead (中文)</span>
+          <div class="ask cn">如为 MDF、刨花板（OSB）、胶合板或多层板，请按树种和层次提供成分表（树种中文名 + 学名、占比），并列出每一部分对应的采伐地块坐标。</div>
+        </div>
+        <div class="trap">
+          <div class="tn">TRAP 04</div>
+          <h3>The coordinate has fewer than six decimal digits</h3>
+          <span class="lbl">What arrives</span>
+          <p>22.31, 113.42 or 110.1234 — rounded by a spreadsheet, copied from a map that shows four decimals, or with trailing zeros stripped. The number looks clean, so nobody questions it.</p>
+          <span class="lbl">Why it fails under EUDR</span>
+          <p>Article 2(28) requires at least six decimal digits; the Information System truncates to six (about 10 cm). Four decimals is about 11 m and three about 111 m — enough to move a point off a narrow plot or onto a road. Six-decimal precision does not cure a wrong datum: a six-decimal GCJ-02 point is still 300–600 m off.</p>
+          <span class="lbl">Ask instead (中文)</span>
+          <div class="ask cn">坐标请保留小数点后至少 6 位（例如 110.123456, 22.123456），经度在前、纬度在后；请用文本格式保存，避免 Excel 自动四舍五入或删掉末尾的 0。</div>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table class="data compact">
+          <thead>
+            <tr><th scope="col">Decimal places</th><th scope="col" class="num">Approx. step at latitude 22° N</th><th scope="col">What it means for a plot</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2 decimals</th><td class="num">≈ 1.1 km</td><td>A village, not a plot.</td></tr>
+            <tr><th scope="row">3 decimals</th><td class="num">≈ 111 m</td><td>Across several parcels.</td></tr>
+            <tr><th scope="row">4 decimals</th><td class="num">≈ 11 m</td><td>Off a narrow plot or onto a road.</td></tr>
+            <tr><th scope="row">5 decimals</th><td class="num">≈ 1.1 m</td><td>Close — but below the Article 2(28) minimum of six decimal digits.</td></tr>
+            <tr><th scope="row">6 decimals</th><td class="num">≈ 11 cm</td><td>The precision the system stores; do not send more.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">At latitude 22° N one degree of latitude is about 110.7 km (111.32 km on average) and one degree of longitude about 103.2 km; the steps are 110.7 km ÷ 10ⁿ (our arithmetic, rounded).</p>
+      <p class="note"><b>None of the four is a translation problem.</b> They are all data-source problems — which is why the request has to ask for the source file, not for a coordinate typed into a chat.</p>
+    </div>
+  </section>
+
+  <!-- ============================== TEMPLATES ============================== -->
+  <section id="templates" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">6 — Copy-paste requests</p>
+      <h2 class="wide">WeChat and email wording that gets WGS84 coordinates from a Chinese supplier</h2>
+      <p class="lede">Fill the 【brackets】 and send. Short, numbered and specific beats a long letter — and always ask for the source file, not a pin.</p>
+
+      <p class="tmpl-label">A — WeChat · first message (中文)</p>
+      <pre class="tmpl cn">您好，我们是【欧盟进口商名称】的 EUDR 负责人。根据欧盟《零毁林条例》(EU) 2023/1115 第 9 条，请提供我方向贵司采购的【产品名称 / CN 编码】所用木材的采伐地块坐标：
+
+① 地块：实际采伐或种植的地块（不是工厂、仓库或办公室）。请提供 WGS84 经纬度：EPSG:4326，十进制度，经度在前、纬度在后，小数点后至少 6 位（例如 110.123456, 22.123456）；
+② 单个地块 ≤ 4 公顷：1 个点；&gt; 4 公顷：地块边界全部顶点的多边形（首尾坐标相同）；
+③ 如有条件，请直接提供 GPS / 北斗手持机、RTK 或测绘设备导出的 GeoJSON 文件；
+④ 高德、百度、腾讯地图的链接或截图属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟系统不能使用；
+⑤ 请同时注明每块地的树种（中文名 + 学名）、面积（公顷）和采伐日期范围；
+⑥ 如产品为 MDF、刨花板（OSB）、胶合板或多层板，请按树种和层次列出每一部分的来源地块。
+
+烦请于【日期】前回复。谢谢！</pre>
+      <p class="gloss">Send this alone, without attachments. The six numbered points match the four traps and the 4-hectare rule, so the supplier knows exactly what is being asked.</p>
+
+      <p class="tmpl-label">B — Email (中文) · subject + body</p>
+      <pre class="tmpl cn"><span class="subj">【EUDR 坐标请求】请提供 WGS84 采伐地块坐标 — 【欧盟进口商名称】— 【产品名称 / CN 编码】</span>【供应商联系人】您好：
+
+我们是【欧盟进口商名称】的 EUDR（欧盟《零毁林条例》(EU) 2023/1115）合规负责人。根据条例第 9 条，我方须在产品投放欧盟市场前收集并保存以下资料。烦请贵司就我方向贵司采购的【产品名称】（CN 编码：【9403 60】）于【日期】前提供：
+
+1. 木材树种：中文名 + 完整学名（例如：杨木 Populus spp.；松木 Pinus spp.）；
+2. 来源：国家 / 省 / 市 / 县，以及每块采伐或种植地块的名称；
+3. 每块地的 WGS84 坐标：EPSG:4326，十进制度，经度在前、纬度在后，小数点后至少 6 位（例如 110.123456, 22.123456）；
+   — 面积 ≤ 4 公顷的地块：1 个经纬度点；
+   — 面积 &gt; 4 公顷的地块：沿边界全部顶点的多边形坐标（首尾坐标相同），并注明面积（公顷）；
+4. 每块地的采伐日期或日期范围（年-月-日至年-月-日）；
+5. 坐标的来源文件：GPS / 北斗手持机、RTK 或测绘设备导出的文件（GeoJSON、GPX、KML、SHP 或 Excel 均可）；
+6. 如木材购自贸易商、锯木厂或林场：请提供该上游供应商的名称、地址和邮箱；
+7. 如产品为 MDF、刨花板（OSB）、胶合板或多层板：请按树种 / 层次列出每一部分的来源地块；
+8. 负责人的姓名、职务和电话。
+
+请注意：高德、百度、腾讯地图的定位、链接或截图属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟 EUDR 信息系统不能使用。请不要直接发送地图截图；如贵司只有地图定位，请告知，我们可以把 GPS 采集步骤发给贵司。
+
+以上资料仅用于我方 EUDR 尽职调查，并依照条例第 9 条保存 5 年。谢谢配合！
+
+【欧盟进口商名称】 / 【联系人】 / 【电话】 / 【邮箱】</pre>
+      <p class="gloss">Use when the request has to go to a production, purchasing or forestry manager — or when you need a written record of what was asked and when.</p>
+
+      <p class="tmpl-label">C — WeChat or email (English) · subject + body</p>
+      <pre class="tmpl"><span class="subj">EUDR geolocation request — WGS84 harvest-plot coordinates — [Importer legal name] — [product / CN code]</span>Dear [supplier contact],
+
+We are [Importer legal name]. Under Article 9 of Regulation (EU) 2023/1115 (EUDR), we must collect the following information before placing the goods we buy from you — [product], CN code [9403 60] — on the EU market. Please send it by [date]:
+
+1. Species: common name and full scientific name (e.g. poplar, Populus spp.; pine, Pinus spp.).
+2. Origin: country, province, city or county, and the name of each harvest or plantation plot.
+3. WGS84 coordinates for each plot: EPSG:4326, decimal degrees, longitude first, latitude second, at least six decimal digits (e.g. [110.123456, 22.123456]).
+   - Plot of 4 hectares or less: one latitude/longitude point.
+   - Plot of more than 4 hectares: a polygon of all boundary vertices (first and last coordinate identical), with the area in hectares.
+4. Harvest date or date range for each plot (year-month-day to year-month-day).
+5. The source file: the export from your GPS / BeiDou handheld, RTK or survey equipment (GeoJSON, GPX, KML, SHP or Excel).
+6. If the wood was bought from a trader, sawmill or forestry company: that supplier's name, address and email.
+7. For MDF, particleboard / OSB, plywood or laminated board: the source plot(s) for each species and layer.
+8. Name, title and phone number of the person responsible.
+
+Please do not send Amap, Baidu or Tencent map links or screenshots: their coordinates are GCJ-02 or BD-09 and differ from WGS84 by roughly 300–600 m, so they cannot be used in the EU EUDR Information System. If you only have a map pin, tell us and we will send you the GPS collection steps.
+
+We will use this information only for our EUDR due diligence and keep it for five years, as required by Article 9.
+
+Kind regards,
+[Name] / [Title] / [Phone] / [Email] / [Importer legal name]</pre>
+      <p class="gloss">For a supplier’s export sales team or a bilingual contact. The English WeChat short version:</p>
+      <pre class="tmpl">Hi [name], we're [Importer legal name]'s EUDR team. Under Article 9 of Regulation (EU) 2023/1115, please send the WGS84 coordinates of the harvest plots (not the factory or warehouse) for [product / CN code]:
+1. Species: common name + scientific name
+2. WGS84 (EPSG:4326), decimal degrees, longitude first, at least 6 decimals — e.g. [110.123456, 22.123456]
+3. ≤4 ha: one point; &gt;4 ha: polygon of all boundary vertices (closed ring)
+4. Area (ha) and harvest date range for each plot
+5. GPS or survey export (GeoJSON / GPX / KML / SHP / Excel) if available
+Please do not send Amap / Baidu / Tencent links or screenshots — they are GCJ-02 / BD-09, 300–600 m off WGS84. If you only have a map pin, tell us and we'll send the collection steps. Please reply by [date]. Thank you.</pre>
+
+      <p class="tmpl-label">D — Follow-up after 3–7 days (中文 + English)</p>
+      <pre class="tmpl cn">您好，跟进一下 EUDR 采伐地块坐标请求（【产品 / CN 编码】，截止【日期】）。如负责此事的同事不是您，请把生产、采购或林务负责人的联系方式发我。如坐标只有高德/百度定位，请告知，我们把 WGS84 采集步骤和表格发给贵司。谢谢！</pre>
+      <pre class="tmpl">Hi [name], a quick follow-up on our EUDR harvest-plot coordinate request ([product / CN code], due [date]). If this is not your area, please send me the contact for production, purchasing or forestry. If you only have an Amap or Baidu pin, tell me and we will send the WGS84 collection steps and a simple table. Thank you.</pre>
+      <p class="gloss">One follow-up, in writing. If the reply is still a map link or a screenshot, do not try to convert it yourself — send the 中文 follow-up and ask for the device export instead.</p>
+
+      <div class="callout"><b>Ask for one row per plot.</b> When the data comes back, have the supplier put it in a table: plot name | species (common + scientific) | area (ha) | longitude | latitude | harvest date range | source file name. That table is what you turn into the GeoJSON.</div>
+    </div>
+  </section>
+
+  <!-- ============================== ONLY A PIN ============================== -->
+  <section id="pin" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">7 — When there is only a pin</p>
+      <h2 class="wide">The supplier only has an Amap pin. What to do next</h2>
+      <p class="lede">A pin is a starting point, not a dead end. The fix is a new capture from the source — not arithmetic on the pin.</p>
+      <ol class="steps-list">
+        <li><b>Ask for the original file first.</b> Someone at the factory, the sawmill or the forestry company had a device or a boundary map; a GPX, KML, SHP or GeoJSON export may already exist. “请把原始导出文件发给我们” is the shortest path.</li>
+        <li><b>Capture the plot with GNSS.</b> A handheld GPS/BeiDou receiver, an RTK rover, or a phone GPS app that exports WGS84 (GPX/GeoJSON). For a plot of 4 ha or less, one point inside the plot is enough; for a plot over 4 ha, log the corner vertices around the boundary and close the ring.</li>
+        <li><b>Record the facts that go with the geometry.</b> Species common name and scientific name, area in hectares, harvest date or date range, province / city / county, and the plot name.</li>
+        <li><b>Check it on WGS84 satellite imagery.</b> The point must sit inside the plot — not on a building, a road or a waterway. Check six decimals and longitude-first order. The Google Earth satellite layer and Sentinel-2 imagery are WGS84.</li>
+        <li><b>If someone converts it, keep the trail.</b> Conversion must start from a file with a known source CRS and be recorded: source CRS, tool, date, who did it. Never convert from a screenshot, and never nudge a pin by eye.</li>
+        <li><b>If the supplier cannot or will not supply it, log the gap.</b> An operator that cannot collect the Article 9 information must not place the product on the EU market or export it. Do not fill the gap with an estimate.</li>
+      </ol>
+      <p class="callout"><b>What our desk does — and does not do:</b> we send the request in 中文, chase the reply, and flag every missing or unusable plot. We do not invent, estimate or convert coordinates.</p>
+    </div>
+  </section>
+
+  <!-- ============================== DATES AND LOW-RISK ============================== -->
+  <section id="dates" class="band sec">
+    <div class="wrap">
+      <p class="eyebrow">8 — Dates and risk</p>
+      <h2 class="wide">When this applies — and why China’s low-risk status does not waive geolocation</h2>
+      <div class="tablewrap">
+        <table class="data compact">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Who and what</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">18 Sep 2026</th><td>Product exclusions in Delegated Regulation (EU) 2026/2102 take effect.</td><td>Access2Markets, 17 Dec 2026</td></tr>
+            <tr><th scope="row">30 Dec 2026</th><td>Large and medium operators; and micro or small operators for wood products in the former EUTR annex (e.g. furniture 9403, seats 9401, plywood 4412, joinery 4418, pallets 4415).</td><td>Art. 38(2)–(3); EC Green Forum key dates</td></tr>
+            <tr><th scope="row">30 Jun 2027</th><td>Other micro and small operators established by 31 December 2024.</td><td>Art. 38(3); EC Green Forum</td></tr>
+            <tr><th scope="row">30 Dec 2027</th><td>Products added to Annex I by Delegated Regulation (EU) 2026/2102.</td><td>Access2Markets, 17 Dec 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top:22px">
+        <p><b>China is low-risk.</b> The Annex to Implementing Regulation (EU) 2025/1093 lists China as low risk, along with Vietnam, Thailand and most countries. The high-risk list is Belarus, the Democratic People’s Republic of Korea, Myanmar and the Russian Federation.</p>
+        <p><b>What low risk changes.</b> It opens Article 13 simplified due diligence: after assessing the complexity of the supply chain and the risk of circumvention or mixing with products of unknown origin or from high-risk or standard-risk countries, an operator sourcing only from low-risk countries does not have to carry out the Article 10 risk assessment and Article 11 risk mitigation.</p>
+        <p><b>What it does not change.</b> Article 9. The product description, species, quantity, country of production, geolocation of all plots, supplier details and legality evidence must still be collected and kept for five years, and the due diligence statement still goes into the Information System before the goods are placed on the market. The Commission’s due diligence page is explicit: “There is no exception for sourcing from land in countries classified as low-risk, the place of production must always be provided.”</p>
+        <p><b>One more China wrinkle.</b> The country of production is where the wood was harvested, not where it was cut or assembled. If a Chinese factory uses Russian logs, the plot is in Russia — a high-risk country — and simplified due diligence is not available. Ask what species, and from where, before accepting “made in China” as the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== THE DESK ============================== -->
+  <section id="desk" class="sec-tight">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <p class="eyebrow">EUDR China Supplier Data Desk</p>
+          <h2>We ask your Chinese supplier in 中文 — and we do not guess coordinates</h2>
+          <p>RosyBloom Studio is a <b>Supplier Data Collection &amp; Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm.</b> We send your Chinese supplier the 10-point Article 9 request in Simplified Chinese, chase the reply over email and WeChat, and hand you a 2-page <b>EUDR Supplier Data Pack</b> with the China-trap check (GCJ-02 vs WGS84, the 4-hectare rule, mixed fibre, factory ≠ harvest plot), a gap log and 中文 follow-up wording.</p>
+          <p>We do not invent, estimate or convert coordinates, and we do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)). Free: the <a href="/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">EUDR 中文 Supplier Request Kit (2-page PDF)</a> · the <a href="/eudr-china-desk/downloads/eudr-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">2-page sample Desk Pack (PDF)</a> · or the <a href="/eudr-china-desk/#kit">kit page</a>.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:hello@rosybloomstudio.com?subject=EUDR%20China%20Desk%20order%20%E2%80%94%201%20supplier%20%28%2499%29%20%E2%80%94%20geolocation%20guide&amp;body=Supplier%20name%3A%0ACN%20code%28s%29%3A%0AGoods%3A%0AEU%20country%20of%20destination%3A%0AShipment%20period%3A">Order by email — $99 · 1 supplier</a>
+          <a class="btn ghost-light" href="mailto:hello@rosybloomstudio.com?subject=EUDR%20China%20Desk%20order%20%E2%80%94%20up%20to%203%20suppliers%20%28%24199%29%20%E2%80%94%20geolocation%20guide&amp;body=Supplier%20names%3A%0ACN%20code%28s%29%3A%0AGoods%3A%0AEU%20country%20of%20destination%3A%0AShipment%20period%3A">Order by email — $199 · up to 3 suppliers</a>
+          <a class="btn ghost-light" href="mailto:hello@rosybloomstudio.com?subject=EUDR%20China%20Desk%20%E2%80%94%20ongoing%20tracking%20%28%2499%2Fmonth%29&amp;body=Supplier%20names%3A%0ACN%20code%28s%29%3A%0AGoods%3A%0AShipment%20period%3A">Start — $99/month · ongoing tracking</a>
+          <p class="small">Prices in USD · checkout is by email (no online checkout on this page yet) — we reply within 1 business day (KST) with the order form and a payment link · <a class="link-arrow" href="/eudr-china-desk/#pricing">Compare the plans →</a> · <a class="link-arrow" href="/refund/">Refund policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section id="faq" class="band sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="wide">Questions importers ask about EUDR geolocation and Chinese suppliers</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>What coordinate system does the EUDR require for a Chinese supplier's geolocation?</summary>
+          <div class="ans">WGS84 (EPSG:4326) with longitude and latitude in decimal degrees — the only coordinate reference system the EUDR Information System accepts for GeoJSON uploads. Under Article 2(28) of Regulation (EU) 2023/1115 the coordinates must use at least six decimal digits, and GeoJSON positions are written longitude first, then latitude (RFC 7946). GCJ-02 and BD-09 are not accepted.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Are Amap (Gaode) or Baidu coordinates acceptable under EUDR?</summary>
+          <div class="ans">No. Amap/Gaode and Tencent maps publish GCJ-02 coordinates, and Baidu Maps publishes BD-09 (GCJ-02 with a further Baidu offset). Both are displaced from WGS84 by hundreds of metres — commonly quoted as 300–600 m and measured between about 170 m and 700 m depending on location — so a plot boundary drawn from them lands on a different parcel. A map link, pin or screenshot from these apps cannot be used. Ask the supplier for the original WGS84 file from a GPS or survey device, or for a documented conversion from the original data.</div>
+        </details>
+        <details class="faq-item">
+          <summary>When does an EUDR plot need a polygon instead of a single point?</summary>
+          <div class="ans">Under Article 2(28) and Article 9(1)(d) of Regulation (EU) 2023/1115, a plot of land of four hectares or less may be given as a single latitude/longitude point; a plot of more than four hectares must be given as a polygon with enough latitude and longitude points to describe the perimeter of the plot. The threshold is per plot of land — land within a single real-estate property with homogeneous conditions for risk evaluation (Article 2(27)) — not per supplier, shipment or farm. Exactly four hectares may still be a point; in the Information System a point with an area above four hectares raises an error.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How many decimal places do EUDR coordinates need?</summary>
+          <div class="ans">At least six decimal digits (Article 2(28)). The EUDR Information System truncates coordinates to six decimal places — roughly 10 cm of latitude — so extra digits add nothing and can even create invalid geometry after truncation. Five decimals is about 1.1 m, four about 11 m and three about 111 m. Six-decimal precision does not fix a wrong datum: a six-decimal GCJ-02 point is still 300–600 m off.</div>
+        </details>
+        <details class="faq-item">
+          <summary>China is classified as low-risk — is geolocation still required?</summary>
+          <div class="ans">Yes. Commission Implementing Regulation (EU) 2025/1093 lists China as low-risk, which allows simplified due diligence under Article 13 (no risk assessment or risk mitigation steps). It does not remove the Article 9 information requirements: the geolocation of every plot of land must still be collected and submitted with the due diligence statement. The Commission states that there is no exception for sourcing from low-risk countries — the place of production must always be provided. If the wood was harvested in a high-risk country such as the Russian Federation, processing it in China does not make it Chinese origin.</div>
+        </details>
+        <details class="faq-item">
+          <summary>The supplier says the factory address is the production place. Is that enough?</summary>
+          <div class="ans">No. For wood, the geolocation must be the plot of land where the wood was harvested (Article 9(1)(d)), not the factory, warehouse or office registered as the supplier's address. If your supplier buys timber from a sawmill, trader or forestry company, ask for that upstream supplier's name, postal address and email (Article 9(1)(e)) and for the harvest plot behind each shipment lot.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What GeoJSON format does the EUDR Information System accept?</summary>
+          <div class="ans">GeoJSON as defined in RFC 7946, using WGS84 (EPSG:4326) and decimal degrees. A FeatureCollection contains one Feature per production place, with geometry Point, MultiPoint, Polygon or MultiPolygon (LineString and MultiLineString are rejected) and properties such as ProductionPlace, ProducerName, ProducerCountry (ISO two-letter code, e.g. CN) and Area in hectares for a point. Polygon rings must be closed (first and last coordinate identical), have at least four positions, and must not self-intersect or contain holes. Uploads are capped at 25 MB per due diligence statement.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this guide legal advice, and can RosyBloom Studio convert our coordinates?</summary>
+          <div class="ans">No. RosyBloom Studio is a Supplier Data Collection &amp; Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm. We do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)). We do not invent, estimate or convert coordinates: we ask your Chinese supplier for the WGS84 data in 中文, chase the reply, and flag what is missing. Nothing on this page is legal, tax or customs advice.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SOURCES ============================== -->
+  <section id="sources" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Sources</p>
+        <h2 class="wide">The EU texts and technical documents this guide was checked against (27 December 2026)</h2>
+      </div>
+      <ol class="sources">
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1115-20260918" rel="noopener">Regulation (EU) 2023/1115 of the European Parliament and of the Council of 31 May 2023 on deforestation-free products — consolidated text of 18 September 2026 (after Regulation (EU) 2025/2650 and Delegated Regulation (EU) 2026/2102)</a><br><span>Art. 2(14) (produced), 2(27) (plot of land), 2(28) (geolocation: at least six decimal digits; polygons for plots of more than four hectares), 3, 4(3), 9(1)(a)–(h) and five-year record keeping, 10(2)(j), 13 (simplified due diligence), 38 (application from 30 December 2026; 30 June 2027 for certain micro and small operators), Annex I (wood products; footnote 4 on bamboo and rattan).</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2650" rel="noopener">Regulation (EU) 2025/2650 of the European Parliament and of the Council of 19 December 2025 amending Regulation (EU) 2023/1115</a><br><span>Amendments to the verification, declaration and application provisions reflected in the consolidated text of 18 September 2026.</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2102" rel="noopener">Commission Delegated Regulation (EU) 2026/2102 of 13 July 2026 amending Regulation (EU) 2023/1115 (Annex I product scope and dates)</a><br><span>Updated Annex I (wood, wood products, furniture, paper); added products apply from 30 December 2027; exclusions apply from 18 September 2026 (see Access2Markets, 17 December 2026).</span></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1093" rel="noopener">Commission Implementing Regulation (EU) 2025/1093 of 22 May 2025 — country benchmarking list (low and high risk)</a><br><span>Annex: China is listed as low risk; the high-risk countries listed are Belarus, the Democratic People's Republic of Korea, Myanmar and the Russian Federation.</span></li>
+<li><a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/eudr-due-diligence_en" rel="noopener">European Commission — Green Forum: EUDR due diligence (key dates; geolocation Q&amp;A)</a><br><span>Key dates (30 December 2026 for large and medium operators and for micro and small operators covered by the EU Timber Regulation; 30 June 2027 for other micro and small operators; 30 December 2027 for added products); "There is no exception for sourcing from land in countries classified as low-risk, the place of production must always be provided."</span></li>
+<li><a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en" rel="noopener">European Commission — Green Forum: The Information System of the Deforestation Regulation</a><br><span>Information System overview; links to the EUDR Information System User Guide v3.0 (16 September 2026) and the GeoJSON file description.</span></li>
+<li><a href="https://www.gov.si/assets/ministrstva/MKM/PROJEKTI/EUDR/EUDR-User-Guide-for-Economic-Operators-v3.0-final.pdf" rel="noopener">EUDR Information System — User Guide for Economic Operators v3.0 (last update 16 September 2026; Commission guide, PDF mirrored by the Slovenian Ministry of Agriculture, Forestry and Food)</a><br><span>Section 2.2: geolocation entered manually, with the GeoEditor, or by importing a GeoJSON file; latitude −90 to 90, longitude −180 to 180; the system truncates coordinates to six decimal places (about 10 cm); invalid geometries such as self-intersecting polygons are not accepted; 25 MB per DDS; 1,000 producers per commodity and 10,000 per DDS; the system supports EPSG:4326.</span></li>
+<li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">EUDR Information System — GeoJSON File Description (updated 17 August 2026)</a><br><span>RFC 7946; WGS84 datum, decimal degrees, longitude then latitude; other coordinate systems must be converted to WGS84 (EPSG:4326); Point, MultiPoint, Polygon, MultiPolygon; closed rings; no holes or crossing lines; properties ProducerName, ProducerCountry, ProductionPlace, Area; Type I and Type II; system truncates to six decimal places; Area for points defaults to 4 ha; LineString rejected; common file errors.</span></li>
+<li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/validation-rules.html" rel="noopener">EUDR Information System — Validation Rules (operator API documentation)</a><br><span>Geolocation area for a point: mandatory, 4 ha introduced by default if absent; a non-cattle point with an area above 4 ha raises an error; area at least 0.0001 ha; coordinates truncated to six decimals; 25 MB per DDS; 1,000 producers per commodity and 10,000 per DDS.</span></li>
+<li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/faq.html" rel="noopener">EUDR Information System — FAQ (operator API documentation)</a><br><span>"Geolocation means latitude/longitude coordinates with a minimum of 6 decimal digits. Polygons are required for plots of land greater than 4 hectares (except for cattle...)"; "A plot of land is land within a single real-estate property with homogeneous conditions for risk evaluation."</span></li>
+<li><a href="https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026" rel="noopener">Access2Markets (European Commission) — "The EUDR Regulation takes effect from 30 December 2026" (17 December 2026)</a><br><span>Application dates: large and medium-sized companies from 30 December 2026; micro and small enterprises established by 31 December 2024 from 30 June 2027, except wood products covered by the EUTR annex (also 30 December 2026); products added by Delegated Regulation (EU) 2026/2102 from 30 December 2027; exclusions from 18 September 2026.</span></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7946" rel="noopener">IETF RFC 7946 — The GeoJSON Format</a><br><span>GeoJSON uses WGS84 with decimal degrees; a position is [longitude, latitude]; the first and last positions in a linear ring must be equivalent; the "crs" member was removed.</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Restrictions_on_geographic_data_in_China" rel="noopener">Wikipedia — Restrictions on geographic data in China</a><br><span>GCJ-02 ("Mars coordinates") is a mandated obfuscation of WGS84 used by approved Chinese map services; BD-09 adds further obfuscation on top of GCJ-02; offsets can result in a 100–700 m error.</span></li>
+<li><a href="https://github.com/wandergis/coordtransform/blob/master/docs/accuracy.en.md" rel="noopener">wandergis/coordtransform — accuracy and compatibility notes (public WGS84→GCJ-02 formula, 100,000-point sample)</a><br><span>Across 100,000 sampled points inside the China rectangle the WGS84→GCJ-02 offset is 19.84–709.42 m (mean 387.61 m) — the intentional GCJ-02 offset, not a conversion error. GCJ-02 and BD-09 have no public official algorithm specification.</span></li>
+<li><a href="https://gmap.net/coordinate-systems" rel="noopener">GMap toolbox — WGS84 / GCJ-02 / BD-09 offset measurements by province (third-party)</a><br><span>Provincial-capital measurements: WGS84→GCJ-02 from about 170 m (Qinghai) to 666 m (Hunan); BD-09 adds a second offset on top of GCJ-02.</span></li>
+      </ol>
+      <div class="guide-foot">
+        <a class="card-link" href="/eudr-china-desk/">
+          <span class="k">EUDR China Supplier Data Desk</span>
+          <b>Your Chinese supplier’s EUDR data — asked for in 中文, checked before your due diligence statement</b>
+          <span class="t">How the desk works, pricing, the sample Desk Pack and the free 中文 request kit →</span>
+        </a>
+        <a class="card-link" href="/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">
+          <span class="k">Free kit · PDF · 2 pages · EN / 中文</span>
+          <b>EUDR 中文 Supplier Request Kit</b>
+          <span class="t">WeChat and email templates, the 10-point Article 9 checklist, the China traps and a reply gap log →</span>
+        </a>
+      </div>
+      <p class="guide-foot-more">More explainers and data briefs: <a href="/guides/">RosyBloom Studio guides →</a></p>
+    </div>
+  </section>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 RosyBloom Studio · hello@rosybloomstudio.com</div>
+      <div><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a> · <a href="/contact/">Contact</a> · <a href="/">All RosyBloom Studio tools</a></div>
+    </div>
+    <p class="disclaimer"><b>Supplier Data Collection &amp; Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm. We do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)).</b> Regulatory dates, the 4 ha rule and the low-risk classification on this page are quoted from the public EU sources listed above as in force on 27 December 2026; confirm them against the official texts before relying on them. Nothing here is legal, tax, accounting or customs advice, and RosyBloom Studio is not an EU operator, authorised representative, certification body or law firm and does not submit TRACES DDS filings. GeoJSON examples, company names and coordinates on this page are fictitious and for illustration only.</p>
+  </div>
+</footer>
+</body>
+</html>

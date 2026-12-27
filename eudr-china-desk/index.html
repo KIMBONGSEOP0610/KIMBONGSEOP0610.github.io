@@ -174,6 +174,7 @@
     .sec{padding:58px 0}
   }
   .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .guide-grid.single{grid-template-columns:minmax(0,720px)}
   a.guide-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
   a.guide-card:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 18px 40px -30px rgba(40,32,20,.5)}
   .guide-card .gk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
@@ -335,6 +336,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#sample">Sample</a>
+      <a href="#guides">Guide</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn" href="#kit">Get the free kit</a>
@@ -543,6 +545,25 @@
         </a>
         <figcaption><span>Page 2 preview — reconciliation, China-trap check &amp; gap log · fictional company</span><a class="link-arrow" href="/eudr-china-desk/downloads/eudr-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">View full 2-page sample PDF →</a></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ============================== GUIDE ============================== -->
+  <section id="guides" class="sec" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Guide · EUDR geolocation</p>
+        <h2 class="wide">GCJ-02 or WGS84? The geolocation guide for Chinese wood suppliers</h2>
+        <p class="lede">Chinese map pins are 300–600 m off WGS84. What EUDR Article 9 needs from a Chinese supplier — WGS84 (EPSG:4326), six decimal digits, a point for ≤4 ha or a polygon for &gt;4 ha, and the GeoJSON the Information System accepts — plus 中文 request wording.</p>
+      </div>
+      <div class="guide-grid single">
+        <a class="guide-card" href="/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/">
+          <span class="gk">Guide 01 · GCJ-02 vs WGS84 · 4 ha rule · GeoJSON</span>
+          <h3>EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84, the 4-hectare rule &amp; GeoJSON format</h3>
+          <p>Why Amap and Baidu pins fail, the 10-point WGS84 check, the point-vs-polygon threshold, GeoJSON examples, the four China traps and copy-paste WeChat and email requests in 中文 and English.</p>
+          <span class="ga">Read the guide →</span>
+        </a>
+      </div>
     </div>
   </section>
 

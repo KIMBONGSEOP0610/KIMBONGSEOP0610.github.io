@@ -29,6 +29,10 @@ Site: https://rosybloomstudio.com/
 - [How to request CBAM data from Chinese suppliers — WeChat & email templates (中文/English)](https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/): copy-paste Simplified-Chinese WeChat and email templates, replies to eight common objections, a 12-item gap checklist and a light plausibility check.
 - [China aluminium CBAM default values vs actual supplier data (2026–2028)](https://rosybloomstudio.com/cbam-china-desk/china-aluminium-default-vs-actual/): China's default values for 24 aluminium CN codes (e.g. CN 7601: 3.000 tCO2e/t), CO2 + PFCs counted and electricity excluded, the 10% → 20% → 30% mark-up for 2026–2028, a comparison with other aluminium exporters, and what a Chinese installation operator must provide for verified actual values.
 
+## EUDR guides (China Desk)
+
+- [EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84, the 4-hectare rule & GeoJSON format](https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/): why Amap/Gaode and Baidu pins (GCJ-02, BD-09) are 300–600 m off WGS84, what EUDR Article 9 requires (WGS84/EPSG:4326, at least 6 decimal digits, a point for plots ≤4 ha and a polygon for >4 ha, GeoJSON RFC 7946), the four China traps, and copy-paste WeChat and email requests in 中文 and English.
+
 ## Standards and policies
 
 - [Methodology](https://rosybloomstudio.com/methodology/): where the figures come from, how default values are set, and how errors are corrected.
