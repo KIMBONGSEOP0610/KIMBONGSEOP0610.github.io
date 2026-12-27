@@ -18,182 +18,254 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c19'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fbf9f4' text-anchor='middle'%3ER%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23b04a2a'/%3E%3C/svg%3E">
 <style>
   :root{
-    --ink:#1d1c19; --ink-soft:#3b3832; --muted:#6f6a60;
-    --paper:#fbf9f4; --band:#f3efe5; --card:#ffffff;
-    --line:#ded7c9; --line-strong:#c7bfad;
-    --clay:#b04a2a; --clay-dark:#8b381d; --clay-tint:#f7e9e1; --clay-soft:#e9a383;
+    --navy:#0b2239; --navy-2:#123553; --navy-3:#1a4466;
+    --ink:#0b2239; --ink-soft:#31465c; --muted:#5f7185;
+    --paper:#f4f7f9; --band:#e9eff4; --card:#ffffff;
+    --line:#d7e0e8; --line-strong:#b6c4d2;
+    --accent:#0E7959; --accent-dark:#0A5B43; --accent-bright:#17A67C; --accent-tint:#e2f1eb; --accent-soft:#9bd2bf;
     --green:#3f6b4a; --gold:#a67822;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
     --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --wrap:1120px; --pad:24px;
+    --wrap:1160px; --pad:24px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
   img{max-width:100%;height:auto;display:block}
-  a{color:var(--clay-dark);text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{color:var(--clay)}
-  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+  a{color:var(--accent-dark);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
   .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   section{scroll-margin-top:76px}
-  .sec{padding:76px 0}
+  .sec{padding:84px 0}
   .sec-tight{padding:56px 0}
-  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 14px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 14px}
+  .eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:var(--accent)}
   .eyebrow.muted{color:var(--muted)}
-  h1,h2,h3{font-family:var(--serif);font-weight:400}
-  h1{font-size:clamp(33px,4.3vw,56px);line-height:1.08;letter-spacing:-.012em;margin:0 0 20px}
-  h1 .q{color:var(--clay)}
-  h2{font-size:clamp(26px,3.1vw,38px);line-height:1.16;letter-spacing:-.008em;margin:0 0 14px;max-width:26ch}
+  .eyebrow.muted::before{background:var(--muted)}
+  h1,h2,h3{font-family:var(--sans);font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  h1{font-size:clamp(34px,4.5vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px}
+  h1 .q{color:var(--accent)}
+  h2{font-size:clamp(26px,3vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:24ch}
   h2.wide{max-width:34ch}
-  h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+  h3{font-size:18px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
   p{margin:0 0 16px}
-  .lede{font-size:18px;line-height:1.62;color:var(--ink-soft);max-width:62ch}
+  .lede{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:64ch}
   .body{color:var(--ink-soft);max-width:66ch}
   .small{font-size:13px;color:var(--muted);line-height:1.55}
   .mono{font-family:var(--mono);font-size:12px}
-  .sec-head{margin-bottom:36px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:650;line-height:1.25;padding:14px 22px;border-radius:9px;border:1px solid transparent;background:var(--clay);color:#fff;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
-  .btn:hover{background:var(--clay-dark);color:#fff}
-  .btn.dark{background:var(--ink)}
-  .btn.dark:hover{background:#000}
-  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-  .btn.ghost:hover{border-color:var(--ink);background:rgba(29,28,25,.04);color:var(--ink)}
+  .sec-head{margin-bottom:34px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:700;line-height:1.25;padding:15px 24px;border-radius:10px;border:1px solid transparent;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .btn:hover{background:var(--accent-dark);color:#fff}
+  .btn.dark{background:var(--navy)}
+  .btn.dark:hover{background:#06182a}
+  .btn.ghost{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--navy);background:#fff;color:var(--navy)}
   .btn.block{display:flex;width:100%}
-  .link-arrow{font-size:15px;font-weight:600;color:var(--clay-dark);text-decoration:none;border-bottom:1px solid rgba(176,74,42,.45);padding-bottom:2px}
-  .link-arrow:hover{color:var(--clay);border-bottom-color:var(--clay)}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:28px 0 0}
+  .link-arrow{font-size:15px;font-weight:650;color:var(--accent-dark);text-decoration:none;border-bottom:1px solid var(--accent-soft);padding-bottom:2px}
+  .link-arrow:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:26px 0 0}
   .micro{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:flex;align-items:center;gap:20px;height:62px}
-  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);white-space:nowrap}
-  .brand b{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em}
-  .brand span{font-size:11px;color:var(--muted);letter-spacing:.06em}
-  .nav{display:flex;gap:24px;margin-left:auto}
-  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
-  .nav a:hover{color:var(--clay)}
-  .topbar .btn{padding:9px 16px;font-size:13.5px;border-radius:8px}
-  @media(max-width:860px){ .nav{display:none} .topbar .btn{margin-left:auto} }
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--navy);white-space:nowrap}
+  .brand b{font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .brand span{font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:600}
+  .nav{display:flex;gap:22px;margin-left:auto}
+  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;font-weight:550}
+  .nav a:hover{color:var(--accent)}
+  .topbar .btn{padding:10px 16px;font-size:13.5px;border-radius:9px}
+  @media(max-width:900px){ .nav{display:none} .topbar .btn{margin-left:auto} }
 
-  .hero{padding:62px 0 70px}
-  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-  .hero .subhead{font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:58ch}
-  .hero .subhead strong{color:var(--ink);font-weight:650}
-  .trustline{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
+  /* hero — dark navy, 3-second scan */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 88% -12%, rgba(23,166,124,.30), transparent 62%),linear-gradient(152deg,#0a2036 0%,#10304c 56%,#0d2b40 100%);color:#fff;padding:54px 0 58px}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:58px 58px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 82%);mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 82%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;align-items:center}
+  .hero .eyebrow{color:var(--accent-soft)}
+  .hero .eyebrow::before{background:var(--accent-bright)}
+  .hero h1{color:#fff}
+  .hero h1 .q{color:var(--accent-soft)}
+  .hero .subhead{font-size:19px;line-height:1.52;color:#c9d7e3;max-width:52ch;margin:0}
+  .hero .subhead strong{color:#fff;font-weight:650}
+  .hero-stats{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px}
+  .hero-stats li{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px 11px}
+  .hero-stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.15}
+  .hero-stats span{display:block;font-size:11.5px;line-height:1.4;color:#9fb4c8;margin-top:4px}
+  .hero .cta-row{margin-top:26px}
+  .hero .btn{box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+  .hero .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.34);box-shadow:none}
+  .hero .btn.ghost:hover{background:rgba(255,255,255,.13);border-color:#fff;color:#fff}
+  .hero-docs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0;font-size:13.5px}
+  .hero-docs a{color:#e7eef5;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.32);padding-bottom:2px}
+  .hero-docs a:hover{color:#fff;border-bottom-color:#fff}
+  .hero-docs .dl{color:var(--accent-soft);font-weight:800}
+  .hero-fineprint{font-size:12px;line-height:1.55;color:#9fb4c8;margin:14px 0 0;max-width:58ch}
+  .hero-fineprint a{color:#dce7f1}
+  .hero-fineprint strong{color:#c9d7e3}
+  .hero .sample-shot .frame{box-shadow:0 30px 70px -30px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.3)}
+  .hero .sample-shot figcaption{color:#9fb4c8}
+  .hero .sample-shot figcaption .link-arrow{color:#e7eef5;border-bottom-color:rgba(255,255,255,.35)}
+  .hero .sample-shot figcaption .link-arrow:hover{color:#fff;border-bottom-color:#fff}
+  .hero .pdf-tag{background:var(--accent);color:#fff}
+
+  /* brief strip below the hero — long description + full disclaimer */
+  .brief{background:var(--paper);border-bottom:1px solid var(--line);padding:24px 0 22px}
+  .brief-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px 44px;align-items:start}
+  .brief-main{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  .brief-main strong{color:var(--navy);font-weight:700}
+  .trustline{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);border-left:2px solid var(--line-strong);padding-left:14px}
+  .trustline strong{color:var(--ink-soft)}
+
   .sample-shot{margin:0;position:relative}
-  .sample-shot .frame{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;box-shadow:0 22px 50px -24px rgba(40,32,20,.42),0 2px 6px rgba(40,32,20,.08);transition:transform .2s ease,box-shadow .2s ease}
-  .sample-shot a.frame:hover{transform:translateY(-3px);box-shadow:0 30px 60px -24px rgba(40,32,20,.5),0 2px 6px rgba(40,32,20,.08)}
-  .sample-shot .frame img{width:100%;border-radius:2px}
+  .sample-shot .frame{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 22px 50px -26px rgba(11,34,57,.45),0 2px 6px rgba(11,34,57,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .sample-shot a.frame:hover{transform:translateY(-3px);box-shadow:0 30px 60px -26px rgba(11,34,57,.5),0 2px 6px rgba(11,34,57,.08)}
+  .sample-shot .frame img{width:100%;border-radius:3px}
   .sample-shot figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:12px}
-  .pdf-tag{position:absolute;top:18px;right:-10px;background:var(--ink);color:#f5f1e6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .pdf-tag{position:absolute;top:18px;right:-10px;background:var(--navy);color:#f5f1e6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 
-  .gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
-  .gap-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
-  .gap-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
+  /* why-now cards */
+  .gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+  .gap-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px}
+  .gap-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);margin-bottom:8px;font-weight:700}
   .gap-card p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
-  .gap-card b{color:var(--ink);font-weight:650}
-  .pull{font-family:var(--serif);font-size:clamp(21px,2.5vw,28px);line-height:1.34;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 24px;margin:40px 0 0;max-width:40ch}
+  .gap-card b{color:var(--navy);font-weight:650}
+  .pull{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);line-height:1.36;color:var(--navy);border-left:3px solid var(--accent);padding:4px 0 4px 22px;margin:36px 0 0;max-width:44ch}
   .pull small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.01em}
 
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column}
-  .step .snum{font-family:var(--serif);font-size:32px;line-height:1;color:var(--clay);margin-bottom:12px}
-  .step h3{font-size:18px}
-  .step p{font-size:14px;color:var(--ink-soft);margin:0 0 4px}
-  .step .who{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-  .scope{font-size:13px;color:var(--muted);line-height:1.6;margin-top:22px;max-width:80ch}
+  /* 4-step process flow */
+  .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+  .flow-step{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:18px 20px 16px;display:flex;flex-direction:column}
+  .flow-step::after{content:"";position:absolute;top:50%;right:-20px;width:13px;height:13px;border-top:2.5px solid var(--accent);border-right:2.5px solid var(--accent);transform:translateY(-50%) rotate(45deg);opacity:.85}
+  .flow-step:last-child::after{display:none}
+  .flow-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .flow-day{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--accent-dark);background:var(--accent-tint);border-radius:999px;padding:4px 10px}
+  .flow-num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700}
+  .flow-step h3{font-size:17.5px;margin:0 0 6px;letter-spacing:-.015em}
+  .flow-step p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+  .flow-step p b{color:var(--navy);font-weight:650}
+  .flow-step .who{margin:auto 0 0;padding-top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);font-weight:700}
+  .flow-final{background:var(--accent);border-color:var(--accent);border-top-color:var(--accent-dark);color:#fff}
+  .flow-final h3{color:#fff}
+  .flow-final p{color:#e9f5ef}
+  .flow-final p b{color:#fff}
+  .flow-final .flow-day{background:rgba(255,255,255,.2);color:#fff}
+  .flow-final .flow-num{color:rgba(255,255,255,.8)}
+  .flow-final .who{color:rgba(255,255,255,.8);border-top-color:rgba(255,255,255,.25)}
+  .scope{font-size:13px;color:var(--muted);line-height:1.6;margin-top:22px;max-width:86ch}
+  .scope b{color:var(--ink-soft)}
 
-  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;align-items:stretch}
-  .price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;display:flex;flex-direction:column}
-  .price.featured{border:2px solid var(--clay);box-shadow:0 18px 40px -28px rgba(176,74,42,.55);position:relative}
-  .price .tag{position:absolute;top:-11px;left:20px;background:var(--clay);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:4px}
-  .price .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-  .price .amt{font-family:var(--serif);font-size:40px;line-height:1.05;margin:0 0 2px;letter-spacing:-.01em}
-  .price .amt small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
+  /* comparison table */
+  .cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 26px 60px -46px rgba(11,34,57,.45)}
+  table.cmp{width:100%;min-width:820px;border-collapse:collapse;font-size:14px;line-height:1.5}
+  table.cmp th,table.cmp td{padding:14px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line);color:var(--ink-soft)}
+  table.cmp thead th{border-top:0;background:var(--navy);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;padding:13px 18px}
+  table.cmp thead th.ours{background:var(--accent)}
+  table.cmp tbody th[scope=row]{width:18%;font-weight:750;color:var(--navy);font-size:13px}
+  table.cmp td.ours{background:var(--accent-tint);color:var(--navy);font-weight:600}
+  table.cmp td.ours b{color:var(--accent-dark)}
+  .cmp-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:14px 0 0;max-width:86ch}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;display:flex;flex-direction:column}
+  .price.featured{border:2px solid var(--accent);box-shadow:0 22px 44px -30px rgba(11,34,57,.45);position:relative;background:linear-gradient(180deg,#fff 0%,var(--accent-tint) 100%)}
+  .price .tag{position:absolute;top:-11px;left:20px;background:var(--accent);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:5px}
+  .price .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 8px}
+  .price .amt{font-family:var(--sans);font-weight:800;font-size:42px;line-height:1.02;margin:0 0 2px;letter-spacing:-.03em;color:var(--navy)}
+  .price .amt small{font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
   .price .per{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:1.4em}
   .price ul{list-style:none;padding:0;margin:0 0 16px;font-size:13.5px;color:var(--ink-soft)}
-  .price li{position:relative;padding-left:18px;margin:7px 0;line-height:1.5}
-  .price li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
+  .price li{position:relative;padding-left:20px;margin:7px 0;line-height:1.5}
+  .price li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
   .price .best{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
   .price .btn{margin-top:auto}
-  .pay-note{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
+  .pay-note{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:86ch;line-height:1.6}
 
-  .disc-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--ink);color:#f5f1e6;border-radius:14px;padding:26px 28px;margin-top:8px}
-  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--clay-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--clay-soft)}
-  .disc-box h3{font-family:var(--serif);color:#f5f1e6;font-size:22px;margin:0 0 6px}
-  .disc-box p{margin:0;font-size:14px;line-height:1.62;color:#dcd6c7;max-width:82ch}
+  /* disclaimer box */
+  .disc-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--navy);color:#f5f1e6;border-radius:16px;padding:26px 28px;margin-top:8px}
+  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--accent-soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:var(--accent-soft)}
+  .disc-box h3{color:#fff;font-size:21px;margin:0 0 6px}
+  .disc-box p{margin:0;font-size:14px;line-height:1.62;color:#cdd9e5;max-width:86ch}
   .disc-box b{color:#fff}
 
   .white{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .white .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px}
+  .white .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px}
   .white .card h3{font-size:18px}
   .klist{list-style:none;margin:0;padding:0}
   .klist li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
   .klist li:first-child{border-top:0}
-  .klist b{color:var(--ink);font-weight:650}
+  .klist b{color:var(--navy);font-weight:650}
 
-  .kit-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 34px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;box-shadow:0 18px 44px -34px rgba(40,32,20,.45)}
+  .kit-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 34px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;box-shadow:0 22px 50px -36px rgba(11,34,57,.45)}
   .kit-box h2{max-width:22ch}
   .kit-form{display:flex;flex-direction:column;gap:10px}
-  .kit-form label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .kit-form input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:9px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
-  .kit-form input[type=email]:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
-  .form-msg{font-size:13.5px;line-height:1.55;border-radius:9px;padding:11px 13px;display:none}
+  .kit-form label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:750}
+  .kit-form input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--navy)}
+  .kit-form input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .form-msg{font-size:13.5px;line-height:1.55;border-radius:10px;padding:11px 13px;display:none}
   .form-msg.show{display:block}
-  .form-msg.ok{background:#e7efe4;color:#2d4a33;border:1px solid #b9cdb4}
-  .form-msg.warn{background:var(--clay-tint);color:var(--clay-dark);border:1px solid #e7c2ae}
+  .form-msg.ok{background:#e3f1ec;color:#0a5b43;border:1px solid #a9d4c2}
+  .form-msg.warn{background:#fdecea;color:#8a2c1c;border:1px solid #e7b8ae}
   .kit-list{list-style:none;margin:14px 0 0;padding:0;font-size:13.5px;color:var(--ink-soft)}
   .kit-list li{position:relative;padding-left:18px;margin:6px 0}
-  .kit-list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--clay);opacity:.85}
-  .kit-preview{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+  .kit-list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .kit-preview{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}
   .kit-preview img{width:100%;border-radius:4px}
 
-  .faq{max-width:860px}
+  .faq{max-width:880px}
   details.faq-item{border-top:1px solid var(--line);padding:18px 0}
   details.faq-item:last-of-type{border-bottom:1px solid var(--line)}
-  details.faq-item summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  details.faq-item summary{list-style:none;cursor:pointer;font-weight:700;font-size:18.5px;line-height:1.35;color:var(--navy);display:flex;justify-content:space-between;gap:20px;align-items:baseline;letter-spacing:-.01em}
   details.faq-item summary::-webkit-details-marker{display:none}
-  details.faq-item summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--clay);line-height:1}
+  details.faq-item summary::after{content:"+";font-size:22px;color:var(--accent);line-height:1;font-weight:600}
   details.faq-item[open] summary::after{content:"–"}
-  details.faq-item .ans{padding:12px 0 2px;color:var(--ink-soft);font-size:15px;line-height:1.62;max-width:74ch}
+  details.faq-item .ans{padding:12px 0 2px;color:var(--ink-soft);font-size:15px;line-height:1.62;max-width:76ch}
 
   .contact-band .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
-  .contact-band a.mail{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--clay)}
-  footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+  .contact-band a.mail{font-weight:800;font-size:clamp(21px,2.5vw,30px);color:var(--navy);text-decoration:none;border-bottom:2px solid var(--accent);letter-spacing:-.02em}
+  footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted);background:#fff}
   footer.foot .row{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:baseline}
-  footer.foot .disclaimer{margin-top:12px;max-width:100ch;line-height:1.6}
+  footer.foot .disclaimer{margin-top:12px;max-width:110ch;line-height:1.6}
   footer.foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  footer.foot a:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  footer.foot a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
-  @media(max-width:960px){
-    .hero-grid,.white,.kit-box{grid-template-columns:1fr;gap:34px}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .price-grid{grid-template-columns:1fr}
-    .sec{padding:58px 0}
-  }
   .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
   .guide-grid.single{grid-template-columns:minmax(0,720px)}
-  a.guide-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
-  a.guide-card:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 18px 40px -30px rgba(40,32,20,.5)}
-  .guide-card .gk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
-  .guide-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+  a.guide-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  a.guide-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 18px 40px -30px rgba(11,34,57,.5)}
+  .guide-card .gk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .guide-card h3{font-weight:750;font-size:20px;line-height:1.26;margin:0 0 8px;color:var(--navy)}
   .guide-card p{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
-  .guide-card .ga{font-size:13.5px;font-weight:650;color:var(--clay-dark);margin-top:auto}
-  @media(max-width:960px){ .guide-grid{grid-template-columns:1fr} }
-  @media(max-width:620px){
-    .gap-grid,.steps{grid-template-columns:1fr}
-    .disc-box{grid-template-columns:1fr}
-    .kit-box{padding:24px 20px 22px}
-    .pull{margin-top:30px}
-    .price .amt{font-size:34px}
-  }
-  /* EUDR extras — identical tokens to the CBAM China Desk page */
+  .guide-card .ga{font-size:13.5px;font-weight:700;color:var(--accent-dark);margin-top:auto}
+
   .kit-dl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px}
   .kit-dl .small{margin:0}
   ol.legal-list{margin:0;padding-left:20px;font-size:14px;color:var(--ink-soft);line-height:1.65}
   ol.legal-list li{margin:0 0 8px}
+
+  @media(max-width:960px){
+    .hero-grid,.white,.kit-box,.brief-grid{grid-template-columns:1fr;gap:30px}
+    .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .flow-step::after{display:none}
+    .price-grid{grid-template-columns:1fr}
+    .sec{padding:60px 0}
+    .guide-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:620px){
+    .gap-grid,.flow{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr;max-width:420px}
+    .disc-box{grid-template-columns:1fr}
+    .kit-box{padding:24px 20px 22px}
+    .pull{margin-top:26px}
+    .price .amt{font-size:34px}
+    .hero{padding:40px 0 44px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -334,6 +406,7 @@
     <nav class="nav" aria-label="Page sections">
       <a href="#problem">Why now</a>
       <a href="#how">How it works</a>
+      <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
       <a href="#sample">Sample</a>
       <a href="#guides">Guide</a>
@@ -349,17 +422,23 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">EU EUDR · Chinese suppliers (中文) · wood, furniture, plywood, paper &amp; rubber</p>
+        <p class="eyebrow">EUDR · Chinese wood, furniture, paper &amp; rubber suppliers</p>
         <h1>Your Chinese supplier's EUDR data — asked for <span class="q">in 中文</span>, before 30 December 2026.</h1>
-        <p class="subhead">We are a <strong>Supplier Data Collection &amp; Pre-Check Desk</strong> for EU importers. We write to the Chinese factory in Simplified Chinese, chase the reply by email and WeChat, and hand you a clean, traceable <strong>EUDR Supplier Data Pack</strong> for the Article 9 information your due diligence statement needs — plot coordinates, species, harvest country, legality — with the China traps flagged.</p>
+        <p class="subhead">We ask your Chinese supplier for EUDR Article 9 data in 中文 and hand you a checked Supplier Data Pack.</p>
+        <ul class="hero-stats" aria-label="Key facts">
+          <li><b>30 Dec 2026</b><span>EUDR applies — large &amp; medium operators</span></li>
+          <li><b>WGS84 ≥6 dec</b><span>point ≤4 ha · polygon &gt;4 ha</span></li>
+          <li><b>$99 / supplier</b><span>$199 for 3 · $99/month tracking</span></li>
+        </ul>
         <div class="cta-row">
           <!-- GUMROAD SLOT (hero, single supplier $99): replace this mailto href with the Gumroad checkout link when the product is published. -->
           <a class="btn" href="mailto:hello@rosybloomstudio.com?subject=EUDR%20China%20Desk%20order%20%E2%80%94%201%20supplier%20%28%2499%29&amp;body=Supplier%20name%3A%0ACN%20code%28s%29%3A%0AGoods%3A%0AEU%20country%20of%20destination%3A%0AShipment%20period%3A">Order by email — $99</a>
           <a class="btn ghost" href="#kit">Download the free EUDR 中文 Request Kit (PDF)</a>
-          <a class="link-arrow" href="#sample">See the 2-page sample pack →</a>
         </div>
-        <p class="micro">$99 per supplier · $199 for up to 3 suppliers · $99/month ongoing tracking · 2-page pack in 3–10 business days after the supplier is reachable.</p>
-        <p class="trustline"><strong>Not an EU operator, authorised representative, certification body or law firm.</strong> We collect supplier data and run a first-pass plausibility pre-check. We do not submit TRACES DDS filings — operator liability remains with the EU operator (Art. 4(3)).</p>
+        <p class="hero-docs">
+          <a href="/eudr-china-desk/downloads/eudr-china-desk-overview-2p.pdf" target="_blank" rel="noopener"><span class="dl">↓</span> B2B overview — 2-page PDF</a>
+          <a href="/eudr-china-desk/downloads/eudr-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">2-page sample pack →</a>
+        </p>
       </div>
       <figure class="sample-shot">
         <span class="pdf-tag">Sample · page 1 of 2</span>
@@ -371,6 +450,14 @@
           <a class="link-arrow" href="/eudr-china-desk/downloads/eudr-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">Page 1 preview · View full 2-page sample PDF →</a>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ============================== BRIEF ============================== -->
+  <section class="brief" aria-label="What this desk is">
+    <div class="wrap brief-grid">
+      <p class="brief-main">We are a <strong>Supplier Data Collection &amp; Pre-Check Desk</strong> for EU importers. We write to the Chinese factory in Simplified Chinese, chase the reply by email and WeChat, and hand you a clean, traceable <strong>EUDR Supplier Data Pack</strong> for the Article 9 information your due diligence statement needs — plot coordinates, species, harvest country, legality — with the China traps flagged.</p>
+      <p class="trustline"><strong>Not an EU operator, authorised representative, certification body or law firm.</strong> We collect supplier data and run a first-pass plausibility pre-check. We do not submit TRACES DDS filings — operator liability remains with the EU operator (Art. 4(3)).</p>
     </div>
   </section>
 
@@ -415,39 +502,101 @@
         <p class="lede">You send us the supplier name, the goods and the CN codes. We do the 中文 part and the audit-lens part — and tell you plainly what is still missing.</p>
       </div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="snum">01</div>
-          <h3>We write in 中文</h3>
-          <p>One request, the <b>10 Article 9 points</b>, addressed to the manufacturer — not only the trading company printed on the invoice. Email + WeChat message.</p>
+      <ol class="flow" aria-label="Four-step process flow: Day 0 intake to the final 2-page English pack">
+        <li class="flow-step">
+          <div class="flow-meta"><span class="flow-day">Day 0</span><span class="flow-num">01</span></div>
+          <h3>Intake</h3>
+          <p>You send the supplier name, the goods, the CN code(s) and the shipment period. We confirm scope and open the file.</p>
+          <div class="who">you → our desk</div>
+        </li>
+        <li class="flow-step">
+          <div class="flow-meta"><span class="flow-day">Day 1–2</span><span class="flow-num">02</span></div>
+          <h3>中文 WeChat / Email outreach</h3>
+          <p>One request, the <b>10 Article 9 points</b>, addressed to the manufacturer — not only the trading company printed on the invoice. Email + WeChat message, in Simplified Chinese.</p>
           <div class="who">within 1 business day</div>
-        </div>
-        <div class="step">
-          <div class="snum">02</div>
-          <h3>We chase and log</h3>
-          <p>Every reply goes into a <b>gap log</b>: value as received, unit, period, source, plot. One reminder after 7 days is included.</p>
-          <div class="who">request → reminder</div>
-        </div>
-        <div class="step">
-          <div class="snum">03</div>
-          <h3>We pre-check</h3>
-          <p>China-specific checks: <b>GCJ-02 vs WGS84</b>, the 4 ha point/polygon rule, MDF and particleboard fibre mixes, factory ≠ harvest plot, trading company vs mill, high-risk origin (Russia, Belarus).</p>
-          <div class="who">before your DDS</div>
-        </div>
-        <div class="step">
-          <div class="snum">04</div>
-          <h3>You get the desk pack</h3>
+        </li>
+        <li class="flow-step">
+          <div class="flow-meta"><span class="flow-day">Day 3–7</span><span class="flow-num">03</span></div>
+          <h3>Follow-up &amp; gap check</h3>
+          <p>Every reply goes into a <b>gap log</b>; one reminder after 7 days is included. China-trap pre-check: <b>GCJ-02 vs WGS84</b>, the 4 ha point/polygon rule, MDF and particleboard fibre mixes, factory ≠ harvest plot, trading company vs mill, high-risk origin (Russia, Belarus).</p>
+          <div class="who">request → reminder → check</div>
+        </li>
+        <li class="flow-step flow-final">
+          <div class="flow-meta"><span class="flow-day">Final</span><span class="flow-num">04</span></div>
+          <h3>Final 2-page English pack</h3>
           <p>A <b>2-page EUDR Supplier Data Pack</b>: reply status, item-by-item reconciliation of the 10 Article 9 points, plausibility flags, open gap log with 中文 follow-up wording, next actions — ready to forward.</p>
           <div class="who">3–10 business days</div>
-        </div>
-      </div>
+        </li>
+      </ol>
 
       <p class="scope"><b>Scope check — what this is not.</b> We are a data collection and pre-check desk. We do not act as an EU operator, an authorised representative, a certification body or a law firm; we do not submit TRACES DDS filings, determine compliance or issue certificates. Operator liability remains with the EU operator (Art. 4(3)). We do not estimate, guess or convert coordinates by eye, and we cannot guarantee that a supplier will reply.</p>
     </div>
   </section>
 
+  <!-- ============================== COMPARE ============================== -->
+  <section id="compare" class="band sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Compare</p>
+        <h2>Doing it in-house, an EU consultancy — or a 中文 desk</h2>
+        <p class="lede">A Chinese supplier that will not answer in English is a language problem first — and a compliance problem second. Here is where each route lands.</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Criteria</span></th>
+              <th scope="col">Doing it in-house</th>
+              <th scope="col">EU full consultancy</th>
+              <th scope="col" class="ours">RosyBloom China Desk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cost</th>
+              <td>Staff time and weeks of chasing — no fixed price</td>
+              <td>Retainer or project fee, quoted per engagement</td>
+              <td class="ours"><b>$99</b> per supplier · <b>$199</b> for 3 · <b>$99</b>/month tracking</td>
+            </tr>
+            <tr>
+              <th scope="row">Who writes to the Chinese supplier</th>
+              <td>Your buyer or admin — in English, if at all</td>
+              <td>Consultant's team — 中文 coverage varies</td>
+              <td class="ours">Native Simplified-Chinese desk — email + WeChat</td>
+            </tr>
+            <tr>
+              <th scope="row">Speed</th>
+              <td>Open-ended</td>
+              <td>Weeks per supplier</td>
+              <td class="ours">Request in 1 business day · pack in 3–10 business days</td>
+            </tr>
+            <tr>
+              <th scope="row">China traps</th>
+              <td>GCJ-02 vs WGS84, 4 ha rule, fibre mix, factory ≠ harvest plot — easy to miss</td>
+              <td>Depends on the team</td>
+              <td class="ours">Standard China-trap check on every pack</td>
+            </tr>
+            <tr>
+              <th scope="row">Deliverable</th>
+              <td>A spreadsheet of replies you still have to reconcile</td>
+              <td>Advisory report or framework</td>
+              <td class="ours">2-page EUDR Supplier Data Pack + gap log with 中文 follow-up wording</td>
+            </tr>
+            <tr>
+              <th scope="row">Boundary</th>
+              <td>Your team carries the whole file</td>
+              <td>Advice, not a TRACES filing</td>
+              <td class="ours">Data collection &amp; plausibility pre-check only — no certification, no DDS filing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Comparison describes typical project setups, not any named firm. RosyBloom Studio is a supplier data collection and pre-check desk; due diligence, risk assessment and the DDS stay with the EU operator (Art. 4(3)).</p>
+    </div>
+  </section>
+
   <!-- ============================== PRICING ============================== -->
-  <section id="pricing" class="band sec">
+  <section id="pricing" class="sec">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Pricing</p>
@@ -535,6 +684,7 @@
         </ul>
         <div class="cta-row">
           <a class="btn dark" href="/eudr-china-desk/downloads/eudr-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">Open the 2-page sample PDF</a>
+          <a class="btn ghost" href="/eudr-china-desk/downloads/eudr-china-desk-overview-2p.pdf" target="_blank" rel="noopener">Download the B2B overview (PDF, 2 pages)</a>
           <a class="link-arrow" href="#kit">Get the free 中文 request kit →</a>
         </div>
       </div>
@@ -577,6 +727,7 @@
         <p class="body">Use it for the importers whose Chinese factories will not answer in English, or whose replies arrive as WeChat screenshots and messy 中文 spreadsheets. Volume-based wholesale rates; no exclusivity; your client relationship stays yours.</p>
         <div class="cta-row">
           <a class="btn ghost" href="mailto:hello@rosybloomstudio.com?subject=White-label%20EUDR%20China%20desk%20%E2%80%94%20partner%20sheet">Ask for the partner sheet</a>
+          <a class="link-arrow" href="/eudr-china-desk/downloads/eudr-china-desk-overview-2p.pdf" target="_blank" rel="noopener">2-page partner overview (PDF) →</a>
           <span class="small">hello@rosybloomstudio.com · subject “White-label”</span>
         </div>
       </div>

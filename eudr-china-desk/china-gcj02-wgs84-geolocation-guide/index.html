@@ -21,15 +21,15 @@
 <style>
 
   :root{
-    --ink:#1d1c19; --ink-soft:#3b3832; --muted:#6f6a60;
-    --paper:#fbf9f4; --band:#f3efe5; --card:#ffffff;
-    --line:#ded7c9; --line-strong:#c7bfad;
-    --clay:#b04a2a; --clay-dark:#8b381d; --clay-tint:#f7e9e1; --clay-soft:#e9a383;
+    --ink:#0b2239; --ink-soft:#31465c; --muted:#5f7185;
+    --paper:#f4f7f9; --band:#e9eff4; --card:#ffffff;
+    --line:#d7e0e8; --line-strong:#b6c4d2;
+    --clay:#0E7959; --clay-dark:#0A5B43; --clay-tint:#e2f1eb; --clay-soft:#9bd2bf;
     --green:#3f6b4a; --gold:#a67822;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
     --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --wrap:1120px; --pad:24px;
+    --wrap:1160px; --pad:24px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -45,7 +45,7 @@
   .sec-tight{padding:56px 0}
   .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 14px}
   .eyebrow.muted{color:var(--muted)}
-  h1,h2,h3{font-family:var(--serif);font-weight:400}
+  h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
   h1{font-size:clamp(33px,4.3vw,56px);line-height:1.08;letter-spacing:-.012em;margin:0 0 20px}
   h1 .q{color:var(--clay)}
   h2{font-size:clamp(26px,3.1vw,38px);line-height:1.16;letter-spacing:-.008em;margin:0 0 14px;max-width:26ch}
@@ -69,10 +69,10 @@
   .cta-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:28px 0 0}
   .micro{font-size:12.5px;color:var(--muted);margin-top:12px}
 
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
   .topbar .wrap{display:flex;align-items:center;gap:20px;height:62px}
   .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);white-space:nowrap}
-  .brand b{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em}
+  .brand b{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:.01em}
   .brand span{font-size:11px;color:var(--muted);letter-spacing:.06em}
   .nav{display:flex;gap:24px;margin-left:auto}
   .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
@@ -97,12 +97,12 @@
   .gap-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
   .gap-card p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
   .gap-card b{color:var(--ink);font-weight:650}
-  .pull{font-family:var(--serif);font-size:clamp(21px,2.5vw,28px);line-height:1.34;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 24px;margin:40px 0 0;max-width:40ch}
+  .pull{font-family:var(--sans);font-size:clamp(21px,2.5vw,28px);line-height:1.34;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 24px;margin:40px 0 0;max-width:40ch}
   .pull small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.01em}
 
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column}
-  .step .snum{font-family:var(--serif);font-size:32px;line-height:1;color:var(--clay);margin-bottom:12px}
+  .step .snum{font-family:var(--sans);font-size:32px;line-height:1;color:var(--clay);margin-bottom:12px}
   .step h3{font-size:18px}
   .step p{font-size:14px;color:var(--ink-soft);margin:0 0 4px}
   .step .who{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -113,7 +113,7 @@
   .price.featured{border:2px solid var(--clay);box-shadow:0 18px 40px -28px rgba(176,74,42,.55);position:relative}
   .price .tag{position:absolute;top:-11px;left:20px;background:var(--clay);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:4px}
   .price .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-  .price .amt{font-family:var(--serif);font-size:40px;line-height:1.05;margin:0 0 2px;letter-spacing:-.01em}
+  .price .amt{font-family:var(--sans);font-size:40px;line-height:1.05;margin:0 0 2px;letter-spacing:-.01em}
   .price .amt small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
   .price .per{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:1.4em}
   .price ul{list-style:none;padding:0;margin:0 0 16px;font-size:13.5px;color:var(--ink-soft)}
@@ -124,8 +124,8 @@
   .pay-note{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
 
   .disc-box{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--ink);color:#f5f1e6;border-radius:14px;padding:26px 28px;margin-top:8px}
-  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--clay-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--clay-soft)}
-  .disc-box h3{font-family:var(--serif);color:#f5f1e6;font-size:22px;margin:0 0 6px}
+  .disc-box .seal{width:54px;height:54px;border-radius:50%;border:2px solid var(--clay-soft);display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:24px;color:var(--clay-soft)}
+  .disc-box h3{font-family:var(--sans);color:#f5f1e6;font-size:22px;margin:0 0 6px}
   .disc-box p{margin:0;font-size:14px;line-height:1.62;color:#dcd6c7;max-width:82ch}
   .disc-box b{color:#fff}
 
@@ -156,14 +156,14 @@
   .faq{max-width:860px}
   details.faq-item{border-top:1px solid var(--line);padding:18px 0}
   details.faq-item:last-of-type{border-bottom:1px solid var(--line)}
-  details.faq-item summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  details.faq-item summary{list-style:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:18.5px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
   details.faq-item summary::-webkit-details-marker{display:none}
   details.faq-item summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--clay);line-height:1}
   details.faq-item[open] summary::after{content:"–"}
   details.faq-item .ans{padding:12px 0 2px;color:var(--ink-soft);font-size:15px;line-height:1.62;max-width:74ch}
 
   .contact-band .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
-  .contact-band a.mail{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--clay)}
+  .contact-band a.mail{font-family:var(--sans);font-size:clamp(22px,2.6vw,32px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--clay)}
   footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
   footer.foot .row{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:baseline}
   footer.foot .disclaimer{margin-top:12px;max-width:100ch;line-height:1.6}
@@ -180,7 +180,7 @@
   a.guide-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
   a.guide-card:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 18px 40px -30px rgba(40,32,20,.5)}
   .guide-card .gk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
-  .guide-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+  .guide-card h3{font-family:var(--sans);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
   .guide-card p{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
   .guide-card .ga{font-size:13.5px;font-weight:650;color:var(--clay-dark);margin-top:auto}
   @media(max-width:960px){ .guide-grid{grid-template-columns:1fr} }
@@ -198,6 +198,9 @@
   ol.legal-list li{margin:0 0 8px}
 
 
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:750}
+  .eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:var(--clay)}
+  .eyebrow.muted::before{background:var(--muted)}
   /* ---------- guide page additions (RosyBloom Studio EUDR guides) ---------- */
   h1,h2,h3,.guide-foot b{word-break:keep-all}
   .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);margin:22px 0 0}
@@ -205,16 +208,17 @@
   .crumbs a:hover{color:var(--clay)}
   .crumbs .sep{padding:0 6px;color:var(--line-strong)}
   .crumbs .here{color:var(--ink)}
-  .article-head{padding:26px 0 30px}
-  .article-head h1{font-size:clamp(29px,3.8vw,47px);line-height:1.1;letter-spacing:-.014em;margin:0 0 18px;max-width:28ch}
-  .article-head .lede{max-width:68ch}
+  .article-head{padding:22px 0 26px}
+  .article-head h1{font-size:clamp(30px,3.9vw,50px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;max-width:24ch}
+  .article-head .lede{font-size:19px;line-height:1.5;max-width:60ch;margin:0 0 4px}
+  .hero-cta{margin-top:22px}
+  .byline{margin-top:16px}
   .byline{font-family:var(--mono);font-size:11.4px;letter-spacing:.03em;color:var(--muted);margin:18px 0 0;line-height:1.7}
   .byline b{color:var(--ink-soft);font-weight:600}
-  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:24px 0 0}
-  .fact{border-left:1px solid var(--line);padding:14px 14px 16px}
-  .fact:first-child{border-left:0;padding-left:0}
-  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;color:var(--ink);margin:0 0 4px}
-  .fact span{display:block;font-size:12.4px;line-height:1.5;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+  .fact{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--clay);border-radius:12px;padding:14px 16px 14px}
+  .fact b{display:block;font-family:var(--sans);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+  .fact span{display:block;font-size:12.4px;line-height:1.45;color:var(--muted)}
   .toc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px 0 0;padding:0;list-style:none;font-size:13px}
   .toc a{display:inline-block;padding:6px 11px;border:1px solid var(--line-strong);border-radius:999px;text-decoration:none;color:var(--ink-soft);background:var(--card)}
   .toc a:hover{border-color:var(--clay);color:var(--clay-dark)}
@@ -231,7 +235,7 @@
   table.data tbody th{font-weight:650;color:var(--ink);white-space:nowrap}
   table.data td.num, table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   table.data td.code, table.data th.code{font-family:var(--mono);font-size:12.3px;white-space:nowrap}
-  table.data tbody tr:nth-child(even) td, table.data tbody tr:nth-child(even) th{background:rgba(243,239,229,.6)}
+  table.data tbody tr:nth-child(even) td, table.data tbody tr:nth-child(even) th{background:rgba(233,239,244,.65)}
   table.data.compact{min-width:660px}
   .src{font-size:12.6px;color:var(--muted);line-height:1.6;margin:8px 0 0;max-width:84ch}
   .note{border-left:3px solid var(--clay);padding:2px 0 2px 18px;font-size:14px;color:var(--ink-soft);max-width:74ch;margin:16px 0}
@@ -252,7 +256,7 @@
   .traps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
   .trap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px}
   .trap .tn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--clay);margin-bottom:8px}
-  .trap h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 10px}
+  .trap h3{font-family:var(--sans);font-weight:400;font-size:21px;line-height:1.25;margin:0 0 10px}
   .trap p{font-size:14.3px;line-height:1.62;color:var(--ink-soft);margin:0 0 10px}
   .trap .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:12px 0 2px}
   .trap .ask{white-space:pre-wrap;background:var(--band);border-radius:8px;padding:10px 12px;font-size:13.6px;line-height:1.65;color:var(--ink);margin:4px 0 0}
@@ -266,27 +270,25 @@
   .sources a{word-break:break-word}
   .cta-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#f5f1e6;border-radius:16px;padding:30px 32px;margin:8px 0 0}
   .cta-panel h2{color:#f5f1e6;margin:0 0 10px;max-width:24ch}
-  .cta-panel p{color:#dcd6c7;font-size:14.5px;line-height:1.62;margin:0 0 12px}
+  .cta-panel p{color:#cdd9e5;font-size:14.5px;line-height:1.62;margin:0 0 12px}
   .cta-panel .eyebrow{color:var(--clay-soft)}
-  .cta-panel a{color:#f0c3ae}
+  .cta-panel a{color:#9bd2bf}
   .cta-panel .btn.ghost-light{background:transparent;color:#f5f1e6;border-color:rgba(245,241,230,.4);text-decoration:none}
   .cta-panel .btn.ghost-light:hover{background:rgba(245,241,230,.1);border-color:rgba(245,241,230,.75);color:#fff}
   .cta-actions{display:flex;flex-direction:column;gap:10px}
   .cta-actions .btn{width:100%}
-  .cta-actions .small{color:#c9c3b5}
-  .cta-actions a.link-arrow{color:#f0c3ae;border-bottom-color:rgba(240,195,174,.5)}
+  .cta-actions .small{color:#b9c7d3}
+  .cta-actions a.link-arrow{color:#9bd2bf;border-bottom-color:rgba(155,210,191,.5)}
   .guide-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .guide-foot a.card-link{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
   .guide-foot a.card-link:hover{border-color:var(--clay)}
   .guide-foot .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:6px}
-  .guide-foot b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;margin-bottom:4px}
+  .guide-foot b{display:block;font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.3;margin-bottom:4px}
   .guide-foot span.t{font-size:13px;color:var(--muted)}
   .guide-foot-more{font-size:13px;color:var(--muted);margin:14px 0 0}
   .cn{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei","Malgun Gothic",sans-serif}
   @media(max-width:860px){
     .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .fact:nth-child(3){border-left:0;padding-left:0}
-    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
     .cta-panel{grid-template-columns:1fr;padding:26px 22px}
     .guide-foot{grid-template-columns:1fr}
     .checklist{grid-template-columns:1fr}
@@ -294,8 +296,6 @@
   }
   @media(max-width:560px){
     .facts{grid-template-columns:1fr}
-    .fact{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}
-    .fact:last-child{border-bottom:0}
   }
 
 </style>
@@ -545,17 +545,19 @@
     </nav>
 
     <header class="article-head">
-      <p class="eyebrow">EUDR guide · Wood &amp; wood products · China · 2026</p>
-      <h1>EUDR Geolocation for Chinese Suppliers: GCJ-02 vs WGS84, the 4-Hectare Rule &amp; GeoJSON Format</h1>
-      <p class="lede">Chinese map apps (Amap/Gaode, Tencent, Baidu) give coordinates that are <b>300–600 m away</b> from where the plot really is. EUDR Article 9 needs the <b>WGS84</b> geolocation of the harvest plot itself — at least <b>six decimal digits</b>, a <b>point</b> for a plot of <b>4 hectares or less</b>, a <b>polygon</b> for anything larger, delivered as <b>GeoJSON</b>. This guide shows what to ask your Chinese supplier for, in 中文 and English, and how to check the file before it goes into your due diligence statement.</p>
-      <p class="byline">By <b>RosyBloom Studio</b> · EUDR China Supplier Data Desk · Published and reviewed 27 December 2026 against the EU texts in force that day · <b>Supplier Data Collection &amp; Pre-Check Desk — not an EU operator, authorised representative, certification body, or law firm. We do not submit TRACES DDS filings; operator liability remains with the EU operator (Art. 4(3)).</b></p>
-
+      <p class="eyebrow">EUDR geolocation guide · China · 2026</p>
+      <h1>EUDR geolocation for Chinese suppliers: GCJ-02 vs WGS84</h1>
+      <p class="lede">Chinese map pins are <b>170–700 m</b> off the real plot. EUDR Article 9 needs <b>WGS84</b>, six decimals, as GeoJSON.</p>
       <dl class="facts">
-        <div class="fact"><b>WGS84 · EPSG:4326</b><span>The only coordinate reference system the EUDR Information System accepts for GeoJSON — decimal degrees, longitude first</span></div>
-        <div class="fact"><b>≥ 6 decimal digits</b><span>Latitude and longitude — Reg. (EU) 2023/1115, Art. 2(28); the system truncates anything beyond 6 (≈ 10 cm)</span></div>
-        <div class="fact"><b>≤4 ha → point · &gt;4 ha → polygon</b><span>One latitude/longitude point for a plot of 4 ha or less; a polygon of the perimeter above 4 ha — Art. 2(28), Art. 9(1)(d)</span></div>
-        <div class="fact"><b>30 Dec 2026</b><span>EUDR applies to large and medium operators, and to EUTR-annex wood products at every size — Art. 38(2)–(3)</span></div>
+        <div class="fact"><b>170–700 m offset</b><span>GCJ-02 map pin vs WGS84 — location-dependent (measured 19.84–709.42 m)</span></div>
+        <div class="fact"><b>&gt;4 ha = Polygon</b><span>≤4 ha = one point · &gt;4 ha = polygon of all vertices</span></div>
+        <div class="fact"><b>EPSG:4326</b><span>WGS84 · decimal degrees · ≥6 decimals · longitude first</span></div>
       </dl>
+      <div class="cta-row hero-cta">
+        <a class="btn" href="/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Download the free 中文 Request Kit (PDF)</a>
+        <a class="btn ghost" href="/eudr-china-desk/">See the EUDR China Desk →</a>
+      </div>
+      <p class="byline">By <b>RosyBloom Studio</b> · EUDR China Supplier Data Desk · Published and reviewed 27 December 2026 against the EU texts in force that day</p>
 
       <ul class="toc">
         <li><a href="#short-answer">Short answer</a></li>
@@ -579,6 +581,7 @@
     <div class="wrap">
       <p class="eyebrow">The short answer</p>
       <h2 class="wide">What EUDR geolocation a Chinese supplier must give you — in one paragraph</h2>
+      <p class="lede">Chinese map apps (Amap/Gaode, Tencent, Baidu) give coordinates that are <b>300–600 m away</b> from where the plot really is. EUDR Article 9 needs the <b>WGS84</b> geolocation of the harvest plot itself — at least <b>six decimal digits</b>, a <b>point</b> for a plot of <b>4 hectares or less</b>, a <b>polygon</b> for anything larger, delivered as <b>GeoJSON</b>. This guide shows what to ask your Chinese supplier for, in 中文 and English, and how to check the file before it goes into your due diligence statement.</p>
       <div class="prose">
         <p class="callout"><b>Short answer:</b> the <b>WGS84 (EPSG:4326)</b> latitude and longitude of every plot of land where the wood was harvested — not the factory address and not an Amap or Baidu pin — with <b>at least six decimal digits</b>; <b>one point</b> for a plot of <b>4 ha or less</b>, a <b>polygon</b> for a plot <b>over 4 ha</b>; uploaded as <b>GeoJSON (RFC 7946)</b>, longitude first.</p>
         <p>Article 9(1)(d) of Regulation (EU) 2023/1115 (EUDR) requires the operator to collect “the geolocation of all plots of land where the relevant commodities that the relevant product contains, or has been made using, were produced, as well as the date or time range of production”. Where a product contains wood from different plots, <b>every plot</b> must be included. Article 2(28) fixes the format: latitude and longitude with at least six decimal digits, and polygons for plots of more than four hectares.</p>
