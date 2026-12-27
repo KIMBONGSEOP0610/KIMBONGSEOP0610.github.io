@@ -26,6 +26,7 @@ Site: https://rosybloomstudio.com/
 
 - [China steel CBAM default values vs actual supplier data (2026–2028)](https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/): China's default values for 14 steel CN codes (e.g. CN 7207 12 10: 3.169 tCO2e/t), the 10% → 20% → 30% mark-up for 2026–2028, and what a Chinese installation operator must provide for verified actual values.
 - [How to request CBAM data from Chinese suppliers — WeChat & email templates (中文/English)](https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/): copy-paste Simplified-Chinese WeChat and email templates, replies to eight common objections, a 12-item gap checklist and a light plausibility check.
+- [China aluminium CBAM default values vs actual supplier data (2026–2028)](https://rosybloomstudio.com/cbam-china-desk/china-aluminium-default-vs-actual/): China's default values for 24 aluminium CN codes (e.g. CN 7601: 3.000 tCO2e/t), CO2 + PFCs counted and electricity excluded, the 10% → 20% → 30% mark-up for 2026–2028, a comparison with other aluminium exporters, and what a Chinese installation operator must provide for verified actual values.
 
 ## Standards and policies
 
