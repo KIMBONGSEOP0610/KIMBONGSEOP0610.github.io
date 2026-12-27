@@ -249,6 +249,15 @@
   ol.legal-list{margin:0;padding-left:20px;font-size:14px;color:var(--ink-soft);line-height:1.65}
   ol.legal-list li{margin:0 0 8px}
 
+  /* UK CBAM section */
+  .uk-sec{background:var(--paper);border-bottom:1px solid var(--line)}
+  table.cmp.uk-table{min-width:720px}
+  .uk-table tbody th[scope=row]{width:17%}
+  .uk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#7a4b12;background:#f6e8cf;border:1px solid #e2c893;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+  .uk-src{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0 0;max-width:100ch}
+  .uk-src b{color:var(--ink-soft)}
+  .uk-sec sub{font-size:.72em}
+
   @media(max-width:960px){
     .hero-grid,.white,.kit-box,.brief-grid{grid-template-columns:1fr;gap:30px}
     .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -286,10 +295,16 @@
         "url": "https://rosybloomstudio.com/",
         "email": "hello@rosybloomstudio.com"
       },
-      "areaServed": {
-        "@type": "Place",
-        "name": "European Union"
-      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "European Union"
+        },
+        {
+          "@type": "Place",
+          "name": "United Kingdom"
+        }
+      ],
       "availableLanguage": [
         "en",
         "zh"
@@ -388,6 +403,14 @@
             "@type": "Answer",
             "text": "No. Nothing on this site or in a desk pack is legal, tax, accounting or customs advice, and we do not act as a customs representative. For how the rules apply to your company's declaration, rely on your accredited verifier, customs broker or qualified adviser. We only collect, organise and pre-check supplier data."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this desk cover UK CBAM as well as EU CBAM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The UK CBAM applies from 1 January 2027 to iron and steel, aluminium, cement, fertiliser and hydrogen imported into the UK, with a £50,000 value threshold, registration opening on 1 January 2028 and the first return and payment due 31 May 2028. The supplier data we request in 中文 — installation operator, commodity code, production route, calendar-year emissions intensity, precursor emissions and verifier status — serves both returns. The desk is a supplier data collection and pre-check service only; verification for either scheme must come from a qualifying accredited verifier."
+          }
         }
       ]
     }
@@ -405,6 +428,7 @@
     </a>
     <nav class="nav" aria-label="Page sections">
       <a href="#problem">Why now</a>
+      <a href="#uk-cbam">UK CBAM</a>
       <a href="#how">How it works</a>
       <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
@@ -490,6 +514,99 @@
       </div>
 
       <p class="pull">“Getting accurate embedded emissions data from non-EU suppliers is currently the #1 challenge for most importers.”<small>— CBAM community thread, November 2026 (public post)</small></p>
+    </div>
+  </section>
+
+  <!-- ============================== UK CBAM ============================== -->
+  <section id="uk-cbam" class="sec uk-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">UK CBAM · in force 1 January 2027</p>
+        <h2 class="wide">UK CBAM starts on 1 January 2027 — the same Chinese mill, a second return</h2>
+        <p class="lede">The UK's own carbon border tax sits in the Finance Act 2026 and its regulations (SI 2026/809; SI 2026/995). It applies to CBAM goods imported into the UK on or after 1 January 2027 — iron and steel, aluminium, cement, fertiliser and hydrogen — under its own threshold, rate and verifier rules. The emissions data it asks for comes from the same installation in China.</p>
+      </div>
+
+      <div class="gap-grid">
+        <div class="gap-card">
+          <div class="n">01 — THRESHOLD</div>
+          <p><b>£50,000 of value, not 50 tonnes.</b> A UK business is liable once it imports CBAM goods worth £50,000 or more in a rolling 12-month period (checked on the first day of each month) or expects to within the next 30 days. Value is the customs value of the goods — EU CBAM's 50-tonne mass threshold does not carry over.</p>
+        </div>
+        <div class="gap-card">
+          <div class="n">02 — RECORDS, REGISTRATION, FIRST RETURN</div>
+          <p><b>Keep records from 1 January 2027; registration opens 1 January 2028.</b> Even importers below the threshold keep records (6 years). The first accounting period is 1 January – 31 December 2027, with the return and payment due <b>31 May 2028</b>. A business that triggered registration during 2027 has until 31 January 2028 to register; quarterly periods begin on 1 January 2028.</p>
+        </div>
+        <div class="gap-card">
+          <div class="n">03 — THE RATE</div>
+          <p><b>One rate per sector, set each quarter.</b> The rate is the UK ETS auction average with a free-allocation adjustment; the rate of the quarter in which the good passes the tax point applies. Q1 2027 (published 17 December 2026), per tCO<sub>2</sub>e: iron and steel <b>£10.33</b> · aluminium <b>£10.43</b> · cement £9.36 · fertiliser £1.55 · hydrogen £9.85.</p>
+        </div>
+        <div class="gap-card">
+          <div class="n">04 — DEFAULT VALUES <span class="uk-tag">draft notice</span></div>
+          <p><b>One default value per CN code, +10% in most sectors.</b> Trade-weighted averages based on EU data (EU data excluded); a 10% mark-up in every sector except fertiliser (0%); in force for 2027–2028, with country-specific values from 2029. The Default Values Force of Law notice is still published as <b>draft</b> (updated 18 December 2026) and has no force of law until it commences on 1 January 2027. A return that uses default values cannot later be amended with actual data.</p>
+        </div>
+      </div>
+
+      <div class="cmp-wrap" style="margin-top:26px">
+        <table class="cmp uk-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Criteria</span></th>
+              <th scope="col">EU CBAM (definitive from 1 Jan 2026)</th>
+              <th scope="col">UK CBAM (from 1 Jan 2027)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">First return</th>
+              <td>First annual declaration for calendar 2026 due 30 September 2027</td>
+              <td>First accounting period 1 Jan – 31 Dec 2027; return and payment due <b>31 May 2028</b>; registration opens 1 Jan 2028</td>
+            </tr>
+            <tr>
+              <th scope="row">Threshold</th>
+              <td>50 tonnes of covered goods a year</td>
+              <td><b>£50,000</b> aggregate value — rolling 12-month look-back on the 1st of each month, or a 30-day forward test</td>
+            </tr>
+            <tr>
+              <th scope="row">Sectors</th>
+              <td>Steel, aluminium, cement, fertilisers, hydrogen and electricity</td>
+              <td>Iron and steel, aluminium, cement, fertiliser and hydrogen — no electricity; aluminium and steel scrap are excluded</td>
+            </tr>
+            <tr>
+              <th scope="row">What is charged</th>
+              <td>Embedded emissions — direct, plus indirect where the EU rules require it</td>
+              <td>Direct emissions embodied in the good and its relevant precursors; system boundaries follow the UK ETS</td>
+            </tr>
+            <tr>
+              <th scope="row">Price</th>
+              <td>CBAM certificates — sales from 1 February 2027; price set from the EU auction average</td>
+              <td>A quarterly rate per sector from the UK ETS auction average less free-allocation adjustment (Q1 2027: £10.33 iron and steel, £10.43 aluminium per tCO<sub>2</sub>e)</td>
+            </tr>
+            <tr>
+              <th scope="row">Default values</th>
+              <td>EU defaults; mark-up 10% (2026) → 20% (2027) → 30% (2028)</td>
+              <td>One default per CN code; +10% mark-up (0% fertiliser); 2027–2028; country-specific from 2029 — notice still <b>draft</b></td>
+            </tr>
+            <tr>
+              <th scope="row">Verifier</th>
+              <td>Accredited verifier — Art. 7–8; Implementing Regulation (EU) 2025/2547</td>
+              <td>Independent of the importer, the installation and its precursors; accredited by a Global ACI full member to ISO/IEC 17029:2019 and ISO 14065:2020 for the right activity scope (SI 2026/995 reg. 12). The carbon-price verification form also needs ISO 14064-3:2019 and ISO 14066:2023 (HMRC, 16 July 2026; Global ACI MRA signatory)</td>
+            </tr>
+            <tr>
+              <th scope="row">EU, EEA, Swiss origin</th>
+              <td>—</td>
+              <td>Not charged on eligible goods originating in the EU, EEA or Switzerland from 1 Jan 2027 (UK–EU ETS link declared 20 Nov 2026; legislation still to be enacted, expected to apply retrospectively)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="scope"><b>What the UK return still needs from the mill.</b> UK CBAM is reported on verified actual emissions intensity for a calendar year (1 January – 31 December) or on the default value. Actual data needs the installation operator's own figures — not the trading company's: operator legal name, 8-digit commodity code, production route, direct emissions in tCO<sub>2</sub>e per tonne, precursor emissions, monitoring plan and the verifier's report. That is the same request we send in 中文. Carbon Price Relief is available for a carbon price paid at production (carbon pricing verification form) or at import (EU CBAM is a recognised import-based scheme).</p>
+
+      <p class="uk-src"><b>UK sources:</b> Finance Act 2026 Part 5 (ss. 142–158) and Sch. 17; SI 2026/809 (rate calculation and carbon price relief); SI 2026/995 (emissions and verification); SI 2026/830 (first-year registration and transitional periods); HMRC <i>CBAM: Policy summary</i> and <i>Rates for the CBAM</i> (updated 17 December 2026); HMRC default-values guidance (published 16 October 2026, updated 19 November 2026); HMRC guidance of 16 July 2026 on the carbon pricing verification form. The Force of Law notices — including the Default Values notice — are in draft and have no force of law until they commence on 1 January 2027; HMRC says no further changes are expected. Informational summary of public UK Government sources as of 27 December 2026 — not legal, tax or customs advice. RosyBloom Studio is a supplier data collection and pre-check desk, not an accredited verifier under the EU or UK scheme.</p>
+
+      <div class="cta-row">
+        <a class="btn dark" href="#pricing">See the supplier-data desk pricing</a>
+        <a class="link-arrow" href="#kit">Get the free 中文 Supplier Request Kit →</a>
+      </div>
     </div>
   </section>
 
@@ -809,6 +926,10 @@
         <details class="faq-item">
           <summary>Is this legal, tax or customs advice?</summary>
           <div class="ans">No. Nothing on this site or in a desk pack is legal, tax, accounting or customs advice, and we do not act as a customs representative. For how the rules apply to your company's declaration, rely on your accredited verifier, customs broker or qualified adviser. We only collect, organise and pre-check supplier data.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does this desk cover UK CBAM as well as EU CBAM?</summary>
+          <div class="ans">Yes. The UK CBAM applies from 1 January 2027 to iron and steel, aluminium, cement, fertiliser and hydrogen imported into the UK — a separate return with a £50,000 value threshold, registration opening on 1 January 2028 and the first return and payment due 31 May 2028. The supplier data we request in 中文 (installation operator, commodity code, production route, calendar-year emissions intensity, precursor emissions, verifier status) serves both returns. Our pack is a collection and pre-check document; verification for either scheme must come from a qualifying accredited verifier.</div>
         </details>
       </div>
     </div>
