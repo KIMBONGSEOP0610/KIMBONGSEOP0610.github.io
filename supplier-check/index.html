@@ -283,6 +283,10 @@
   .xlink .xh{font-weight:750;color:var(--navy);font-size:15px}
   .src-list{font-size:12.5px;color:var(--muted);line-height:1.7;margin:12px 0 0;max-width:100ch;word-break:break-word}
   .src-list a{color:var(--muted)}
+
+  /* Guides section (2026-12-29) — two-column guide cards, stacked under 960px */
+  .guide-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:960px){ .guide-grid.two{grid-template-columns:1fr} }
 </style>
 <script type="application/ld+json">
 {
@@ -511,6 +515,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#sample">Sample</a>
       <a href="#scope">Scope</a>
+      <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn" href="https://rosybloom01.gumroad.com/l/supplier-check-predeposit?utm_source=landing&amp;utm_medium=supplier_check&amp;utm_campaign=predeposit&amp;wanted=true" target="_blank" rel="noopener noreferrer">Buy — $149</a>
@@ -883,6 +888,31 @@
       <p class="body">RosyBloom Studio&rsquo;s China desk is run by a practitioner with <b>Chinese-language audit and finance experience across a foreign bank, a listed company&rsquo;s China subsidiary operations, and an internal audit team</b> — AICPA FAR passed, HSK 6 (227), business Chinese working proficiency. We read the licence, the quotation and the supplier&rsquo;s replies in the original 中文, and we write the report the way an auditor writes a workpaper: source, date, result, limitation.</p>
       <p class="body">We built the same desk for EU CBAM, EUDR and EU Machinery 2023/1230 supplier data — all remote, all in 中文, all with the same scope-first discipline.</p>
       <p class="scope"><b>Also on the desk:</b> <a href="/cbam-china-desk/">CBAM China Supplier Data Desk</a> · <a href="/eudr-china-desk/">EUDR China Supplier Data Desk</a> · <a href="/machinery-china-desk/">EU Machinery 2027 China Desk</a> — the 中文 supplier-data desks for the regulation file after the supplier checks out.</p>
+    </div>
+  </section>
+
+  <!-- ============================== GUIDES ============================== -->
+  <section id="guides" class="sec-tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Guides</p>
+        <h2 class="wide">Two free guides — the pre-deposit check, in full</h2>
+        <p class="lede">The whole method in the open: what to check before a 30% deposit, which portals you can read from outside China and which block you, and what to do when the bank beneficiary is not the seller on the licence.</p>
+      </div>
+      <div class="guide-grid two">
+        <a class="guide-card" href="/supplier-check/verify-chinese-supplier-before-30-deposit/">
+          <span class="gk">Guide 1 · 7-step check · 中文 questions</span>
+          <h3>How to verify a Chinese supplier before paying a 30% deposit — without flying to China</h3>
+          <p>The licence and the 18-character USCC, six documents × eight fields, the records reachable from outside China, the buyer-assisted 中文 checklist for GSXT and the enforcement portal, and the payment structure that ties the rest of the money to something you can see.</p>
+          <span class="ga">Read the guide →</span>
+        </a>
+        <a class="guide-card" href="/supplier-check/chinese-bank-beneficiary-vs-business-license/">
+          <span class="gk">Guide 2 · bank beneficiary vs licence · PI/CI red flags</span>
+          <h3>Chinese supplier bank beneficiary vs. business licence: when the names don’t match</h3>
+          <p>Legitimate trading-company, Hong Kong and export-agent patterns vs red flags, the field-by-field check table, how to read a Hong Kong beneficiary (free search, HK$22 Company Particulars) and copy-paste 中文 wording to ask for a bank confirmation or payment authorisation.</p>
+          <span class="ga">Read the guide →</span>
+        </a>
+      </div>
     </div>
   </section>
 
