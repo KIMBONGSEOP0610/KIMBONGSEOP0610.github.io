@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- RosyBloom Studio · EUDR Coordinate Trap Checker · live 2026-12-31 -->
+<title>EUDR Coordinate Trap Checker — GCJ-02 ↔ WGS84 offset &amp; Article 9 check (China) | RosyBloom Studio</title>
+<meta name="description" content="Paste a coordinate your Chinese supplier sent from Amap, Tencent, WeChat or Baidu: see the estimated 300–600 m GCJ-02 / BD-09 offset to WGS84 on a relative grid, get the Article 9 red-flag checklist (6 decimals, 4-hectare point or polygon, closed ring, mixed fibre) and a ready 中文 re-request message. Free, runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://rosybloomstudio.com/eudr-coord-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RosyBloom Studio">
+<meta property="og:title" content="EUDR Coordinate Trap Checker — GCJ-02 ↔ WGS84 offset &amp; Article 9 check (China)">
+<meta property="og:description" content="A Chinese supplier's Amap, Tencent or Baidu pin is 300–600 m from the WGS84 plot the EUDR system accepts. Diagnose it, get the Article 9 red flags and the 中文 message to re-request the source file.">
+<meta property="og:url" content="https://rosybloomstudio.com/eudr-coord-checker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23FAF9F6' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='49' cy='15' r='5' fill='%23A6452B'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA; --card:#FFFFFF;
+    --accent:#A6452B; --accent-deep:#87351F; --accent-tint:#F6E7E1;
+    --ok:#2F5B3C; --ok-bg:#EAF0EA; --ok-line:#BFD3C4;
+    --amber:#8A6118; --amber-dot:#B07A1E; --amber-bg:#FBF1DC; --amber-line:#E6D3A8;
+    --red:#9D2C20; --red-bg:#F8E7E4; --red-line:#E4C1BB;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,svg{max-width:100%}
+  a{color:var(--accent-deep);text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  h1,h2,h3,h4{color:var(--ink)}
+
+  /* topbar */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:var(--wrap);margin:0 auto;padding:0 28px;min-height:60px;display:flex;align-items:center;gap:20px}
+  .brand{font-family:var(--serif);font-size:19px;text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .brand span{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .bar nav a.nav-cta{color:var(--paper);background:var(--accent);padding:9px 15px;border-radius:2px;letter-spacing:.08em}
+  .bar nav a.nav-cta:hover{background:var(--accent-deep);color:var(--paper)}
+  @media (max-width:940px){
+    .bar-in{padding:0 18px;min-height:54px}
+    .brand span{display:none}
+    .bar nav a:not(.nav-cta){display:none}
+    .bar nav a.nav-cta{padding:8px 12px;font-size:10px}
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;font-weight:500;line-height:1.25;text-align:center}
+  .btn:hover{background:#2B2A27;color:var(--paper)}
+  .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+  .btn.ghost:hover{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn.sm{padding:9px 13px;font-size:10.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.copied,.copy-mini.copied{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+  button{font-family:inherit}
+
+  /* hero */
+  .hero{padding:52px 0 42px;border-bottom:1px solid var(--ink)}
+  .hero .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.6vw,62px);line-height:1.05;letter-spacing:-.028em;margin:0 0 20px;max-width:17ch;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lede{font-size:17px;line-height:1.7;color:var(--soft);max-width:66ch;margin:0 0 24px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+  .fact{padding:14px 14px 16px 16px;border-left:1px solid var(--rule);min-width:0}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .fact dd{margin:0;font-family:var(--serif);font-size:16px;line-height:1.35;letter-spacing:-.005em}
+  .fact dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .hero-fine{font-size:12.5px;color:var(--muted);margin:0}
+  @media (max-width:820px){
+    .hero{padding:36px 0 32px}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}
+    .fact:nth-child(3),.fact:nth-child(4){padding-top:14px}
+  }
+
+  /* sections */
+  .sec{padding:56px 0 10px;scroll-margin-top:70px}
+  .sec-head .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.3vw,38px);letter-spacing:-.018em;line-height:1.15;margin:0 0 10px;max-width:26ch;text-wrap:balance}
+  .sec-head .sub{color:var(--soft);font-size:15.5px;max-width:70ch;margin:0 0 24px}
+  .band{background:var(--fill);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:56px 0 60px;margin-top:56px;scroll-margin-top:70px}
+  .band .sec-head .sub{margin-bottom:26px}
+
+  /* checker layout */
+  .work{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px 20px 18px;min-width:0}
+  .work > *{min-width:0}
+  #result{scroll-margin-top:70px}
+  @media (max-width:980px){.work{grid-template-columns:minmax(0,1fr)}}
+
+  /* input panel */
+  .field{margin-bottom:18px}
+  .field:last-of-type{margin-bottom:10px}
+  .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:0 0 8px}
+  .lbl .opt{color:var(--muted);font-weight:400;letter-spacing:.06em}
+  .lbl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .lbl-row .lbl{margin:0}
+  .order{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  select{font-family:var(--sans);font-size:12.5px;padding:5px 8px;border:1px solid var(--rule-strong);border-radius:2px;background:#fff;color:var(--ink);max-width:100%}
+  .src-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .src{position:relative;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule-strong);background:#fff;border-radius:3px;padding:10px 12px;cursor:pointer;transition:border-color .15s, background .15s}
+  .src input{position:absolute;opacity:0;pointer-events:none}
+  .src .rdot{flex:none;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--rule-strong);margin-top:3px;position:relative;background:#fff}
+  .src input:checked + .rdot{border-color:var(--accent)}
+  .src input:checked + .rdot::after{content:"";position:absolute;left:2.5px;top:2.5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .src input:focus-visible + .rdot{outline:2px solid var(--accent);outline-offset:2px}
+  .src:has(input:checked){border-color:var(--accent);background:#FBF4F0;box-shadow:inset 0 0 0 1px var(--accent)}
+  .src-t b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+  .src input:checked ~ .src-t b{color:var(--accent-deep)}
+  .src-t small{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px}
+  textarea#coord{width:100%;font-family:var(--mono);font-size:14px;line-height:1.6;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink);resize:vertical;min-height:118px;display:block}
+  textarea#coord:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  #area{width:100%;font-family:var(--mono);font-size:14px;padding:9px 11px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  #area:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  .hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+  .hint a{color:var(--accent-deep)}
+  .samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .samples .st{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .chip{border:1px dashed var(--rule-strong);background:transparent;border-radius:999px;padding:5px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--soft);cursor:pointer;line-height:1.4}
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep);border-style:solid}
+  .chip.on{border-style:solid;border-color:var(--accent);color:var(--accent-deep);background:#FBF4F0}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  @media (max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+  .checks{display:flex;flex-direction:column;gap:8px}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;cursor:pointer}
+  .chk input{accent-color:var(--accent);width:16px;height:16px;margin:2px 0 0;flex:none}
+  .chk b{display:block;font-weight:600}
+  .chk small{display:block;font-size:11px;color:var(--muted);line-height:1.4}
+  details.extra{border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
+  details.extra summary{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--soft)}
+  details.extra summary:hover{color:var(--accent-deep)}
+  details.extra .f4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
+  @media (max-width:560px){details.extra .f4{grid-template-columns:minmax(0,1fr)}}
+  .f4 label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+  .f4 input{width:100%;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  .f4 input:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+
+  /* result panel */
+  .verdict{border:1px solid var(--rule-strong);border-left:4px solid var(--muted);border-radius:3px;padding:15px 18px 14px;background:#fff;margin-bottom:14px}
+  .verdict.v-red{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-line);border-left-color:var(--red)}
+  .verdict.v-amber{border-left-color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line);border-left-color:var(--amber)}
+  .verdict.v-green{border-left-color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line);border-left-color:var(--ok)}
+  .v-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .v-tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:600}
+  .v-red .v-tag{color:var(--red)} .v-amber .v-tag{color:var(--amber)} .v-green .v-tag{color:var(--ok)} .v-neutral .v-tag{color:var(--muted)}
+  .v-counts{display:flex;gap:5px;flex-wrap:wrap}
+  .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border-radius:2px;border:1px solid transparent;white-space:nowrap}
+  .c-red{background:var(--red);color:#fff} .c-amber{background:var(--amber);color:#fff} .c-ok{background:var(--ok);color:#fff}
+  .c-note{background:transparent;color:var(--muted);border-color:var(--rule-strong)}
+  .v-title{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+  .v-red .v-title{color:var(--red)} .v-amber .v-title{color:#6F4D10} .v-green .v-title{color:var(--ok)}
+  .v-sub{margin:6px 0 0;font-size:13.5px;color:var(--soft);line-height:1.6}
+  .v-jump{margin:10px 0 0;font-size:12.5px}
+  .v-jump a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+  .mchip{font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:4px 8px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--soft);white-space:nowrap}
+  .mchip.warn{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+  .block{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+  .b-h{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;line-height:1.3}
+  .b-note{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .zone-note{font-size:13px;color:var(--soft);background:var(--fill);border:1px solid var(--rule);border-radius:2px;padding:10px 12px;margin:0 0 8px;line-height:1.6}
+  .hypo{display:flex;flex-direction:column;gap:8px}
+  .hrow{border:1px solid var(--rule);border-radius:3px;padding:9px 12px 10px;background:var(--paper)}
+  .hrow.active{border-color:var(--accent);background:#FBF4F0;box-shadow:inset 0 0 0 1px var(--accent)}
+  .hrow.ghost{background:transparent;border-style:dashed}
+  .htop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hdot{width:9px;height:9px;border-radius:50%;flex:none}
+  .hdot.ink{background:var(--ink)} .hdot.accent{background:var(--accent)} .hdot.amber{background:var(--amber-dot)}
+  .hdot.ghost{background:transparent;border:1.5px dashed var(--muted)}
+  .htop b{font-size:13px;font-weight:600;line-height:1.35}
+  .htag{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);background:#F1DCD4;padding:2px 6px;border-radius:2px;white-space:nowrap}
+  .hbot{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin-top:6px}
+  .hval{font-family:var(--mono);font-size:13.5px;color:var(--ink)}
+  .hrow.ghost .hval{color:var(--soft)}
+  .hdelta{font-size:12px;color:var(--soft)}
+  .copy-mini{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-strong);background:#fff;color:var(--soft);border-radius:2px;padding:4px 8px;cursor:pointer;line-height:1.3}
+  .copy-mini:hover{border-color:var(--accent);color:var(--accent-deep)}
+  .export-row{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* radar */
+  .radar-wrap{margin-top:2px;background:#FBF9F4;border:1px solid var(--rule);border-radius:3px;padding:12px 12px 10px}
+  .radar{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+  .radar-lab{font-family:var(--mono);font-size:9.5px;fill:var(--ink);paint-order:stroke;stroke:#F3F1EA;stroke-width:3px;stroke-linejoin:round}
+  .radar-lab.muted{fill:var(--muted);stroke-width:0}
+  .radar-lab.accent{fill:var(--accent-deep)}
+  .radar-lab.amber{fill:#8A6118}
+  .radar-lab.ghost{fill:var(--muted)}
+  .radar-key{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--soft);display:grid;gap:4px}
+  .radar-key li{display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .radar-key b{color:var(--ink);font-weight:600}
+  .k{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
+  .k-ink{background:var(--ink)} .k-accent{background:var(--accent)} .k-amber{background:var(--amber-dot)}
+  .k-ghost{border:1.5px dashed var(--muted);background:transparent}
+  .radar-key .k-note{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+  /* findings */
+  .counts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .findings{list-style:none;margin:0;padding:0}
+  .finding{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);min-width:0}
+  .finding:first-child{border-top:0;padding-top:4px}
+  .ftag{font-family:var(--mono);font-size:9px;letter-spacing:.13em;font-weight:600;padding:4px 0;height:fit-content;text-align:center;border-radius:2px;display:block}
+  .lv-red .ftag{background:var(--red);color:#fff}
+  .lv-amber .ftag{background:var(--amber);color:#fff}
+  .lv-pass .ftag{background:var(--ok);color:#fff}
+  .lv-note .ftag{background:var(--fill);color:var(--muted);border:1px solid var(--rule-strong)}
+  .fbody{min-width:0}
+  .fbody b{display:block;font-size:15px;font-weight:650;line-height:1.4}
+  .fbody p{margin:3px 0 0;font-size:13.5px;color:var(--soft);line-height:1.65;overflow-wrap:break-word}
+  .lv-red .fbody b{color:var(--red)}
+  .lv-amber .fbody b{color:#6F4D10}
+  .lv-pass .fbody b{color:var(--ok)}
+  @media (max-width:560px){.finding{grid-template-columns:50px minmax(0,1fr);gap:10px}}
+
+  /* message */
+  .msg-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:22px;align-items:start}
+  @media (max-width:980px){.msg-grid{grid-template-columns:minmax(0,1fr)}}
+  .msg-panel{padding:20px 22px}
+  pre.zh{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:13.2px;line-height:1.85;margin:0;color:var(--ink)}
+  .msg-aside{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+  @media (max-width:980px){.msg-aside{position:static}}
+  .msg-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+  .msg-aside hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
+  .mini-cta b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:4px}
+  .mini-cta p{font-size:13px;color:var(--soft);margin:0 0 10px;line-height:1.6}
+  .aside-link{font-size:12.5px}
+
+  /* how it works */
+  .sys-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .sys-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+  .sys-table td{padding:12px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.55}
+  .sys-table td b{font-family:var(--serif);font-size:16px;font-weight:600}
+  .sys-table .num{font-family:var(--mono);font-size:11.5px;color:var(--accent-deep);font-weight:600;white-space:nowrap}
+  .sys-table .no{color:var(--red);font-weight:600}
+  .sys-table .yes{color:var(--ok);font-weight:600}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  .tablewrap .sys-table{min-width:760px}
+  .srcnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;max-width:90ch}
+  .honest{margin-top:26px}
+  .honest h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+  .honest ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:900px){.honest ul{grid-template-columns:minmax(0,1fr)}}
+  .honest li{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px;font-size:13.5px;color:var(--soft);line-height:1.65}
+  .honest li b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+  /* traps */
+  .traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:820px){.traps{grid-template-columns:minmax(0,1fr)}}
+  .trap{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:18px 18px 16px}
+  .trap .tnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;display:block}
+  .trap h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25;letter-spacing:-.01em}
+  .trap p{font-size:13.5px;color:var(--soft);margin:0 0 12px;line-height:1.65}
+  .zh-quote{font-size:12.5px;line-height:1.75;background:var(--fill);border-left:2px solid var(--accent);padding:9px 12px;margin:0;color:var(--ink)}
+  .guide-link{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:#EDE9DF;padding:64px 0 58px;margin-top:56px}
+  .cta-band .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#E0A28F;margin:0 0 14px}
+  .cta-band h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.02em;color:#FAF9F6;margin:0 0 16px;max-width:24ch;text-wrap:balance}
+  .cta-band p{color:#C9C4B6;font-size:15px;max-width:66ch;line-height:1.7}
+  .price-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+  .price{border:1px solid #3B3934;background:#1C1B19;padding:14px 20px 12px;min-width:128px}
+  .price b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;color:#FAF9F6;line-height:1.1}
+  .price b small{font-size:14px;color:#C9C4B6}
+  .price span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#A9A498}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .btn.light-primary{background:#FAF9F6;border-color:#FAF9F6;color:var(--ink)}
+  .btn.light-primary:hover{background:#E8E3D6;border-color:#E8E3D6;color:var(--ink)}
+  .btn.light-ghost{background:transparent;border-color:#4A4842;color:#EDE9DF}
+  .btn.light-ghost:hover{background:transparent;border-color:#FAF9F6;color:#FAF9F6}
+  .cta-fine{font-size:11.5px;color:#8F8B80;margin:0}
+
+  /* FAQ */
+  .faq{max-width:840px}
+  .faq details{border-top:1px solid var(--rule)}
+  .faq details:last-of-type{border-bottom:1px solid var(--rule)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;position:relative;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-family:var(--mono);font-size:20px;font-weight:400;color:var(--accent)}
+  .faq details[open] summary::after{content:"–"}
+  .faq .ans{padding:0 0 20px;font-size:14.5px;color:var(--soft);line-height:1.75;max-width:76ch}
+  .faq .ans p{margin:0 0 8px}
+
+  /* footer */
+  .foot{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:0}
+  .foot p{margin:0 0 8px;max-width:92ch}
+  .foot a{color:var(--accent-deep)}
+  .foot b{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+  .foot .links{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .foot .disc{font-size:11.5px;line-height:1.65}
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .sec{padding:40px 0 6px}
+    .band{padding:40px 0 44px;margin-top:40px}
+    .panel{padding:16px 14px 14px}
+    .cta-band{padding:44px 0 42px;margin-top:40px}
+    .hero .lede{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://rosybloomstudio.com/eudr-coord-checker/#app",
+      "name": "EUDR Coordinate Trap Checker — GCJ-02 ↔ WGS84",
+      "url": "https://rosybloomstudio.com/eudr-coord-checker/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Runs in the browser; nothing is uploaded",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "description": "Diagnose a Chinese supplier's EUDR geolocation pin: estimate the GCJ-02 / BD-09 offset to WGS84 at that point, run an Article 9 (EU) 2023/1115 red-flag checklist, and generate the 中文 message that gets the WGS84 source file from the supplier.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "isBasedOn": "https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "RosyBloom Studio", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "EUDR China Desk", "item": "https://rosybloomstudio.com/eudr-china-desk/"},
+        {"@type": "ListItem", "position": 3, "name": "EUDR Coordinate Trap Checker", "item": "https://rosybloomstudio.com/eudr-coord-checker/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is my Chinese supplier's coordinate 300–600 m away from the plot?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Amap/Gaode (高德), Tencent (腾讯), most Chinese map SDKs and WeChat location shares store GCJ-02 ('Mars coordinates'); Baidu Maps stores BD-09, which adds a further offset on top of GCJ-02. The shift is non-linear, varies with location, and is measured at 19.84–709.42 m (mean 387.61 m across 100,000 points). A GPS chip, BeiDou receiver, RTK rover, drone and the EU satellite imagery all use WGS84 — the only CRS the EUDR Information System accepts."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I just subtract 500 m or drag the pin on a satellite map?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The GCJ-02 offset changes with position and direction and the official formula is not public, so 'minus 500 m' or nudging a pin by eye is not a correction. Six-decimal precision does not cure a wrong datum either: a perfectly formatted GCJ-02 point is still 300–600 m off. Ask the supplier for the original WGS84 source file (GPS/BeiDou handheld, RTK or survey export in GeoJSON, GPX, KML, SHP or Excel)."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is an Amap link or a map screenshot accepted by the EUDR Information System?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The EUDR Information System imports WGS84 coordinates in a GeoJSON structure; a share link or screenshot carries no usable coordinate file, and a link carries GCJ-02/BD-09 values. Ask for the source file and keep it with the supplier's name, address and email for five years (Article 9(1) of Regulation (EU) 2023/1115)."}
+        },
+        {
+          "@type": "Question",
+          "name": "When do I need a polygon instead of a point under EUDR?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The 4-hectare rule is per plot of land (Article 2(27)), not per supplier or order. A plot of 4 ha or less: one latitude/longitude point with at least six decimal digits, plus the area in hectares. A plot of more than 4 ha (other than cattle): a polygon of the perimeter — all boundary vertices, the first repeated at the end, at least four positions, no crossing edges."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool file my due diligence statement or connect to TRACES?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The checker runs entirely in your browser — nothing is uploaded — and it does not submit a DDS, validate an EUDR IS file or give legal advice. It checks the Article 9 geolocation format, estimates the GCJ-02/BD-09 offset at your point and writes the 中文 message to send your supplier."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does EUDR apply to wood from China, and from when?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes — Regulation (EU) 2023/1115 applies to the relevant commodities and products in Annex I placed on the EU market regardless of country of production. It applies from 30 December 2026 for large and medium operators and from 30 June 2027 for micro and small enterprises. China is the largest source of EU wood-furniture imports."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">RosyBloom Studio <span>EUDR Coordinate Checker</span></a>
+    <nav aria-label="Sections">
+      <a href="#checker">Checker</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#message">中文 message</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://rosybloomstudio.com/eudr-china-desk/" target="_blank" rel="noopener">EUDR China Desk — $99 →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free tool · EUDR geolocation · China sourcing</p>
+      <h1>Your Chinese supplier’s pin is <em>300–600 m</em> from the real plot.</h1>
+      <p class="lede">A coordinate picked in Amap, Tencent, WeChat or Baidu looks precise — and is shifted <b>300–600 m</b> from the WGS84 location the EUDR Information System accepts. Paste it here to see how far the true plot could be, which Article 9 red flags it trips, and get the 中文 message that gets the WGS84 source file from your supplier — in one click.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#checker">Check a coordinate ↓</a>
+        <a class="btn ghost" href="https://rosybloomstudio.com/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 Request Kit (PDF)</a>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>Applies</dt><dd>30 Dec 2026<small>Large &amp; medium operators — micro &amp; small: 30 Jun 2027</small></dd></div>
+        <div class="fact"><dt>Precision</dt><dd>≥ 6 decimals<small>Art. 2(28) — latitude and longitude, one point minimum</small></dd></div>
+        <div class="fact"><dt>Geometry</dt><dd>≤ 4 ha → 1 point<small>&gt; 4 ha → polygon of the perimeter (cattle excepted)</small></dd></div>
+        <div class="fact"><dt>CRS</dt><dd>WGS84 · EPSG:4326<small>The only datum the EUDR Information System accepts</small></dd></div>
+      </dl>
+      <p class="hero-fine">Runs 100% in your browser — no upload, no API call, no tracking. <a href="#how">How the offset works →</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="checker">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01 — Checker</span>
+        <h2>Paste the coordinate your supplier sent you</h2>
+        <p class="sub">One point, all boundary vertices, or a GeoJSON Polygon. Everything recalculates as you type — nothing leaves this page.</p>
+      </div>
+
+      <div class="work">
+        <div class="panel in-panel" id="checkerForm">
+          <div class="field">
+            <div class="lbl" id="srcLbl">1 · Where did the coordinate come from?</div>
+            <div class="src-grid" role="radiogroup" aria-labelledby="srcLbl">
+              <label class="src"><input type="radio" name="source" value="gps"><span class="rdot"></span><span class="src-t"><b>GPS / BeiDou export</b><small>Handheld, RTK, drone, GIS → WGS84</small></span></label>
+              <label class="src"><input type="radio" name="source" value="gcj"><span class="rdot"></span><span class="src-t"><b>Amap · Tencent · WeChat</b><small>高德 / 腾讯 pin, link or share → GCJ-02</small></span></label>
+              <label class="src"><input type="radio" name="source" value="bd09"><span class="rdot"></span><span class="src-t"><b>Baidu Maps</b><small>百度地图 pin or link → BD-09</small></span></label>
+              <label class="src"><input type="radio" name="source" value="unknown" checked><span class="rdot"></span><span class="src-t"><b>Not sure</b><small>Copied from chat, Excel or a photo</small></span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl-row">
+              <label class="lbl" for="coord">2 · Coordinate(s)</label>
+              <label class="order" for="order">Order
+                <select id="order" aria-label="Coordinate order">
+                  <option value="latlng" selected>Lat, Lng — map apps</option>
+                  <option value="lnglat">Lng, Lat — GeoJSON</option>
+                </select>
+              </label>
+            </div>
+            <textarea id="coord" spellcheck="false" rows="5" aria-describedby="coordHint" placeholder="22.817000, 113.045000&#10;or all boundary vertices, first = last&#10;or a GeoJSON Polygon"></textarea>
+            <p class="hint" id="coordHint">One pair = a point (plot ≤ 4 ha). Two or more = a boundary polygon (plot &gt; 4 ha). GeoJSON in [lng, lat] order is detected automatically.</p>
+            <div class="samples" aria-label="Sample coordinates">
+              <span class="st">Try</span>
+              <button type="button" class="chip" data-sample="amap">Amap pin · Foshan (GCJ-02)</button>
+              <button type="button" class="chip" data-sample="baidu">Baidu pin · Shanghai (BD-09)</button>
+              <button type="button" class="chip" data-sample="gps">GPS export · Guangxi (WGS84)</button>
+              <button type="button" class="chip" data-sample="decimals">4-decimal pin · Linyi</button>
+              <button type="button" class="chip" data-sample="polygon">&gt;4 ha polygon · valid</button>
+              <button type="button" class="chip" data-sample="crossing">Crossing polygon</button>
+              <button type="button" class="chip" data-sample="france">EU plot · France (WGS84)</button>
+            </div>
+          </div>
+
+          <div class="field two">
+            <div>
+              <label class="lbl" for="area">3 · Plot area (ha) <span class="opt">optional</span></label>
+              <input id="area" type="number" inputmode="decimal" step="0.0001" min="0" placeholder="e.g. 2.4 — blank if unknown">
+              <p class="hint">≤ 4 ha: one point · &gt; 4 ha: polygon required (Art. 2(28)).</p>
+            </div>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" id="mixed"><span><b>Mixed-fibre product</b><small>MDF/HDF, particleboard/OSB, plywood, joinery, furniture</small></span></label>
+              <label class="chk"><input type="checkbox" id="confirmed"><span><b>Confirmed harvest plot</b><small>Not the factory, warehouse or office address</small></span></label>
+            </div>
+          </div>
+
+          <details class="extra">
+            <summary>Add details for the 中文 message (optional)</summary>
+            <div class="f4">
+              <div><label for="f-importer">EU importer name</label><input id="f-importer" type="text" autocomplete="organization" placeholder="e.g. Nordwind GmbH"></div>
+              <div><label for="f-product">Product / CN code</label><input id="f-product" type="text" placeholder="e.g. plywood · CN 4412"></div>
+              <div><label for="f-supplier">Supplier contact</label><input id="f-supplier" type="text" placeholder="e.g. 王经理 (Wang)"></div>
+              <div><label for="f-deadline">Reply by</label><input id="f-deadline" type="text" placeholder="e.g. 15 January 2027"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel res-panel" id="result">
+          <div id="resultBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="checklist">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02 — Article 9 checklist</span>
+        <h2>Red-flag diagnosis, checked against Regulation (EU) 2023/1115</h2>
+        <p class="sub">Six decimal digits · 4-hectare point-or-polygon rule · closed ring · no crossing edges · harvest plot not factory · mixed-fibre layers. One failed line is a follow-up question to your supplier, not a rounding error.</p>
+      </div>
+      <div class="panel">
+        <div class="counts" id="counts" aria-live="polite"></div>
+        <ul class="findings" id="findings"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="message">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03 — 中文 message</span>
+        <h2>The 中文 re-request, written from the flags above</h2>
+        <p class="sub">Copy it into WeChat or email. It names the exact problem found, asks for the WGS84 source file, and leaves 【brackets】 only where you have not filled a detail. Short, numbered and specific beats a long letter.</p>
+      </div>
+      <div class="msg-grid">
+        <div class="panel msg-panel">
+          <pre class="zh" id="zh-msg" lang="zh-CN"></pre>
+        </div>
+        <aside class="msg-aside">
+          <button type="button" class="btn primary" id="copyZh">Copy 中文 message</button>
+          <p class="msg-meta" id="msg-meta"></p>
+          <hr>
+          <div class="mini-cta">
+            <b>Want us to do the chasing?</b>
+            <p>EUDR China Desk — we send the 中文 request, check the reply against Article 9 and hand you a checked WGS84 data pack. $99 / supplier · $199 for 3 · $99/month tracking.</p>
+            <a class="btn ghost sm" href="https://rosybloomstudio.com/eudr-china-desk/" target="_blank" rel="noopener">See the EUDR China Desk →</a>
+          </div>
+          <a class="aside-link" href="https://rosybloomstudio.com/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Download the free EUDR 中文 Request Kit (PDF) →</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04 — How the offset works</span>
+        <h2>The same plot, three different pins</h2>
+        <p class="sub">A GPS chip, a BeiDou receiver and an EU satellite image all speak WGS84. The map app on your supplier’s phone usually speaks something else.</p>
+      </div>
+
+      <div class="tablewrap">
+        <table class="sys-table">
+          <thead>
+            <tr><th scope="col">Coordinate system</th><th scope="col">Where it comes from</th><th scope="col">Distance from WGS84</th><th scope="col">Accepted by the EUDR Information System?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>WGS84</b> · EPSG:4326</td>
+              <td>GPS / BeiDou handhelds, RTK, drone and GIS exports, OpenStreetMap, Google Earth satellite layer</td>
+              <td class="num">0 m — the reference</td>
+              <td class="yes">Yes — the only CRS the system accepts</td>
+            </tr>
+            <tr>
+              <td><b>GCJ-02</b> (“Mars”)</td>
+              <td>Amap / Gaode 高德, Tencent 腾讯, most Chinese map SDKs, WeChat location shares, Google Maps street layer in China</td>
+              <td class="num"><span id="dist-gcj">—</span><br><span style="font-family:var(--sans);color:var(--muted);font-size:11.5px">typically 300–600 m · measured 20–709 m</span></td>
+              <td><span class="no">No</span> — convert from the original source data, never from a screenshot</td>
+            </tr>
+            <tr>
+              <td><b>BD-09</b></td>
+              <td>Baidu Maps 百度地图</td>
+              <td class="num"><span id="dist-bd">—</span><br><span style="font-family:var(--sans);color:var(--muted);font-size:11.5px">GCJ-02 plus a second Baidu offset</span></td>
+              <td><span class="no">No</span></td>
+            </tr>
+            <tr>
+              <td><b>CGCS2000</b></td>
+              <td>Chinese national survey datum (测绘成果)</td>
+              <td class="num">centimetre-level difference</td>
+              <td>Only after a documented conversion to EPSG:4326</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="srcnote">Offsets are a property of the GCJ-02 and BD-09 algorithms, not survey error. Third-party measurements: Wikipedia “Restrictions on geographic data in China” (100–700 m); wandergis/coordtransform accuracy note (100,000-point sample, 19.84–709.42 m, mean 387.61 m); GMap toolbox provincial measurements (about 170–666 m). Treat them as indicative — never as a conversion formula. The distance column updates to your point as you type above.</p>
+
+      <div class="honest">
+        <h3>What this tool can — and cannot — know</h3>
+        <ul>
+          <li><b>Not the source app</b>The checker cannot tell which map app your supplier actually used. Only the supplier, or the metadata of the source file, can say. That is why the diagnosis shows all three hypotheses and asks you to pick the source.</li>
+          <li><b>An estimate, not a correction</b>The official GCJ-02 transformation is not published. Conversions here use the public de-facto formula (wandergis/coordtransform) and measure 19.84–709.42 m off across 100,000 points (mean 387.61 m). Use the converted value to diagnose the problem and to talk to the supplier — never as the coordinate you file.</li>
+          <li><b>Format, not a filing</b>It checks the Article 9 geolocation format and computes an offset. It does not submit a Due Diligence Statement, does not validate an EUDR IS file, is not legal advice, and does not connect to TRACES or the EUDR Information System.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="traps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">05 — Four traps</span>
+        <h2>What Chinese suppliers send instead of a WGS84 plot</h2>
+        <p class="sub">Each card: what arrives, why the EUDR Information System refuses it, and the 中文 line that fixes it.</p>
+      </div>
+      <div class="traps">
+        <article class="trap">
+          <span class="tnum">TRAP 01</span>
+          <h3>The factory address is handed over as the production place</h3>
+          <p>A pin on the industrial estate in Foshan, Dongguan or Linyi — or the registered address on the business licence — labelled 产地. Art. 9(1)(d) asks for the plots of land where the wood was produced, not where it was processed. The factory is a supplier detail (Art. 9(1)(e)), not a production place.</p>
+          <p class="zh-quote" lang="zh-CN">请提供木材实际采伐或种植的地块坐标，不是工厂、仓库或办公室地址。如木材购自贸易商、锯木厂或林场，请同时提供上游供应商的名称、地址和邮箱。</p>
+        </article>
+        <article class="trap">
+          <span class="tnum">TRAP 02</span>
+          <h3>An Amap or Baidu link is pasted instead of coordinates</h3>
+          <p>An amap.com or baidu.com share link, a screenshot with a pin, or a WeChat “location” bubble. It looks precise because the map is centred on the right building — but Amap and Tencent store GCJ-02, Baidu stores BD-09, 300–600 m from WGS84. A link is not a file the Information System can import; a screenshot carries no coordinate at all.</p>
+          <p class="zh-quote" lang="zh-CN">高德、百度、腾讯地图的链接或截图属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟系统不能使用。请提供 GPS / 北斗设备或测绘导出的 WGS84 文件（GeoJSON、GPX、KML、SHP 或 Excel）。</p>
+        </article>
+        <article class="trap">
+          <span class="tnum">TRAP 03</span>
+          <h3>Mixed-fibre boards arrive without every species’ plot</h3>
+          <p>MDF or HDF (CN 4411), particleboard or OSB (CN 4410), plywood (CN 4412), joinery (CN 4418) or wooden furniture (CN 9403), described only as “plywood” or “MDF”, with one plot — or none. A board is usually a blend: poplar face veneer, eucalyptus core and pine strips from different provinces. Art. 9(1)(a) needs every species, Art. 9(1)(d) every layer’s plot.</p>
+          <p class="zh-quote" lang="zh-CN">如为 MDF、刨花板（OSB）、胶合板或多层板，请按树种和层次提供成分表（树种中文名 + 学名、占比），并列出每一部分对应的采伐地块坐标。</p>
+        </article>
+        <article class="trap">
+          <span class="tnum">TRAP 04</span>
+          <h3>The coordinate has fewer than six decimal digits</h3>
+          <p>22.31, 113.42 or 110.1234 — rounded by a spreadsheet, copied from a map that shows four decimals, or with trailing zeros stripped. Four decimals is about 11 m and three about 111 m — enough to move a point off a narrow plot or onto a road. Six-decimal precision does not cure a wrong datum either.</p>
+          <p class="zh-quote" lang="zh-CN">坐标请保留小数点后至少 6 位（例如 110.123456, 22.123456），经度在前、纬度在后；请用文本格式保存，避免 Excel 自动四舍五入或删掉末尾的 0。</p>
+        </article>
+      </div>
+      <a class="guide-link" href="https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/" target="_blank" rel="noopener">Read the full guide: EUDR geolocation for Chinese suppliers — GCJ-02 vs WGS84, the 4-hectare rule &amp; GeoJSON →</a>
+    </div>
+  </section>
+
+  <section class="cta-band" id="desk">
+    <div class="wrap">
+      <p class="eyebrow">EUDR China Desk · RosyBloom Studio</p>
+      <h2>We ask your Chinese supplier in 中文 — and hand you a checked WGS84 data pack.</h2>
+      <p>Send us the supplier. We request the harvest-plot coordinates, species, area and harvest date range in 中文, check the reply against Article 9 (≥ 6 decimals, ≤ 4 ha point / &gt; 4 ha polygon, closed ring, no crossing edges) and deliver a 2-page Supplier Data Pack in 3–10 business days after the supplier is reachable.</p>
+      <div class="price-row">
+        <div class="price"><b>$99</b><span>1 supplier</span></div>
+        <div class="price"><b>$199</b><span>3 suppliers</span></div>
+        <div class="price"><b>$99<small>/mo</small></b><span>tracking</span></div>
+      </div>
+      <div class="cta-actions">
+        <a class="btn light-primary" href="https://rosybloomstudio.com/eudr-china-desk/" target="_blank" rel="noopener">Open the EUDR China Desk →</a>
+        <a class="btn light-ghost" href="https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/" target="_blank" rel="noopener">Read the GCJ-02 → WGS84 guide</a>
+      </div>
+      <p class="cta-fine">Checkout on Gumroad (card or wallet · USD · receipt by Gumroad) · Not an accredited verifier · Refund policy on the desk page.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">06 — FAQ</span>
+        <h2>Questions importers ask about EUDR geolocation and Chinese suppliers</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Why is my Chinese supplier’s coordinate 300–600 m away from the plot?</summary>
+          <div class="ans"><p>Because the map app on the supplier’s phone does not speak WGS84. Amap/Gaode (高德), Tencent (腾讯), most Chinese map SDKs and WeChat location shares store <b>GCJ-02</b> (“Mars coordinates”); Baidu Maps stores <b>BD-09</b>, which adds a further offset on top of GCJ-02. The shift is non-linear, varies with location and is measured at 19.84–709.42 m (mean 387.61 m across 100,000 points). A GPS chip, BeiDou receiver, RTK rover, drone and the EU satellite imagery all use WGS84 — the only CRS the EUDR Information System accepts.</p></div>
+        </details>
+        <details>
+          <summary>Can I just subtract 500 m or drag the pin on a satellite map?</summary>
+          <div class="ans"><p>No. The GCJ-02 offset changes with position and direction and the official formula is not public, so “minus 500 m” or nudging a pin by eye is not a correction. Six-decimal precision does not cure a wrong datum either: a perfectly formatted GCJ-02 point is still 300–600 m off. Ask the supplier for the original WGS84 source file — a GPS/BeiDou handheld, RTK or survey export in GeoJSON, GPX, KML, SHP or Excel.</p></div>
+        </details>
+        <details>
+          <summary>Is an Amap link or a map screenshot accepted by the EUDR Information System?</summary>
+          <div class="ans"><p>No. The EUDR Information System imports WGS84 coordinates in a GeoJSON structure; a share link or screenshot carries no usable coordinate file, and a link carries GCJ-02/BD-09 values. Ask for the source file and keep it with the supplier’s name, address and email for five years (Art. 9(1)).</p></div>
+        </details>
+        <details>
+          <summary>When do I need a polygon instead of a point?</summary>
+          <div class="ans"><p>The 4-hectare rule is per <em>plot of land</em> (Art. 2(27)), not per supplier or order. A plot of 4 ha or less: one latitude/longitude point with at least six decimal digits, plus the area in hectares. A plot of more than 4 ha (other than cattle): a polygon of the perimeter — all boundary vertices, the first repeated at the end, at least four positions, no crossing edges.</p></div>
+        </details>
+        <details>
+          <summary>Does this tool file my due diligence statement or connect to TRACES?</summary>
+          <div class="ans"><p>No. The checker runs entirely in your browser — nothing is uploaded — and it does not submit a DDS, validate an EUDR IS file or give legal advice. It checks the Article 9 geolocation format, estimates the GCJ-02/BD-09 offset at your point and writes the 中文 message to send your supplier.</p></div>
+        </details>
+        <details>
+          <summary>Does EUDR apply to wood from China, and from when?</summary>
+          <div class="ans"><p>Yes — Regulation (EU) 2023/1115 applies to the relevant commodities and products in Annex I placed on the EU market regardless of country of production. It applies from 30 December 2026 for large and medium operators and from 30 June 2027 for micro and small enterprises. China is the largest source of EU wood-furniture imports.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>RosyBloom Studio</b> — EUDR China Desk</p>
+    <p class="links">
+      <a href="https://rosybloomstudio.com/eudr-china-desk/" target="_blank" rel="noopener">EUDR China Desk</a>
+      <a href="https://rosybloomstudio.com/eudr-china-desk/china-gcj02-wgs84-geolocation-guide/" target="_blank" rel="noopener">GCJ-02 → WGS84 guide</a>
+      <a href="https://rosybloomstudio.com/eudr-china-desk/downloads/eudr-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 Request Kit (PDF)</a>
+      <a href="mailto:hello@rosybloomstudio.com">hello@rosybloomstudio.com</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </p>
+    <p class="disc">Informational format checker — not legal advice, not an accredited verifier, and not a filing to TRACES or the EUDR Information System. Conversions are approximate estimates derived from public de-facto GCJ-02 / BD-09 formulas and never replace the supplier’s original WGS84 source file. References: Regulation (EU) 2023/1115 Art. 2(27), 2(28), 9(1); EUDR Information System GeoJSON File Description (17 Aug 2026); Validation Rules and FAQ. © 2026 RosyBloom Studio.</p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">This checker needs JavaScript. It runs entirely in your browser — nothing is sent anywhere.</p></noscript>
+
+<script>
+/* CORE-START */
+(function (root) {
+  'use strict';
+  var PI = Math.PI;
+  var AXIS_A = 6378245.0;
+  var EE = 0.00669342162296594323;
+  var X_PI = PI * 3000.0 / 180.0;
+  var R_EARTH = 6371008.8;
+
+  /* ---------- datum maths (public de-facto GCJ-02 / BD-09 formulas) ---------- */
+  function outOfChina(lng, lat) {
+    return (lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271);
+  }
+  function transformLat(x, y) {
+    var r = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+    r += (20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0 / 3.0;
+    r += (20.0 * Math.sin(y * PI) + 40.0 * Math.sin(y / 3.0 * PI)) * 2.0 / 3.0;
+    r += (160.0 * Math.sin(y / 12.0 * PI) + 320.0 * Math.sin(y * PI / 30.0)) * 2.0 / 3.0;
+    return r;
+  }
+  function transformLng(x, y) {
+    var r = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    r += (20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0 / 3.0;
+    r += (20.0 * Math.sin(x * PI) + 40.0 * Math.sin(x / 3.0 * PI)) * 2.0 / 3.0;
+    r += (150.0 * Math.sin(x / 12.0 * PI) + 300.0 * Math.sin(x / 30.0 * PI)) * 2.0 / 3.0;
+    return r;
+  }
+  function wgs84ToGcj02(lng, lat) {
+    if (outOfChina(lng, lat)) return [lng, lat];
+    var dLat = transformLat(lng - 105.0, lat - 35.0);
+    var dLng = transformLng(lng - 105.0, lat - 35.0);
+    var radLat = lat / 180.0 * PI;
+    var magic = Math.sin(radLat);
+    magic = 1 - EE * magic * magic;
+    var sqrtMagic = Math.sqrt(magic);
+    dLat = (dLat * 180.0) / ((AXIS_A * (1 - EE)) / (magic * sqrtMagic) * PI);
+    dLng = (dLng * 180.0) / (AXIS_A / sqrtMagic * Math.cos(radLat) * PI);
+    return [lng + dLng, lat + dLat];
+  }
+  function gcj02ToWgs84(lng, lat) {
+    if (outOfChina(lng, lat)) return [lng, lat];
+    var wLng = lng, wLat = lat;
+    for (var i = 0; i < 30; i++) {
+      var g = wgs84ToGcj02(wLng, wLat);
+      var dLng = g[0] - lng, dLat = g[1] - lat;
+      wLng -= dLng; wLat -= dLat;
+      if (Math.abs(dLng) < 1e-11 && Math.abs(dLat) < 1e-11) break;
+    }
+    return [wLng, wLat];
+  }
+  function gcj02ToBd09(lng, lat) {
+    var z = Math.sqrt(lng * lng + lat * lat) + 0.00002 * Math.sin(lat * X_PI);
+    var t = Math.atan2(lat, lng) + 0.000003 * Math.cos(lng * X_PI);
+    return [z * Math.cos(t) + 0.0065, z * Math.sin(t) + 0.006];
+  }
+  function bd09ToGcj02(lng, lat) {
+    /* approximate inverse, then refined by fixed-point iteration against gcj02ToBd09 */
+    var x = lng - 0.0065, y = lat - 0.006;
+    var z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin(y * X_PI);
+    var t = Math.atan2(y, x) - 0.000003 * Math.cos(x * X_PI);
+    var gLng = z * Math.cos(t), gLat = z * Math.sin(t);
+    for (var i = 0; i < 20; i++) {
+      var b = gcj02ToBd09(gLng, gLat);
+      var dLng = b[0] - lng, dLat = b[1] - lat;
+      gLng -= dLng; gLat -= dLat;
+      if (Math.abs(dLng) < 1e-12 && Math.abs(dLat) < 1e-12) break;
+    }
+    return [gLng, gLat];
+  }
+  function bd09ToWgs84(lng, lat) {
+    var g = bd09ToGcj02(lng, lat);
+    return gcj02ToWgs84(g[0], g[1]);
+  }
+  function wgs84ToBd09(lng, lat) {
+    var g = wgs84ToGcj02(lng, lat);
+    return gcj02ToBd09(g[0], g[1]);
+  }
+
+  /* ---------- geometry helpers ---------- */
+  function haversine(lng1, lat1, lng2, lat2) {
+    var p1 = lat1 * PI / 180, p2 = lat2 * PI / 180;
+    var dp = (lat2 - lat1) * PI / 180, dl = (lng2 - lng1) * PI / 180;
+    var s = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R_EARTH * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function bearing(lng1, lat1, lng2, lat2) {
+    var p1 = lat1 * PI / 180, p2 = lat2 * PI / 180, dl = (lng2 - lng1) * PI / 180;
+    var y = Math.sin(dl) * Math.cos(p2);
+    var x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return (Math.atan2(y, x) * 180 / PI + 360) % 360;
+  }
+  function mPerDeg(latDeg) {
+    var p = latDeg * PI / 180;
+    return {
+      lat: 111132.92 - 559.82 * Math.cos(2 * p) + 1.175 * Math.cos(4 * p),
+      lng: 111412.84 * Math.cos(p) - 93.5 * Math.cos(3 * p) + 0.118 * Math.cos(5 * p)
+    };
+  }
+  function polygonAreaHa(unique) {
+    var n = unique.length;
+    if (n < 3) return 0;
+    var lat0 = 0;
+    for (var i = 0; i < n; i++) lat0 += unique[i].lat;
+    lat0 /= n;
+    var mpd = mPerDeg(lat0);
+    var lng0 = unique[0].lng, la0 = unique[0].lat;
+    var sum = 0;
+    for (var j = 0; j < n; j++) {
+      var a = unique[j], b = unique[(j + 1) % n];
+      var ax = (a.lng - lng0) * mpd.lng, ay = (a.lat - la0) * mpd.lat;
+      var bx = (b.lng - lng0) * mpd.lng, by = (b.lat - la0) * mpd.lat;
+      sum += ax * by - bx * ay;
+    }
+    return Math.abs(sum) / 2 / 10000;
+  }
+  function cross(ax, ay, bx, by) { return ax * by - ay * bx; }
+  function segCross(a, b, c, d) {
+    var c1 = cross(b.x - a.x, b.y - a.y, c.x - a.x, c.y - a.y);
+    var c2 = cross(b.x - a.x, b.y - a.y, d.x - a.x, d.y - a.y);
+    var c3 = cross(d.x - c.x, d.y - c.y, a.x - c.x, a.y - c.y);
+    var c4 = cross(d.x - c.x, d.y - c.y, b.x - c.x, b.y - c.y);
+    return ((c1 > 0 && c2 < 0) || (c1 < 0 && c2 > 0)) && ((c3 > 0 && c4 < 0) || (c3 < 0 && c4 > 0));
+  }
+  function selfIntersections(unique) {
+    var n = unique.length, out = [];
+    if (n < 4) return out;
+    var lat0 = 0;
+    for (var k = 0; k < n; k++) lat0 += unique[k].lat;
+    lat0 /= n;
+    var mpd = mPerDeg(lat0);
+    var lng0 = unique[0].lng, la0 = unique[0].lat;
+    var P = unique.map(function (p) { return { x: (p.lng - lng0) * mpd.lng, y: (p.lat - la0) * mpd.lat }; });
+    for (var i = 0; i < n; i++) {
+      var i2 = (i + 1) % n;
+      for (var j = i + 1; j < n; j++) {
+        var j2 = (j + 1) % n;
+        if (j === i || j === i2 || j2 === i) continue;
+        if (segCross(P[i], P[i2], P[j], P[j2])) out.push([i + 1, i2 + 1, j + 1, j2 + 1]);
+      }
+    }
+    return out;
+  }
+
+  /* ---------- parsing ---------- */
+  function decimalPlaces(s) {
+    var m = String(s).match(/\.(\d+)/);
+    return m ? m[1].length : 0;
+  }
+  function decimalsOfNumber(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return 0;
+    var s = String(n);
+    if (s.indexOf('e') >= 0 || s.indexOf('E') >= 0) {
+      s = n.toFixed(12).replace(/0+$/, '').replace(/\.$/, '');
+    }
+    return decimalPlaces(s);
+  }
+  function extractJsonGeometry(j, notes) {
+    var node = j;
+    if (node && node.type === 'FeatureCollection' && node.features && node.features.length) {
+      notes.push('FeatureCollection: the first geometry is checked.');
+      node = node.features[0];
+    }
+    if (node && node.type === 'Feature') node = node.geometry;
+    if (!node) return null;
+    if (node.type === 'Polygon' && node.coordinates && node.coordinates[0]) return node.coordinates[0];
+    if (node.type === 'MultiPolygon' && node.coordinates && node.coordinates[0] && node.coordinates[0][0]) {
+      notes.push('MultiPolygon: the first polygon only is checked.');
+      return node.coordinates[0][0];
+    }
+    if (node.type === 'Point' && node.coordinates) return [node.coordinates];
+    if (Array.isArray(node)) {
+      if (node.length && typeof node[0] === 'number') return [node];
+      if (node.length && Array.isArray(node[0])) {
+        if (node[0].length === 2 && typeof node[0][0] === 'number') return node;
+        if (node[0][0] && Array.isArray(node[0][0])) {
+          notes.push('Nested coordinate array: the first ring is checked.');
+          return node[0];
+        }
+      }
+    }
+    return null;
+  }
+  function parseCoordinates(raw, order) {
+    var notes = [];
+    if (raw == null) return { ok: false, empty: true, notes: notes };
+    var text = String(raw).trim();
+    if (!text) return { ok: false, empty: true, notes: notes };
+    var pairs = null, sourceKind = 'text';
+    if (text.charAt(0) === '{' || text.charAt(0) === '[') {
+      try {
+        var j = JSON.parse(text);
+        var pts = extractJsonGeometry(j, notes);
+        if (pts && pts.length) {
+          pairs = [];
+          for (var q = 0; q < pts.length; q++) {
+            var la = Number(pts[q][1]), ln = Number(pts[q][0]);
+            pairs.push({ lat: la, lng: ln, rawLat: String(la), rawLng: String(ln), decLat: decimalsOfNumber(la), decLng: decimalsOfNumber(ln), srcLat: la, srcLng: ln });
+          }
+          /* JSON numbers drop trailing zeros on parse — read the decimal digits from the raw text tokens instead */
+          var rawDecs = [];
+          var rre = /\[\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\]/g;
+          var rm;
+          while ((rm = rre.exec(text)) !== null) rawDecs.push([decimalPlaces(rm[1]), decimalPlaces(rm[2])]);
+          if (rawDecs.length === pairs.length) {
+            for (var rd = 0; rd < pairs.length; rd++) { pairs[rd].decLng = rawDecs[rd][0]; pairs[rd].decLat = rawDecs[rd][1]; }
+          }
+          sourceKind = 'json';
+        }
+      } catch (e) {
+        notes.push('JSON could not be parsed — read as plain text.');
+      }
+    }
+    if (!pairs) {
+      var re = /(-?\d+(?:\.\d+)?)\s*(?:[,;\t]\s*|\s+)\s*(-?\d+(?:\.\d+)?)/g;
+      var m, list = [];
+      while ((m = re.exec(text)) !== null) {
+        var a = m[1], b = m[2];
+        var lat, lng, rawLat, rawLng;
+        if (order === 'lnglat') { lng = parseFloat(a); lat = parseFloat(b); rawLng = a; rawLat = b; }
+        else { lat = parseFloat(a); lng = parseFloat(b); rawLat = a; rawLng = b; }
+        list.push({ lat: lat, lng: lng, rawLat: rawLat, rawLng: rawLng, decLat: decimalPlaces(rawLat), decLng: decimalPlaces(rawLng), srcLat: a, srcLng: b });
+      }
+      pairs = list;
+    }
+    if (!pairs.length) {
+      return { ok: false, error: 'No coordinate pair found. Paste like “22.817000, 113.045000” — one pair for a point, or all boundary vertices (first = last).', notes: notes };
+    }
+    /* order auto-correction for plain text: a value above 90° can only be a longitude */
+    if (sourceKind === 'text') {
+      var f = pairs[0];
+      var needSwap = false, swapBack = false;
+      if (order !== 'lnglat' && Math.abs(f.lat) > 90 && Math.abs(f.lng) <= 90) needSwap = true;
+      else if (order === 'lnglat' && Math.abs(f.lng) <= 90 && Math.abs(f.lat) > 90) swapBack = true;
+      if (needSwap) {
+        for (var i = 0; i < pairs.length; i++) {
+          var p = pairs[i];
+          var tl = p.lat, tlat = p.rawLat, tdl = p.decLat;
+          p.lat = p.lng; p.lng = tl; p.rawLat = p.rawLng; p.rawLng = tlat; p.decLat = p.decLng; p.decLng = tdl;
+        }
+        notes.push('The first number is above 90° — it can only be a longitude, so the values were read longitude-first.');
+      } else if (swapBack) {
+        for (var i2 = 0; i2 < pairs.length; i2++) {
+          var p2 = pairs[i2];
+          var t2 = p2.lat, t2lat = p2.rawLat, t2d = p2.decLat;
+          p2.lat = p2.lng; p2.lng = t2; p2.rawLat = p2.rawLng; p2.rawLng = t2lat; p2.decLat = p2.decLng; p2.decLng = t2d;
+        }
+        notes.push('The second number is above 90° — the values were read latitude-first.');
+      }
+    }
+    return { ok: true, pairs: pairs, sourceKind: sourceKind, notes: notes };
+  }
+
+  /* ---------- formatting helpers ---------- */
+  function fmtInt(n) {
+    var s = String(Math.round(Math.abs(n)));
+    var out = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '-' : '') + out;
+  }
+  function trimNum(n) {
+    var v = Math.round(n * 10000) / 10000;
+    return String(v);
+  }
+  function compass(b) {
+    var dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return dirs[Math.round(((b % 360) + 360) % 360 / 45) % 8];
+  }
+  function niceRing(v) {
+    var steps = [50, 100, 200, 300, 400, 500, 750, 1000, 1500, 2000, 3000, 5000];
+    for (var i = 0; i < steps.length; i++) if (v <= steps[i]) return steps[i];
+    return Math.ceil(v / 1000) * 1000;
+  }
+  function sameVertex(a, b) {
+    return Math.abs(a.lat - b.lat) < 1e-9 && Math.abs(a.lng - b.lng) < 1e-9;
+  }
+  function ringCentroid(pairs) {
+    var list = pairs;
+    if (pairs.length > 1 && sameVertex(pairs[0], pairs[pairs.length - 1])) list = pairs.slice(0, -1);
+    var la = 0, ln = 0;
+    for (var i = 0; i < list.length; i++) { la += list[i].lat; ln += list[i].lng; }
+    return { lat: la / list.length, lng: ln / list.length };
+  }
+  function buildHypo(lng, lat) {
+    var inChina = !outOfChina(lng, lat);
+    var mpd = mPerDeg(lat);
+    var h = { inChina: inChina, mpd: mpd, input: { lat: lat, lng: lng } };
+    if (!inChina) {
+      h.toGcj = h.fromGcj = h.toBd = h.fromBd = { lat: lat, lng: lng, dist: 0, bearing: 0 };
+      return h;
+    }
+    function mk(p) { return { lat: p[1], lng: p[0], dist: haversine(lng, lat, p[0], p[1]), bearing: bearing(lng, lat, p[0], p[1]) }; }
+    h.toGcj = mk(wgs84ToGcj02(lng, lat));
+    h.fromGcj = mk(gcj02ToWgs84(lng, lat));
+    h.fromBd = mk(bd09ToWgs84(lng, lat));
+    h.toBd = mk(wgs84ToBd09(lng, lat));
+    return h;
+  }
+
+  /* ---------- analysis ---------- */
+  function analyze(input) {
+    var cfg = input || {};
+    var source = cfg.source || 'unknown';
+    var order = cfg.order || 'latlng';
+    var mixedFibre = !!cfg.mixedFibre;
+    var confirmedPlot = !!cfg.confirmedPlot;
+    var areaHa = (cfg.areaHa === undefined) ? null : cfg.areaHa;
+    var parsed = parseCoordinates(cfg.raw, order);
+    var res = { hasInput: false, parsed: parsed, findings: [], counts: { red: 0, amber: 0, pass: 0, note: 0 }, verdict: 'neutral', source: source };
+    if (parsed.empty) return res;
+    res.hasInput = true;
+    if (!parsed.ok) { res.error = parsed.error; return res; }
+    var pairs = parsed.pairs;
+    res.notes = parsed.notes || [];
+    res.vertices = pairs.map(function (p) { return { lat: p.lat, lng: p.lng }; });
+    res.kind = pairs.length > 1 ? 'polygon' : 'point';
+
+    function add(level, code, title, detail, zh) {
+      res.findings.push({ level: level, code: code, title: title, detail: detail, zh: zh || '' });
+    }
+
+    /* range */
+    var inRange = true;
+    for (var i = 0; i < pairs.length; i++) {
+      var p = pairs[i];
+      if (!(p.lat >= -90 && p.lat <= 90 && p.lng >= -180 && p.lng <= 180)) inRange = false;
+    }
+    res.inRange = inRange;
+
+    /* decimals */
+    var minDec = Infinity, worstIdx = 0, minDecLat = Infinity, minDecLng = Infinity;
+    for (var d = 0; d < pairs.length; d++) {
+      var mm = Math.min(pairs[d].decLat, pairs[d].decLng);
+      if (mm < minDec) { minDec = mm; worstIdx = d; }
+      if (pairs[d].decLat < minDecLat) minDecLat = pairs[d].decLat;
+      if (pairs[d].decLng < minDecLng) minDecLng = pairs[d].decLng;
+    }
+    res.decimals = { min: minDec, lat: minDecLat, lng: minDecLng, worstVertex: worstIdx + 1 };
+    if (minDec < 6) {
+      var stepM = 110700 * Math.pow(10, -minDec);
+      var stepTxt = stepM >= 1000 ? (stepM / 1000).toFixed(1) + ' km' : (stepM >= 10 ? Math.round(stepM) + ' m' : stepM.toFixed(1) + ' m');
+      add('red', 'decimals', 'Fewer than six decimal digits',
+        minDec + ' decimal' + (minDec === 1 ? '' : 's') + ' at vertex #' + (worstIdx + 1) + ' — Art. 2(28) requires at least six. At this latitude ' + minDec + ' decimals is a step of about ' + stepTxt + ', enough to leave a narrow plot or land on a road. Keep the values as text (spreadsheets strip trailing zeros) and send six decimals or more, e.g. 110.123456, 22.123456. The EUDR IS stores six decimals (≈ 11 cm) and truncates anything longer.',
+        '坐标小数点后不足 6 位（当前为 ' + minDec + ' 位）：条例第 2(28) 条要求至少 6 位小数，请用文本格式提供（例如 110.123456, 22.123456），避免 Excel 自动四舍五入或删掉末尾的 0。');
+    } else {
+      add('pass', 'decimals-ok', 'At least six decimal digits on every value',
+        'Smallest value: vertex #' + (worstIdx + 1) + ' with ' + minDec + ' decimals. The EUDR IS stores six decimals (≈ 11 cm) and truncates anything longer.', '');
+    }
+
+    if (!inRange) {
+      add('red', 'range', 'Coordinate out of range',
+        'Latitude must be −90 to 90 and longitude −180 to 180. Check the order setting: this tool currently reads coordinates ' + (order === 'lnglat' ? 'longitude first, then latitude' : 'latitude first, then longitude') + '.', '');
+      return finish(res);
+    }
+
+    /* reference point + datum hypotheses */
+    var centroid = res.kind === 'point' ? { lat: pairs[0].lat, lng: pairs[0].lng } : ringCentroid(pairs);
+    res.centroid = centroid;
+    res.hypo = buildHypo(centroid.lng, centroid.lat);
+    var h = res.hypo;
+
+    if (h.inChina) {
+      if (source === 'gcj') {
+        add('red', 'datum-gcj', 'Pin source is Amap / Tencent / WeChat (GCJ-02) — not WGS84',
+          'You said the coordinate comes from a Chinese map app. Amap/Gaode 高德, Tencent 腾讯 and WeChat shares carry GCJ-02, which at this point sits about ' + fmtInt(h.fromGcj.dist) + ' m (bearing ' + Math.round(h.fromGcj.bearing) + '°) from the WGS84 plot. The EUDR Information System accepts WGS84 (EPSG:4326) only — a perfectly formatted six-decimal GCJ-02 point is still 300–600 m off. Re-request the supplier’s source file; the WGS84 estimate in the panel is for diagnosis only.',
+          '贵司提供的坐标来自高德 / 腾讯地图（GCJ-02）定位，与 WGS84 相差约 ' + fmtInt(h.fromGcj.dist) + ' 米，欧盟 EUDR 信息系统不能使用。请提供 GPS / 北斗设备或测绘导出的 WGS84 源文件。');
+      } else if (source === 'bd09') {
+        add('red', 'datum-bd09', 'Pin source is Baidu Maps (BD-09) — not WGS84',
+          'Baidu Maps 百度地图 stores BD-09: GCJ-02 plus a second Baidu offset. At this point the WGS84 plot is about ' + fmtInt(h.fromBd.dist) + ' m away (bearing ' + Math.round(h.fromBd.bearing) + '°). The EUDR Information System accepts WGS84 (EPSG:4326) only — re-request the supplier’s source file.',
+          '贵司提供的坐标来自百度地图（BD-09）定位，与 WGS84 相差约 ' + fmtInt(h.fromBd.dist) + ' 米，欧盟 EUDR 信息系统不能使用。请提供 GPS / 北斗设备或测绘导出的 WGS84 源文件。');
+      } else if (source === 'unknown') {
+        add('amber', 'china-unknown', 'Inside mainland China — the pin could be GCJ-02 or BD-09',
+          'The coordinate falls in the zone where China’s GCJ-02 shift is applied (mainland China, roughly 18–54°N, 73–135°E; the shift does not apply in Hong Kong, Macau or Taiwan). If the supplier picked it in Amap/Gaode, Tencent, WeChat or Baidu it is not WGS84: the true plot could lie about ' + fmtInt(h.fromGcj.dist) + ' m away if the pin is GCJ-02, or about ' + fmtInt(h.fromBd.dist) + ' m away if it is BD-09. Ask for the source file — a GPS/BeiDou handheld, RTK or survey export (GeoJSON, GPX, KML, SHP, Excel).',
+          '该坐标位于中国境内；如取自高德、百度、腾讯地图或微信定位，属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟系统不能使用。请提供 GPS / 北斗设备导出的 WGS84 源文件。');
+      } else {
+        add('pass', 'china-gps', 'Inside mainland China — declared as a GPS / BeiDou export (WGS84)',
+          'Declared datum is WGS84. Keep the raw export file, the device type and the export date as your evidence (Art. 9(1)).', '');
+      }
+    } else {
+      add('pass', 'outside-china', 'Outside the GCJ-02 zone — no datum shift applies',
+        'GCJ-02 and BD-09 offsets are applied in mainland China only; at this location the shift is 0 m. If the supplier still used Amap or Baidu, ask for the source file anyway.', '');
+    }
+
+    /* geometry */
+    if (res.kind === 'point') {
+      var numArea = (areaHa !== null && isFinite(areaHa)) ? areaHa : null;
+      if (areaHa !== null && !isFinite(areaHa)) {
+        add('amber', 'area-invalid', 'Area is not a number', 'Enter the plot area in hectares as a number (e.g. 2.4).', '');
+      } else if (numArea !== null && numArea <= 0) {
+        add('amber', 'area-invalid', 'Area must be above zero', 'The EUDR IS minimum Area value is 0.0001 ha. Enter the plot area in hectares.', '');
+      } else if (numArea === null) {
+        add('amber', 'area-missing', 'Area is missing',
+          'For a point, the EUDR IS “Area” value is mandatory and defaults to 4 ha when omitted. Enter the plot area in hectares; if it is above 4 ha a single point is not enough.',
+          '请注明该地块的面积（公顷）；单个地块 ≤ 4 公顷可提供 1 个坐标点，> 4 公顷须提供多边形。');
+      } else if (numArea > 4) {
+        add('red', 'area-point', 'Plot is over 4 ha — a single point is not enough',
+          'You entered ' + trimNum(numArea) + ' ha. Art. 2(28): plots of more than four hectares must be given as a polygon of the perimeter (all boundary vertices, first = last). A point is accepted only for a plot of 4 ha or less.',
+          '该地块面积为 ' + trimNum(numArea) + ' 公顷，超过 4 公顷：请提供地块边界全部顶点的多边形坐标（首尾坐标相同），并注明面积。');
+      } else {
+        add('pass', 'area-ok', 'Single point for a plot of ' + trimNum(numArea) + ' ha (≤ 4 ha) — the right format',
+          'Art. 2(28): a plot of 4 ha or less is described by one latitude/longitude point with at least six decimal digits. Put the area in hectares in the IS “Area” field (minimum 0.0001 ha).', '');
+      }
+    } else {
+      var verts = res.vertices;
+      var closed = sameVertex(verts[0], verts[verts.length - 1]);
+      res.closed = closed;
+      if (!closed) {
+        add('red', 'closure', 'Ring is not closed',
+          'Repeat the first vertex as the last position (first = last) — the EUDR IS rejects a polygon whose ring does not close.',
+          '多边形首尾坐标不一致：请把第一个顶点坐标重复写在最后一位（首尾坐标相同）。');
+      }
+      var unique = closed ? verts.slice(0, -1) : verts.slice();
+      res.uniqueCount = unique.length;
+      if (unique.length < 3 || (closed && verts.length < 4)) {
+        add('red', 'ring-size', 'Too few positions for a polygon',
+          'A polygon needs at least three distinct vertices and a closed ring of at least four positions (first = last).',
+          '多边形顶点数量不足：请提供沿边界的全部顶点（首尾相同，至少 3 个不同顶点）。');
+      } else {
+        var key = function (pt) { return (Math.trunc(pt.lat * 1e6) / 1e6) + ',' + (Math.trunc(pt.lng * 1e6) / 1e6); };
+        var dups = [];
+        for (var di = 0; di < unique.length; di++) {
+          var dj = (di + 1) % unique.length;
+          if (key(unique[di]) === key(unique[dj])) dups.push([di + 1, dj + 1]);
+        }
+        if (dups.length) {
+          add('red', 'dup-vertex', 'Duplicate vertices after truncation to six decimals',
+            'Vertices ' + dups.map(function (x) { return '#' + x[0] + ' = #' + x[1]; }).join(', ') + ' become identical once the system truncates to six decimal places. Remove the repeated point.',
+            '多边形存在重复顶点（截断到 6 位小数后相同）：请删除重复点。');
+        }
+        var xs = selfIntersections(unique);
+        if (xs.length) {
+          add('red', 'self-intersect', 'Boundary lines cross',
+            'Edges cross at ' + xs.slice(0, 4).map(function (x) { return '#' + x[0] + '–#' + x[1] + ' × #' + x[2] + '–#' + x[3]; }).join(', ') + (xs.length > 4 ? ' (+' + (xs.length - 4) + ' more)' : '') + '. The EUDR IS rejects self-intersecting rings — list the vertices in order around the boundary (clockwise or anti-clockwise).',
+            '多边形边界线存在交叉：请按地块边界顺序（顺时针或逆时针）逐一列出顶点坐标，边界线不能交叉。');
+        }
+        var areaCalc = polygonAreaHa(unique);
+        res.areaComputedHa = areaCalc;
+        var geoRed = res.findings.some(function (f) { return f.code === 'closure' || f.code === 'dup-vertex' || f.code === 'self-intersect'; });
+        if (!geoRed && areaCalc > 0) {
+          if (areaCalc <= 4) {
+            add('pass', 'polygon-small', 'Boundary encloses ≈ ' + areaCalc.toFixed(2) + ' ha — 4 ha or less',
+              'A plot of 4 ha or less needs only one point (≥ 6 decimals); a polygon is required above 4 ha. The boundary is closed, has no crossing edges and ' + unique.length + ' distinct vertices.', '');
+          } else {
+            add('pass', 'polygon-ok', 'Polygon boundary shape is valid — ≈ ' + areaCalc.toFixed(2) + ' ha',
+              verts.length + ' positions (first = last), ' + unique.length + ' distinct vertices, no crossing edges, no duplicates after six-decimal truncation.', '');
+          }
+        }
+        if (areaHa !== null && isFinite(areaHa) && areaHa > 0 && areaCalc > 0) {
+          var diff = Math.abs(areaCalc - areaHa) / Math.max(areaCalc, areaHa);
+          if (diff > 0.10) {
+            add('amber', 'area-mismatch', 'Declared area differs from the boundary',
+              'The boundary you pasted measures ≈ ' + areaCalc.toFixed(2) + ' ha (planar estimate), but you entered ' + trimNum(areaHa) + ' ha. Check which is right before filing.',
+              '所提供边界围成的面积约 ' + areaCalc.toFixed(2) + ' 公顷，与所填面积 ' + trimNum(areaHa) + ' 公顷不一致，请核对。');
+          }
+        }
+      }
+    }
+
+    if (confirmedPlot) {
+      add('pass', 'plot-ok', 'Confirmed as the harvest / planting plot', 'Keep the supplier’s written confirmation and the source file with the case.', '');
+    } else {
+      add('amber', 'plot-not-confirmed', 'Not confirmed as the harvest or planting plot',
+        'Art. 9(1)(d) asks for the plots where the wood was produced — under Art. 2(14) “produced” means grown, harvested, obtained from or raised on the plot. A factory, warehouse or office address (including the one on the business licence) is not a production place. Tick the box only after the supplier has confirmed it in writing.',
+        '请确认所提供坐标为实际采伐或种植地块，不是工厂、仓库或办公室地址。');
+    }
+
+    if (mixedFibre) {
+      add('amber', 'mixed', 'Mixed-fibre product — one plot will not be enough',
+        'MDF/HDF (CN 4411), particleboard/OSB (CN 4410), plywood (CN 4412), joinery (CN 4418) and wooden furniture (CN 9403) are usually blends — e.g. poplar face veneer, eucalyptus core and pine strips from different provinces. Art. 9(1)(a) needs the common and scientific name of every species and Art. 9(1)(d) the plot of every layer. Bamboo and rattan are outside Annex I (footnote 4) — a “bamboo” board with a wood core is not.',
+        '该产品为混合纤维 / 多层材料（如 MDF、刨花板、胶合板）：请按树种和层次列出每一部分的来源地块坐标。');
+    }
+
+    add('note', 'manual', 'Not checked by this tool',
+      'Species — common and scientific name (Art. 9(1)(a)); country of production (9(1)(c)); harvest date or date range (9(1)(d)); supplier name, postal address and email (9(1)(e)); and the five-year record (9(1)). Add these to your data pack yourself.', '');
+
+    if (parsed.notes && parsed.notes.length) {
+      for (var n = 0; n < parsed.notes.length; n++) add('note', 'parse-note', 'Input note', parsed.notes[n], '');
+    }
+
+    return finish(res);
+  }
+  function finish(res) {
+    var c = { red: 0, amber: 0, pass: 0, note: 0 };
+    for (var i = 0; i < res.findings.length; i++) c[res.findings[i].level]++;
+    res.counts = c;
+    res.verdict = c.red ? 'red' : (c.amber ? 'amber' : 'green');
+    return res;
+  }
+
+  /* ---------- 中文 message ---------- */
+  function fmtFix(v) { return Math.round(v); }
+  function approxZh(res) {
+    var h = res.hypo;
+    if (!h || !h.inChina) return '';
+    var who = res.kind === 'polygon' ? '该地块中心坐标' : '该坐标';
+    var f = function (lat, lng) { return '纬度 ' + lat.toFixed(6) + '，经度 ' + lng.toFixed(6); };
+    if (res.source === 'gcj') return '参考：按贵司提供的坐标初步换算，' + who + '的 WGS84 约为 ' + f(h.fromGcj.lat, h.fromGcj.lng) + '（与贵司坐标相差约 ' + fmtInt(h.fromGcj.dist) + ' 米；仅为近似换算，请以 GPS / 北斗设备或源文件实测为准）。';
+    if (res.source === 'bd09') return '参考：按贵司提供的坐标初步换算，' + who + '的 WGS84 约为 ' + f(h.fromBd.lat, h.fromBd.lng) + '（与贵司坐标相差约 ' + fmtInt(h.fromBd.dist) + ' 米；仅为近似换算，请以 GPS / 北斗设备或源文件实测为准）。';
+    if (res.source === 'unknown') return '提示：按我方的初步换算，' + who + '若取自高德 / 腾讯（GCJ-02），对应 WGS84 约为 ' + f(h.fromGcj.lat, h.fromGcj.lng) + '（相差约 ' + fmtInt(h.fromGcj.dist) + ' 米）；若取自百度（BD-09），约为 ' + f(h.fromBd.lat, h.fromBd.lng) + '（相差约 ' + fmtInt(h.fromBd.dist) + ' 米）。仅供参考，请以贵司 GPS / 北斗设备或源文件实测为准。';
+    return '';
+  }
+  function composeZh(res, extra) {
+    extra = extra || {};
+    if (!res || !res.hasInput || res.error) return '';
+    var val = function (x, fb) { return (x != null && String(x).trim() !== '') ? String(x).trim() : fb; };
+    var importer = val(extra.importer, '【欧盟进口商名称】');
+    var product = val(extra.product, '【产品名称 / CN 编码】');
+    var supplier = val(extra.supplier, '【供应商联系人】');
+    var deadline = val(extra.deadline, '【日期】');
+    var issues = res.findings.filter(function (f) { return f.zh; });
+    var hasIssue = issues.length > 0;
+    var L = [];
+    L.push((hasIssue ? '【EUDR 坐标重发请求】请提供 WGS84 采伐地块坐标 — ' : '【EUDR 坐标确认】请确认 WGS84 采伐地块坐标 — ') + importer + ' — ' + product);
+    L.push('');
+    L.push(supplier + '您好：');
+    L.push('');
+    if (hasIssue) {
+      L.push('我们是' + importer + '的 EUDR（欧盟《零毁林条例》(EU) 2023/1115）合规负责人。根据条例第 9 条，我方须收集并保存采伐地块坐标。经初步审核，贵司提供的坐标资料存在以下问题，烦请贵司重新确认并提供：');
+      L.push('');
+      for (var i = 0; i < issues.length; i++) L.push((i + 1) + '. ' + issues[i].zh);
+      L.push('');
+      L.push('请按以下要求重新提供：');
+    } else {
+      L.push('我们是' + importer + '的 EUDR（欧盟《零毁林条例》(EU) 2023/1115）合规负责人。根据条例第 9 条，我方须收集并保存采伐地块坐标。经初步检查，贵司提供的 WGS84 坐标符合格式要求，烦请贵司确认以下事项并回复：');
+      L.push('');
+      L.push('1. 该坐标为实际采伐或种植地块（不是工厂、仓库或办公室地址）；');
+      L.push('2. 该坐标来源于 GPS / 北斗设备或测绘导出（WGS84，EPSG:4326），而非高德、百度、腾讯地图定位；');
+      L.push('3. 请同时提供坐标来源文件（GeoJSON、GPX、KML、SHP 或 Excel），以及每块地的树种（中文名 + 学名）、面积（公顷）和采伐日期范围。');
+      L.push('');
+      L.push('如需重新提供，请按以下要求：');
+    }
+    L.push('① 地块：实际采伐或种植的地块（不是工厂、仓库或办公室）。请提供 WGS84 经纬度：EPSG:4326，十进制度，经度在前、纬度在后，小数点后至少 6 位（例如 110.123456, 22.123456）；');
+    L.push('② 单个地块 ≤ 4 公顷：1 个点，并注明面积（公顷）；> 4 公顷：地块边界全部顶点的多边形（首尾坐标相同）；');
+    L.push('③ 请直接提供 GPS / 北斗手持机、RTK 或测绘设备导出的文件（GeoJSON、GPX、KML、SHP 或 Excel 均可）；');
+    L.push('④ 高德、百度、腾讯地图的链接或截图属于 GCJ-02 / BD-09 坐标，与 WGS84 相差约 300–600 米，欧盟 EUDR 信息系统不能使用；');
+    L.push('⑤ 请注明每块地的树种（中文名 + 学名）、面积（公顷）和采伐日期范围；');
+    L.push('⑥ 如产品为 MDF、刨花板（OSB）、胶合板或多层板，请按树种和层次列出每一部分的来源地块。');
+    var approx = approxZh(res);
+    if (approx) { L.push(''); L.push(approx); }
+    L.push('');
+    L.push('烦请于 ' + deadline + ' 前回复。谢谢！');
+    L.push('');
+    L.push('以上资料仅用于我方 EUDR 尽职调查，并依照条例第 9 条保存 5 年。');
+    L.push(importer);
+    return L.join('\n');
+  }
+
+  /* ---------- self test ---------- */
+  function selfTest() {
+    var checks = [];
+    function ok(name, cond, info) { checks.push({ name: name, pass: !!cond, info: info == null ? '' : String(info) }); }
+    var g = wgs84ToGcj02(116.397499, 39.908722);
+    ok('wgs84->gcj02 Tiananmen', Math.abs(g[0] - 116.403743) < 1e-5 && Math.abs(g[1] - 39.910126) < 1e-5, g[0].toFixed(6) + ',' + g[1].toFixed(6));
+    var w = gcj02ToWgs84(g[0], g[1]);
+    ok('gcj02->wgs84 roundtrip', haversine(116.397499, 39.908722, w[0], w[1]) < 0.001, haversine(116.397499, 39.908722, w[0], w[1]).toExponential(2));
+    var b = wgs84ToBd09(116.397499, 39.908722);
+    var wb = bd09ToWgs84(b[0], b[1]);
+    ok('bd09 roundtrip', haversine(116.397499, 39.908722, wb[0], wb[1]) < 0.01, haversine(116.397499, 39.908722, wb[0], wb[1]).toExponential(2));
+    var out = wgs84ToGcj02(2.3522, 48.8566);
+    ok('outside china identity', out[0] === 2.3522 && out[1] === 48.8566);
+    var p = parseCoordinates('23.021500, 113.121600', 'latlng');
+    ok('parse point', p.ok && p.pairs.length === 1 && p.pairs[0].lat === 23.0215 && p.pairs[0].decLat === 6);
+    var p2 = parseCoordinates('113.121600, 23.021500', 'latlng');
+    ok('auto swap', p2.ok && Math.abs(p2.pairs[0].lat - 23.0215) < 1e-9 && p2.notes.length === 1);
+    var json = parseCoordinates('{"type":"Polygon","coordinates":[[[108.5,22.5],[108.503,22.5],[108.503,22.5025],[108.5,22.5]]]}', 'latlng');
+    ok('parse geojson polygon', json.ok && json.pairs.length === 4 && json.sourceKind === 'json');
+    var a1 = analyze({ raw: '23.021500, 113.121600', source: 'gcj', areaHa: 2.4, mixedFibre: true, confirmedPlot: false });
+    ok('amap sample red', a1.verdict === 'red' && a1.counts.red >= 1, a1.counts.red);
+    ok('amap offset range', a1.hypo.fromGcj.dist > 300 && a1.hypo.fromGcj.dist < 700, a1.hypo.fromGcj.dist.toFixed(1));
+    var a2 = analyze({ raw: '22.817000, 108.345000', source: 'gps', areaHa: 1.8, confirmedPlot: true });
+    ok('gps sample green', a2.verdict === 'green', a2.verdict + ' r' + a2.counts.red + ' a' + a2.counts.amber);
+    var a3 = analyze({ raw: '35.1042, 118.3567', source: 'unknown', areaHa: null });
+    ok('decimals red', a3.findings.some(function (f) { return f.code === 'decimals' && f.level === 'red'; }));
+    var poly = '22.500000, 108.500000\n22.500000, 108.503000\n22.502500, 108.503000\n22.502500, 108.500000\n22.500000, 108.500000';
+    var a4 = analyze({ raw: poly, source: 'gps', areaHa: 8.6, confirmedPlot: true });
+    ok('polygon area', a4.areaComputedHa > 8.3 && a4.areaComputedHa < 8.8 && a4.verdict === 'green', a4.areaComputedHa.toFixed(2) + ' ' + a4.verdict);
+    var bow = '22.500000, 108.500000\n22.502000, 108.503000\n22.500000, 108.503000\n22.502000, 108.500000\n22.500000, 108.500000';
+    var a5 = analyze({ raw: bow, source: 'gps', confirmedPlot: true });
+    ok('self-intersection red', a5.findings.some(function (f) { return f.code === 'self-intersect'; }));
+    var a6 = analyze({ raw: '48.856600, 2.352200', source: 'gps', areaHa: 2, confirmedPlot: true });
+    ok('outside china green', a6.verdict === 'green' && a6.hypo.inChina === false, a6.verdict);
+    var zh = composeZh(a1, { importer: 'Acme' });
+    ok('zh message', zh.indexOf('重发请求') >= 0 && zh.indexOf('GCJ-02') >= 0 && zh.indexOf('Acme') >= 0);
+    var passes = checks.filter(function (c) { return c.pass; }).length;
+    return { pass: passes, total: checks.length, checks: checks };
+  }
+
+  root.EUDRCore = {
+    outOfChina: outOfChina,
+    wgs84ToGcj02: wgs84ToGcj02, gcj02ToWgs84: gcj02ToWgs84,
+    gcj02ToBd09: gcj02ToBd09, bd09ToGcj02: bd09ToGcj02,
+    bd09ToWgs84: bd09ToWgs84, wgs84ToBd09: wgs84ToBd09,
+    haversine: haversine, bearing: bearing, mPerDeg: mPerDeg,
+    polygonAreaHa: polygonAreaHa, selfIntersections: selfIntersections,
+    parseCoordinates: parseCoordinates, analyze: analyze, composeZh: composeZh,
+    fmtInt: fmtInt, compass: compass, niceRing: niceRing, selfTest: selfTest
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+/* CORE-END */
+
+(function () {
+  'use strict';
+  var E = window.EUDRCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var copyStore = {};
+  var copySeq = 0;
+
+  function putCopy(text) { var k = 'c' + (++copySeq); copyStore[k] = text; return k; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtM(v) { return E.fmtInt(v) + ' m'; }
+  function coordTxt(p) { return p.lat.toFixed(6) + ', ' + p.lng.toFixed(6); }
+  function trimNum(n) { var v = Math.round(n * 10000) / 10000; return String(v); }
+
+  var SAMPLES = {
+    amap: { source: 'gcj', order: 'latlng', coord: '23.021500, 113.121600', area: '2.4', mixed: true, confirmed: false },
+    baidu: { source: 'bd09', order: 'latlng', coord: '31.230400, 121.473700', area: '3.0', mixed: false, confirmed: true },
+    gps: { source: 'gps', order: 'latlng', coord: '22.817000, 108.345000', area: '1.8', mixed: false, confirmed: true },
+    decimals: { source: 'unknown', order: 'latlng', coord: '35.1042, 118.3567', area: '', mixed: false, confirmed: false },
+    polygon: { source: 'gps', order: 'latlng', coord: '22.500000, 108.500000\n22.500000, 108.503000\n22.502500, 108.503000\n22.502500, 108.500000\n22.500000, 108.500000', area: '8.6', mixed: false, confirmed: true },
+    crossing: { source: 'unknown', order: 'latlng', coord: '22.500000, 108.500000\n22.502000, 108.503000\n22.500000, 108.503000\n22.502000, 108.500000\n22.500000, 108.500000', area: '', mixed: false, confirmed: false },
+    france: { source: 'gps', order: 'latlng', coord: '48.856600, 2.352200', area: '2.0', mixed: false, confirmed: true }
+  };
+
+  function getState() {
+    var srcEl = document.querySelector('input[name="source"]:checked');
+    var areaStr = $('area').value.trim();
+    var areaHa = null;
+    if (areaStr !== '') { var n = parseFloat(areaStr); areaHa = isNaN(n) ? NaN : n; }
+    return {
+      raw: $('coord').value,
+      order: $('order').value,
+      source: srcEl ? srcEl.value : 'unknown',
+      areaHa: areaHa,
+      mixedFibre: $('mixed').checked,
+      confirmedPlot: $('confirmed').checked
+    };
+  }
+
+  function verdictInfo(res) {
+    var c = res.counts;
+    if (res.verdict === 'red') {
+      return {
+        tag: 'RED · STOP',
+        title: 'Stop — fix ' + c.red + ' blocking issue' + (c.red === 1 ? '' : 's') + ' before you file this coordinate',
+        sub: 'As entered, this is not a valid EUDR geolocation. Send the 中文 re-request below and get the supplier’s original WGS84 source file.'
+      };
+    }
+    if (res.verdict === 'amber') {
+      return {
+        tag: 'AMBER · CHECK',
+        title: c.amber + ' item' + (c.amber === 1 ? '' : 's') + ' need' + (c.amber === 1 ? 's' : '') + ' confirmation before filing',
+        sub: 'The format is plausible, but the source, the plot or the area is unconfirmed. Ask the supplier in 中文 — the message is written below.'
+      };
+    }
+    return {
+      tag: 'FORMAT OK',
+      title: 'Format checks passed — ' + c.pass + ' pass' + (c.pass === 1 ? '' : 'es'),
+      sub: 'The coordinate passes the automated Article 9 format checks. It is still only as good as the supplier’s source file — keep it on record.'
+    };
+  }
+
+  function hrow(color, title, val, delta, active, ghost) {
+    var k = putCopy(val);
+    return '<div class="hrow' + (active ? ' active' : '') + (ghost ? ' ghost' : '') + '">'
+      + '<div class="htop"><span class="hdot ' + color + '"></span><b>' + title + '</b>' + (active ? '<span class="htag">selected source</span>' : '') + '</div>'
+      + '<div class="hbot"><span class="hval">' + val + '</span><span class="hdelta">' + delta + '</span>'
+      + '<button type="button" class="copy-mini" data-copykey="' + k + '">Copy</button></div></div>';
+  }
+
+  function radarScale(res) {
+    var h = res.hypo;
+    var maxD = Math.max(h.fromGcj.dist, h.fromBd.dist, h.toGcj.dist, h.toBd.dist, 50);
+    var ring = E.niceRing(maxD * 1.12);
+    return { ring: ring, k: 136 / ring };
+  }
+
+  function radarSvg(res) {
+    var h = res.hypo, cx = 180, cy = 180, R = 136;
+    var p = [];
+    p.push('<svg viewBox="0 0 360 360" class="radar" role="img" aria-label="Schematic: relative offset of the supplied pin from the WGS84 plot under GCJ-02 and BD-09">');
+    p.push('<circle cx="180" cy="180" r="168" fill="#F3F1EA" stroke="#E2DED4"/>');
+    if (!h.inChina) {
+      p.push('<line x1="40" y1="180" x2="320" y2="180" stroke="#C9C4B6" stroke-dasharray="2 4"/>');
+      p.push('<line x1="180" y1="40" x2="180" y2="320" stroke="#C9C4B6" stroke-dasharray="2 4"/>');
+      p.push('<circle cx="180" cy="180" r="7" fill="#141413" stroke="#FAF9F6" stroke-width="2"/>');
+      p.push('<text x="180" y="212" text-anchor="middle" class="radar-lab">Supplied pin — outside the GCJ-02 zone</text>');
+      p.push('<text x="180" y="230" text-anchor="middle" class="radar-lab muted">No datum shift at this location (0 m)</text>');
+      p.push('</svg>');
+      return p.join('');
+    }
+    var sc = radarScale(res), ring = sc.ring, k = sc.k;
+    function xy(pt) {
+      var dx = (pt.lng - h.input.lng) * h.mpd.lng, dy = (pt.lat - h.input.lat) * h.mpd.lat;
+      return [cx + dx * k, cy - dy * k];
+    }
+    p.push('<circle cx="180" cy="180" r="' + R + '" fill="none" stroke="#C9C4B6"/>');
+    p.push('<circle cx="180" cy="180" r="' + (R / 2) + '" fill="none" stroke="#DDD8CC"/>');
+    p.push('<circle cx="180" cy="180" r="' + (R / 4) + '" fill="none" stroke="#E8E4D9"/>');
+    p.push('<line x1="' + (cx - R) + '" y1="180" x2="' + (cx + R) + '" y2="180" stroke="#DDD8CC"/>');
+    p.push('<line x1="180" y1="' + (cy - R) + '" x2="180" y2="' + (cy + R) + '" stroke="#DDD8CC"/>');
+    p.push('<text x="' + (cx + 6) + '" y="' + (cy - R + 14) + '" class="radar-lab muted">' + fmtM(ring) + '</text>');
+    p.push('<text x="' + (cx + 6) + '" y="' + (cy - R / 2 + 14) + '" class="radar-lab muted">' + fmtM(ring / 2) + '</text>');
+    p.push('<g><path d="M332 36 l-5 14 h10 z" fill="#141413"/><text x="332" y="30" text-anchor="middle" class="radar-lab muted">N</text></g>');
+
+    function line(m, color, dash) {
+      return '<line x1="180" y1="180" x2="' + m[0].toFixed(1) + '" y2="' + m[1].toFixed(1) + '" stroke="' + color + '" stroke-width="1.4"' + (dash ? ' stroke-dasharray="4 4"' : '') + '/>';
+    }
+    function lab(m, text, cls) {
+      var tx, ty, anchor = 'middle';
+      if (m[0] >= cx + 24) { anchor = 'start'; tx = m[0] + 9; ty = m[1] + 4; }
+      else if (m[0] <= cx - 24) { tx = m[0]; ty = (m[1] > cy - 40 && m[1] < cy + 40) ? m[1] - 10 : (m[1] < cy ? m[1] - 10 : m[1] + 18); }
+      else { tx = m[0]; ty = m[1] < cy ? m[1] - 10 : m[1] + 18; }
+      ty = Math.max(14, Math.min(350, ty));
+      return '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" class="radar-lab ' + cls + '">' + text + '</text>';
+    }
+    var mg = xy(h.toGcj), ma = xy(h.fromGcj), mb = xy(h.fromBd);
+    p.push(line(mg, '#8F8B80', true));
+    p.push('<circle cx="' + mg[0].toFixed(1) + '" cy="' + mg[1].toFixed(1) + '" r="5.5" fill="none" stroke="#6E6B62" stroke-width="1.6" stroke-dasharray="3 2"/>');
+    p.push(lab(mg, 'WGS84→Amap', 'ghost'));
+    p.push(line(ma, '#A6452B', false));
+    p.push('<circle cx="' + ma[0].toFixed(1) + '" cy="' + ma[1].toFixed(1) + '" r="6.5" fill="#A6452B" stroke="#FAF9F6" stroke-width="2"/>');
+    p.push(lab(ma, 'GCJ-02→WGS84', 'accent'));
+    p.push(line(mb, '#B07A1E', false));
+    p.push('<path d="M ' + mb[0].toFixed(1) + ' ' + (mb[1] - 7).toFixed(1) + ' L ' + (mb[0] + 7).toFixed(1) + ' ' + mb[1].toFixed(1) + ' L ' + mb[0].toFixed(1) + ' ' + (mb[1] + 7).toFixed(1) + ' L ' + (mb[0] - 7).toFixed(1) + ' ' + mb[1].toFixed(1) + ' Z" fill="#B07A1E" stroke="#FAF9F6" stroke-width="2"/>');
+    p.push(lab(mb, 'BD-09→WGS84', 'amber'));
+    p.push('<circle cx="180" cy="180" r="6" fill="#141413" stroke="#FAF9F6" stroke-width="2"/>');
+    p.push('<text x="180" y="168" text-anchor="middle" class="radar-lab">Supplied pin</text>');
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function radarKey(res) {
+    var h = res.hypo;
+    if (!h.inChina) {
+      return '<ul class="radar-key"><li><i class="k k-ink"></i><span><b>Supplied pin</b> — outside the mainland-China GCJ-02 zone; no offset applies (0 m).</span></li><li class="k-note">Schematic. Conversions use the public de-facto formula — not an official transformation.</li></ul>';
+    }
+    var ring = radarScale(res).ring;
+    return '<ul class="radar-key">'
+      + '<li><i class="k k-ink"></i><span><b>Supplied pin</b> — as typed' + (res.kind === 'polygon' ? ' (boundary centroid)' : '') + '</span></li>'
+      + '<li><i class="k k-accent"></i><span><b>If GCJ-02 → WGS84</b> — true plot ≈ ' + fmtM(h.fromGcj.dist) + ' away, bearing ' + Math.round(h.fromGcj.bearing) + '° ' + E.compass(h.fromGcj.bearing) + '</span></li>'
+      + '<li><i class="k k-amber"></i><span><b>If BD-09 → WGS84</b> — true plot ≈ ' + fmtM(h.fromBd.dist) + ' away, bearing ' + Math.round(h.fromBd.bearing) + '° ' + E.compass(h.fromBd.bearing) + '</span></li>'
+      + '<li><i class="k k-ghost"></i><span><b>WGS84 → Amap (reference)</b> — a true WGS84 point reads here in Amap, ≈ ' + fmtM(h.toGcj.dist) + ' away, bearing ' + Math.round(h.toGcj.bearing) + '° ' + E.compass(h.toGcj.bearing) + '</span></li>'
+      + '<li class="k-note">Outer ring = ' + fmtM(ring) + '. Offsets computed at this point with the public de-facto GCJ-02 / BD-09 formulas — approximate, not an official transformation.</li>'
+      + '</ul>';
+  }
+
+  function convertForSource(res, source) {
+    return res.vertices.map(function (p) {
+      if (source === 'gcj') { var r = E.gcj02ToWgs84(p.lng, p.lat); return { lat: r[1], lng: r[0] }; }
+      if (source === 'bd09') { var r2 = E.bd09ToWgs84(p.lng, p.lat); return { lat: r2[1], lng: r2[0] }; }
+      return { lat: p.lat, lng: p.lng };
+    });
+  }
+  function geojsonFor(res, pts) {
+    var list = pts.slice();
+    if (res.kind === 'polygon') {
+      var first = list[0], last = list[list.length - 1];
+      if (Math.abs(first.lat - last.lat) > 1e-9 || Math.abs(first.lng - last.lng) > 1e-9) list.push({ lat: first.lat, lng: first.lng });
+      var ring = list.map(function (p) { return '[' + p.lng.toFixed(6) + ', ' + p.lat.toFixed(6) + ']'; });
+      return '{"type":"Polygon","coordinates":[[' + ring.join(', ') + ']]}';
+    }
+    var q = list[0];
+    return '{"type":"Point","coordinates":[' + q.lng.toFixed(6) + ', ' + q.lat.toFixed(6) + ']}';
+  }
+
+  function renderResult(res, st) {
+    var box = $('resultBody');
+    if (!res.hasInput) {
+      box.innerHTML = '<div class="verdict v-neutral"><div class="v-head"><span class="v-tag">WAITING</span></div>'
+        + '<strong class="v-title">Paste a coordinate to diagnose it</strong>'
+        + '<p class="v-sub">Try the sample “Amap pin · Foshan (GCJ-02)” in the checker — a clean six-decimal pin that is 629 m from the true plot.</p></div>';
+      return;
+    }
+    if (res.error) {
+      box.innerHTML = '<div class="verdict v-neutral"><div class="v-head"><span class="v-tag">NO COORDINATE</span></div>'
+        + '<strong class="v-title">Could not read a coordinate pair</strong>'
+        + '<p class="v-sub">' + esc(res.error) + '</p></div>';
+      return;
+    }
+    var v = verdictInfo(res), c = res.counts, h = res.hypo;
+    var chips = '';
+    if (c.red) chips += '<span class="c c-red">' + c.red + ' RED</span>';
+    if (c.amber) chips += '<span class="c c-amber">' + c.amber + ' AMBER</span>';
+    if (c.pass) chips += '<span class="c c-ok">' + c.pass + ' PASS</span>';
+    if (c.note) chips += '<span class="c c-note">' + c.note + ' NOTE</span>';
+
+    var html = '<div class="verdict v-' + res.verdict + '" role="status" aria-live="polite">'
+      + '<div class="v-head"><span class="v-tag">' + v.tag + '</span><span class="v-counts">' + chips + '</span></div>'
+      + '<strong class="v-title">' + v.title + '</strong>'
+      + '<p class="v-sub">' + v.sub + '</p>'
+      + '<p class="v-jump"><a href="#checklist">Full Article 9 checklist ↓</a> &nbsp;·&nbsp; <a href="#message">中文 message →</a></p>'
+      + '</div>';
+
+    var meta = [];
+    function mchip(txt, warn) { return '<span class="mchip' + (warn ? ' warn' : '') + '">' + esc(txt) + '</span>'; }
+    meta.push(mchip(res.kind === 'polygon' ? ('Polygon · ' + res.vertices.length + ' positions · ' + (res.closed ? 'closed' : 'not closed')) : 'Single point', false));
+    meta.push(mchip(res.decimals.min + ' decimal' + (res.decimals.min === 1 ? '' : 's'), res.decimals.min < 6));
+    meta.push(mchip(h.inChina ? 'Inside the GCJ-02 zone' : 'Outside the GCJ-02 zone', false));
+    if (res.kind === 'polygon' && res.areaComputedHa != null) meta.push(mchip('Boundary ≈ ' + res.areaComputedHa.toFixed(2) + ' ha', false));
+    if (st.areaHa != null && isFinite(st.areaHa)) meta.push(mchip('Declared ' + trimNum(st.areaHa) + ' ha', false));
+    html += '<div class="meta">' + meta.join('') + '</div>';
+
+    html += '<div class="block"><h3 class="b-h">Coordinate-system diagnosis <span class="b-note">' + (res.kind === 'polygon' ? 'at the boundary centroid' : 'at this point') + '</span></h3>';
+    if (!h.inChina) {
+      html += '<p class="zone-note">Outside the mainland-China zone where GCJ-02 and BD-09 are applied — the datum shift at this location is 0 m. A WGS84 pin and a map pin read the same numbers.</p>';
+      html += hrow('ink', 'WGS84 (as typed)', coordTxt(h.input), '0 m — reference', true, false);
+    } else {
+      html += '<div class="hypo">';
+      html += hrow('ink', 'If the pin is a GPS / BeiDou export (WGS84)', coordTxt(h.input), 'as typed — reference point', st.source === 'gps', false);
+      html += hrow('accent', 'If the pin came from Amap / Tencent / WeChat (GCJ-02)', coordTxt(h.fromGcj), '≈ ' + fmtM(h.fromGcj.dist) + ' · ' + Math.round(h.fromGcj.bearing) + '° ' + E.compass(h.fromGcj.bearing), st.source === 'gcj', false);
+      html += hrow('amber', 'If the pin came from Baidu Maps (BD-09)', coordTxt(h.fromBd), '≈ ' + fmtM(h.fromBd.dist) + ' · ' + Math.round(h.fromBd.bearing) + '° ' + E.compass(h.fromBd.bearing), st.source === 'bd09', false);
+      html += hrow('ghost', 'If the point were truly WGS84, Amap would show it here (WGS84 → GCJ-02)', coordTxt(h.toGcj), '≈ ' + fmtM(h.toGcj.dist) + ' · ' + Math.round(h.toGcj.bearing) + '° ' + E.compass(h.toGcj.bearing), false, true);
+      html += '</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="block"><h3 class="b-h">Converted WGS84 estimate <span class="b-note">for diagnosis and the supplier message</span></h3>';
+    var canExport = (st.source !== 'unknown') || !h.inChina;
+    if (canExport) {
+      var pts = convertForSource(res, st.source);
+      var txtPts = pts.map(function (p) { return p.lat.toFixed(6) + ', ' + p.lng.toFixed(6); }).join('\n');
+      var gj = geojsonFor(res, pts);
+      html += '<div class="export-row">'
+        + '<button type="button" class="btn sm copybtn" data-copykey="' + putCopy(txtPts) + '">Copy WGS84 ' + (res.kind === 'polygon' ? 'vertices (lat, lng)' : 'lat, lng') + '</button>'
+        + '<button type="button" class="btn sm ghost copybtn" data-copykey="' + putCopy(gj) + '">Copy WGS84 GeoJSON [lng, lat]</button>'
+        + '</div>';
+      var note;
+      if (!h.inChina) note = 'Outside the GCJ-02 zone — values are unchanged.';
+      else if (st.source === 'gps') note = 'Declared WGS84 source — values are unchanged.';
+      else note = 'Converted with the public de-facto formula — an estimate only. Replace it with the supplier’s original WGS84 source file before filing.';
+      html += '<p class="hint">' + note + ' GeoJSON output is a plain WGS84 geometry, not a validated EUDR IS file.</p>';
+    } else {
+      html += '<p class="hint">Choose the source above to convert and copy a WGS84 estimate — we cannot know which map app the supplier used. Each row’s coordinate can still be copied individually.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="block"><h3 class="b-h">Relative offset <span class="b-note">north up · schematic</span></h3>'
+      + '<div class="radar-wrap">' + radarSvg(res) + radarKey(res) + '</div></div>';
+
+    box.innerHTML = html;
+  }
+
+  function findingHtml(f) {
+    var tag = { red: 'RED', amber: 'AMBER', pass: 'PASS', note: 'NOTE' }[f.level] || 'NOTE';
+    return '<li class="finding lv-' + f.level + '"><span class="ftag">' + tag + '</span>'
+      + '<div class="fbody"><b>' + esc(f.title) + '</b><p>' + f.detail + '</p></div></li>';
+  }
+
+  function renderFindings(res) {
+    var ul = $('findings'), counts = $('counts');
+    if (!res.hasInput) {
+      counts.innerHTML = '';
+      ul.innerHTML = '<li class="finding lv-note"><span class="ftag">NOTE</span><div class="fbody"><b>No coordinate yet</b><p>Paste a coordinate in the checker above — the Article 9 red-flag checklist updates automatically.</p></div></li>';
+      return;
+    }
+    if (res.error) {
+      counts.innerHTML = '';
+      ul.innerHTML = '<li class="finding lv-note"><span class="ftag">NOTE</span><div class="fbody"><b>No coordinate pair found</b><p>' + esc(res.error) + '</p></div></li>';
+      return;
+    }
+    var c = res.counts;
+    counts.innerHTML = '<span class="c c-red">' + c.red + ' RED</span><span class="c c-amber">' + c.amber + ' AMBER</span><span class="c c-ok">' + c.pass + ' PASS</span><span class="c c-note">' + c.note + ' NOTE</span>';
+    ul.innerHTML = res.findings.map(findingHtml).join('');
+  }
+
+  function renderMessage(res, msg) {
+    var pre = $('zh-msg'), btn = $('copyZh'), meta = $('msg-meta');
+    pre.textContent = msg || 'Paste a coordinate in the checker above and the 中文 message is written here automatically — built from the flags found.';
+    btn.disabled = !msg;
+    meta.textContent = msg ? (msg.indexOf('重发请求') >= 0 ? 'Style: re-request — problems were found in the coordinate as entered.' : 'Style: confirmation — format checks passed; still ask the supplier to confirm the plot and the source.') : '';
+  }
+
+  function renderShiftTable(res) {
+    var g = $('dist-gcj'), b = $('dist-bd');
+    if (res && res.hasInput && !res.error && res.hypo && res.hypo.inChina) {
+      g.textContent = '≈ ' + fmtM(res.hypo.toGcj.dist) + ' at this point';
+      b.textContent = '≈ ' + fmtM(res.hypo.toBd.dist) + ' at this point';
+    } else {
+      g.textContent = '0 m at this point';
+      b.textContent = '0 m at this point';
+    }
+  }
+
+  function render() {
+    copyStore = {};
+    copySeq = 0;
+    var st = getState();
+    var res = E.analyze(st);
+    var msg = E.composeZh(res, {
+      importer: $('f-importer').value,
+      product: $('f-product').value,
+      supplier: $('f-supplier').value,
+      deadline: $('f-deadline').value
+    });
+    renderResult(res, st);
+    renderFindings(res);
+    renderMessage(res, msg);
+    renderShiftTable(res);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+          return;
+        }
+      } catch (e) { /* fall through */ }
+      resolve(legacyCopy(text));
+    });
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-copykey]') : null;
+    if (!btn || btn.disabled) return;
+    var text = copyStore[btn.getAttribute('data-copykey')];
+    if (text == null) return;
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    copyText(text).then(function (ok) {
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+
+  $('copyZh').addEventListener('click', function () {
+    if (this.disabled) return;
+    var txt = $('zh-msg').textContent;
+    var b = this;
+    var old = b.getAttribute('data-label') || b.textContent;
+    b.setAttribute('data-label', old);
+    copyText(txt).then(function (ok) {
+      b.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text';
+      b.classList.add('copied');
+      setTimeout(function () { b.textContent = old; b.classList.remove('copied'); }, 1500);
+    });
+  });
+
+  function applySample(id) {
+    var s = SAMPLES[id];
+    if (!s) return;
+    var r = document.querySelector('input[name="source"][value="' + s.source + '"]');
+    if (r) r.checked = true;
+    $('order').value = s.order;
+    $('coord').value = s.coord;
+    $('area').value = s.area;
+    $('mixed').checked = s.mixed;
+    $('confirmed').checked = s.confirmed;
+    document.querySelectorAll('[data-sample]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sample') === id); });
+    render();
+    if (window.matchMedia('(max-width: 980px)').matches && window.pageYOffset > 40) {
+      var t = $('result');
+      if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  document.querySelectorAll('[data-sample]').forEach(function (b) {
+    b.addEventListener('click', function () { applySample(b.getAttribute('data-sample')); });
+  });
+
+  var form = $('checkerForm');
+  form.addEventListener('input', function () {
+    document.querySelectorAll('[data-sample]').forEach(function (b) { b.classList.remove('on'); });
+    render();
+  });
+  form.addEventListener('change', function () {
+    document.querySelectorAll('[data-sample]').forEach(function (b) { b.classList.remove('on'); });
+    render();
+  });
+
+  /* boot: show the Amap Foshan sample so the diagnosis is populated immediately */
+  applySample('amap');
+  window.__EUDR_RENDER = render;
+})();
+</script>
+</body>
+</html>
