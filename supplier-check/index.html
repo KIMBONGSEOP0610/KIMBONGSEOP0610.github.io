@@ -311,6 +311,24 @@
   .sample-body h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em;margin:0 0 10px}
   .sample-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;font-size:13.5px;line-height:1.5}
   @media(max-width:960px){ .sample-gallery{grid-template-columns:1fr;gap:30px} .sample-body{margin-top:32px;padding-top:30px} }
+
+  /* Illustrative case study (2026-12-31) — public-record walkthrough card under the sample */
+  .case-study{margin-top:44px;padding-top:42px;border-top:1px solid var(--line)}
+  .case-card{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:30px 34px;align-items:center;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:24px 26px}
+  .case-card .case-shot{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 22px 46px -28px rgba(11,34,57,.5),0 2px 6px rgba(11,34,57,.07);transition:transform .2s ease,box-shadow .2s ease}
+  .case-card .case-shot:hover{transform:translateY(-3px);box-shadow:0 30px 56px -28px rgba(11,34,57,.55)}
+  .case-card .case-shot img{width:100%;height:auto;border-radius:6px}
+  .case-card h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em;margin:0 0 10px}
+  .case-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 14px}
+  .case-card .case-points{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+  .case-card .case-points li{position:relative;padding-left:18px}
+  .case-card .case-points li::before{content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .case-card .case-points b{color:var(--navy);font-weight:650}
+  .case-card .cta-row{margin:0 0 2px}
+  .case-card .case-note{font-size:12.5px;line-height:1.6;color:var(--muted);margin:14px 0 0;max-width:90ch}
+  .case-card .case-note b{color:var(--ink-soft)}
+  @media(max-width:1080px){ .nav{gap:16px} .nav a{font-size:13px} }
+  @media(max-width:960px){ .case-study{margin-top:32px;padding-top:30px} .case-card{grid-template-columns:1fr;padding:20px} }
 </style>
 <script type="application/ld+json">
 {
@@ -538,6 +556,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#sample">Sample</a>
+      <a href="#case-study">Case study</a>
       <a href="#scope">Scope</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
@@ -569,6 +588,7 @@
           <a href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener"><span class="dl">↓</span> Sample report — 6-page PDF (fictional company)</a>
           <a href="/supplier-check/downloads/supplier-check-7-questions-checklist.pdf" target="_blank" rel="noopener">Free 1-page checklist — 7 questions in 中文 →</a>
           <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" target="_blank" rel="noopener">Free 2-page checklist — 10 pre-deposit checks + 4 stop signs →</a>
+          <a href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf" target="_blank" rel="noopener"><span class="dl">↓</span> Free case study — What a clean public record looks like (3-page PDF)</a>
           <a href="/uscc-checker/">Free USCC checker — check the 18-character code and 4 names in your browser →</a>
         </p>
         <p class="hero-fineprint"><strong>Opens Gumroad checkout</strong> in a new tab (card or wallet · USD · receipt by Gumroad · <a href="/refund/">Refund policy</a>). Turnaround starts when we hold the supplier&rsquo;s Chinese registered name or USCC and — for the Pre-Deposit Check — the documents at checkout. We are not a law firm, not a notified body and not a factory auditor. Our report is informational; you keep the decision.</p>
@@ -851,6 +871,7 @@
           <p class="sample-links">
             <a class="link-arrow" href="/supplier-check/downloads/supplier-check-7-questions-checklist.pdf" target="_blank" rel="noopener">Free 1-page checklist — 7 questions in 中文 (PDF) →</a>
             <a class="link-arrow" href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" target="_blank" rel="noopener">Free 2-page checklist — 10 pre-deposit checks (PDF) →</a>
+            <a class="link-arrow" href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf" target="_blank" rel="noopener">Free case study — a listed company&rsquo;s public record, walked through (PDF) →</a>
             <a class="link-arrow" href="#pricing">See all pricing — $99 / $149 / $249 →</a>
           </p>
         </div>
@@ -864,6 +885,32 @@
             <a class="link-arrow" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">View full 6-page sample PDF →</a>
           </figcaption>
         </figure>
+      </div>
+
+      <div class="case-study" id="case-study">
+        <div class="sec-head" style="margin-bottom:20px">
+          <p class="eyebrow">Free case study · public-record walkthrough</p>
+          <h2 class="wide" style="font-size:clamp(23px,2.4vw,30px)">What a clean public record looks like — Midea Group</h2>
+          <p class="lede">A real, listed company run through the same five lenses as a Supplier Check — so you can see the shape of an answer that agrees with itself.</p>
+        </div>
+        <div class="case-card">
+          <a class="case-shot" href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf" target="_blank" rel="noopener" aria-label="Open the 3-page public-record walkthrough case study PDF — What a clean public record looks like, Midea Group">
+            <img src="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.preview.png" width="1662" height="1158" alt="Case study preview — What a clean public record looks like, Midea Group Co., Ltd.: pages 1 and 2 of a 3-page public-record walkthrough showing the USCC 91440606722473344C decoded and checksum-verified, the four-document identity match matrix and the OFAC · UN · EU sanctions screen log." loading="lazy">
+          </a>
+          <div>
+            <h3>3-page PDF · illustrative public-record walkthrough</h3>
+            <p>The 18-character USCC decoded and checksum-verified (GB 32100-2015); one identity field matched across four official filings (SZSE annual report · Articles of Association · HKEX listing document · exchange stock-code lookup); and an OFAC · UN · EU sanctions screen — including the portals that could not be read (GSXT, 信用中国).</p>
+            <ul class="case-points">
+              <li><b>What it shows</b> — the USCC arithmetic · name-and-identity matrix · screening log · sources read 31 Dec 2026 (KST)</li>
+              <li><b>Where official documents differ</b> — simplified vs traditional script, a suite number, midea.com vs midea.cn — and why that is not a red flag</li>
+              <li><b>Not a Supplier Check report</b> — an illustrative walkthrough of how one is built, not an audit or a credit rating</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn ghost" href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf" target="_blank" rel="noopener">Open the 3-page case study (PDF)</a>
+            </div>
+            <p class="case-note"><b>Illustrative public-record walkthrough using Midea Group public filings — not affiliated with or endorsed by Midea Group.</b> Not legal advice, not a factory audit, not a credit rating.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
