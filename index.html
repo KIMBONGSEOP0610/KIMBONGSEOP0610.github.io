@@ -56,6 +56,29 @@
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@id": "https://rosybloomstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://rosybloomstudio.com/eudr-coord-checker/#app",
+      "name": "EUDR Coordinate Trap Checker",
+      "url": "https://rosybloomstudio.com/eudr-coord-checker/",
+      "description": "Paste a coordinate your Chinese supplier sent from Amap, Tencent, WeChat or Baidu: estimate the GCJ-02 / BD-09 offset to WGS84, run the EUDR Article 9 red-flag checklist and generate the 中文 re-request message. Free, runs in the browser.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (browser)",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://rosybloomstudio.com/#organization" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free showcase — free tools and resources",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "USCC Identity & Red-Flag Checker", "url": "https://rosybloomstudio.com/uscc-checker/" },
+        { "@type": "ListItem", "position": 2, "name": "EUDR Coordinate Trap Checker", "url": "https://rosybloomstudio.com/eudr-coord-checker/" },
+        { "@type": "ListItem", "position": 3, "name": "Free Pre-Deposit China Supplier Checklist 2027", "url": "https://rosybloomstudio.com/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" },
+        { "@type": "ListItem", "position": 4, "name": "The Annex Brief", "url": "https://annexbrief.substack.com/" },
+        { "@type": "ListItem", "position": 5, "name": "Free Checklist on Gumroad", "url": "https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027" }
+      ]
     }
   ]
 }
@@ -98,7 +121,7 @@
   .sec-meta{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .sec-intro{font-size:14.5px;line-height:1.72;color:var(--soft);margin:16px 0 20px;max-width:76ch;word-break:keep-all}
 
-  /* 01 — free showcase: USCC feature + 3 lead magnets */
+  /* 01 — free showcase: USCC + EUDR features + 3 lead magnets */
   .feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:36px;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;padding:38px 40px 36px}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
   .pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;line-height:1.4;padding:4px 10px;border:1px solid #5A574F;border-radius:999px;color:#CFC9BC}
@@ -107,6 +130,7 @@
   .feature p{margin:0;color:#D8D4C9;font-size:14px;line-height:1.72;max-width:62ch;word-break:keep-all}
   .feature .go{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);border-bottom:1px solid #D9A28F;padding-bottom:3px}
   .feature:hover .go{color:#E7B3A1;border-color:#E7B3A1}
+  .feature + .feature{margin-top:12px}
   .spec{border-left:1px solid #3A3833;padding-left:24px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:#A9A498}
   .spec-k{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#D9A28F;margin-bottom:10px}
   .spec code{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:#E7B3A1;margin-bottom:12px;white-space:nowrap;overflow-wrap:normal}
@@ -301,6 +325,25 @@
           <li>Registry · entity type · city</li>
           <li>Licence ↔ bank ↔ PI ↔ contract</li>
           <li>中文 follow-up message draft</li>
+        </ul>
+      </span>
+    </a>
+
+    <a class="feature" href="/eudr-coord-checker/">
+      <span>
+        <span class="pills"><span class="pill new">New · Free tool</span><span class="pill">EUDR · 中文 / EN</span></span>
+        <h3>EUDR Coordinate Trap Checker</h3>
+        <p>중국 공급사가 고덕(Amap)·텐센트·위챗·바이두 지도에서 찍어 보낸 좌표(GCJ-02 / BD-09)를 EUDR이 요구하는 WGS84와 비교해 오프셋 거리·방향을 레이더로 보여주고, 제9조 체크리스트(소수점 6자리, 4 ha 점/폴리곤, 폐합, 혼합섬유)의 붉은 깃발을 판정한 뒤 공급사에 보낼 中文 재요청문까지 만들어 줍니다. 어느 지도를 썼는지는 확정할 수 없어 가설을 나란히 제시하며, 브라우저 안에서만 동작합니다.</p>
+        <span class="go">Open the EUDR Coordinate Trap Checker →</span>
+      </span>
+      <span class="spec">
+        <span class="spec-k">Sample pin · Amap · Foshan</span>
+        <code>23.021500, 113.121600</code>
+        <ul>
+          <li>GCJ-02 → WGS84 ≈ 629 m · 297° NW</li>
+          <li>BD-09 → WGS84 ≈ 1,281 m · 254° W</li>
+          <li>Art. 9 flags: 6 decimals · 4 ha · ring · fibre</li>
+          <li>Copy-paste 中文 re-request message</li>
         </ul>
       </span>
     </a>
@@ -662,6 +705,7 @@
     <h2>What this site is</h2>
     <ul>
       <li><strong>USCC Identity &amp; Red-Flag Checker</strong> — free, runs in your browser: paste the 18-character Unified Social Credit Code (统一社会信用代码) from a Chinese business licence, check the GB 32100-2015 check character (MOD 31-1), decode the registry, entity type, province and city, compare the licence name against the bank beneficiary, proforma invoice and contract, and copy the 中文 follow-up message. Does not query GSXT. <a href="/uscc-checker/">Open the USCC Checker</a>.</li>
+      <li><strong>EUDR Coordinate Trap Checker</strong> — free, runs in your browser: paste a coordinate your Chinese supplier sent from Amap, Tencent, WeChat or Baidu and see the estimated 300–600 m GCJ-02 / BD-09 offset to WGS84 on a relative grid, the Article 9 red-flag checklist (6 decimals, 4-hectare point or polygon, closed ring, mixed fibre) and a ready 中文 re-request message. <a href="/eudr-coord-checker/">Open the EUDR Coordinate Trap Checker</a>.</li>
       <li><strong>Free Pre-Deposit China Supplier Checklist (2027)</strong> — a 2-page PDF (EN / 中文): 10 checks before the deposit leaves, a copy-paste 中文 request and four HOLD red lights. <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">Download the free PDF</a> · <a href="https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027">get it on Gumroad ($0+)</a>.</li>
       <li><strong>2027 habit tracker &amp; weekly planner</strong> — build a print-ready planner in your browser (A4 / US Letter, seven languages).</li>
       <li><strong>50/30/20 budget calculator</strong> — split take-home pay and see months to your savings goal.</li>
@@ -694,7 +738,7 @@
   </div>
 
   <footer>
-    <p>모든 계산은 브라우저에서만 실행되며 입력값은 저장·전송되지 않습니다. · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/services/">업무 자동화 외주</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/budget-calculator/">예산</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/">FBA</a> · <a href="/2027-planner-generator/trade-docs-generator/">무역 서류</a> · <a href="/2027-planner-generator/roas-breakeven-calculator/">ROAS 계산기</a> · <a href="/2027-planner-generator/shopify-roas-calculator/">Shopify ROAS</a> · <a href="/2027-planner-generator/yearend-tax-simulator/">연말정산 시뮬레이터</a> · <a href="/2027-planner-generator/etsy-fee-calculator/">Etsy 수수료 계산기</a> · <a href="/en/1688-margin-helper/">1688 확장</a> · <a href="/guides/1688-margin-guide/">사입 마진 가이드</a> · <a href="/en/etsy-listing-audit/">Etsy 리스팅 점검 가이드</a> · <a href="/2027-planner-generator/china-cosmetic-factories/">China Cosmetic Factories</a> · <a href="/2027-planner-generator/treaty-wht-calculator/">조세조약 원천징수·Gross-up 계산기</a> · <a href="/2027-planner-generator/korea-vat-check/">한국 부가세 체크</a> · <a href="/2027-planner-generator/global-statutory-audit-check/">글로벌 외부감사 판정기</a> · <a href="/2027-planner-generator/korea-inbound-watch/">한국 인바운드 컴플라이언스 달력</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/us-tariff/">미국 관세 브리프</a> · <a href="/treaty-wht/">조세조약 브리프</a> · <a href="/uscc-checker/">USCC Checker</a> · <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">무료 체크리스트 PDF</a> · <a href="/cbam-china-desk/">CBAM China Desk</a> · <a href="/eudr-china-desk/">EUDR China Desk</a> · <a href="/machinery-china-desk/">EU Machinery 2027 China Desk</a> · <a href="/supplier-check/">Pre-Deposit China Supplier Check</a> · <a href="/sku-audit/">CosIng SKU Audit</a> · <a href="https://annexbrief.substack.com/" target="_blank" rel="noopener">The Annex Brief</a> · <a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="/apis/">Korea Data APIs</a> · <a href="/cosing-watch/">CosIng Watch</a> · <a href="/guides/korea-crypto-kimchi-premium-api/">Kimchi premium API 가이드</a> · <a href="/guides/korea-stock-kospi-disclosures-api/">KOSPI 공시 API 가이드</a> · <a href="/en/landlord-guides/">Landlord guides</a></p>
+    <p>모든 계산은 브라우저에서만 실행되며 입력값은 저장·전송되지 않습니다. · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/services/">업무 자동화 외주</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/budget-calculator/">예산</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/">FBA</a> · <a href="/2027-planner-generator/trade-docs-generator/">무역 서류</a> · <a href="/2027-planner-generator/roas-breakeven-calculator/">ROAS 계산기</a> · <a href="/2027-planner-generator/shopify-roas-calculator/">Shopify ROAS</a> · <a href="/2027-planner-generator/yearend-tax-simulator/">연말정산 시뮬레이터</a> · <a href="/2027-planner-generator/etsy-fee-calculator/">Etsy 수수료 계산기</a> · <a href="/en/1688-margin-helper/">1688 확장</a> · <a href="/guides/1688-margin-guide/">사입 마진 가이드</a> · <a href="/en/etsy-listing-audit/">Etsy 리스팅 점검 가이드</a> · <a href="/2027-planner-generator/china-cosmetic-factories/">China Cosmetic Factories</a> · <a href="/2027-planner-generator/treaty-wht-calculator/">조세조약 원천징수·Gross-up 계산기</a> · <a href="/2027-planner-generator/korea-vat-check/">한국 부가세 체크</a> · <a href="/2027-planner-generator/global-statutory-audit-check/">글로벌 외부감사 판정기</a> · <a href="/2027-planner-generator/korea-inbound-watch/">한국 인바운드 컴플라이언스 달력</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/us-tariff/">미국 관세 브리프</a> · <a href="/treaty-wht/">조세조약 브리프</a> · <a href="/uscc-checker/">USCC Checker</a> · <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">무료 체크리스트 PDF</a> · <a href="/cbam-china-desk/">CBAM China Desk</a> · <a href="/eudr-china-desk/">EUDR China Desk</a> · <a href="/eudr-coord-checker/">EUDR Coordinate Trap Checker</a> · <a href="/machinery-china-desk/">EU Machinery 2027 China Desk</a> · <a href="/supplier-check/">Pre-Deposit China Supplier Check</a> · <a href="/sku-audit/">CosIng SKU Audit</a> · <a href="https://annexbrief.substack.com/" target="_blank" rel="noopener">The Annex Brief</a> · <a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="/apis/">Korea Data APIs</a> · <a href="/cosing-watch/">CosIng Watch</a> · <a href="/guides/korea-crypto-kimchi-premium-api/">Kimchi premium API 가이드</a> · <a href="/guides/korea-stock-kospi-disclosures-api/">KOSPI 공시 API 가이드</a> · <a href="/en/landlord-guides/">Landlord guides</a></p>
   </footer>
 </main>
 <!-- Cloudflare Web Analytics -->
