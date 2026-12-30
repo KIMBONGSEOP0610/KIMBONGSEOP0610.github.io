@@ -11,7 +11,12 @@
 <meta property="og:description" content="Before you send a deposit to a Chinese supplier, we read the records in 中文 and check that the quotation, invoice, bank beneficiary and certificates match the same company. $99 · $149 · $249. 2 business days. Not legal advice, not a factory audit.">
 <meta property="og:url" content="https://rosybloomstudio.com/supplier-check/">
 <meta property="og:site_name" content="RosyBloom Studio — Pre-Deposit China Supplier Check">
+<meta property="og:image" content="https://rosybloomstudio.com/supplier-check/assets/supplier-check-sample-01-verdict.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="2328">
+<meta property="og:image:alt" content="Sample Pre-Deposit China Supplier Check report (fictional company), page 1 — verdict HOLD, risk score 59/100 Band C, top three flags. Marked SAMPLE · FICTIONAL.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rosybloomstudio.com/supplier-check/assets/supplier-check-sample-01-verdict.png">
 <meta name="twitter:title" content="Pre-Deposit China Supplier Check — public records &amp; document consistency in 2 business days">
 <meta name="twitter:description" content="Before you send a deposit to a Chinese supplier, we read the records in 中文 and check that the quotation, invoice, bank beneficiary and certificates match the same company. $99 · $149 · $249.">
 <meta name="robots" content="index,follow">
@@ -108,6 +113,8 @@
   .hero-fineprint{font-size:12px;line-height:1.55;color:#9fb4c8;margin:14px 0 0;max-width:58ch}
   .hero-fineprint a{color:#dce7f1}
   .hero-fineprint strong{color:#c9d7e3}
+  .hero-receive{margin:20px 0 0;font-size:13.5px;line-height:1.62;color:#c9d7e3;max-width:60ch;border-left:2px solid var(--accent-bright);padding:2px 0 2px 14px}
+  .hero-receive b{color:#fff;font-weight:700}
   .hero .sample-shot .frame{box-shadow:0 30px 70px -30px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.3)}
   .hero .sample-shot figcaption{color:#9fb4c8}
   .hero .sample-shot figcaption .link-arrow{color:#e7eef5;border-bottom-color:rgba(255,255,255,.35)}
@@ -287,6 +294,23 @@
   /* Guides section (2026-12-29) — two-column guide cards, stacked under 960px */
   .guide-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   @media(max-width:960px){ .guide-grid.two{grid-template-columns:1fr} }
+
+  /* Sample preview gallery (2026-12-30) — high-res sample pages 1 & 5, terracotta/paper frames */
+  .sample-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;align-items:start}
+  .preview-card{margin:0;display:flex;flex-direction:column}
+  .preview-card .pf{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 26px 54px -32px rgba(11,34,57,.55),0 2px 6px rgba(11,34,57,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .preview-card .pf:hover{transform:translateY(-3px);box-shadow:0 34px 64px -32px rgba(11,34,57,.6),0 2px 6px rgba(11,34,57,.08)}
+  .preview-card .pf img{width:100%;height:auto;border-radius:9px}
+  .preview-card figcaption{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .preview-card figcaption b{font-size:14.5px;font-weight:750;color:var(--navy);letter-spacing:-.01em}
+  .preview-card figcaption .pf-link{font-size:13px;font-weight:700;color:var(--accent-dark);text-decoration:none;border-bottom:1px solid var(--accent-soft);padding-bottom:1px;align-self:flex-start;margin-top:2px}
+  .preview-card figcaption .pf-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .sample-gallery-note{font-size:12.5px;line-height:1.6;color:var(--muted);margin:22px 0 0;max-width:88ch}
+  .sample-gallery-note b{color:var(--ink-soft)}
+  .sample-body{margin-top:44px;padding-top:42px;border-top:1px solid var(--line)}
+  .sample-body h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em;margin:0 0 10px}
+  .sample-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;font-size:13.5px;line-height:1.5}
+  @media(max-width:960px){ .sample-gallery{grid-template-columns:1fr;gap:30px} .sample-body{margin-top:32px;padding-top:30px} }
 </style>
 <script type="application/ld+json">
 {
@@ -361,7 +385,7 @@
       "@id": "https://rosybloomstudio.com/supplier-check/#product",
       "name": "Pre-Deposit China Supplier Check — RosyBloom Studio",
       "description": "A remote public-record screen and document-consistency audit for buyers paying a Chinese supplier. Business licence read in 中文, USCC checksum, accessible public records (GACC customs credit, Credit China, bankruptcy platform, People's Court announcements, WIPO Global Brand Database, OFAC/UN/EU sanctions, World Bank/ADB, UFLPA, BIS), 6-document consistency audit, risk score, conditions C1–C6 and six 中文 follow-up questions. 2 business days.",
-      "image": "https://rosybloomstudio.com/supplier-check/downloads/supplier-check-sample-report.p1.png",
+      "image": "https://rosybloomstudio.com/supplier-check/assets/supplier-check-sample-01-verdict.png",
       "brand": {
         "@type": "Brand",
         "name": "RosyBloom Studio"
@@ -530,7 +554,7 @@
       <div>
         <p class="eyebrow">Pre-deposit check · Chinese supplier · 中文 records + document audit</p>
         <h1>Before you wire the deposit, check <span class="q">the company the invoice actually points to</span>.</h1>
-        <p class="subhead">A Chinese-reading public-record screen and document-consistency audit for EU importers, dealers and sourcing teams paying a Chinese supplier. We read what is public, match it against your licence, quotation, invoice and bank details — and tell you plainly what is still missing and what we could not read.</p>
+        <p class="subhead">A Chinese-reading public-record screen and document-consistency audit for EU importers and sourcing teams paying a Chinese supplier. A 30% deposit on a USD 48,600 order is <strong>USD 14,580</strong> out the door. We read the licence and the public record in 中文, match your quotation, invoice, certificate and bank details — and give you a plain verdict: <strong>cleared, hold, or do not pay on this file</strong>.</p>
         <ul class="hero-stats" aria-label="Key facts">
           <li><b>2 business days</b><span>Mon–Fri 09:00–18:00 KST · after complete intake</span></li>
           <li><b>$99 / $149 / $249</b><span>flat, published · USD</span></li>
@@ -540,6 +564,7 @@
           <a class="btn" href="https://rosybloom01.gumroad.com/l/supplier-check-predeposit?utm_source=landing&amp;utm_medium=supplier_check&amp;utm_campaign=predeposit&amp;wanted=true" target="_blank" rel="noopener noreferrer">Buy the Pre-Deposit Check — $149</a>
           <a class="btn ghost" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">See the 6-page sample report (PDF)</a>
         </div>
+        <p class="hero-receive"><b>In the 6-page PDF you receive:</b> verdict &amp; risk score (Band A–D) · top three red flags with the evidence behind each · 6-document × 8-field consistency matrix · certificate checks at the issuing body (CE→NANDO, ISO→IAF CertSearch, lab→CNAS/ILAC) · conditions C1–C6 to close before the transfer · six copy-paste 中文 questions with English · and the full source-and-access log, including what we could not read.</p>
         <p class="hero-docs">
           <a href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener"><span class="dl">↓</span> Sample report — 6-page PDF (fictional company)</a>
           <a href="/supplier-check/downloads/supplier-check-7-questions-checklist.pdf" target="_blank" rel="noopener">Free 1-page checklist — 7 questions in 中文 →</a>
@@ -551,11 +576,11 @@
       <figure class="sample-shot">
         <span class="pdf-tag">Sample · page 1 of 6</span>
         <a class="frame" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">
-          <img src="/supplier-check/downloads/supplier-check-sample-report.p1.png" width="910" height="1287" alt="Page 1 of the sample Pre-Deposit China Supplier Check — fictional company Ningbo Example Machinery Co., Ltd.: verdict HOLD, risk score 59/100 Band C, top three flags and immediate next actions.">
+          <img src="/supplier-check/downloads/supplier-check-sample-report.p1.png" width="1365" height="1930" alt="Page 1 of the sample Pre-Deposit China Supplier Check — fictional company Ningbo Example Machinery Co., Ltd.: verdict HOLD, risk score 59/100 Band C, top three flags and immediate next actions.">
         </a>
         <figcaption>
           <span>Sample report — fictional company, illustrative values</span>
-          <a class="link-arrow" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Page 1 preview · View full 6-page sample PDF →</a>
+          <span><a class="link-arrow" href="#sample">See pages 1 &amp; 5 up close ↓</a> · <a class="link-arrow" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">View the full 6-page sample PDF →</a></span>
         </figcaption>
       </figure>
     </div>
@@ -776,36 +801,70 @@
 
   <!-- ============================== SAMPLE ============================== -->
   <section id="sample" class="sec">
-    <div class="wrap white">
-      <div>
+    <div class="wrap">
+      <div class="sec-head">
         <p class="eyebrow">The deliverable</p>
         <h2>Sample report — fictional company, real format</h2>
-        <p class="lede">A 6-page preview of the <b>Pre-Deposit China Supplier Check</b> for &ldquo;Ningbo Example Machinery Co., Ltd.&rdquo; (fictional), showing the filled-in evidence format: registry match, public-record table, invoice vs bank-beneficiary audit, red-flag table, risk score and pre-deposit checklist. Marked <b>SAMPLE / FICTIONAL</b>.</p>
-        <ul class="klist">
-          <li><b>Page 1 — Verdict &amp; top flags.</b> Engagement box, the HOLD sentence, risk score 59/100 · Band C, top three flags, next actions.</li>
-          <li><b>Page 2 — Identity &amp; licence.</b> Licence fields 中文 → English, USCC checksum, name-match table, business-scope read.</li>
-          <li><b>Page 3 — Public-record screen.</b> Source · URL · date/time read · result · limitation — including the buyer-assisted rows.</li>
-          <li><b>Page 4 — Document consistency audit.</b> 6×8 matrix, beneficiary vs seller vs contract party, certificate checks at source.</li>
-          <li><b>Page 5 — Red flags &amp; score.</b> Severity, finding, evidence, why it matters, what to ask; weighted score A–F.</li>
-          <li><b>Page 6 — Conditions C1–C6 &amp; 中文 follow-up.</b> Conditions, suggested payment milestones, six 中文 questions with English, full source log.</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn dark" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Open the 6-page sample report (PDF)</a>
-          <a class="btn ghost" href="/supplier-check/downloads/supplier-check-7-questions-checklist.pdf" target="_blank" rel="noopener">Free 1-page checklist — 7 questions in 中文 (PDF)</a>
-          <a class="link-arrow" href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" target="_blank" rel="noopener">Free 2-page checklist — 10 pre-deposit checks (PDF) →</a>
-          <a class="link-arrow" href="#pricing">See the pricing →</a>
-        </div>
+        <p class="lede">This is the report you receive, page for page: a 6-page PDF on <b>&ldquo;Ningbo Example Machinery Co., Ltd.&rdquo;</b> (fictional) with every field filled in — registry match, public-record table, invoice vs bank-beneficiary audit, red-flag table, risk score and pre-deposit checklist. Every page is stamped <b>SAMPLE / FICTIONAL</b>: no real supplier is described.</p>
       </div>
-      <figure class="sample-shot">
-        <span class="pdf-tag">Sample · page 2 of 6</span>
-        <a class="frame" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">
-          <img src="/supplier-check/downloads/supplier-check-sample-report.p2.png" width="910" height="1287" alt="Page 2 of the sample Pre-Deposit China Supplier Check — licence fields read in 中文, name-match table and other identity observations (fictional company)." loading="lazy">
-        </a>
-        <figcaption>
-          <span>Page 2 preview — licence read in 中文 · fictional company</span>
-          <a class="link-arrow" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">View full 6-page sample PDF →</a>
-        </figcaption>
-      </figure>
+
+      <div class="sample-gallery">
+        <figure class="preview-card">
+          <a class="pf" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener" aria-label="Open the 6-page sample report PDF — page 1: verdict and top three flags">
+            <img src="/supplier-check/assets/supplier-check-sample-01-verdict.png" width="1600" height="2328" alt="Sample report preview, page 1 of 6 (fictional company): verdict HOLD — do not send the USD 14,580 deposit until conditions C1–C4 are closed; risk score 59/100, Band C; top three flags with evidence; immediate next actions. Marked SAMPLE · FICTIONAL.">
+          </a>
+          <figcaption>
+            <b>Page 1 of 6 — Verdict &amp; top three flags</b>
+            <span>The verdict in one sentence (&ldquo;HOLD — do not send the USD 14,580 deposit&rdquo;), the risk score (59/100 · Band C), the three flags that matter most and this week&rsquo;s next actions.</span>
+            <a class="pf-link" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Open the 6-page PDF →</a>
+          </figcaption>
+        </figure>
+        <figure class="preview-card">
+          <a class="pf" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener" aria-label="Open the 6-page sample report PDF — page 5: red flags and weighted risk score">
+            <img src="/supplier-check/assets/supplier-check-sample-02-red-flags-score.png" width="1600" height="2328" alt="Sample report preview, page 5 of 6 (fictional company): seven red flags with severity, evidence, why it matters and what to ask — plus the weighted risk score across six areas (total 59/100, Band C). Marked SAMPLE · FICTIONAL." loading="lazy">
+          </a>
+          <figcaption>
+            <b>Page 5 of 6 — Red flags &amp; the weighted risk score</b>
+            <span>Seven red flags — severity, finding, evidence, why it matters, what to ask — and the six-area score with the published deduction schedule.</span>
+            <a class="pf-link" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Open the 6-page PDF →</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="sample-gallery-note"><b>SAMPLE / FICTIONAL:</b> the company, USCC, documents, certificate numbers, amounts, dates and every finding shown here are invented for illustration — not a real supplier. <a href="#scope">What this desk does — and does not — cover ↓</a></p>
+
+      <div class="white sample-body">
+        <div>
+          <p class="eyebrow muted">Page by page</p>
+          <h3>What is inside the 6-page report</h3>
+          <ul class="klist">
+            <li><b>Page 1 — Verdict &amp; top flags.</b> Engagement box, the HOLD sentence, risk score 59/100 · Band C, top three flags, next actions.</li>
+            <li><b>Page 2 — Identity &amp; licence.</b> Licence fields 中文 → English, USCC checksum, name-match table, business-scope read.</li>
+            <li><b>Page 3 — Public-record screen.</b> Source · URL · date/time read · result · limitation — including the buyer-assisted rows.</li>
+            <li><b>Page 4 — Document consistency audit.</b> 6×8 matrix, beneficiary vs seller vs contract party, certificate checks at source.</li>
+            <li><b>Page 5 — Red flags &amp; score.</b> Severity, finding, evidence, why it matters, what to ask; weighted score A–F.</li>
+            <li><b>Page 6 — Conditions C1–C6 &amp; 中文 follow-up.</b> Conditions, suggested payment milestones, six 中文 questions with English, full source log.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="https://rosybloom01.gumroad.com/l/supplier-check-predeposit?utm_source=landing&amp;utm_medium=supplier_check&amp;utm_campaign=predeposit&amp;wanted=true" target="_blank" rel="noopener noreferrer">Buy the Pre-Deposit Check — $149</a>
+            <a class="btn ghost" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Open the 6-page sample report (PDF)</a>
+          </div>
+          <p class="sample-links">
+            <a class="link-arrow" href="/supplier-check/downloads/supplier-check-7-questions-checklist.pdf" target="_blank" rel="noopener">Free 1-page checklist — 7 questions in 中文 (PDF) →</a>
+            <a class="link-arrow" href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" target="_blank" rel="noopener">Free 2-page checklist — 10 pre-deposit checks (PDF) →</a>
+            <a class="link-arrow" href="#pricing">See all pricing — $99 / $149 / $249 →</a>
+          </p>
+        </div>
+        <figure class="sample-shot">
+          <span class="pdf-tag">Sample · page 2 of 6</span>
+          <a class="frame" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">
+            <img src="/supplier-check/downloads/supplier-check-sample-report.p2.png" width="1365" height="1930" alt="Page 2 of the sample Pre-Deposit China Supplier Check — licence fields read in 中文, name-match table and other identity observations (fictional company)." loading="lazy">
+          </a>
+          <figcaption>
+            <span>Page 2 preview — licence read in 中文 · fictional company</span>
+            <a class="link-arrow" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">View full 6-page sample PDF →</a>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
