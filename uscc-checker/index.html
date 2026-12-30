@@ -425,6 +425,266 @@
     </div>
   </section>
 
+<style id="lead-report-style">
+  #leadReport{padding:40px 0}
+  #leadReport .lr-box{background:var(--card,#fff);border:1px solid var(--line,var(--rule,#e2ded4));border-radius:12px;padding:24px 24px 18px;max-width:820px}
+  #leadReport .lr-eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#a6452b);font-weight:700}
+  #leadReport .lr-h{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 8px;color:var(--ink,#141413)}
+  #leadReport .lr-sub{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft,var(--soft,#45433d));max-width:66ch}
+  #leadReport .lr-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink,#141413)}
+  #leadReport .lr-row{display:flex;flex-wrap:wrap;gap:10px}
+  #leadReport #lrEmail{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line-strong,var(--rule-strong,#b6c4d2));border-radius:8px;background:#fff;color:var(--ink,#141413)}
+  #leadReport #lrEmail:focus{outline:2px solid var(--accent,#a6452b);outline-offset:1px}
+  #leadReport .lr-btn{flex:0 0 auto;font:inherit;font-size:15px;font-weight:700;padding:11px 18px;border:0;border-radius:8px;background:var(--accent,#a6452b);color:#fff;cursor:pointer}
+  #leadReport .lr-btn:hover{filter:brightness(.94)}
+  #leadReport .lr-btn:disabled{opacity:.55;cursor:default}
+  #leadReport .lr-consent{display:flex;gap:8px;align-items:flex-start;margin:13px 0 0;font-size:13.5px;color:var(--ink,#141413);cursor:pointer}
+  #leadReport .lr-consent input{margin:3px 0 0;width:16px;height:16px;flex:none;accent-color:var(--accent,#a6452b)}
+  #leadReport .lr-turnstile{margin:12px 0 0}
+  #leadReport .lr-fine{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#6e6b62)}
+  #leadReport .lr-fine a{color:var(--accent,#a6452b)}
+  #leadReport .lr-status{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.2em}
+  #leadReport .lr-status.ok{color:var(--ok,#2f5b3c)}
+  #leadReport .lr-status.err{color:var(--red,#9d2c20)}
+  #leadReport .lr-status.info{color:var(--muted,#6e6b62);font-weight:500}
+  #leadReport .lr-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+  @media (max-width:560px){#leadReport .lr-box{padding:18px 16px 14px}#leadReport .lr-btn{flex:1 1 100%}}
+</style>
+
+<section class="sec-tight" id="leadReport" data-tool="uscc" data-endpoint="https://mcp.rosybloomstudio.com/api/lead-report" data-turnstile-sitekey="">
+  <div class="wrap">
+    <div class="lr-box">
+      <p class="lr-eyebrow">Free by email</p>
+      <h2 class="lr-h">Email me this result + the free checklist</h2>
+      <p class="lr-sub">The checker runs in your browser. When you press <b>Send report</b> we send <b>one</b> email: the free checklist PDF and a copy of the diagnosis shown on this page right now. No box needs ticking — the optional box below is only for occasional updates.</p>
+      <form id="lrForm" novalidate>
+        <label class="lr-label" for="lrEmail">Your email</label>
+        <div class="lr-row">
+          <input id="lrEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@company.com" aria-describedby="lrFine">
+          <button id="lrSubmit" type="submit" class="lr-btn">Send report</button>
+        </div>
+        <!-- honeypot: real visitors never see or fill this -->
+        <input class="lr-hp" type="text" name="website" id="lrWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="lr-consent" for="lrConsent">
+          <input type="checkbox" id="lrConsent" name="updatesOptIn" value="yes">
+          <span>Also send me occasional EU-compliance updates (no spam, unsubscribe anytime).</span>
+        </label>
+        <div id="lrTurnstile" class="lr-turnstile" hidden></div>
+        <p class="lr-fine" id="lrFine">We use this address to send this report. The box above is optional and unticked — if you tick it we will also send occasional EU-compliance updates, and every email has an unsubscribe link. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="/unsubscribe/">Unsubscribe</a>. What you typed in the checker (USCC code, names, coordinates) goes into the email only and is not stored on our server — we keep your email, the tool name and the verdict counts.</p>
+        <p id="lrStatus" class="lr-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script id="lead-report-script">
+(function () {
+  'use strict';
+  var sec = document.getElementById('leadReport');
+  if (!sec) return;
+  var TOOL = sec.getAttribute('data-tool');
+  var ENDPOINT = sec.getAttribute('data-endpoint');
+  var SITEKEY = sec.getAttribute('data-turnstile-sitekey') || '';
+  var form = document.getElementById('lrForm');
+  var emailEl = document.getElementById('lrEmail');
+  var consentEl = document.getElementById('lrConsent');
+  var statusEl = document.getElementById('lrStatus');
+  var btn = document.getElementById('lrSubmit');
+  var hp = document.getElementById('lrWebsite');
+  var tsWrap = document.getElementById('lrTurnstile');
+  var tsToken = '';
+  var sending = false;
+
+  function txt(sel) { var el = document.querySelector(sel); return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function val(id) { var el = document.getElementById(id); return el && typeof el.value === 'string' ? el.value : ''; }
+  function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
+  function count(sel) { return document.querySelectorAll(sel).length; }
+  function show(kind, msg) { statusEl.className = 'lr-status ' + kind; statusEl.textContent = msg; }
+
+  /* ---------- USCC Checker: read the result that is already on the page ---------- */
+  function usccSummary() {
+    var vEl = document.getElementById('verdict');
+    var cls = vEl ? vEl.className : '';
+    var verdict = '';
+    ['stop', 'ask', 'ok', 'partial', 'empty'].forEach(function (v) {
+      if (new RegExp('(^|\\s)' + v + '(\\s|$)').test(cls)) verdict = v;
+    });
+    function titles(sel, sev, max) {
+      var out = [];
+      var nodes = document.querySelectorAll('#findings .finding.' + sel + ' .ft');
+      for (var i = 0; i < nodes.length && out.length < max; i++) out.push({ sev: sev, title: (nodes[i].textContent || '').trim() });
+      return out;
+    }
+    var fs = titles('red', 'stop', 4).concat(titles('amber', 'ask', 4), titles('ok', 'pass', 4)).slice(0, 8);
+    var agree = 0;
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(txt('#agreeRow'));
+    if (m) agree = parseInt(m[1], 10) || 0;
+    return {
+      verdict: verdict,
+      verdictLabel: txt('#verdictLabel'),
+      headline: txt('#verdictTitle'),
+      counts: { stop: count('#findings .finding.red'), ask: count('#findings .finding.amber'), pass: count('#findings .finding.ok') },
+      findings: fs,
+      uscc: {
+        code: val('uscc'),
+        namesAgree: agree,
+        namesEntered: {
+          licence: val('licenceName').trim() !== '',
+          bank: val('bankName').trim() !== '',
+          pi: val('piName').trim() !== '',
+          contract: val('contractName').trim() !== ''
+        },
+        bankRegion: val('bankRegion'),
+        personal: checked('optPersonal'),
+        emailChanged: checked('optEmailChanged'),
+        haveDoc: checked('optHaveDoc'),
+        zhChars: val('zhOut').length
+      }
+    };
+  }
+
+  /* ---------- EUDR Coordinate Checker: read the result that is already on the page ---------- */
+  function eudrSummary() {
+    var vEl = document.querySelector('#resultBody .verdict');
+    var cls = vEl ? vEl.className : '';
+    var verdict = '';
+    // the page's verdict classes are v-red / v-amber / v-green / v-neutral
+    if (/(^|\s)v-red(\s|$)/.test(cls)) verdict = 'red';
+    else if (/(^|\s)v-amber(\s|$)/.test(cls)) verdict = 'amber';
+    else if (/(^|\s)v-green(\s|$)/.test(cls)) verdict = 'ok';
+    else if (/(^|\s)v-neutral(\s|$)/.test(cls)) verdict = 'neutral';
+    function titles(sel, sev, max) {
+      var out = [];
+      var nodes = document.querySelectorAll('#findings li.finding.' + sel + ' .fbody b');
+      for (var i = 0; i < nodes.length && out.length < max; i++) out.push({ sev: sev, title: (nodes[i].textContent || '').trim() });
+      return out;
+    }
+    var fs = titles('lv-red', 'red', 4).concat(titles('lv-amber', 'amber', 4), titles('lv-pass', 'pass', 4)).slice(0, 8);
+    var srcEl = document.querySelector('input[name="source"]:checked');
+    var coordRaw = val('coord');
+    var lines = coordRaw.split(/\r?\n/).filter(function (s) { return s.trim() !== ''; });
+    var firstLine = lines.length ? lines[0].trim() : '';
+    var areaStr = val('area').trim();
+    var areaHa = areaStr === '' ? null : Number(areaStr);
+    if (areaHa !== null && !isFinite(areaHa)) areaHa = null;
+    var inside = null;
+    var chips = document.querySelectorAll('#resultBody .meta .mchip');
+    for (var i = 0; i < chips.length; i++) {
+      var t = chips[i].textContent || '';
+      if (t.indexOf('Inside the GCJ-02 zone') >= 0) inside = true;
+      else if (t.indexOf('Outside the GCJ-02 zone') >= 0) inside = false;
+    }
+    return {
+      verdict: verdict,
+      verdictLabel: txt('#resultBody .v-tag'),
+      headline: txt('#resultBody .v-title'),
+      counts: {
+        red: count('#findings li.finding.lv-red'),
+        amber: count('#findings li.finding.lv-amber'),
+        pass: count('#findings li.finding.lv-pass'),
+        note: count('#findings li.finding.lv-note')
+      },
+      findings: fs,
+      eudr: {
+        kind: lines.length > 1 ? 'polygon' : 'point',
+        vertices: Math.max(1, lines.length),
+        coord: firstLine.slice(0, 120),
+        source: srcEl ? srcEl.value : 'unknown',
+        areaHa: areaHa,
+        mixed: checked('mixed'),
+        confirmed: checked('confirmed'),
+        insideChina: inside
+      }
+    };
+  }
+
+  function buildSummary() {
+    return TOOL === 'eudr' ? eudrSummary() : usccSummary();
+  }
+
+  function nothingToSend(sum) {
+    if (TOOL === 'eudr') return sum.verdict === 'neutral' || sum.verdict === '' || !sum.eudr.coord;
+    return sum.verdict === 'empty' || sum.verdict === '';
+  }
+
+  /* exposed for the local QA script (tests/test_ui_snippet.py) */
+  window.__leadReport = { tool: TOOL, buildSummary: buildSummary, nothingToSend: nothingToSend };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var email = (emailEl.value || '').trim().toLowerCase();
+    if (!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) || email.length > 254) {
+      show('err', 'Enter a valid email address (e.g. you@company.com).');
+      emailEl.focus();
+      return;
+    }
+    var summary = buildSummary();
+    if (nothingToSend(summary)) {
+      show('err', TOOL === 'eudr' ? 'Paste a coordinate in the checker first — the email is built from the result.' : 'Enter the USCC code in the checker first — the email is built from the result.');
+      return;
+    }
+    sending = true;
+    btn.disabled = true;
+    show('info', 'Sending…');
+    var payload = {
+      email: email,
+      tool: TOOL,
+      updatesOptIn: !!(consentEl && consentEl.checked),
+      summary: summary,
+      website: hp ? hp.value : '',
+      turnstileToken: tsToken,
+      source: location.href
+    };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.json().catch(function () { return { ok: false, error: 'server_error' }; }).then(function (j) {
+          return { status: r.status, json: j || {} };
+        });
+      })
+      .then(function (res) {
+        sending = false;
+        btn.disabled = false;
+        var j = res.json || {};
+        if (res.status === 200 && j.ok) show('ok', j.message || 'Check your inbox — your report is on its way.');
+        else show('err', j.message || ('Could not send the email (' + (j.error || res.status) + '). Please try again.'));
+        if (SITEKEY && window.turnstile) {
+          try { window.turnstile.reset(); } catch (e) {}
+          tsToken = '';
+        }
+      })
+      .catch(function () {
+        sending = false;
+        btn.disabled = false;
+        show('err', 'Network error — please try again.');
+      });
+  });
+
+  /* ---------- Turnstile (optional; rendered only when a site key is set) ---------- */
+  function loadTurnstile() {
+    if (!SITEKEY) return;
+    tsWrap.hidden = false;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      try {
+        window.turnstile.render(tsWrap, {
+          sitekey: SITEKEY,
+          action: 'lead_report',
+          callback: function (t) { tsToken = t; },
+          'expired-callback': function () { tsToken = ''; },
+          'error-callback': function () { tsToken = ''; }
+        });
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+  loadTurnstile();
+})();
+</script>
+
   <!-- ============================== LIMITS ============================== -->
   <section class="sec band" id="limits">
     <div class="wrap">
