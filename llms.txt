@@ -22,6 +22,7 @@ Site: https://rosybloomstudio.com/
 - [Treaty withholding tax (조세조약 원천징수)](https://rosybloomstudio.com/treaty-wht/): Korean-language brief on treaty withholding rates for dividends, interest and royalties — 10-country detail plus a 97-treaty-country table (2026).
 - [US Export Tariff](https://rosybloomstudio.com/us-tariff/): HTS rates for 10 Korean export products and the 12.5% floor (2026 HTS) — Korean-language.
 - [CosIng Watch](https://rosybloomstudio.com/cosing-watch/): free EU CosIng Annex II–VI ingredient lookup and public change log; email watchlist alerts (paid Pro $19/month, Team $49/month) and Formula Watch for INCI formula scanning ($39/month).
+- [USCC Checker](https://rosybloomstudio.com/uscc-checker/): free browser tool that decodes a Chinese 18-character Unified Social Credit Code under GB 32100-2015 (registration department, entity type, province/city, entity identifier, MOD 31-1 check character), compares the business-licence name against the bank beneficiary, proforma invoice and contract for red flags, and drafts the 中文 message to send the supplier. Runs in your browser; does not query GSXT (gsxt.gov.cn blocks access from outside mainland China). Not legal advice.
 - [Guides](https://rosybloomstudio.com/guides/): explainers and data briefs on US export tariffs, treaty withholding, 1688 sourcing margins, US/UK/Canada rental income tax and Korea data APIs.
 - [APIs](https://rosybloomstudio.com/apis/): Korea data APIs — KOSPI/KOSDAQ disclosures, crypto kimchi premium, KOFIC box office and China beauty compliance data.
 

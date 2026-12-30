@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- RosyBloom Studio · USCC Checker · live 2026-12-30 -->
+<title>USCC Checker (GB 32100-2015) — China Supplier Red-Flag Check</title>
+<meta name="description" content="Paste the 18-character Unified Social Credit Code (统一社会信用代码) from a Chinese business licence: check the GB 32100-2015 check character, decode the registry, entity type, province and city, compare the licence name against the bank beneficiary, the PI and the contract — and get the 中文 message to send your supplier. Free, runs in your browser. Not a GSXT lookup.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://rosybloomstudio.com/uscc-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USCC Checker — China supplier identity &amp; red-flag check (GB 32100-2015)">
+<meta property="og:description" content="Decode a Chinese Unified Social Credit Code, check its GB 32100-2015 check character, compare the licence, bank beneficiary, PI and contract names, and draft the 中文 message to the supplier.">
+<meta property="og:url" content="https://rosybloomstudio.com/uscc-checker/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --navy:#0b2239; --navy-2:#123553;
+    --ink:#0b2239; --ink-soft:#31465c; --muted:#5f7185;
+    --paper:#f4f7f9; --band:#e9eff4; --card:#ffffff;
+    --line:#d7e0e8; --line-strong:#b6c4d2;
+    --accent:#7A3B48; --accent-dark:#5B2A35; --accent-bright:#A6596A; --accent-tint:#F5E6E9; --accent-soft:#D8AEBA;
+    --green:#3f6b4a; --gold:#a67822;
+    --red:#9d2c20; --red-tint:#f8e7e4; --amber:#8a6118; --amber-tint:#fbf1dc;
+    --ok:#2f5b3c; --ok-tint:#e7f0e9; --info:#2c4a65; --info-tint:#e6eef5;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1160px; --pad:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-dark);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  section{scroll-margin-top:76px}
+  .sec{padding:72px 0}
+  .sec-tight{padding:44px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 14px}
+  .eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:var(--accent)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.18;margin:0 0 14px;color:var(--ink)}
+  h1{font-size:clamp(30px,5vw,52px)}
+  h2{font-size:clamp(24px,3.2vw,36px)}
+  h3{font-size:20px;margin-bottom:8px}
+  h1 .q{font-style:italic;color:var(--accent-dark)}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+  .micro{font-size:12px;color:var(--muted);line-height:1.5}
+  .mono{font-family:var(--mono)}
+
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
+  .brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-family:var(--serif);font-size:18px}
+  .brand span{font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
+  .nav a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--navy-2);color:#fff}
+  .btn.accent{background:var(--accent);border-color:var(--accent)}
+  .btn.accent:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .btn.sm{padding:7px 13px;font-size:12.5px}
+  .btn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-soft)}
+
+  /* hero */
+  .hero{padding:54px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .subhead{font-size:17.5px;color:var(--ink-soft);max-width:62ch}
+  .hero-stats{list-style:none;display:flex;gap:22px;flex-wrap:wrap;padding:0;margin:20px 0 22px}
+  .hero-stats li{display:flex;flex-direction:column;border-left:2px solid var(--accent);padding-left:11px}
+  .hero-stats b{font-size:15px}
+  .hero-stats span{font-size:12px;color:var(--muted)}
+  .hero-fineprint{font-size:12.5px;color:var(--muted);max-width:70ch}
+  .note{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;font-size:13.5px;color:var(--ink-soft)}
+  .note b{color:var(--ink)}
+  .note.red{border-color:#e6c3bd;background:var(--red-tint)}
+  .note.amber{border-color:#e6d3a8;background:var(--amber-tint)}
+  .note.ok{border-color:#c2d7c8;background:var(--ok-tint)}
+
+  /* tool */
+  .tool-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;align-items:start}
+  .tool-grid > *{min-width:0}
+  .hero-grid > *{min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 0 rgba(11,34,57,.03)}
+  .card + .card{margin-top:20px}
+  .step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;flex:none}
+  .step-head h2{font-size:22px;margin:0}
+  label.fl{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 4px}
+  label.fl .hint{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  input[type=text], select, textarea{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px}
+  input[type=text]:focus, select:focus, textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  #uscc{font-family:var(--mono);font-size:21px;letter-spacing:.14em;text-transform:uppercase}
+  .row-between{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{font-size:12px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;cursor:pointer;font-family:inherit;color:var(--ink-soft)}
+  .chip:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+  /* 18-box strip */
+  .strip-wrap{margin:16px 0 8px;overflow-x:auto;max-width:100%;padding-bottom:4px}
+  .strip{display:grid;grid-template-columns:repeat(18,minmax(24px,1fr));gap:4px;min-width:540px}
+  .strip .cell{position:relative;height:46px;border:1px solid var(--line-strong);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:19px;font-weight:700;background:#fff;color:var(--ink)}
+  .strip .cell i{position:absolute;top:2px;left:4px;font-style:normal;font-size:8.5px;color:var(--muted);font-family:var(--sans);font-weight:600}
+  .strip .cell.dept{background:#e8eef7;border-color:#b6c6db}
+  .strip .cell.cat{background:#e8eef7;border-color:#b6c6db}
+  .strip .cell.div{background:#eef3ec;border-color:#c3d3c1}
+  .strip .cell.org{background:#f6efe6;border-color:#d9c7ac}
+  .strip .cell.chk{background:var(--accent-tint);border-color:var(--accent-soft)}
+  .strip .cell.bad{outline:2px solid var(--red);color:var(--red)}
+  .strip .cell.empty{color:#b9c5d1;font-weight:400}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+
+  /* decode */
+  .decode{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .decode .drow{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px}
+  .decode .drow:first-child{border-top:0}
+  .decode .dk{color:var(--muted);font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+  .decode .dv b{font-weight:700}
+  .decode .dv code{font-family:var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;margin-top:12px}
+  .status-pill.ok{background:var(--ok-tint);color:var(--ok);border:1px solid #bcd5c3}
+  .status-pill.red{background:var(--red-tint);color:var(--red);border:1px solid #e3bdb7}
+  .status-pill.amber{background:var(--amber-tint);color:var(--amber);border:1px solid #e2cfa2}
+  .status-pill.info{background:var(--info-tint);color:var(--info);border:1px solid #bfd2e2}
+
+  /* names grid */
+  .names{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .opt-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px}
+  .opt-row label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft);max-width:46ch}
+  .opt-row input{margin-top:3px}
+  .sel-inline{max-width:280px}
+
+  /* verdict + findings */
+  .result{position:sticky;top:74px}
+  .verdict{border-radius:16px;padding:20px 20px 16px;border:1px solid var(--line);background:var(--card)}
+  .verdict .vlabel{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;margin:0 0 4px}
+  .verdict h2{font-size:26px;margin:0 0 4px}
+  .verdict.stop{background:var(--red-tint);border-color:#e0b7b1}
+  .verdict.stop .vlabel,.verdict.stop h2{color:var(--red)}
+  .verdict.ask{background:var(--amber-tint);border-color:#e1cda0}
+  .verdict.ask .vlabel,.verdict.ask h2{color:var(--amber)}
+  .verdict.ok{background:var(--ok-tint);border-color:#bcd5c3}
+  .verdict.ok .vlabel,.verdict.ok h2{color:var(--ok)}
+  .verdict.partial,.verdict.empty{background:var(--info-tint);border-color:#bfd2e2}
+  .verdict.partial .vlabel,.verdict.partial h2,.verdict.empty .vlabel,.verdict.empty h2{color:var(--info)}
+  .agree{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px;color:var(--ink-soft)}
+  .agree b{font-size:15px;color:var(--ink)}
+
+  .fgroup{margin-top:14px}
+  .ftag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:14px 0 6px}
+  .finding{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .finding.red{border-left-color:var(--red);background:#fffafa}
+  .finding.amber{border-left-color:var(--gold);background:#fffdf7}
+  .finding.ok{border-left-color:var(--green)}
+  .finding.info{border-left-color:#8aa4bb}
+  .finding .ft{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 2px}
+  .finding .fd{font-size:13px;color:var(--ink-soft);margin:0}
+  .finding .fd code{font-family:var(--mono);font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  .empty-note{font-size:13px;color:var(--muted)}
+
+  .zh-box{margin-top:18px}
+  .zh-box textarea{font-size:14px;line-height:1.65;min-height:150px;font-family:var(--sans)}
+  .zh-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .zh-head h3{font-size:16px;margin:0}
+  .checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .checks button{font-family:inherit}
+  .copy-ok{font-size:12px;color:var(--green);margin-left:6px}
+
+  /* table */
+  table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tbl-wrap{overflow-x:auto;max-width:100%}
+  .tbl{min-width:620px}
+  .tbl th,.tbl td{padding:9px 11px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tbl thead th{background:var(--band);border-top:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+  .tbl td:first-child{font-weight:600;white-space:nowrap}
+  .tbl code{font-family:var(--mono);font-size:12px}
+
+  /* patterns */
+  .pat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .pat{border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;background:#fff}
+  .pat .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--green);margin-bottom:4px}
+  .pat .zh{margin-top:8px;font-size:13px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:8px 10px;color:var(--ink-soft)}
+
+  /* CTA / pricing */
+  .cta-band{background:var(--navy);color:#eef4f9}
+  .cta-band h2,.cta-band h3{color:#fff}
+  .cta-band .eyebrow{color:#f0c9d2}.cta-band .eyebrow::before{background:#f0c9d2}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 18px}
+  .plan{background:#fff;color:var(--ink);border-radius:14px;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column}
+  .plan .amt{font-family:var(--serif);font-size:32px;margin:4px 0 2px}
+  .plan .per{font-size:12px;color:var(--muted)}
+  .plan .name{font-weight:700;font-size:15px}
+  .plan p{font-size:13px;color:var(--ink-soft)}
+  .plan .btn{margin-top:auto;justify-content:center}
+  .plan.best{outline:3px solid var(--accent-soft)}
+  .plan .tag{display:inline-block;font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .fine{font-size:12px;color:#a9bfd1}
+
+  /* faq */
+  details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;margin-bottom:10px}
+  details.faq summary{cursor:pointer;font-weight:700;font-size:15px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--accent);font-weight:600}
+  details.faq[open] summary::after{content:"−"}
+  details.faq .a{padding:0 0 14px;font-size:14px;color:var(--ink-soft)}
+
+  footer.foot{padding:34px 0 46px;font-size:12.5px;color:var(--muted)}
+  footer.foot .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:980px){
+    .hero-grid,.tool-grid{grid-template-columns:1fr}
+    .result{position:static}
+    .nav{display:none}
+    .price-grid{grid-template-columns:1fr}
+    .pat-grid{grid-template-columns:1fr}
+    .names{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .hero-stats{gap:14px}
+    .decode .drow{grid-template-columns:1fr;gap:2px}
+    .card{padding:18px 16px 14px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebApplication","name":"Pre-Deposit USCC Identity & Red-Flag Checker","url":"https://rosybloomstudio.com/uscc-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RosyBloom Studio","url":"https://rosybloomstudio.com/"},"description":"Decodes a Chinese Unified Social Credit Code under GB 32100-2015, checks the MOD 31-1 check character, and flags name mismatches between the business licence, bank beneficiary, proforma invoice and contract. Does not query GSXT."},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Does this tool search GSXT (国家企业信用信息公示系统)?","acceptedAnswer":{"@type":"Answer","text":"No. This page runs in your browser and never contacts GSXT. GSXT refuses connections from outside mainland China (we measured HTTP 403), so we do not claim a registry lookup. We tell you what the code itself proves — and what it does not."}},
+      {"@type":"Question","name":"Does a valid check character mean the company is real?","acceptedAnswer":{"@type":"Answer","text":"No. The 18th character is a function of the first 17, so anyone can compute a passing code. A pass means the code is well-formed under GB 32100-2015, not that a company is registered under it. Confirm existence in GSXT from mainland China or with a paid screen."}},
+      {"@type":"Question","name":"What is a Unified Social Credit Code (统一社会信用代码)?","acceptedAnswer":{"@type":"Answer","text":"The 18-character legal identifier of a Chinese entity under GB 32100-2015: 1 registration-department code, 1 entity-category code, 6 digits of the registering authority's administrative division (GB/T 2260), 9 characters of entity identifier (GB 11714 organisation code) and 1 MOD 31-1 check character."}},
+      {"@type":"Question","name":"Why do the PI, contract and bank beneficiary names differ?","acceptedAnswer":{"@type":"Answer","text":"They often do, legitimately: a trading company can sell goods made by a factory; a Hong Kong affiliate can invoice; an export agent can collect foreign exchange; a group company can collect on the seller's behalf. Each is normal only if a document links the names. Ask for the document or treat it as a red flag."}},
+      {"@type":"Question","name":"Is a Hong Kong bank account a red flag?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. If the Hong Kong company issues the PI and signs the contract, it is your seller. If it only receives the money, it is a third party until a bank name confirmation or a chopped payment-authorisation letter links it."}},
+      {"@type":"Question","name":"What if the supplier asks for a personal account?","acceptedAnswer":{"@type":"Answer","text":"Treat it as a hard stop. Goods-trade foreign exchange should go to the company's own account. Ask for a company account in the licence holder's name."}},
+      {"@type":"Question","name":"Does the tool store my data?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Nothing you type is sent anywhere; there is no analytics script or API call in this page."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RosyBloom Studio — Pre-Deposit China Supplier Check">
+      <b>RosyBloom Studio</b>
+      <span>PRE-DEPOSIT CHINA SUPPLIER CHECK</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#checker">Checker</a>
+      <a href="#limits">What a pass does not mean</a>
+      <a href="#anatomy">USCC anatomy</a>
+      <a href="#patterns">When names differ</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn accent" href="#human-check">Human check — $99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Free tool · GB 32100-2015 · no signup · runs in your browser</p>
+        <h1>Before the deposit leaves: check <span class="q">the USCC and the four names</span> on your Chinese deal.</h1>
+        <p class="subhead">Paste the 18-character Unified Social Credit Code (统一社会信用代码) from the business licence. We decode it the way GB 32100-2015 defines it, test its check character, compare the licence name against the bank beneficiary, the proforma invoice and the contract — and draft the 中文 message asking your supplier to fix whatever does not match.</p>
+        <ul class="hero-stats" aria-label="Key facts">
+          <li><b>18 characters → 5 segments</b><span>registry · type · division · identifier · check</span></li>
+          <li><b>4 names compared</b><span>licence · bank · PI · contract</span></li>
+          <li><b>中文 message</b><span>generated from the mismatches found</span></li>
+          <li><b>Free</b><span>no signup · nothing sent anywhere</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn accent" href="#checker">Open the checker</a>
+          <a class="btn ghost" href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">See the full Pre-Deposit China Supplier Check →</a>
+        </div>
+        <p class="hero-fineprint"><b>Honest scope.</b> This page does not query GSXT (国家企业信用信息公示系统). A passing check character proves the 18 characters fit the GB 32100-2015 rule — not that a company is registered under them. Informational only; not legal advice. For a human-read record screen in 中文 before you pay, see the paid check below.</p>
+      </div>
+      <aside class="note" aria-label="Quick summary">
+        <p><b>What you get in one screen</b></p>
+        <p>① The code decoded: registration authority, entity type, province &amp; city, entity identifier, check character.</p>
+        <p>② A mismatch grid: licence name vs <b>bank beneficiary</b> vs <b>PI seller</b> vs <b>contract party</b>.</p>
+        <p>③ Red flags from the practical playbook: personal account, Hong Kong beneficiary that is not the seller, a bank detail changed by email, English-only names.</p>
+        <p>④ A ready-to-send <b>中文 确认 message</b> that asks for exactly the documents that close each gap.</p>
+        <p class="micro" style="margin-bottom:0">Works offline · nothing typed leaves your device.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================== CHECKER ============================== -->
+  <section class="sec-tight" id="checker">
+    <div class="wrap tool-grid">
+
+      <div>
+        <!-- STEP 1 -->
+        <div class="card">
+          <div class="step-head"><span class="step-num">1</span><h2>The code from the licence</h2></div>
+          <p class="small muted">Copy the 18 characters printed under 统一社会信用代码 on the 营业执照. Spaces and hyphens are ignored; letters are upper-cased.</p>
+          <label class="fl" for="uscc">Unified Social Credit Code (统一社会信用代码)
+            <span class="hint">Example from the GB 32100-2015 appendix: 91350100M000100Y43</span>
+          </label>
+          <input id="uscc" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="91350100M000100Y43" aria-describedby="usccStatus">
+
+          <div class="chips">
+            <button type="button" class="chip" id="btnExample">Load the GB 32100 example</button>
+            <button type="button" class="chip" id="btnDemo">Load a red-flag demo</button>
+            <button type="button" class="chip" id="btnClear">Clear all</button>
+          </div>
+
+          <div class="strip-wrap" aria-hidden="true">
+            <div class="strip" id="strip"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#e8eef7"></i>1 Registry dept.</span>
+            <span><i style="background:#e8eef7"></i>2 Category</span>
+            <span><i style="background:#eef3ec"></i>3–8 Authority division</span>
+            <span><i style="background:#f6efe6"></i>9–17 Entity identifier</span>
+            <span><i style="background:#F5E6E9"></i>18 Check character</span>
+          </div>
+
+          <div class="decode" id="decode" aria-live="polite"></div>
+          <div id="usccStatus"></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="card">
+          <div class="step-head"><span class="step-num">2</span><h2>The four names on the deal</h2></div>
+          <p class="small muted">Type each name <b>exactly as printed</b>, 中文 where the document has 中文. The licence name is the reference. English-only names cannot be matched character-for-character — the tool says so instead of guessing.</p>
+
+          <label class="fl" for="licenceName">Licence name — 企业名称 on the 营业执照
+            <span class="hint">The legal name registered with the market regulator (SAMR)</span>
+          </label>
+          <input id="licenceName" type="text" autocomplete="off" placeholder="e.g. 福州示例机械有限公司">
+
+          <label class="fl" for="bankName">Bank beneficiary — 户名 on the bank instruction / PI payment block
+            <span class="hint">The account holder that receives your wire</span>
+          </label>
+          <input id="bankName" type="text" autocomplete="off" placeholder="e.g. 福州示例机械有限公司">
+
+          <label class="fl" for="piName">Seller on the PI / CI — 形式发票 · 商业发票
+            <span class="hint">The party named as seller on the proforma invoice</span>
+          </label>
+          <input id="piName" type="text" autocomplete="off" placeholder="e.g. 福州示例机械有限公司">
+
+          <label class="fl" for="contractName">Contract party — 合同 买方 / 卖方
+            <span class="hint">The party that signs and is bound to deliver</span>
+          </label>
+          <input id="contractName" type="text" autocomplete="off" placeholder="e.g. 福州示例机械有限公司">
+
+          <div class="names">
+            <div>
+              <label class="fl" for="usccPapers">USCC printed on the PI or contract (optional)
+                <span class="hint">If it is printed, it must equal the licence code</span>
+              </label>
+              <input id="usccPapers" type="text" autocomplete="off" spellcheck="false" style="font-family:var(--mono)" placeholder="Same 18 characters?">
+            </div>
+            <div>
+              <label class="fl" for="bankRegion">Bank account country / region</label>
+              <select id="bankRegion" class="sel-inline">
+                <option value="">— choose if known —</option>
+                <option value="mainland">Mainland China</option>
+                <option value="hk">Hong Kong</option>
+                <option value="other">Other third country (SG, UK, BVI …)</option>
+                <option value="unsure">Not sure / look at the SWIFT or IBAN</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="opt-row">
+            <label><input type="checkbox" id="optPersonal"> This is a <b>personal account</b> (个人账户)</label>
+            <label><input type="checkbox" id="optEmailChanged"> Bank details were <b>changed by email</b> after the order started</label>
+            <label><input type="checkbox" id="optHaveDoc"> We hold a bank name confirmation or a chopped payment-authorisation letter from the seller</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result">
+        <div class="verdict partial" id="verdict" aria-live="polite">
+          <p class="vlabel" id="verdictLabel">RESULT</p>
+          <h2 id="verdictTitle">Start with the USCC</h2>
+          <p id="verdictSub" class="small" style="margin:0"></p>
+          <div class="agree" id="agreeRow"></div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <div class="row-between"><h3 style="margin:0">Findings</h3><span class="micro" id="findingCount"></span></div>
+          <div id="findings" class="fgroup"></div>
+
+          <div class="zh-box">
+            <div class="zh-head">
+              <h3>中文 message to send the supplier</h3>
+              <button class="btn ghost sm" id="btnCopyZh" type="button">Copy 中文</button>
+            </div>
+            <p class="micro" style="margin-bottom:6px">Generated from the flags above. Review it before sending; add your name and order number.</p>
+            <textarea id="zhOut" readonly rows="9" aria-label="Chinese message to the supplier"></textarea>
+            <div class="checks">
+              <button class="btn ghost sm" id="btnSelectZh" type="button">Select all</button>
+              <span class="copy-ok" id="copyMsg" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note amber" style="margin-top:18px">
+          <b>Need a human to read the records in 中文?</b><br>
+          <span class="small">The <a href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">Pre-Deposit China Supplier Check</a> reads accessible public records, matches the licence, quotation, PI, contract and bank instruction, and tells you what could not be read — in 2 business days, from <b>$99</b>.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== LIMITS ============================== -->
+  <section class="sec band" id="limits">
+    <div class="wrap">
+      <p class="eyebrow">Honest limits</p>
+      <h2>What a valid code does <span class="q">not</span> prove</h2>
+      <p class="subhead">A USCC is a format, not a certificate of existence. Here is exactly what this page can and cannot tell you.</p>
+      <div class="pat-grid" style="margin-top:22px">
+        <div class="pat">
+          <div class="k" style="color:var(--red)">Limit 01</div>
+          <h3>A passing check character is not proof of a real company</h3>
+          <p class="small">The 18th character is just a MOD 31-1 function of the first 17 — anyone can compute it. A made-up code can pass. A pass only says the 18 characters follow GB 32100-2015.</p>
+        </div>
+        <div class="pat">
+          <div class="k" style="color:var(--red)">Limit 02</div>
+          <h3>We do not search GSXT (国家企业信用信息公示系统)</h3>
+          <p class="small">GSXT blocks connections from outside mainland China. We measured it: <code>gsxt.gov.cn</code> returned HTTP 403 from our environment (2026-12-29). So this page never says “company verified”. Paste the code into GSXT from a mainland connection yourself, or order a screen that says what it could and could not read.</p>
+        </div>
+        <div class="pat">
+          <div class="k" style="color:var(--gold)">Limit 03</div>
+          <h3>English trading names cannot be matched to the 中文 legal name</h3>
+          <p class="small">“Fuzhou Example Machinery Co., Ltd.” and 福州示例机械有限公司 may be the same company — or not. The tool flags an English-only document as a gap to close, not as a match.</p>
+        </div>
+        <div class="pat">
+          <div class="k" style="color:var(--gold)">Limit 04</div>
+          <h3>Address, legal representative, business scope, certificates</h3>
+          <p class="small">Those are read from the licence image and the registers, not from the code. A factory claim needs 经营范围 with 制造 / 加工 / 生产 — check the licence itself.</p>
+        </div>
+        <div class="pat">
+          <div class="k">Limit 05</div>
+          <h3>Traditional vs simplified characters</h3>
+          <p class="small">A Hong Kong document may use traditional characters for a mainland name. The tool normalises punctuation, width and spaces — not traditional ↔ simplified conversion. If the difference looks like script, ask for the 中文 name exactly as on the licence.</p>
+        </div>
+        <div class="pat">
+          <div class="k">Limit 06</div>
+          <h3>The division lookup is a 2024-era GB/T 2260 snapshot</h3>
+          <p class="small">Province and city names come from the public GB/T 2260 dataset (342 prefecture codes). A brand-new or renamed district may show as “city not in dataset” — it does not make the code invalid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ANATOMY ============================== -->
+  <section class="sec" id="anatomy">
+    <div class="wrap">
+      <p class="eyebrow">GB 32100-2015</p>
+      <h2>Anatomy of the 18 characters</h2>
+      <p class="subhead">The Unified Social Credit Code (法人和其他组织统一社会信用代码) is fixed by GB 32100-2015, with Amendment No. 1 adding the department codes 2–4, 6–8, A and N. Alphabet: digits plus upper-case letters, <b>excluding I, O, S, V and Z</b> (31 characters).</p>
+      <div class="tbl-wrap"><table class="tbl" style="margin-top:20px">
+        <thead><tr><th>Positions</th><th>Segment</th><th>Rule</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>登记管理部门代码<br><span class="muted small">Registration department</span></td><td>Table 2 of GB 32100</td><td><code>9</code> = market regulation (called 工商 in the 2015 text) → 市场监督管理局. <code>5</code> = civil affairs (social organisations, foundations). <code>1</code> = establishment office (public institutions). <code>Y</code> = other.</td></tr>
+          <tr><td>2</td><td>机构类别代码<br><span class="muted small">Entity category</span></td><td>Table 3, paired with position 1</td><td>For <code>9</code>: <code>1</code> enterprise (企业), <code>2</code> individual business (个体工商户), <code>3</code> farmers’ cooperative (农民专业合作社).</td></tr>
+          <tr><td>3–8</td><td>登记管理机关行政区划码<br><span class="muted small">Authority division</span></td><td>GB/T 2260 six-digit code</td><td>Where the registering authority sits: 350100 → Fujian Province · Fuzhou. This is the registry’s location, not necessarily the factory.</td></tr>
+          <tr><td>9–17</td><td>主体标识码<br><span class="muted small">Entity identifier</span></td><td>GB 11714 organisation code (its own check character at position 17)</td><td>The old 组织机构代码. We also verify its internal GB 11714 check character as an advisory.</td></tr>
+          <tr><td>18</td><td>校验码<br><span class="muted small">Check character</span></td><td>GB/T 17710 MOD 31-1</td><td><code>C18 = (31 − Σ(Ci × Wi) mod 31) mod 31</code> with weights <code>1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28</code>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="micro" style="margin-top:10px">Sources: GB 32100-2015 (法人和其他组织统一社会信用代码编码规则) and Amendment No. 1; GB/T 2260 administrative division codes; GB 11714 organisation-code rule. Pinyin city labels generated for readability.</p>
+    </div>
+  </section>
+
+  <!-- ============================== PATTERNS ============================== -->
+  <section class="sec band" id="patterns">
+    <div class="wrap">
+      <p class="eyebrow">Before you call it fraud</p>
+      <h2>When the names differ <span class="q">legitimately</span></h2>
+      <p class="subhead">Start with the possibility that the structure is normal. What turns any of these into a risk is a missing link in the paper.</p>
+      <div class="pat-grid" style="margin-top:22px">
+        <div class="pat">
+          <div class="k">NORMAL — 01</div>
+          <h3>Trading company sells, a factory manufactures</h3>
+          <p class="small">A trading company (贸易公司) quotes and invoices; a separate factory makes the goods. Not a red flag — but the contract should name the manufacturer and the trader’s 经营范围 should cover the goods.</p>
+          <div class="zh">请问实际生产厂家是哪家公司？请提供工厂名称、地址及营业执照。</div>
+        </div>
+        <div class="pat">
+          <div class="k">NORMAL — 02</div>
+          <h3>Hong Kong trading arm invoices for a mainland factory</h3>
+          <p class="small">Common for export and currency reasons. If the Hong Kong company issues the PI, CI and signs the contract, it is your seller. If it only receives the money, it is a third party.</p>
+          <div class="zh">请说明香港公司与内地工厂的关系（是否为同一股东/董事），并提供香港公司注册证书、商业登记证及最近一期周年申报表（NAR1）。</div>
+        </div>
+        <div class="pat">
+          <div class="k">NORMAL — 03</div>
+          <h3>Export agent (外贸代理) collects the foreign exchange</h3>
+          <p class="small">Under SAFE’s goods-trade FX rule “who exports, who collects”, agency export is in principle collected by the agent. The account name can legitimately be the agent’s — with the agency agreement.</p>
+          <div class="zh">贵司是否委托出口代理办理出口和收汇？请提供委托代理协议，以及出口货物报关单上的境内发货人和生产销售单位。</div>
+        </div>
+        <div class="pat">
+          <div class="k">NORMAL — 04</div>
+          <h3>Related company in the same group collects</h3>
+          <p class="small">A parent, subsidiary or sister company collects on the seller’s behalf. Legitimate if the relationship is documented and the beneficiary is in good standing.</p>
+          <div class="zh">请提供贵司与收款公司的股权关系说明，以及贵司盖章的付款授权书（注明收款户名、关系及授权金额）。</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px">Mismatch check table — read these fields across the documents</h3>
+      <div class="tbl-wrap"><table class="tbl" style="margin-top:12px">
+        <thead><tr><th>Field</th><th>Where to read it</th><th>What passes</th><th>What is a red flag</th></tr></thead>
+        <tbody>
+          <tr><td>中文 legal name</td><td>licence · quotation · PI · CI · contract · bank instruction</td><td>Identical string on all six</td><td>A different company; a shortened name; English only</td></tr>
+          <tr><td>USCC</td><td>licence; PI / contract if printed</td><td>Same 18 characters; check character valid</td><td>Missing; fails the check character; differs between documents</td></tr>
+          <tr><td>Bank beneficiary</td><td>bank instruction · PI payment block</td><td>Identical to the seller — or a documented related party</td><td>A different company with no link; a personal name (个人账户)</td></tr>
+          <tr><td>Bank country</td><td>bank instruction (SWIFT / IBAN)</td><td>Seller’s country; Hong Kong for a Hong Kong seller; or an explained third country</td><td>An unexplained third country; HK beneficiary that is not the seller</td></tr>
+          <tr><td>Signatory / chop</td><td>contract · PI</td><td>Consistent with the licence’s 法定代表人 or a documented representative</td><td>A signatory who appears nowhere on the licence</td></tr>
+          <tr><td>Business scope</td><td>licence 经营范围</td><td>Covers the goods; includes 制造 / 加工 if a factory is claimed</td><td>Trading only while claiming to manufacture</td></tr>
+          <tr><td>Amount, currency, Incoterms</td><td>quotation · PI · contract · bank instruction</td><td>Identical unit price, total, deposit %, currency, Incoterms place</td><td>A deposit % changed in the bank instruction; currency switched</td></tr>
+        </tbody>
+      </table></div>
+      <p class="micro" style="margin-top:10px">Condensed from our guide <a href="https://rosybloomstudio.com/supplier-check/chinese-bank-beneficiary-vs-business-license/" target="_blank" rel="noopener">Chinese supplier bank beneficiary vs. business licence</a> and <a href="https://rosybloomstudio.com/supplier-check/verify-chinese-supplier-before-30-deposit/" target="_blank" rel="noopener">How to verify a Chinese supplier before a 30% deposit</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CTA ============================== -->
+  <section class="sec cta-band" id="human-check">
+    <div class="wrap">
+      <p class="eyebrow">Pre-Deposit China Supplier Check</p>
+      <h2>A person reads the records in 中文 — in 2 business days</h2>
+      <p class="subhead" style="color:#d7e5f0;max-width:70ch">This free page checks structure and names. When the deposit is real money, the paid check adds the accessible public-record screen, a document-consistency audit across your actual files, and a clear list of what we could not read.</p>
+      <div class="price-grid">
+        <div class="plan">
+          <span class="name">Tier R — Record screen</span>
+          <div class="amt">$99</div>
+          <span class="per">2 pages · 2 business days</span>
+          <p>One supplier, one USCC. Accessible public-record screen and a short written summary.</p>
+          <a class="btn ghost" href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">See what is included</a>
+        </div>
+        <div class="plan best">
+          <span class="name">Tier P — Pre-Deposit Check <span class="tag">Main</span></span>
+          <div class="amt">$149</div>
+          <span class="per">4–6 pages · 2 business days</span>
+          <p>Records + your licence, quotation, PI, contract and bank instruction read side by side, 中文 → English.</p>
+          <a class="btn accent" href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">Open the Supplier Check →</a>
+        </div>
+        <div class="plan">
+          <span class="name">Tier 2P — Two suppliers</span>
+          <div class="amt">$249</div>
+          <span class="per">Comparable · 2 business days</span>
+          <p>Two suppliers checked against the same criteria, side by side.</p>
+          <a class="btn ghost" href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">Compare two suppliers</a>
+        </div>
+      </div>
+      <p class="fine">Flat USD, published on the landing page · remote only · not a law firm, not a notified body and not a factory auditor · informational, you keep the decision. We do not promise a GSXT lookup: we report what accessible public records show and what was blocked.</p>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>USCC &amp; name-mismatch FAQ</h2>
+      <div style="margin-top:18px;max-width:900px">
+        <details class="faq" open><summary>Does this tool search GSXT (国家企业信用信息公示系统)?</summary><div class="a">No. This page runs in your browser and never contacts GSXT. GSXT refuses connections from outside mainland China — we measured HTTP 403 on 2026-12-29. So this tool never says “company verified”. You can paste the USCC into GSXT yourself from a mainland connection, or order the paid screen that reads the public records we can reach and says what it could not read.</div></details>
+        <details class="faq"><summary>Does a valid check character mean the company is real?</summary><div class="a">No. The 18th character is a function of the first 17, so anyone can compute a passing code. A pass means the code is well-formed under GB 32100-2015 — not that a company is registered under it. Existence has to be confirmed in GSXT or another register.</div></details>
+        <details class="faq"><summary>What is a Unified Social Credit Code (统一社会信用代码)?</summary><div class="a">The 18-character legal identifier of a Chinese entity under GB 32100-2015: 1 registration-department code, 1 entity-category code, 6 digits of the registering authority’s administrative division (GB/T 2260), 9 characters of entity identifier (the GB 11714 organisation code) and 1 MOD 31-1 check character. The alphabet excludes I, O, S, V and Z.</div></details>
+        <details class="faq"><summary>Why do the PI, contract and bank beneficiary names differ?</summary><div class="a">They often do, legitimately: a trading company can sell goods made by a factory; a Hong Kong affiliate can invoice; an export agent can collect foreign exchange; a group company can collect on the seller’s behalf. Each is normal only if a document links the names — an agency agreement, a shareholding note, a bank name confirmation or a chopped payment-authorisation letter. Missing link = red flag.</div></details>
+        <details class="faq"><summary>Is a Hong Kong bank account a red flag?</summary><div class="a">Not by itself. If the Hong Kong company issues the PI and signs the contract, it is your seller. If it only receives the money, it is a third party until a bank-issued name confirmation or a chopped payment-authorisation letter links it. The heaviest flag in our sample report was exactly this: a real licence and a real PI, and the money asked to a Hong Kong company no document connected to the seller.</div></details>
+        <details class="faq"><summary>What if the supplier asks for a personal account?</summary><div class="a">Treat it as a hard stop. Goods-trade foreign exchange is meant to follow the actual trade parties; a company’s trade proceeds belong in its own account. Ask for a company account in the licence holder’s name.</div></details>
+        <details class="faq"><summary>The supplier says “our account changed” by email. What now?</summary><div class="a">Never act on an email alone. Call the number on the contract before anything moves; a lookalike domain or “our account is under audit” is the classic invoice-modification scam. Confirm the beneficiary by phone and in writing.</div></details>
+        <details class="faq"><summary>Does the tool store my data?</summary><div class="a">No. Everything runs in your browser. Nothing you type is sent anywhere; there is no analytics script or API call in this page.</div></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <span>RosyBloom Studio · Pre-Deposit China Supplier Check</span>
+      <span><a href="https://rosybloomstudio.com/supplier-check/" target="_blank" rel="noopener">Supplier Check</a> · <a href="https://rosybloomstudio.com/supplier-check/verify-chinese-supplier-before-30-deposit/" target="_blank" rel="noopener">Verification guide</a> · <a href="https://rosybloomstudio.com/supplier-check/chinese-bank-beneficiary-vs-business-license/" target="_blank" rel="noopener">Beneficiary vs licence guide</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund policy</a></span>
+    </div>
+    <p class="micro" style="margin-top:10px">Built 2026-12-30. Based on GB 32100-2015 (+ Amendment No. 1), GB/T 2260 administrative division codes and GB 11714 organisation-code rule. Not legal advice. Not a registry search. “GB 32100-2015” is a Chinese national standard cited descriptively; this page is not affiliated with SAMR or GSXT.</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CORE — pure functions (no DOM). Tested with QuickJS.
+   ===================================================================== */
+/* CORE-START */
+const PROVINCES={"11":["Beijing","北京市"],"12":["Tianjin","天津市"],"13":["Hebei","河北省"],"14":["Shanxi","山西省"],"15":["Inner Mongolia","内蒙古自治区"],"21":["Liaoning","辽宁省"],"22":["Jilin","吉林省"],"23":["Heilongjiang","黑龙江省"],"31":["Shanghai","上海市"],"32":["Jiangsu","江苏省"],"33":["Zhejiang","浙江省"],"34":["Anhui","安徽省"],"35":["Fujian","福建省"],"36":["Jiangxi","江西省"],"37":["Shandong","山东省"],"41":["Henan","河南省"],"42":["Hubei","湖北省"],"43":["Hunan","湖南省"],"44":["Guangdong","广东省"],"45":["Guangxi","广西壮族自治区"],"46":["Hainan","海南省"],"50":["Chongqing","重庆市"],"51":["Sichuan","四川省"],"52":["Guizhou","贵州省"],"53":["Yunnan","云南省"],"54":["Tibet","西藏自治区"],"61":["Shaanxi","陕西省"],"62":["Gansu","甘肃省"],"63":["Qinghai","青海省"],"64":["Ningxia","宁夏回族自治区"],"65":["Xinjiang","新疆维吾尔自治区"],"71":["Taiwan","台湾省"],"81":["Hong Kong","香港特别行政区"],"82":["Macao","澳门特别行政区"],"91":["Overseas (境外)","境外"]};
+const CITIES={"1101":["Beijing","市辖区"],"1201":["Tianjin","市辖区"],"1301":["Shijiazhuang","石家庄市"],"1302":["Tangshan","唐山市"],"1303":["Qinhuangdao","秦皇岛市"],"1304":["Handan","邯郸市"],"1305":["Xingtai","邢台市"],"1306":["Baoding","保定市"],"1307":["Zhangjiakou","张家口市"],"1308":["Chengde","承德市"],"1309":["Cangzhou","沧州市"],"1310":["Langfang","廊坊市"],"1311":["Hengshui","衡水市"],"1401":["Taiyuan","太原市"],"1402":["Datong","大同市"],"1403":["Yangquan","阳泉市"],"1404":["Zhangzhi","长治市"],"1405":["Jincheng","晋城市"],"1406":["Shuozhou","朔州市"],"1407":["Jinzhong","晋中市"],"1408":["Yuncheng","运城市"],"1409":["Xinzhou","忻州市"],"1410":["Linfen","临汾市"],"1411":["Lvliang","吕梁市"],"1501":["Huhehaote","呼和浩特市"],"1502":["Baotou","包头市"],"1503":["Wuhai","乌海市"],"1504":["Chifeng","赤峰市"],"1505":["Tongliao","通辽市"],"1506":["Eerduosi","鄂尔多斯市"],"1507":["Hulunbeier","呼伦贝尔市"],"1508":["Bayannaoer","巴彦淖尔市"],"1509":["Wulanchabu","乌兰察布市"],"1522":["Xingan","兴安盟"],"1525":["Xilinguolei","锡林郭勒盟"],"1529":["Alashan","阿拉善盟"],"2101":["Shenyang","沈阳市"],"2102":["Dalian","大连市"],"2103":["Anshan","鞍山市"],"2104":["Fushun","抚顺市"],"2105":["Benxi","本溪市"],"2106":["Dandong","丹东市"],"2107":["Jinzhou","锦州市"],"2108":["Yingkou","营口市"],"2109":["Fuxin","阜新市"],"2110":["Liaoyang","辽阳市"],"2111":["Panjin","盘锦市"],"2112":["Tieling","铁岭市"],"2113":["Zhaoyang","朝阳市"],"2114":["Huludao","葫芦岛市"],"2201":["Changchun","长春市"],"2202":["Jilin","吉林市"],"2203":["Siping","四平市"],"2204":["Liaoyuan","辽源市"],"2205":["Tonghua","通化市"],"2206":["Baishan","白山市"],"2207":["Songyuan","松原市"],"2208":["Baicheng","白城市"],"2224":["Yanbianchaoxianzu","延边朝鲜族自治州"],"2301":["Haerbin","哈尔滨市"],"2302":["Qiqihaer","齐齐哈尔市"],"2303":["Jixi","鸡西市"],"2304":["Hegang","鹤岗市"],"2305":["Shuangyashan","双鸭山市"],"2306":["Daqing","大庆市"],"2307":["Yichun","伊春市"],"2308":["Jiamusi","佳木斯市"],"2309":["Qitaihe","七台河市"],"2310":["Mudanjiang","牡丹江市"],"2311":["Heihe","黑河市"],"2312":["Suihua","绥化市"],"2327":["Daxinganling","大兴安岭地区"],"3101":["Shanghai","市辖区"],"3201":["Nanjing","南京市"],"3202":["Wuxi","无锡市"],"3203":["Xuzhou","徐州市"],"3204":["Changzhou","常州市"],"3205":["Suzhou","苏州市"],"3206":["Nantong","南通市"],"3207":["Lianyungang","连云港市"],"3208":["Huaian","淮安市"],"3209":["Yancheng","盐城市"],"3210":["Yangzhou","扬州市"],"3211":["Zhenjiang","镇江市"],"3212":["Taizhou","泰州市"],"3213":["Suqian","宿迁市"],"3301":["Hangzhou","杭州市"],"3302":["Ningbo","宁波市"],"3303":["Wenzhou","温州市"],"3304":["Jiaxing","嘉兴市"],"3305":["Huzhou","湖州市"],"3306":["Shaoxing","绍兴市"],"3307":["Jinhua","金华市"],"3308":["Quzhou","衢州市"],"3309":["Zhoushan","舟山市"],"3310":["Taizhou","台州市"],"3311":["Lishui","丽水市"],"3401":["Hefei","合肥市"],"3402":["Wuhu","芜湖市"],"3403":["Bengbu","蚌埠市"],"3404":["Huainan","淮南市"],"3405":["Maanshan","马鞍山市"],"3406":["Huaibei","淮北市"],"3407":["Tongling","铜陵市"],"3408":["Anqing","安庆市"],"3410":["Huangshan","黄山市"],"3411":["Chuzhou","滁州市"],"3412":["Fuyang","阜阳市"],"3413":["Suzhou","宿州市"],"3415":["Luan","六安市"],"3416":["Bozhou","亳州市"],"3417":["Chizhou","池州市"],"3418":["Xuancheng","宣城市"],"3501":["Fuzhou","福州市"],"3502":["Xiamen","厦门市"],"3503":["Putian","莆田市"],"3504":["Sanming","三明市"],"3505":["Quanzhou","泉州市"],"3506":["Zhangzhou","漳州市"],"3507":["Nanping","南平市"],"3508":["Longyan","龙岩市"],"3509":["Ningde","宁德市"],"3601":["Nanchang","南昌市"],"3602":["Jingdezhen","景德镇市"],"3603":["Pingxiang","萍乡市"],"3604":["Jiujiang","九江市"],"3605":["Xinyu","新余市"],"3606":["Yingtan","鹰潭市"],"3607":["Ganzhou","赣州市"],"3608":["Jian","吉安市"],"3609":["Yichun","宜春市"],"3610":["Fuzhou","抚州市"],"3611":["Shangrao","上饶市"],"3701":["Jinan","济南市"],"3702":["Qingdao","青岛市"],"3703":["Zibo","淄博市"],"3704":["Zaozhuang","枣庄市"],"3705":["Dongying","东营市"],"3706":["Yantai","烟台市"],"3707":["Weifang","潍坊市"],"3708":["Jining","济宁市"],"3709":["Taian","泰安市"],"3710":["Weihai","威海市"],"3711":["Rizhao","日照市"],"3713":["Linyi","临沂市"],"3714":["Dezhou","德州市"],"3715":["Liaocheng","聊城市"],"3716":["Binzhou","滨州市"],"3717":["Heze","菏泽市"],"4101":["Zhengzhou","郑州市"],"4102":["Kaifeng","开封市"],"4103":["Luoyang","洛阳市"],"4104":["Pingdingshan","平顶山市"],"4105":["Anyang","安阳市"],"4106":["Hebi","鹤壁市"],"4107":["Xinxiang","新乡市"],"4108":["Jiaozuo","焦作市"],"4109":["Puyang","濮阳市"],"4110":["Xuchang","许昌市"],"4111":["Tahe","漯河市"],"4112":["Sanmenxia","三门峡市"],"4113":["Nanyang","南阳市"],"4114":["Shangqiu","商丘市"],"4115":["Xinyang","信阳市"],"4116":["Zhoukou","周口市"],"4117":["Zhumadian","驻马店市"],"4190":["Directly administered counties","省直辖县级行政区划"],"4201":["Wuhan","武汉市"],"4202":["Huangshi","黄石市"],"4203":["Shiyan","十堰市"],"4205":["Yichang","宜昌市"],"4206":["Xiangyang","襄阳市"],"4207":["Ezhou","鄂州市"],"4208":["Jingmen","荆门市"],"4209":["Xiaogan","孝感市"],"4210":["Jingzhou","荆州市"],"4211":["Huanggang","黄冈市"],"4212":["Xianning","咸宁市"],"4213":["Suizhou","随州市"],"4228":["Enshitujiazumiaozu","恩施土家族苗族自治州"],"4290":["Directly administered counties","省直辖县级行政区划"],"4301":["Changsha","长沙市"],"4302":["Zhuzhou","株洲市"],"4303":["Xiangtan","湘潭市"],"4304":["Hengyang","衡阳市"],"4305":["Shaoyang","邵阳市"],"4306":["Yueyang","岳阳市"],"4307":["Changde","常德市"],"4308":["Zhangjiajie","张家界市"],"4309":["Yiyang","益阳市"],"4310":["Chenzhou","郴州市"],"4311":["Yongzhou","永州市"],"4312":["Huaihua","怀化市"],"4313":["Loudi","娄底市"],"4331":["Xiangxitujiazumiaozu","湘西土家族苗族自治州"],"4401":["Guangzhou","广州市"],"4402":["Shaoguan","韶关市"],"4403":["Shenzhen","深圳市"],"4404":["Zhuhai","珠海市"],"4405":["Shantou","汕头市"],"4406":["Foshan","佛山市"],"4407":["Jiangmen","江门市"],"4408":["Zhanjiang","湛江市"],"4409":["Maoming","茂名市"],"4412":["Zhaoqing","肇庆市"],"4413":["Huizhou","惠州市"],"4414":["Meizhou","梅州市"],"4415":["Shanwei","汕尾市"],"4416":["Heyuan","河源市"],"4417":["Yangjiang","阳江市"],"4418":["Qingyuan","清远市"],"4419":["Dongguan","东莞市"],"4420":["Zhongshan","中山市"],"4451":["Chaozhou","潮州市"],"4452":["Jieyang","揭阳市"],"4453":["Yunfu","云浮市"],"4501":["Nanning","南宁市"],"4502":["Liuzhou","柳州市"],"4503":["Guilin","桂林市"],"4504":["Wuzhou","梧州市"],"4505":["Beihai","北海市"],"4506":["Fangchenggang","防城港市"],"4507":["Qinzhou","钦州市"],"4508":["Guigang","贵港市"],"4509":["Yulin","玉林市"],"4510":["Baise","百色市"],"4511":["Hezhou","贺州市"],"4512":["Hechi","河池市"],"4513":["Laibin","来宾市"],"4514":["Chongzuo","崇左市"],"4601":["Haikou","海口市"],"4602":["Sanya","三亚市"],"4603":["Sansha","三沙市"],"4604":["Danzhou","儋州市"],"4690":["Directly administered counties","省直辖县级行政区划"],"5001":["Chongqing","市辖区"],"5002":["Chongqing (counties)","县"],"5101":["Chengdu","成都市"],"5103":["Zigong","自贡市"],"5104":["Panzhihua","攀枝花市"],"5105":["Luzhou","泸州市"],"5106":["Deyang","德阳市"],"5107":["Mianyang","绵阳市"],"5108":["Guangyuan","广元市"],"5109":["Suining","遂宁市"],"5110":["Neijiang","内江市"],"5111":["Leshan","乐山市"],"5113":["Nanchong","南充市"],"5114":["Meishan","眉山市"],"5115":["Yibin","宜宾市"],"5116":["Guangan","广安市"],"5117":["Dazhou","达州市"],"5118":["Yaan","雅安市"],"5119":["Bazhong","巴中市"],"5120":["Ziyang","资阳市"],"5132":["Abazangzuqiangzu","阿坝藏族羌族自治州"],"5133":["Ganzizangzu","甘孜藏族自治州"],"5134":["Liangshanyizu","凉山彝族自治州"],"5201":["Guiyang","贵阳市"],"5202":["Liupanshui","六盘水市"],"5203":["Zunyi","遵义市"],"5204":["Anshun","安顺市"],"5205":["Bijie","毕节市"],"5206":["Tongren","铜仁市"],"5223":["Qianxinanbuyizumiaozu","黔西南布依族苗族自治州"],"5226":["Qiandongnanmiaozudongzu","黔东南苗族侗族自治州"],"5227":["Qiannanbuyizumiaozu","黔南布依族苗族自治州"],"5301":["Kunming","昆明市"],"5303":["Qujing","曲靖市"],"5304":["Yuxi","玉溪市"],"5305":["Baoshan","保山市"],"5306":["Zhaotong","昭通市"],"5307":["Lijiang","丽江市"],"5308":["Puer","普洱市"],"5309":["Lincang","临沧市"],"5323":["Chuxiongyizu","楚雄彝族自治州"],"5325":["Honghehanizuyizu","红河哈尼族彝族自治州"],"5326":["Wenshanzhuangzumiaozu","文山壮族苗族自治州"],"5328":["Xishuangbannadaizu","西双版纳傣族自治州"],"5329":["Dalibaizu","大理白族自治州"],"5331":["Dehongdaizujingpozu","德宏傣族景颇族自治州"],"5333":["Nujianglisuzu","怒江傈僳族自治州"],"5334":["Diqingzangzu","迪庆藏族自治州"],"5401":["Lasa","拉萨市"],"5402":["Rikaze","日喀则市"],"5403":["Changdou","昌都市"],"5404":["Linzhi","林芝市"],"5405":["Shannan","山南市"],"5406":["Naqu","那曲市"],"5425":["Ali","阿里地区"],"6101":["Xian","西安市"],"6102":["Tongchuan","铜川市"],"6103":["Baoji","宝鸡市"],"6104":["Xianyang","咸阳市"],"6105":["Weinan","渭南市"],"6106":["Yanan","延安市"],"6107":["Hanzhong","汉中市"],"6108":["Yulin","榆林市"],"6109":["Ankang","安康市"],"6110":["Shangluo","商洛市"],"6201":["Lanzhou","兰州市"],"6202":["Jiayuguan","嘉峪关市"],"6203":["Jinchang","金昌市"],"6204":["Baiyin","白银市"],"6205":["Tianshui","天水市"],"6206":["Wuwei","武威市"],"6207":["Zhangye","张掖市"],"6208":["Pingliang","平凉市"],"6209":["Jiuquan","酒泉市"],"6210":["Qingyang","庆阳市"],"6211":["Dingxi","定西市"],"6212":["Longnan","陇南市"],"6229":["Linxiahuizu","临夏回族自治州"],"6230":["Gannanzangzu","甘南藏族自治州"],"6301":["Xining","西宁市"],"6302":["Haidong","海东市"],"6322":["Haibeizangzu","海北藏族自治州"],"6323":["Huangnanzangzu","黄南藏族自治州"],"6325":["Hainanzangzu","海南藏族自治州"],"6326":["Guoluozangzu","果洛藏族自治州"],"6327":["Yushuzangzu","玉树藏族自治州"],"6328":["Haiximengguzuzangzu","海西蒙古族藏族自治州"],"6401":["Yinchuan","银川市"],"6402":["Shizuishan","石嘴山市"],"6403":["Wuzhong","吴忠市"],"6404":["Guyuan","固原市"],"6405":["Zhongwei","中卫市"],"6501":["Wulumuqi","乌鲁木齐市"],"6502":["Kelamayi","克拉玛依市"],"6504":["Tulufan","吐鲁番市"],"6505":["Hami","哈密市"],"6523":["Changjihuizu","昌吉回族自治州"],"6527":["Boertalamenggu","博尔塔拉蒙古自治州"],"6528":["Bayinguolengmenggu","巴音郭楞蒙古自治州"],"6529":["Akesu","阿克苏地区"],"6530":["Kezileisukeerkezi","克孜勒苏柯尔克孜自治州"],"6531":["Kashi","喀什地区"],"6532":["Hetian","和田地区"],"6540":["Yilihasake","伊犁哈萨克自治州"],"6542":["Tacheng","塔城地区"],"6543":["Aleitai","阿勒泰地区"],"6590":["Directly administered counties","自治区直辖县级行政区划"]};
+
+const USCC_CHARS = "0123456789ABCDEFGHJKLMNPQRTUWXY";
+const USCC_WEIGHTS = [1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
+const ORG_WEIGHTS = [3,7,9,10,5,8,4,2];
+
+const DEPTS = {
+  '1': {en:'Establishment office — 机构编制部门', short:'机构编制', cats:{'1':'Government organ (机关)','2':'Public institution (事业单位)','3':'Mass organisation directly administered (群众团体)','9':'Other (其他)'}},
+  '2': {en:'Foreign affairs — 外交部门', short:'外交', cats:{'1':'Foreign permanent news agency (外国常驻新闻机构)','9':'Other (其他)'}},
+  '3': {en:'Justice — 司法行政部门', short:'司法行政', cats:{'1':'Law practice (律师执业机构)','2':'Notary office (公证处)','3':'Grassroots legal service office (基层法律服务所)','4':'Judicial appraisal institution (司法鉴定机构)','5':'Arbitration commission (仲裁委员会)','9':'Other (其他)'}},
+  '4': {en:'Culture — 文化部门', short:'文化', cats:{'1':'Foreign cultural centre in China (外国在华文化中心)','9':'Other (其他)'}},
+  '5': {en:'Civil affairs — 民政部门', short:'民政', cats:{'1':'Social organisation (社会团体)','2':'Private non-enterprise unit (民办非企业单位)','3':'Foundation (基金会)','9':'Other (其他)'}},
+  '6': {en:'Tourism — 旅游部门', short:'旅游', cats:{'1':'Foreign tourism representative office (外国旅游部门常驻代表机构)','2':'HK/Macao/Taiwan tourism representative office (港澳台地区旅游部门常驻内地代表机构)','9':'Other (其他)'}},
+  '7': {en:'Religious affairs — 宗教事务部门', short:'宗教', cats:{'1':'Religious activity site (宗教活动场所)','2':'Religious college (宗教院校)','9':'Other (其他)'}},
+  '8': {en:'Trade union — 工会', short:'工会', cats:{'1':'Grassroots trade union (基层工会)','9':'Other (其他)'}},
+  '9': {en:'Market regulation — 市场监督管理局 (titled 工商 in the 2015 text)', short:'市场监督管理局 (SAMR)',
+        cats:{'1':'Enterprise (企业)','2':'Individual industrial and commercial household (个体工商户)','3':'Farmers’ professional cooperative (农民专业合作社)'}},
+  'A': {en:'Central Military Commission reform and establishment office — 中央军委改革和编制办公室', short:'军委改革和编制办公室', cats:{'1':'Military public institution (军队事业单位)','9':'Other (其他)'}},
+  'N': {en:'Agriculture — 农业部门', short:'农业', cats:{'1':'Group-level collective economic organisation (组级集体经济组织)','2':'Village-level collective economic organisation (村级集体经济组织)','3':'Township-level collective economic organisation (乡镇级集体经济组织)','9':'Other (其他)'}},
+  'Y': {en:'Other — 其他', short:'其他', cats:{'1':'Other (其他)'}}
+};
+
+function cleanUscc(raw){
+  return String(raw == null ? '' : raw).toUpperCase().replace(/[\s\u3000\u00a0\-–—_]/g, '');
+}
+
+function usccCheckChar(base17){
+  if (base17.length !== 17) return null;
+  var sum = 0;
+  for (var i = 0; i < 17; i++){
+    var v = USCC_CHARS.indexOf(base17[i]);
+    if (v < 0) return null;
+    sum += v * USCC_WEIGHTS[i];
+  }
+  return USCC_CHARS[(31 - (sum % 31)) % 31];
+}
+
+function orgCheckChar(body8){
+  if (body8.length !== 8) return null;
+  var sum = 0;
+  for (var i = 0; i < 8; i++){
+    var c = body8[i], v;
+    if (c >= '0' && c <= '9') v = c.charCodeAt(0) - 48;
+    else if (c >= 'A' && c <= 'Z') v = c.charCodeAt(0) - 55; // A=10 ... Z=35
+    else return null;
+    sum += v * ORG_WEIGHTS[i];
+  }
+  var r = 11 - (sum % 11);
+  return r === 10 ? 'X' : (r === 11 ? '0' : String(r));
+}
+
+function parseUscc(raw){
+  var code = cleanUscc(raw);
+  var res = {
+    raw: raw == null ? '' : String(raw), code: code, length: code.length,
+    charsetOk: true, badChars: [], checkOk: null, checkExpected: null, checkGiven: null,
+    dept: null, cat: null, catLabel: null, catOk: null,
+    division: null, province: null, city: null, cityKnown: null,
+    org: null, orgCheckExpected: null, orgCheckOk: null,
+    wellFormed: false, problems: []
+  };
+  if (!code) return res;
+
+  if (code.length !== 18) res.problems.push({code:'length', msg:'Length is ' + code.length + ' — a USCC is exactly 18 characters.'});
+
+  var seen = {};
+  for (var i = 0; i < code.length; i++){
+    if (USCC_CHARS.indexOf(code[i]) < 0 && !seen[code[i]]){
+      seen[code[i]] = 1; res.badChars.push(code[i]);
+    }
+  }
+  if (res.badChars.length){
+    res.charsetOk = false;
+    res.problems.push({code:'charset', msg:'Character(s) not allowed in GB 32100: ' + res.badChars.join(', ') + '. The 31-character alphabet excludes I, O, S, V and Z.'});
+  }
+
+  if (code.length === 18 && res.charsetOk){
+    var deptKey = code[0], catKey = code[1];
+    res.division = code.slice(2, 8);
+    res.org = code.slice(8, 17);
+    res.checkGiven = code[17];
+    res.checkExpected = usccCheckChar(code.slice(0, 17));
+    res.checkOk = res.checkExpected === res.checkGiven;
+    res.orgCheckExpected = orgCheckChar(res.org.slice(0, 8));
+    res.orgCheckOk = res.orgCheckExpected === res.org[8];
+
+    res.dept = DEPTS[deptKey] || null;
+    if (!res.dept) res.problems.push({code:'dept', msg:'Position 1 “' + deptKey + '” is not a registration-department code in GB 32100-2015 (1–9, A, N, Y).'});
+
+    if (res.dept){
+      res.cat = catKey;
+      var lbl = res.dept.cats[catKey];
+      res.catLabel = lbl || null;
+      res.catOk = !!lbl;
+      if (!lbl) res.problems.push({code:'cat', msg:'Position 2 “' + catKey + '” is not a valid category for department “' + deptKey + '” (' + res.dept.en + ').'});
+    }
+
+    res.province = PROVINCES[res.division.slice(0, 2)] || null;
+    if (!res.province) res.problems.push({code:'division', msg:'Positions 3–4 “' + res.division.slice(0, 2) + '” are not a province-level division code (GB/T 2260).'});
+
+    var c = CITIES[res.division.slice(0, 4)];
+    res.city = c ? c[0] : null;
+    res.cityKnown = !!c;
+    if (res.province && !c) res.problems.push({code:'city', msg:'City code “' + res.division.slice(0, 4) + '” is not in the division dataset (new or renamed district?). This does not make the code invalid.'});
+
+    if (!res.checkOk) res.problems.push({code:'check', msg:'Check character mismatch: positions 1–17 give “' + res.checkExpected + '”, not “' + res.checkGiven + '”. The code is mistyped or fabricated.'});
+  }
+
+  res.wellFormed = code.length === 18 && res.charsetOk && res.checkOk === true && !!res.dept && res.catOk === true && !!res.province;
+  return res;
+}
+
+/* ---------- name comparison ---------- */
+function hasCJK(s){ return /[\u3400-\u9fff]/.test(s || ''); }
+
+function normName(s){
+  if (s == null) return '';
+  var x = String(s).normalize ? String(s).normalize('NFKC') : String(s);
+  x = x.toUpperCase();
+  x = x.replace(/[\s\u3000\u00a0]+/g, '');
+  x = x.replace(/[()（）\[\]【】{}〈〉<>·.,，。、:：;；'"‘’“”`~!！?？\-—_–—\/\\|&＆#*+]/g, '');
+  return x;
+}
+
+function normEnglish(s){
+  var x = normName(s);
+  // strip common English company-form words so "Co., Ltd." vs "LIMITED" does not count as a difference
+  x = x.replace(/(LIMITED|LTD|COMPANY|CO|CORPORATION|CORP|INCORPORATED|INC|LLC|GMBH|PTE|BV|B V|SA|AG|THE|AND)/g, '');
+  return x;
+}
+
+function levenshtein(a, b){
+  var A = Array.from(a), B = Array.from(b);
+  var m = A.length, n = B.length;
+  if (!m) return n; if (!n) return m;
+  var prev = [], cur = [], i, j;
+  for (j = 0; j <= n; j++) prev[j] = j;
+  for (i = 1; i <= m; i++){
+    cur[0] = i;
+    for (j = 1; j <= n; j++){
+      var cost = A[i-1] === B[j-1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + cost);
+    }
+    prev = cur.slice();
+  }
+  return prev[n];
+}
+
+function diffSummary(a, b){
+  // returns a short note about what differs (for the UI)
+  var A = Array.from(a), B = Array.from(b);
+  var i = 0;
+  while (i < A.length && i < B.length && A[i] === B[i]) i++;
+  var ja = A.length - 1, jb = B.length - 1;
+  while (ja >= i && jb >= i && A[ja] === B[jb]) { ja--; jb--; }
+  var midA = A.slice(i, ja + 1).join(''), midB = B.slice(i, jb + 1).join('');
+  if (!midA && midB) return 'missing “' + midB + '”';
+  if (midA && !midB) return 'extra “' + midA + '”';
+  return '“' + (midA || '∅') + '” → “' + (midB || '∅') + '”';
+}
+
+function compareName(refRaw, candRaw){
+  var r = String(refRaw || '').trim(), c = String(candRaw || '').trim();
+  var out = {status:'empty', ratio:null, note:'', ref:r, cand:c, diff:''};
+  if (!c) return out;
+  if (!r) { out.status = 'no-ref'; return out; }
+
+  var nr = normName(r), nc = normName(c);
+  if (!nc) { out.status = 'empty'; return out; }
+  if (nr === nc) { out.status = 'same'; out.ratio = 1; return out; }
+
+  var refCJK = hasCJK(r), candCJK = hasCJK(c);
+
+  if (refCJK && !candCJK){
+    out.status = 'english-only';
+    return out;
+  }
+  if (!refCJK && !candCJK){
+    var er = normEnglish(r), ec = normEnglish(c);
+    if (er === ec && er.length){ out.status = 'english-same'; out.ratio = 1; return out; }
+    var ratioE = 1 - levenshtein(er, ec) / Math.max(er.length, ec.length, 1);
+    out.ratio = ratioE;
+    out.status = ratioE >= 0.8 ? 'english-near' : 'english-different';
+    out.diff = diffSummary(er, ec);
+    return out;
+  }
+
+  // both CJK (or cand has CJK)
+  if (nc.indexOf(nr) >= 0 || nr.indexOf(nc) >= 0){
+    out.status = 'contains';
+    if (nc.length < nr.length){
+      var missing = nr.replace(nc, '');
+      out.diff = 'missing “' + missing + '”';
+      out.note = 'this name is missing “' + missing + '”';
+    } else {
+      var added = nc.replace(nr, '');
+      out.diff = 'extra “' + added + '”';
+      out.note = 'this name adds “' + added + '”';
+    }
+    return out;
+  }
+  var dist = levenshtein(nr, nc);
+  out.ratio = 1 - dist / Math.max(nr.length, nc.length);
+  out.diff = diffSummary(nr, nc);
+  out.status = out.ratio >= 0.8 ? 'near' : 'different';
+  return out;
+}
+
+/* ---------- red-flag engine ---------- */
+function looksPersonal(name){
+  var s = String(name || '').trim();
+  if (!s) return false;
+  if (/(公司|有限责任公司|股份有限公司|厂|工厂|集团|企业|商行|经营部|工作室|中心|合作社|事务所|协会|学会|研究院|学校|医院|银行|代表处|办事处)/.test(s)) return false;
+  if (/(LTD|LIMITED|INC|CORP|CO\.?|COMPANY|LLC|GMBH|PTE|BV|B\.V\.|S\.A\.|AG|PLC)\b/i.test(s)) return false;
+  return true;
+}
+
+function buildFindings(inp){
+  var f = [];
+  var uscc = String(inp.uscc || '').trim();
+  var licence = String(inp.licence || '').trim();
+  var bank = String(inp.bank || '').trim();
+  var pi = String(inp.pi || '').trim();
+  var contract = String(inp.contract || '').trim();
+  var papers = String(inp.papers || '').trim();
+  var region = inp.region || '';
+  var personal = !!inp.personal;
+  var emailChanged = !!inp.emailChanged;
+  var haveDoc = !!inp.haveDoc;
+
+  var p = parseUscc(uscc);
+
+  function add(sev, title, detail, zh){ f.push({sev:sev, title:title, detail:detail, zh:zh || ''}); }
+
+  /* --- USCC --- */
+  if (!uscc){
+    add('info', 'USCC not entered', 'Paste the 18 characters printed under 统一社会信用代码 on the licence.');
+  } else if (p.length !== 18 || p.charsetOk === false){
+    var pm = p.problems.map(function(x){ return x.msg; }).join(' ');
+    add('red', 'The USCC is not a valid 18-character code', pm + ' Check the licence image for a mistyped character.',
+        '营业执照上的统一社会信用代码「' + p.code + '」格式有误（应为18位，且不含字母 I、O、S、V、Z），请核对后重新提供营业执照照片。');
+  } else if (p.checkOk === false){
+    add('red', 'USCC fails the GB 32100-2015 check character',
+        'Positions 1–17 compute check character “' + p.checkExpected + '”, but the code ends in “' + p.checkGiven + '”. The code is mistyped or made up.',
+        '营业执照上的统一社会信用代码「' + p.code + '」校验码不通过（末位应为「' + p.checkExpected + '」），请核对并重新提供营业执照照片。');
+  } else {
+    if (!p.dept){
+      add('amber', 'Unknown registration-department code', 'Position 1 “' + p.code[0] + '” is not in GB 32100-2015 Table 2.');
+    } else if (p.catOk === false){
+      add('amber', 'Entity category does not fit the department', 'Position 2 “' + p.code[1] + '” is not a valid category for ' + p.dept.en + '.');
+    }
+    if (!p.province){
+      add('amber', 'Unknown province-level division code', 'Positions 3–4 “' + p.division.slice(0,2) + '” are not a GB/T 2260 province code.');
+    }
+    if (p.province && p.cityKnown === false){
+      add('info', 'City not in the division dataset', 'City code “' + p.division.slice(0,4) + '” is not in our GB/T 2260 snapshot — a new or renamed district does not make the code invalid.');
+    }
+    if (p.orgCheckOk === false){
+      add('amber', 'Entity-identifier check character does not match (advisory)',
+          'The 9-character identifier “' + p.org + '” should carry its own GB 11714 check character “' + p.orgCheckExpected + '” at position 17, but it is “' + p.org[8] + '”. A genuine licence code normally passes both. Ask for the licence image.',
+          '营业执照上的统一社会信用代码「' + p.code + '」主体标识码校验异常，请提供清晰的营业执照照片以便核对。');
+    }
+    if (p.wellFormed){
+      add('ok', 'USCC passes GB 32100-2015',
+          'Check character “' + p.checkExpected + '” matches · ' + (p.dept ? p.dept.en : '') + ' · ' + (p.catLabel || '') +
+          (p.province ? ' · ' + p.province[0] + (p.city ? ' · ' + p.city : '') : '') +
+          '. Format pass only — this does not prove the company exists.');
+    }
+  }
+
+  /* --- the four names --- */
+  var cBank = compareName(licence, bank);
+  var cPi = compareName(licence, pi);
+  var cCon = compareName(licence, contract);
+
+  if (!licence){
+    add('info', 'Licence name not entered', 'Enter the 企业名称 exactly as printed on the 营业执照 — it is the reference for the other three names.');
+  } else {
+    var roles = [
+      {key:'bank', label:'Bank beneficiary', zhLabel:'收款账户户名', cmp:cBank, raw:bank,
+       zhContains:'请按营业执照上的企业全称「' + licence + '」核对收款账户户名（当前为「' + bank + '」）。',
+       zhNear:'请按营业执照上的企业全称「' + licence + '」核对收款账户户名（当前为「' + bank + '」，与营业执照不一致）。',
+       zhEnglish:'请提供收款账户户名的中文全称，并确认该账户户名与营业执照上的企业名称「' + licence + '」一致。',
+       zhDifferent:'贵司提供的收款账户户名为「' + bank + '」，与营业执照上的企业名称「' + licence + '」不一致，请说明原因并提供户名与营业执照一致的收款账户信息。'},
+      {key:'pi', label:'PI seller', zhLabel:'形式发票卖方名称', cmp:cPi, raw:pi,
+       zhContains:'请按营业执照上的企业全称「' + licence + '」重新出具形式发票（PI）（当前卖方名称为「' + pi + '」）。',
+       zhNear:'请按营业执照上的企业全称「' + licence + '」重新出具形式发票（PI）（当前为「' + pi + '」，与营业执照不一致）。',
+       zhEnglish:'请按营业执照上的中文企业全称重新出具形式发票（PI），并在英文名称旁同时注明中文名称。',
+       zhDifferent:'贵司提供的形式发票（PI）卖方名称为「' + pi + '」，与营业执照上的企业名称「' + licence + '」不一致，请说明原因并按营业执照上的企业全称重新出具。'},
+      {key:'contract', label:'Contract party', zhLabel:'合同签署方名称', cmp:cCon, raw:contract,
+       zhContains:'请按营业执照上的企业全称「' + licence + '」核对合同签署方名称（当前为「' + contract + '」）。',
+       zhNear:'请按营业执照上的企业全称「' + licence + '」核对合同签署方名称（当前为「' + contract + '」，与营业执照不一致）。',
+       zhEnglish:'请按营业执照上的中文企业全称核对并更正合同签署方名称，并在英文名称旁同时注明中文名称。',
+       zhDifferent:'贵司提供的合同签署方名称为「' + contract + '」，与营业执照上的企业名称「' + licence + '」不一致，请说明原因并按营业执照上的企业全称更正。'}
+    ];
+
+    roles.forEach(function(r){
+      var c = r.cmp;
+      if (c.status === 'empty'){ return; }
+      if (c.status === 'same'){
+        add('ok', r.label + ' matches the licence name exactly', '“' + r.raw + '” — identical after removing spaces and punctuation.');
+        return;
+      }
+      if (c.status === 'contains'){
+        add('amber', r.label + ' partly matches the licence name — ' + c.note,
+            'Licence “' + licence + '” vs ' + r.label.toLowerCase() + ' “' + r.raw + '”. A missing city prefix or a shortened 字号 can be a typo — or a look-alike. Ask for the full name exactly as on the licence.',
+            r.zhContains);
+        return;
+      }
+      if (c.status === 'near'){
+        add('amber', r.label + ' differs by a few characters — look-alike risk (' + Math.round(c.ratio * 100) + '% match)',
+            'Licence “' + licence + '” vs ' + r.label.toLowerCase() + ' “' + r.raw + '” — difference: ' + c.diff + '. A one-character difference can be a typo or a look-alike company. Check every character against the licence.',
+            r.zhNear);
+        return;
+      }
+      if (c.status === 'english-only'){
+        add('amber', r.label + ' is English-only — cannot be matched to the 中文 legal name',
+            '“' + r.raw + '” has no Chinese characters. Ask for the 中文 name as printed on the licence and put it on the document beside the English name.',
+            r.zhEnglish);
+        return;
+      }
+      // different / english-different / english-near (vs a CJK licence name)
+      var extra = r.key === 'bank'
+        ? 'The account holder is not the legal name on the licence. A payment to a different legal person is a different claim.'
+        : 'The name on this document belongs to a different company name than the licence.';
+      add('red', r.label + ' is a different name from the licence',
+          'Licence “' + licence + '” vs ' + r.label.toLowerCase() + ' “' + r.raw + '”. ' + extra,
+          r.zhDifferent);
+    });
+
+    // bank vs contract party — the money sits with whoever holds the account
+    if (bank && contract && normName(bank) !== normName(contract) && cBank.status !== 'same' && cCon.status !== 'same'){
+      add('amber', 'Bank beneficiary is not the contract party',
+          'Bank “' + bank + '” vs contract “' + contract + '”. If the money goes to a party that did not sign the contract, your claim for non-delivery runs against the wrong company.',
+          '收款账户户名「' + bank + '」与合同签署方「' + contract + '」不一致，请说明两者关系并提供相应授权文件。');
+    }
+  }
+
+  /* --- toggles & region --- */
+  if (personal){
+    add('red', 'Personal account (个人账户) requested for a goods deposit',
+        'Goods-trade foreign exchange should go to the company’s own account. Treat a personal account as a hard stop.',
+        '我们只能向公司对公账户支付货物预付款，请提供以贵司名义开立的公司账户信息。');
+  } else if (looksPersonal(bank) && cBank.status !== 'same'){
+    add('amber', 'The beneficiary name looks like a personal name, not a company',
+        '“' + bank + '” has no company form (公司, 厂, 商行, LTD …). Confirm the account type with the bank instruction — a personal account is a hard stop.',
+        '请确认收款账户是否为对公账户；我们只能向公司对公账户支付货物预付款。');
+  }
+
+  if (emailChanged){
+    add('red', 'Bank details were changed by email after the order started',
+        'This is the classic invoice-modification (BEC) scheme. Never act on an email alone — confirm by phone on the number in the contract.',
+        '请通过合同中登记的电话号码与我们电话确认；电话确认前我们不会安排付款。');
+  }
+
+  if (region === 'hk' && cBank.status !== 'same'){
+    if (cPi.status === 'same' || cCon.status === 'same'){
+      add('red', 'Hong Kong beneficiary that is not the seller named on your PI / contract',
+          'The licence and the seller are one company, but the money is asked to a Hong Kong company that no document connects to the seller. This is the heaviest flag in our sample report.',
+          '请问收款的香港公司与贵司是什么关系？能否提供银行出具的开户名称确认函，或贵司盖章的付款授权书？');
+    } else {
+      add('amber', 'Hong Kong beneficiary — a third party unless the paper says it is the seller',
+          'A Hong Kong company is your seller only if it issues the PI / CI and signs the contract. Otherwise it is a third party until a bank name confirmation or a chopped payment-authorisation letter links it.',
+          '请提供贵司与收款香港公司的关系说明、香港公司注册证书、商业登记证及最近一期周年申报表（NAR1），以及贵司盖章的付款授权书。');
+    }
+  } else if (region === 'other' && cBank.status !== 'same'){
+    add('amber', 'Third-country beneficiary with no stated link',
+        'Bank account in a third country (SG, UK, BVI …) that matches neither the seller nor the goods. Ask for a written explanation and the banking details.',
+        '请书面说明收款公司与贵司的关系及收款账户所在国家/地区。');
+  } else if (region === 'unsure'){
+    add('info', 'Bank account country not confirmed', 'Look at the SWIFT / IBAN country on the bank instruction and pick the region.');
+  }
+
+  if (cBank.status !== 'same' && cBank.status !== 'empty' && licence){
+    if (haveDoc){
+      add('ok', 'Documentary link reported — verify it',
+          'You hold a bank name confirmation or a chopped payment-authorisation letter. Check that it is stamped with the seller’s chop and names this beneficiary.');
+    } else {
+      add('amber', 'No document links the beneficiary to the licence holder',
+          'Ask for a bank-issued name confirmation or a payment-authorisation letter on the seller’s letterhead with the company chop, naming the beneficiary.',
+          '请提供银行出具的开户名称确认函，或贵司盖章的付款授权书（注明收款户名、关系及授权金额）。');
+    }
+  }
+
+  /* --- USCC printed on papers --- */
+  if (papers){
+    var pc = cleanUscc(papers);
+    if (p.length === 18 && pc !== p.code){
+      add('red', 'The USCC printed on your PI / contract is not the licence code',
+          'You typed “' + pc + '”; the licence code is “' + p.code + '”.',
+          '形式发票或合同上注明的统一社会信用代码「' + pc + '」与营业执照「' + p.code + '」不一致，请更正。');
+    } else if (p.length === 18 && pc === p.code){
+      add('ok', 'USCC printed on the PI / contract matches the licence code', '“' + pc + '”');
+    }
+  }
+
+  /* --- order & verdict --- */
+  var order = {red:0, amber:1, ok:2, info:3};
+  f.sort(function(a,b){ return order[a.sev] - order[b.sev]; });
+
+  var redCount = f.filter(function(x){ return x.sev === 'red'; }).length;
+  var amberCount = f.filter(function(x){ return x.sev === 'amber'; }).length;
+
+  var agree = 0, total = 4, compared = 0;
+  if (licence) agree = 1;
+  [cBank, cPi, cCon].forEach(function(c){ if (c.status === 'same' || c.status === 'english-same'){ agree++; } if (c.status !== 'empty') compared++; });
+
+  var verdict;
+  if (!uscc && !licence && !bank && !pi && !contract) verdict = 'empty';
+  else if (redCount) verdict = 'stop';
+  else if (amberCount) verdict = 'ask';
+  else if (licence && agree === 4) verdict = 'ok';
+  else verdict = 'partial';
+
+  return {verdict:verdict, findings:f, redCount:redCount, amberCount:amberCount, agree:agree, total:total, compared:compared,
+          parse:p, cmp:{bank:cBank, pi:cPi, contract:cCon}};
+}
+
+function buildZhMessage(inp, res){
+  var licence = String(inp.licence || '').trim();
+  var uscc = cleanUscc(inp.uscc || '');
+  var issues = res.findings.filter(function(x){ return (x.sev === 'red' || x.sev === 'amber') && x.zh; });
+
+  if (!issues.length){
+    if (licence && uscc.length === 18){
+      return '您好，我们已初步核对贵司企业名称「' + licence + '」与统一社会信用代码「' + uscc + '」，两者一致。\n' +
+        '为完成付款前核查，请提供：\n' +
+        '① 营业执照照片（需清晰显示统一社会信用代码）；\n' +
+        '② 收款账户信息（户名须与营业执照上的企业全称一致）；\n' +
+        '③ 若收款方不是贵司，请提供贵司盖章的付款授权书。\n谢谢。';
+    }
+    if (licence){
+      return '您好，我们正在核对付款前的资料。请提供贵司营业执照照片、企业全称及统一社会信用代码，并确认形式发票、合同与收款账户户名一致。谢谢。';
+    }
+    return '您好，我们正在进行付款前的资料核对，请提供贵司营业执照照片及统一社会信用代码。谢谢。';
+  }
+
+  var lines = ['您好，我们正在核对付款前的资料，请协助确认以下事项：'];
+  issues.forEach(function(x, i){ lines.push((i + 1) + '. ' + x.zh); });
+  lines.push('在收到上述资料并核对一致之前，我们暂不安排预付款。谢谢配合。');
+  return lines.join('\n');
+}
+
+/* ---------- built-in self test (run from console: window.__usccSelfTest()) ---------- */
+function usccSelfTest(){
+  var out = {pass:0, fail:0, fails:[]};
+  function eq(name, got, want){
+    if (got === want) out.pass++; else { out.fail++; out.fails.push(name + ': got ' + JSON.stringify(got) + ' want ' + JSON.stringify(want)); }
+  }
+  var valid = ['91350100M000100Y43','91440300708461136T','914403001922038216','91110108551385082Q','91440300192317458F','91330100799655058B'];
+  valid.forEach(function(v){ var p = parseUscc(v); eq('valid ' + v, p.wellFormed, true); });
+  eq('invalid check', parseUscc('91350100M000100Y44').checkOk, false);
+  eq('lowercase accepted', parseUscc('91350100m000100y43').wellFormed, true);
+  eq('bad charset O', parseUscc('91350100M000100Y4O').charsetOk, false);
+  eq('bad length', parseUscc('91350100M000100Y4').length, 17);
+  eq('GB example check char', usccCheckChar('91350100M000100Y4'), '3');
+  eq('org check char', orgCheckChar('M000100Y'), '4');
+  eq('dept 9 = enterprise', parseUscc('91350100M000100Y43').catLabel.indexOf('Enterprise') === 0, true);
+  eq('province Fujian', parseUscc('91350100M000100Y43').province[0], 'Fujian');
+  eq('city Fuzhou', parseUscc('91350100M000100Y43').city, 'Fuzhou');
+  eq('unknown dept', parseUscc('01350100M000100Y43').problems.some(function(x){return x.code==='dept';}), true);
+
+  eq('name same', compareName('福州示例机械有限公司','福州示例机械有限公司').status, 'same');
+  eq('name spaces/punct', compareName('福州示例机械有限公司','福州 示例机械（有限公司）').status, 'same');
+  eq('name contains', compareName('深圳市示例科技有限公司','示例科技有限公司').status, 'contains');
+  eq('name near', compareName('宁波示例机械有限公司','宁坡示例机械有限公司').status, 'near');
+  eq('name different', compareName('宁波示例机械有限公司','上海完全不同贸易有限公司').status, 'different');
+  eq('name english-only', compareName('福州示例机械有限公司','Fuzhou Example Machinery Co., Ltd.').status, 'english-only');
+  eq('personal look', looksPersonal('张三'), true);
+  eq('company not personal', looksPersonal('福州示例机械有限公司'), false);
+
+  var r1 = buildFindings({uscc:'91350100M000100Y43', licence:'福州示例机械有限公司', bank:'福州示例机械有限公司', pi:'福州示例机械有限公司', contract:'福州示例机械有限公司'});
+  eq('clean verdict ok', r1.verdict, 'ok');
+  var r2 = buildFindings({uscc:'91350100M000100Y43', licence:'福州示例机械有限公司', bank:'EXAMPLE (HK) TRADING LIMITED', pi:'福州示例机械有限公司', contract:'福州示例机械有限公司', region:'hk'});
+  eq('HK beneficiary red', r2.verdict, 'stop');
+  var r3 = buildFindings({uscc:'91350100M000100Y44', licence:'福州示例机械有限公司', bank:'福州示例机械有限公司'});
+  eq('bad uscc red', r3.verdict, 'stop');
+  var r4 = buildFindings({uscc:'91350100M000100Y43', licence:'福州示例机械有限公司', bank:'福州示例机械有限公司', pi:'福州示例机械有限公司', contract:'Fuzhou Example Machinery Co., Ltd.'});
+  eq('contract english only ask', r4.verdict, 'ask');
+  var zh = buildZhMessage({licence:'福州示例机械有限公司', uscc:'91350100M000100Y43'}, r1);
+  eq('zh clean contains name', zh.indexOf('福州示例机械有限公司') >= 0, true);
+  var zh2 = buildZhMessage({licence:'福州示例机械有限公司', uscc:'91350100M000100Y43', bank:'EXAMPLE (HK) TRADING LIMITED', region:'hk'}, r2);
+  eq('zh flags contains 香港', zh2.indexOf('香港') >= 0, true);
+  return out;
+}
+/* CORE-END */
+
+/* =====================================================================
+   UI binding
+   ===================================================================== */
+(function(){
+  if (typeof document === 'undefined') return;
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  var F = ['uscc','licenceName','bankName','piName','contractName','usccPapers','bankRegion','optPersonal','optEmailChanged','optHaveDoc'];
+
+  function readInputs(){
+    return {
+      uscc: $('#uscc').value,
+      licence: $('#licenceName').value,
+      bank: $('#bankName').value,
+      pi: $('#piName').value,
+      contract: $('#contractName').value,
+      papers: $('#usccPapers').value,
+      region: $('#bankRegion').value,
+      personal: $('#optPersonal').checked,
+      emailChanged: $('#optEmailChanged').checked,
+      haveDoc: $('#optHaveDoc').checked
+    };
+  }
+
+  function renderStrip(code){
+    var html = '';
+    for (var i = 0; i < 18; i++){
+      var ch = code[i] || '';
+      var cls = 'cell';
+      if (i === 0 || i === 1) cls += ' dept';
+      else if (i < 8) cls += ' div';
+      else if (i < 17) cls += ' org';
+      else cls += ' chk';
+      if (!ch) cls += ' empty';
+      if (ch && USCC_CHARS.indexOf(ch) < 0) cls += ' bad';
+      html += '<div class="' + cls + '" title="position ' + (i + 1) + '"><i>' + (i + 1) + '</i>' + (ch ? esc(ch) : '·') + '</div>';
+    }
+    $('#strip').innerHTML = html;
+  }
+
+  function renderDecode(p){
+    var d = $('#decode');
+    var st = $('#usccStatus');
+    if (!p.code){
+      d.innerHTML = '<div class="drow"><div class="dk">Decoded</div><div class="dv muted">Enter the 18-character code to decode it.</div></div>';
+      st.innerHTML = '';
+      return;
+    }
+    function row(label, value, sub){
+      return '<div class="drow"><div class="dk">' + label + '</div><div class="dv">' + value + (sub ? ' <span class="muted small">' + sub + '</span>' : '') + '</div></div>';
+    }
+    var h = '';
+    // position 1
+    if (p.code.length >= 1){
+      var dv = '<code>' + esc(p.code[0]) + '</code> ';
+      if (p.dept) dv += '<b>' + esc(p.dept.en) + '</b>';
+      else dv += '<b style="color:var(--red)">not a valid department code</b>';
+      h += row('1 · Registry dept.', dv);
+    }
+    if (p.code.length >= 2){
+      var cv = '<code>' + esc(p.code[1]) + '</code> ';
+      if (p.dept && p.catLabel) cv += '<b>' + esc(p.catLabel) + '</b>';
+      else if (p.dept) cv += '<b style="color:var(--red)">not a valid category for this department</b>';
+      else cv += '<span class="muted">—</span>';
+      h += row('2 · Entity category', cv);
+    }
+    if (p.code.length >= 8){
+      var div = '<code>' + esc(p.division) + '</code> ';
+      if (p.province){
+        div += '<b>' + esc(p.province[0]) + '</b> <span class="muted">(' + esc(p.province[1]) + ')</span>';
+        if (p.city) div += ' · <b>' + esc(p.city) + '</b>';
+        else if (p.cityKnown === false) div += ' · <span class="muted">city code not in dataset</span>';
+      } else {
+        div += '<b style="color:var(--red)">not a province-level division code</b>';
+      }
+      h += row('3–8 · Authority division', div, 'where the registering authority sits');
+    }
+    if (p.code.length >= 17 && p.partialOk !== false && p.org){
+      var orgv = '<code>' + esc(p.org) + '</code> ';
+      if (p.orgCheckOk === true) orgv += '<span style="color:var(--ok)">internal check character ' + esc(p.orgCheckExpected) + ' ✓</span>';
+      else if (p.orgCheckOk === false) orgv += '<span style="color:var(--amber)">internal check character should be ' + esc(p.orgCheckExpected) + ' (advisory)</span>';
+      h += row('9–17 · Entity identifier', orgv, 'the old organisation code (GB 11714)');
+    }
+    if (p.checkGiven){
+      var chk = '<code>' + esc(p.checkGiven) + '</code> ';
+      if (p.checkOk === true) chk += '<span style="color:var(--ok)"><b>matches</b> the MOD 31-1 value ' + esc(p.checkExpected) + '</span>';
+      else if (p.checkOk === false) chk += '<span style="color:var(--red)"><b>fails</b> — positions 1–17 give ' + esc(p.checkExpected) + '</span>';
+      h += row('18 · Check character', chk, 'GB/T 17710 MOD 31-1');
+    }
+    d.innerHTML = h;
+
+    var pill;
+    if (p.problems.some(function(x){ return x.code === 'length' || x.code === 'charset' || x.code === 'check'; })){
+      pill = '<span class="status-pill red">✕ Fails GB 32100-2015 — ' + esc(p.problems.filter(function(x){return ['length','charset','check'].indexOf(x.code)>=0;}).map(function(x){return x.msg;}).join(' ')) + '</span>';
+    } else if (p.wellFormed){
+      pill = '<span class="status-pill ok">✓ Well-formed under GB 32100-2015 — check character ' + esc(p.checkExpected) + ' matches. Format pass only: this does not prove the company exists.</span>';
+    } else {
+      pill = '<span class="status-pill amber">⚠ Format passes the check character, but part of the structure needs a look — see the findings.</span>';
+    }
+    st.innerHTML = pill;
+  }
+
+  function findingHtml(x){
+    return '<div class="finding ' + x.sev + '"><p class="ft">' + esc(x.title) + '</p><p class="fd">' + esc(x.detail) + '</p></div>';
+  }
+
+  function render(){
+    var inp = readInputs();
+    var p = parseUscc(inp.uscc);
+    renderStrip(p.code);
+    renderDecode(p);
+
+    var res = buildFindings(inp);
+    var v = $('#verdict');
+    v.className = 'verdict ' + res.verdict;
+
+    var labels = {
+      stop: ['RED FLAG — STOP', 'Do not wire the deposit yet', 'Answer these in writing — or send the 中文 message below.'],
+      ask: ['ASK FIRST', 'A mismatch to close before paying', 'Not automatically fraud — get the document that links the names.'],
+      ok: ['NAMES MATCH — STILL VERIFY', 'The four names agree', 'A format match is not proof the company exists. Check GSXT from a mainland connection or order the human screen.'],
+      partial: ['ADD THE MISSING NAMES', 'Enter all four names to compare', 'You have started — fill in licence, bank, PI and contract names.'],
+      empty: ['START HERE', 'Start with the USCC', 'Paste the 18 characters from the business licence (统一社会信用代码).']
+    }[res.verdict];
+    $('#verdictLabel').textContent = labels[0];
+    $('#verdictTitle').textContent = labels[1];
+    $('#verdictSub').textContent = labels[2];
+
+    var ag = $('#agreeRow');
+    if (res.verdict === 'empty'){ ag.innerHTML = ''; }
+    else {
+      var badges = '';
+      var roles = [['Licence', true], ['Bank', res.cmp.bank.status === 'same'], ['PI', res.cmp.pi.status === 'same'], ['Contract', res.cmp.contract.status === 'same']];
+      roles.forEach(function(r){
+        var on = r[1];
+        badges += '<span style="display:inline-flex;align-items:center;gap:5px;border:1px solid ' + (on ? '#bcd5c3' : '#e1cda0') + ';background:' + (on ? 'var(--ok-tint)' : 'var(--amber-tint)') + ';color:' + (on ? 'var(--ok)' : 'var(--amber)') + ';border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600">' + (on ? '✓ ' : '≠ ') + esc(r[0]) + '</span>';
+      });
+      ag.innerHTML = '<span style="flex:none;white-space:nowrap"><b>' + res.agree + ' / ' + res.total + '</b> names agree</span> <span class="muted">·</span> <span style="display:inline-flex;flex-wrap:wrap;gap:6px">' + badges + '</span>';
+    }
+
+    var fh = '';
+    var groups = [['red','STOP — fix before paying'], ['amber','ASK FIRST — close in writing'], ['ok','PASS'], ['info','NOTE']];
+    groups.forEach(function(g){
+      var items = res.findings.filter(function(x){ return x.sev === g[0]; });
+      if (!items.length) return;
+      fh += '<div class="ftag">' + g[1] + ' (' + items.length + ')</div>' + items.map(findingHtml).join('');
+    });
+    if (!res.findings.length) fh = '<p class="empty-note">Nothing to show yet. Enter the USCC or a name.</p>';
+    $('#findings').innerHTML = fh;
+    $('#findingCount').textContent = res.redCount + ' stop · ' + res.amberCount + ' ask';
+
+    $('#zhOut').value = buildZhMessage(inp, res);
+    $('#copyMsg').textContent = '';
+  }
+
+  F.forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  function setAll(obj){
+    Object.keys(obj).forEach(function(k){
+      var el = document.getElementById(k);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!obj[k]; else el.value = obj[k] == null ? '' : obj[k];
+    });
+    render();
+  }
+
+  $('#btnExample').addEventListener('click', function(){
+    setAll({uscc:'91350100M000100Y43', licenceName:'福州示例机械有限公司', bankName:'福州示例机械有限公司', piName:'福州示例机械有限公司', contractName:'福州示例机械有限公司', usccPapers:'91350100M000100Y43', bankRegion:'mainland', optPersonal:false, optEmailChanged:false, optHaveDoc:false});
+  });
+  $('#btnDemo').addEventListener('click', function(){
+    setAll({uscc:'91350100M000100Y43', licenceName:'福州示例机械有限公司', bankName:'EXAMPLE (HK) TRADING LIMITED', piName:'福州示例机械有限公司', contractName:'Fuzhou Example Machinery Co., Ltd.', usccPapers:'91350100M000100Y44', bankRegion:'hk', optPersonal:false, optEmailChanged:true, optHaveDoc:false});
+  });
+  $('#btnClear').addEventListener('click', function(){
+    setAll({uscc:'', licenceName:'', bankName:'', piName:'', contractName:'', usccPapers:'', bankRegion:'', optPersonal:false, optEmailChanged:false, optHaveDoc:false});
+  });
+
+  $('#btnCopyZh').addEventListener('click', function(){
+    var t = $('#zhOut');
+    t.select(); t.setSelectionRange(0, t.value.length);
+    var done = false;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t.value).then(function(){ $('#copyMsg').textContent = 'copied ✓'; done = true; }).catch(function(){});
+    }
+    if (!done){
+      try { document.execCommand('copy'); $('#copyMsg').textContent = 'copied ✓'; } catch(e){ $('#copyMsg').textContent = 'press Ctrl+C'; }
+    }
+  });
+  $('#btnSelectZh').addEventListener('click', function(){
+    var t = $('#zhOut'); t.focus(); t.select(); t.setSelectionRange(0, t.value.length);
+  });
+
+  render();
+  window.__usccSelfTest = usccSelfTest;
+})();
+</script>
+</body>
+</html>
