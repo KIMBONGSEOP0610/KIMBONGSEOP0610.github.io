@@ -1,0 +1,2352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- RosyBloom Studio · EU & UK CBAM Checker · live 2026-12-31 -->
+<title>EU &amp; UK CBAM Checker — 50 tonnes or £50,000: is your Chinese supplier's data ready? | RosyBloom Studio</title>
+<meta name="description" content="Check in five minutes whether EU or UK CBAM applies to your Chinese steel, aluminium, cement or fertiliser imports, score 10 supplier evidence points against Regulation (EU) 2023/956 (as amended by (EU) 2025/2083) and the UK CBAM, and generate a 中文 data request. Free, runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://rosybloomstudio.com/cbam-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RosyBloom Studio">
+<meta property="og:title" content="EU &amp; UK CBAM Checker — are you in, and is your Chinese supplier's data ready?">
+<meta property="og:description" content="50 tonnes (EU) or £50,000 (UK): apply the threshold, classify the CN code, score 10 supplier evidence points, and send the 中文 CBAM data request.">
+<meta property="og:url" content="https://rosybloomstudio.com/cbam-checker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23FAF9F6' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='49' cy='15' r='5' fill='%23A6452B'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA; --card:#FFFFFF;
+    --accent:#A6452B; --accent-deep:#87351F; --accent-tint:#F6E7E1;
+    --ok:#2F5B3C; --ok-bg:#EAF0EA; --ok-line:#BFD3C4;
+    --amber:#8A6118; --amber-dot:#B07A1E; --amber-bg:#FBF1DC; --amber-line:#E6D3A8;
+    --red:#9D2C20; --red-bg:#F8E7E4; --red-line:#E4C1BB;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,svg{max-width:100%}
+  a{color:var(--accent-deep);text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  h1,h2,h3,h4{color:var(--ink)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* topbar */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:var(--wrap);margin:0 auto;padding:0 28px;min-height:60px;display:flex;align-items:center;gap:20px}
+  .brand{font-family:var(--serif);font-size:19px;text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .brand span{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .bar nav a.nav-cta{color:var(--paper);background:var(--accent);padding:9px 15px;border-radius:2px;letter-spacing:.08em}
+  .bar nav a.nav-cta:hover{background:var(--accent-deep);color:var(--paper)}
+  @media (max-width:940px){
+    .bar-in{padding:0 18px;min-height:54px}
+    .brand span{display:none}
+    .bar nav a:not(.nav-cta){display:none}
+    .bar nav a.nav-cta{padding:8px 12px;font-size:10px}
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;font-weight:500;line-height:1.25;text-align:center}
+  .btn:hover{background:#2B2A27;color:var(--paper)}
+  .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+  .btn.ghost:hover{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn.sm{padding:9px 13px;font-size:10.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.copied,.copy-mini.copied{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+  button{font-family:inherit}
+
+  /* hero */
+  .hero{padding:52px 0 42px;border-bottom:1px solid var(--ink)}
+  .hero .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.6vw,62px);line-height:1.05;letter-spacing:-.028em;margin:0 0 20px;max-width:19ch;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lede{font-size:17px;line-height:1.7;color:var(--soft);max-width:68ch;margin:0 0 24px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+  .fact{padding:14px 14px 16px 16px;border-left:1px solid var(--rule);min-width:0}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .fact dd{margin:0;font-family:var(--serif);font-size:16px;line-height:1.35;letter-spacing:-.005em}
+  .fact dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .hero-fine{font-size:12.5px;color:var(--muted);margin:0}
+  @media (max-width:820px){
+    .hero{padding:36px 0 32px}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}
+    .fact:nth-child(3),.fact:nth-child(4){padding-top:14px}
+  }
+
+  /* sections */
+  .sec{padding:56px 0 10px;scroll-margin-top:70px}
+  .sec-head .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.3vw,38px);letter-spacing:-.018em;line-height:1.15;margin:0 0 10px;max-width:28ch;text-wrap:balance}
+  .sec-head .sub{color:var(--soft);font-size:15.5px;max-width:74ch;margin:0 0 24px}
+  .band{background:var(--fill);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:56px 0 60px;margin-top:56px;scroll-margin-top:70px}
+  .band .sec-head .sub{margin-bottom:26px}
+
+  /* checker layout */
+  .work{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px 20px 18px;min-width:0}
+  .work > *{min-width:0}
+  #result{scroll-margin-top:70px}
+  @media (max-width:980px){.work{grid-template-columns:minmax(0,1fr)}}
+
+  /* input panel */
+  .field{margin-bottom:18px}
+  .field:last-of-type{margin-bottom:10px}
+  .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:0 0 8px}
+  .lbl .opt{color:var(--muted);font-weight:400;letter-spacing:.06em}
+  .lbl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .lbl-row .lbl{margin:0}
+  .mini-act{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule-strong);padding:1px 0;cursor:pointer}
+  .mini-act:hover{color:var(--accent-deep);border-color:var(--accent)}
+  select{font-family:var(--sans);font-size:13px;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink);max-width:100%;width:100%}
+  select:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  textarea#docText{width:100%;font-family:var(--sans);font-size:13px;line-height:1.6;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink);resize:vertical;min-height:132px;display:block}
+  textarea#docText:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  input[type="text"],input[type="date"]{width:100%;font-family:var(--sans);font-size:13px;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  input[type="text"]:focus,input[type="date"]:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  .hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+  .hint a{color:var(--accent-deep)}
+  .samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .samples .st{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .chip{border:1px dashed var(--rule-strong);background:transparent;border-radius:999px;padding:5px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--soft);cursor:pointer;line-height:1.4}
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep);border-style:solid}
+  .chip.on{border-style:solid;border-color:var(--accent);color:var(--accent-deep);background:#FBF4F0}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+  @media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+  .fld label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:.01em}
+  .checks{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;cursor:pointer}
+  .chk input{accent-color:var(--accent);width:16px;height:16px;margin:2px 0 0;flex:none}
+  .chk b{display:block;font-weight:600}
+  .chk small{display:block;font-size:11px;color:var(--muted);line-height:1.4}
+  details.extra{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+  details.extra summary{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--soft)}
+  details.extra summary:hover{color:var(--accent-deep)}
+  details.extra .f4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
+  @media (max-width:560px){details.extra .f4{grid-template-columns:minmax(0,1fr)}}
+  .f4 label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+  .f4 input{width:100%;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  .f4 input:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  .sub-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+
+  /* result panel */
+  .verdict{border:1px solid var(--rule-strong);border-left:4px solid var(--muted);border-radius:3px;padding:15px 18px 14px;background:#fff;margin-bottom:14px}
+  .verdict.v-red{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-line);border-left-color:var(--red)}
+  .verdict.v-amber{border-left-color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line);border-left-color:var(--amber)}
+  .verdict.v-green{border-left-color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line);border-left-color:var(--ok)}
+  .v-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .v-tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:600}
+  .v-red .v-tag{color:var(--red)} .v-amber .v-tag{color:var(--amber)} .v-green .v-tag{color:var(--ok)} .v-neutral .v-tag{color:var(--muted)}
+  .v-counts{display:flex;gap:5px;flex-wrap:wrap}
+  .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border-radius:2px;border:1px solid transparent;white-space:nowrap}
+  .c-red{background:var(--red);color:#fff} .c-amber{background:var(--amber);color:#fff} .c-ok{background:var(--ok);color:#fff}
+  .c-note{background:transparent;color:var(--muted);border-color:var(--rule-strong)}
+  .v-title{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+  .v-red .v-title{color:var(--red)} .v-amber .v-title{color:#6F4D10} .v-green .v-title{color:var(--ok)}
+  .v-sub{margin:6px 0 0;font-size:13.5px;color:var(--soft);line-height:1.6}
+  .v-jump{margin:10px 0 0;font-size:12.5px}
+  .v-jump a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+  .mchip{font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:4px 8px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--soft);white-space:nowrap}
+  .mchip.warn{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+  .mchip.ok{border-color:var(--ok-line);color:var(--ok);background:var(--ok-bg)}
+  .block{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+  .b-h{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;line-height:1.3}
+  .b-note{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+  /* DoC anatomy SVG */
+  .anat-wrap{margin-top:2px;background:#FBF9F4;border:1px solid var(--rule);border-radius:3px;padding:12px 12px 10px}
+  .anat{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+  .anat .pg{fill:#fff;stroke:var(--rule-strong);stroke-width:1}
+  .anat .ln{stroke:var(--rule);stroke-width:5;stroke-linecap:round}
+  .anat .ln.ink{stroke:var(--ink);opacity:.75}
+  .anat .node circle{stroke:#fff;stroke-width:2}
+  .anat .node text{font-family:var(--mono);font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+  .anat .node.n-red circle{fill:var(--red)} .anat .node.n-amber circle{fill:var(--amber-dot)}
+  .anat .node.n-pass circle{fill:var(--ok)} .anat .node.n-note circle{fill:#A9A498}
+  .anat .node .tick{fill:none;stroke:#fff;stroke-width:1.6}
+  .anat .cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;fill:var(--muted)}
+  .anat-key{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+  .anat-key li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+  .anat-key .k{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
+  .k-red{background:var(--red)} .k-amber{background:var(--amber-dot)} .k-pass{background:var(--ok)} .k-note{background:#A9A498}
+  @media (max-width:560px){.anat-key{grid-template-columns:minmax(0,1fr)}}
+
+  /* findings */
+  .counts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .findings{list-style:none;margin:0;padding:0}
+  .finding{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);min-width:0}
+  .finding:first-child{border-top:0;padding-top:4px}
+  .ftag{font-family:var(--mono);font-size:9px;letter-spacing:.11em;font-weight:600;padding:4px 0;height:fit-content;text-align:center;border-radius:2px;display:block}
+  .lv-red .ftag{background:var(--red);color:#fff}
+  .lv-amber .ftag{background:var(--amber);color:#fff}
+  .lv-pass .ftag{background:var(--ok);color:#fff}
+  .lv-note .ftag{background:var(--fill);color:var(--muted);border:1px solid var(--rule-strong)}
+  .fbody{min-width:0}
+  .fbody b{display:block;font-size:15px;font-weight:650;line-height:1.4}
+  .fbody p{margin:3px 0 0;font-size:13.5px;color:var(--soft);line-height:1.65;overflow-wrap:break-word}
+  .fref{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);background:var(--fill);border:1px solid var(--rule);border-radius:2px;padding:2px 6px;line-height:1.5}
+  .lv-red .fbody b{color:var(--red)}
+  .lv-amber .fbody b{color:#6F4D10}
+  .lv-pass .fbody b{color:var(--ok)}
+  .pnum{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-right:6px}
+  @media (max-width:560px){.finding{grid-template-columns:58px minmax(0,1fr);gap:10px}}
+
+  /* reference table */
+  .ref-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .ref-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+  .ref-table td{padding:12px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.6}
+  .ref-table td b{font-family:var(--serif);font-size:16px;font-weight:600;display:block;line-height:1.3}
+  .ref-table .num{font-family:var(--mono);font-size:11.5px;color:var(--accent-deep);font-weight:600;white-space:nowrap}
+  .ref-table .trapcell{color:var(--red)}
+  .ref-table .q{display:block;font-style:italic;color:var(--soft);font-size:12.5px;margin-top:3px}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  .tablewrap .ref-table{min-width:780px}
+  .srcnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;max-width:94ch}
+
+  /* transition */
+  .tr-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.82fr);gap:22px;align-items:start}
+  @media (max-width:980px){.tr-grid{grid-template-columns:minmax(0,1fr)}}
+  .tr-table td.old{color:var(--muted);width:31%}
+  .tr-table td.new{font-weight:500}
+  .tr-table td small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);margin-top:3px;font-weight:400}
+  .tr-grid .tablewrap .ref-table{min-width:0}
+  .tr-grid .ref-table{font-size:12.8px}
+  .tr-grid .ref-table td{padding:10px 10px}
+  .tr-grid .ref-table th{padding:10px 10px}
+  .tr-grid .ref-table td b{font-size:15px}
+  .tcheck{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 18px 16px;position:sticky;top:76px}
+  @media (max-width:980px){.tcheck{position:static}}
+  .tcheck h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .tcheck p.tc-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  #placeOut{margin:12px 0 0;font-size:13.5px;line-height:1.65;border:1px solid var(--rule);border-left:4px solid var(--muted);border-radius:3px;padding:11px 13px;background:var(--paper);color:var(--soft)}
+  #placeOut.tc-legacy{border-left-color:var(--amber-dot);background:var(--amber-bg);border-color:var(--amber-line);color:#5E4410}
+  #placeOut.tc-new{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-line);color:#5F2018}
+  #placeOut b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+
+  /* message */
+  .msg-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:22px;align-items:start}
+  @media (max-width:980px){.msg-grid{grid-template-columns:minmax(0,1fr)}}
+  .msg-panel{padding:20px 22px}
+  .tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--rule-strong);background:transparent;color:var(--soft);border-radius:2px;cursor:pointer}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  pre.zh,pre.en{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:13.2px;line-height:1.85;margin:0;color:var(--ink);max-height:560px;overflow:auto}
+  .msg-aside{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+  @media (max-width:980px){.msg-aside{position:static}}
+  .msg-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+  .msg-aside hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
+  .mini-cta b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:4px}
+  .mini-cta p{font-size:13px;color:var(--soft);margin:0 0 10px;line-height:1.6}
+  .aside-link{font-size:12.5px}
+
+  /* traps */
+  .traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:820px){.traps{grid-template-columns:minmax(0,1fr)}}
+  .trap{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:18px 18px 16px}
+  .trap .tnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;display:block}
+  .trap h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25;letter-spacing:-.01em}
+  .trap p{font-size:13.5px;color:var(--soft);margin:0 0 12px;line-height:1.65}
+  .zh-quote{font-size:12.5px;line-height:1.75;background:var(--fill);border-left:2px solid var(--accent);padding:9px 12px;margin:0;color:var(--ink)}
+  .guide-link{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:#EDE9DF;padding:64px 0 58px;margin-top:56px}
+  .cta-band .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#E0A28F;margin:0 0 14px}
+  .cta-band h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.02em;color:#FAF9F6;margin:0 0 16px;max-width:26ch;text-wrap:balance}
+  .cta-band p{color:#C9C4B6;font-size:15px;max-width:68ch;line-height:1.7}
+  .price-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+  .price{border:1px solid #3B3934;background:#1C1B19;padding:14px 20px 12px;min-width:128px}
+  .price b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;color:#FAF9F6;line-height:1.1}
+  .price b small{font-size:14px;color:#C9C4B6}
+  .price span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#A9A498}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .btn.light-primary{background:#FAF9F6;border-color:#FAF9F6;color:var(--ink)}
+  .btn.light-primary:hover{background:#E8E3D6;border-color:#E8E3D6;color:var(--ink)}
+  .btn.light-ghost{background:transparent;border-color:#4A4842;color:#EDE9DF}
+  .btn.light-ghost:hover{background:transparent;border-color:#FAF9F6;color:#FAF9F6}
+  .cta-fine{font-size:11.5px;color:#8F8B80;margin:0}
+
+  /* FAQ */
+  .faq{max-width:860px}
+  .faq details{border-top:1px solid var(--rule)}
+  .faq details:last-of-type{border-bottom:1px solid var(--rule)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;position:relative;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-family:var(--mono);font-size:20px;font-weight:400;color:var(--accent)}
+  .faq details[open] summary::after{content:"–"}
+  .faq .ans{padding:0 0 20px;font-size:14.5px;color:var(--soft);line-height:1.75;max-width:78ch}
+  .faq .ans p{margin:0 0 8px}
+
+  /* footer */
+  .foot{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:0}
+  .foot p{margin:0 0 8px;max-width:94ch}
+  .foot a{color:var(--accent-deep)}
+  .foot b{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+  .foot .links{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .foot .disc{font-size:11.5px;line-height:1.65}
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .sec{padding:40px 0 6px}
+    .band{padding:40px 0 44px;margin-top:40px}
+    .panel{padding:16px 14px 14px}
+    .cta-band{padding:44px 0 42px;margin-top:40px}
+    .hero .lede{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+  /* ---------- CBAM checker additions ---------- */
+  input[type="number"]{width:100%;font-family:var(--sans);font-size:13px;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  input[type="number"]:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  input[type="text"]::placeholder,input[type="number"]::placeholder{color:#A9A498}
+
+  .dest{display:flex;gap:6px;flex-wrap:wrap}
+  .dest label{position:relative;flex:1 1 0;min-width:88px}
+  .dest input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .dest span{display:block;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 6px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--soft);line-height:1.3}
+  .dest input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .dest input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+  .qlist{margin-top:2px}
+  .qrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:11px 0;border-top:1px solid var(--rule);min-width:0}
+  .qrow:first-child{border-top:0;padding-top:2px}
+  .qrow .qtext{min-width:0}
+  .qrow .qtext b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+  .qrow .qtext small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .qnum{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent-deep);margin-right:6px}
+  .tri{display:flex;gap:4px;flex:none;padding-top:1px}
+  .tri label{position:relative}
+  .tri input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .tri span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;padding:5px 7px;border:1px solid var(--rule-strong);border-radius:2px;color:var(--muted);background:var(--paper);white-space:nowrap;line-height:1.2}
+  .tri input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tri input:checked + span.ty{background:var(--ok);border-color:var(--ok);color:#fff}
+  .tri input:checked + span.tn{background:var(--red);border-color:var(--red);color:#fff}
+  .tri input:checked + span.tu{background:var(--amber);border-color:var(--amber);color:#fff}
+  .tri input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:560px){
+    .qrow{flex-direction:column;gap:7px}
+    .tri label{flex:1 1 0}
+    .tri{width:100%}
+    .tri span{text-align:center;padding:7px 6px}
+  }
+
+  /* compare table */
+  .cmp-table td.crit{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);width:19%}
+  .cmp-table td small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);margin-top:3px;line-height:1.5}
+  .cmp-table{font-size:12.8px}
+  .cmp-table td{padding:11px 12px}
+  .cmp-table th{padding:10px 12px}
+  .tcheck input[type="number"]{margin-top:2px}
+  .tcheck .tcfld{margin-top:10px}
+  .tcheck .tcfld label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+  #threshOut{margin:12px 0 0;font-size:13px;line-height:1.6;border:1px solid var(--rule);border-left:4px solid var(--muted);border-radius:3px;padding:11px 13px;background:var(--paper);color:var(--soft)}
+  #threshOut b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+  #threshOut .to-eu{border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
+  #threshOut .tn-pass{color:var(--ok)} #threshOut .tn-note{color:var(--amber)} #threshOut .tn-wait{color:var(--muted)}
+  .cmp-table td b{display:inline;font-family:var(--sans);font-size:12.8px;font-weight:650;line-height:1.3;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">RosyBloom Studio<span>EU &amp; UK CBAM · Supplier data check</span></a>
+    <nav aria-label="Page sections">
+      <a href="#checker">The check</a>
+      <a href="#points">10 points</a>
+      <a href="#compare">EU vs UK</a>
+      <a href="#message">中文 message</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">China Desk →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Regulation (EU) 2023/956 as amended by (EU) 2025/2083 · UK Finance Act 2026 · UK CBAM starts 1 Jan 2027 · <span id="ddays">D-1</span></p>
+    <h1>Your Chinese supplier's <em>CBAM data</em> — will it survive the 2026 return?</h1>
+    <p class="lede">Answer a few questions about your imports and what your supplier has actually sent. In about five minutes you get a <b>10-point check against EU CBAM</b> — Regulation (EU) 2023/956, as amended by (EU) 2025/2083 — <b>and the UK CBAM</b> (Finance Act 2026, Sch. 17), the red flags a verifier will look for, and a ready <b>中文</b> message asking the Chinese installation operator for exactly what is missing.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#checker">Run the 5-minute check ↓</a>
+      <a class="btn ghost" href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">CBAM China Desk →</a>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>EU threshold</dt><dd>50 t net mass / year<small>All CBAM CN codes aggregated per importer, per calendar year (Art. 2a, Annex VII). No de minimis for electricity or hydrogen (Art. 2a(4)).</small></dd></div>
+      <div class="fact"><dt>UK threshold</dt><dd>£50,000 value<small>Rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Finance Act 2026, Sch. 17 para 2(2)). Mass does not carry over.</small></dd></div>
+      <div class="fact"><dt>First EU return</dt><dd>30 Sep 2027 for 2026<small>Certificates on sale from 1 Feb 2027 (Art. 20(1)); hold ≥50% of year-to-date emissions at each quarter-end from 2027 (Art. 22(2)).</small></dd></div>
+      <div class="fact"><dt>Default-value mark-up</dt><dd>10% → 20% → 30%<small>EU 2026 → 2027 → 2028+ (fertilisers +1%; no mark-up on electricity). UK +10% except fertiliser 0%, 2027–2028.</small></dd></div>
+    </dl>
+    <p class="hero-fine">Runs entirely in your browser — nothing you enter is uploaded or stored. Not tax, customs, or legal advice. Not an accredited CBAM verifier.</p>
+  </div>
+</section>
+
+<section class="sec" id="checker">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">01 — The check</span>
+      <h2>Your imports. Your supplier's evidence. Five minutes.</h2>
+      <p class="sub">Enter the destination, the CN code and one annual figure — then tell it what the supplier has actually sent. The checker applies the EU 50-tonne and UK £50,000 thresholds, classifies the CN code against Annex I, and scores the ten points a verifier — or the Commission — will ask for. It cannot see your documents; it tells you what to ask.</p>
+    </div>
+
+    <div class="work">
+      <!-- ============ INPUT PANEL ============ -->
+      <div class="panel" id="inputPanel">
+        <div class="field">
+          <div class="lbl-row">
+            <span class="lbl">Your imports</span>
+            <button type="button" class="mini-act" id="clearBtn">Clear</button>
+          </div>
+
+          <div class="fld">
+            <label id="destLbl">Where the goods are imported</label>
+            <div class="dest" role="radiogroup" aria-labelledby="destLbl">
+              <label><input type="radio" name="destination" value="eu" checked><span>EU only</span></label>
+              <label><input type="radio" name="destination" value="uk"><span>UK only</span></label>
+              <label><input type="radio" name="destination" value="both"><span>EU + UK</span></label>
+            </div>
+          </div>
+
+          <div class="two" style="margin-top:12px">
+            <div class="fld">
+              <label for="cn">CN code (8 digits)</label>
+              <input type="text" id="cn" inputmode="numeric" autocomplete="off" placeholder="e.g. 7318 15 90" maxlength="14">
+            </div>
+            <div class="fld">
+              <label for="authorised">EU · Authorised CBAM declarant?</label>
+              <select id="authorised">
+                <option value="unsure">Not sure</option>
+                <option value="yes">Yes — status granted</option>
+                <option value="no">No / not yet</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="euTonnes">EU · net mass imported in 2026 (t)</label>
+              <input type="number" id="euTonnes" inputmode="decimal" min="0" step="any" placeholder="e.g. 120">
+            </div>
+            <div class="fld">
+              <label for="ukValue">UK · CBAM goods value, last 12 months (£)</label>
+              <input type="number" id="ukValue" inputmode="decimal" min="0" step="any" placeholder="e.g. 180000">
+            </div>
+          </div>
+
+          <p class="hint">EU: total net mass of <b>all</b> CBAM goods across every CN code in 2026 — not per shipment. UK: customs value of CBAM goods in the rolling 12 months (or expected in the next 30 days).</p>
+
+          <div class="samples" id="samples" role="group" aria-label="Load an example">
+            <span class="st">Examples</span>
+            <button type="button" class="chip" data-sample="eu-steel-ok">EU steel · verified</button>
+            <button type="button" class="chip" data-sample="eu-steel-defaults">EU steel · default values</button>
+            <button type="button" class="chip" data-sample="eu-steel-unauth">EU steel · not authorised</button>
+            <button type="button" class="chip" data-sample="eu-below-50">EU · 31 t · below 50 t</button>
+            <button type="button" class="chip" data-sample="uk-alu-ok">UK aluminium · £180k</button>
+            <button type="button" class="chip" data-sample="both-cement-indirect">EU + UK cement · indirect gap</button>
+            <button type="button" class="chip" data-sample="not-cbam">Not a CBAM good</button>
+          </div>
+        </div>
+
+        <p class="sub-h">What your supplier has actually sent</p>
+        <p class="hint" style="margin:0 0 8px">Points 01–03 (CN code · EU 50 t · UK £50,000) and 09 (default-value mark-up) are computed from your imports. These six are what only you can see.</p>
+        <div class="qlist" id="qlist">
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">04</span>Direct emissions — the installation operator's own tCO2e per tonne</b><small>Process emissions incl. on-site heating and cooling (Art. 3(21)). The operator's monitored figure — not the trading company's estimate.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Direct emissions">
+              <label><input type="radio" name="direct" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="direct" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="direct" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">05</span>Indirect (electricity) emissions — where the EU charges them</b><small>Cement and fertilisers pay on direct + indirect in the EU; iron &amp; steel, aluminium and hydrogen are direct-only (Annex II); the UK never charges indirect.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Indirect emissions">
+              <label><input type="radio" name="indirect" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="indirect" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="indirect" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">06</span>Precursors included — upstream goods and their emissions</b><small>Sinter or pellets, pig iron, DRI, crude steel, hot-rolled coil; alumina, primary aluminium, anodes; clinker; ammonia.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Precursors included">
+              <label><input type="radio" name="precursor" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="precursor" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="precursor" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">07</span>Verified 2026 emissions report — an accredited verifier</b><small>Art. 8, Annex VI; IR (EU) 2025/2546 (materiality 5%). Unverified figures cannot be declared as actual emissions.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Verified report">
+              <label><input type="radio" name="verified" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="verified" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="verified" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">08</span>Precursor mass stated — tonnes consumed per tonne of good</b><small>Each precursor needs its quantity (t/t) and its emission factor. A CO2e number without the tonnes cannot be reconciled.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Precursor mass">
+              <label><input type="radio" name="precursorMass" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="precursorMass" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="precursorMass" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+          <div class="qrow">
+            <div class="qtext"><b><span class="qnum">10</span>Operator identity, production route and monitoring plan</b><small>Legal name and USCC, plant address, production route (BF/BOF, EAF, DRI/EAF; primary or secondary aluminium), monitoring plan, signatory.</small></div>
+            <div class="tri" role="radiogroup" aria-label="Operator records">
+              <label><input type="radio" name="operator" value="yes"><span class="ty">Yes</span></label>
+              <label><input type="radio" name="operator" value="no"><span class="tn">No</span></label>
+              <label><input type="radio" name="operator" value="unsure" checked><span class="tu">Not sure</span></label>
+            </div>
+          </div>
+        </div>
+
+        <details class="extra">
+          <summary>Optional — details for the 中文 / English message</summary>
+          <div class="f4">
+            <div><label for="f-importer">Your company (importer)</label><input type="text" id="f-importer" autocomplete="off" placeholder="e.g. Nordwind GmbH"></div>
+            <div><label for="f-product">Product</label><input type="text" id="f-product" autocomplete="off" placeholder="e.g. galvanised steel bolts"></div>
+            <div><label for="f-supplier">Supplier contact</label><input type="text" id="f-supplier" autocomplete="off" placeholder="e.g. 王经理 / Ms Wang"></div>
+            <div><label for="f-deadline">Reply by</label><input type="text" id="f-deadline" autocomplete="off" placeholder="e.g. 20 January 2027"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ============ RESULT PANEL ============ -->
+      <div class="panel" id="result" aria-live="polite">
+        <div id="resultBody">
+          <div class="verdict v-neutral">
+            <div class="v-head">
+              <span class="v-tag">WAITING FOR A CN CODE</span>
+              <span class="v-counts"><span class="c c-note">0 RED</span><span class="c c-note">0 AMBER</span><span class="c c-note">0 PASS</span><span class="c c-note">0 NOTE</span></span>
+            </div>
+            <strong class="v-title">Enter your CN code — or load an example</strong>
+            <p class="v-sub">The checker applies the EU 50-tonne and UK £50,000 thresholds, classifies the CN code against Annex I, then scores the ten points a verifier looks at. Each comes back RED (fix before you import or file), AMBER (ask the supplier / default values otherwise), PASS, or NOTE.</p>
+          </div>
+          <div class="meta" id="meta"><span class="mchip">No CN code yet</span></div>
+
+          <div class="block">
+            <h3 class="b-h">The CBAM ten-point dial <span class="b-note">live status</span></h3>
+            <div class="anat-wrap">
+              <svg id="dial" class="anat" viewBox="0 0 430 360" role="img" aria-label="The ten-point CBAM check, coloured by status">
+                <circle cx="215" cy="180" r="125" fill="none" stroke="#E2DED4" stroke-width="1"/>
+                <circle cx="215" cy="180" r="92" fill="#fff" stroke="#E2DED4" stroke-width="1"/>
+                <text x="215" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#6E6B62" id="dialVerdict">—</text>
+                <text x="215" y="198" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.3" fill="#6E6B62">CBAM · TEN POINTS</text>
+                <g id="dialNodes"></g>
+              </svg>
+              <ul class="anat-key">
+                <li><span class="k k-red"></span><span><b>Red</b> — fix before you import or file</span></li>
+                <li><span class="k k-amber"></span><span><b>Amber</b> — ask the supplier; otherwise default values</span></li>
+                <li><span class="k k-pass"></span><span><b>Pass</b> — confirmed by your facts</span></li>
+                <li><span class="k k-note"></span><span><b>Note</b> — not scored (not applicable / out of scope)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="b-h">Findings <span class="b-note" id="findingsNote">in point order</span></h3>
+            <ul class="findings" id="findings">
+              <li class="finding lv-note"><span class="ftag">NOTE</span><div class="fbody"><b>No CN code yet</b><p>Enter the 8-digit CN code on the left, or press one of the examples to see how the check behaves.</p></div></li>
+            </ul>
+          </div>
+          <p class="hero-fine" style="margin-top:14px">Not tax, customs, or legal advice. Not an accredited CBAM verifier. This self-check applies the published rules to the facts you type — it does not look at your customs declarations, your supplier's documents or the CBAM registry, and it cannot confirm that an emissions figure or a verifier's report is genuine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style id="lead-report-style">
+  #leadReport{padding:40px 0}
+  #leadReport .lr-box{background:var(--card,#fff);border:1px solid var(--line,var(--rule,#e2ded4));border-radius:12px;padding:24px 24px 18px;max-width:820px}
+  #leadReport .lr-eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#a6452b);font-weight:700}
+  #leadReport .lr-h{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 8px;color:var(--ink,#141413)}
+  #leadReport .lr-sub{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft,var(--soft,#45433d));max-width:66ch}
+  #leadReport .lr-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink,#141413)}
+  #leadReport .lr-row{display:flex;flex-wrap:wrap;gap:10px}
+  #leadReport #lrEmail{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line-strong,var(--rule-strong,#b6c4d2));border-radius:8px;background:#fff;color:var(--ink,#141413)}
+  #leadReport #lrEmail:focus{outline:2px solid var(--accent,#a6452b);outline-offset:1px}
+  #leadReport .lr-btn{flex:0 0 auto;font:inherit;font-size:15px;font-weight:700;padding:11px 18px;border:0;border-radius:8px;background:var(--accent,#a6452b);color:#fff;cursor:pointer}
+  #leadReport .lr-btn:hover{filter:brightness(.94)}
+  #leadReport .lr-btn:disabled{opacity:.55;cursor:default}
+  #leadReport .lr-consent{display:flex;gap:8px;align-items:flex-start;margin:13px 0 0;font-size:13.5px;color:var(--ink,#141413);cursor:pointer}
+  #leadReport .lr-consent input{margin:3px 0 0;width:16px;height:16px;flex:none;accent-color:var(--accent,#a6452b)}
+  #leadReport .lr-turnstile{margin:12px 0 0}
+  #leadReport .lr-fine{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#6e6b62)}
+  #leadReport .lr-fine a{color:var(--accent,#a6452b)}
+  #leadReport .lr-status{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.2em}
+  #leadReport .lr-status.ok{color:var(--ok,#2f5b3c)}
+  #leadReport .lr-status.err{color:var(--red,#9d2c20)}
+  #leadReport .lr-status.info{color:var(--muted,#6e6b62);font-weight:500}
+  #leadReport .lr-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+  @media (max-width:560px){#leadReport .lr-box{padding:18px 16px 14px}#leadReport .lr-btn{flex:1 1 100%}}
+</style>
+
+<section id="leadReport" data-tool="cbam" data-endpoint="https://mcp.rosybloomstudio.com/api/lead-report" data-turnstile-sitekey="">
+  <div class="wrap">
+    <div class="lr-box">
+      <p class="lr-eyebrow">Free by email</p>
+      <h2 class="lr-h">Email me this result + the free 中文 CBAM request kit</h2>
+      <p class="lr-sub">The checker runs in your browser. When you press <b>Send report</b> we send <b>one</b> email: a copy of the 10-point CBAM evidence check shown on this page right now and the free 中文 CBAM supplier request kit (PDF). No box needs ticking — the optional box below is only for occasional updates.</p>
+      <form id="lrForm" novalidate>
+        <label class="lr-label" for="lrEmail">Your email</label>
+        <div class="lr-row">
+          <input id="lrEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@company.com" aria-describedby="lrFine">
+          <button id="lrSubmit" type="submit" class="lr-btn">Send report</button>
+        </div>
+        <!-- honeypot: real visitors never see or fill this -->
+        <input class="lr-hp" type="text" name="website" id="lrWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="lr-consent" for="lrConsent">
+          <input type="checkbox" id="lrConsent" name="updatesOptIn" value="yes">
+          <span>Also send me occasional EU-compliance updates (no spam, unsubscribe anytime).</span>
+        </label>
+        <div id="lrTurnstile" class="lr-turnstile" hidden></div>
+        <p class="lr-fine" id="lrFine">We use this address to send this report. The box above is optional and unticked — if you tick it we will also send occasional EU-compliance updates, and every email has an unsubscribe link. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="/unsubscribe/">Unsubscribe</a>. The CN code, tonnage, value and answers you enter in the checker go into that one email only and are not stored — our server keeps your email, the tool name and the verdict counts.</p>
+        <p id="lrStatus" class="lr-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script id="lead-report-script">
+(function () {
+  'use strict';
+  var sec = document.getElementById('leadReport');
+  if (!sec) return;
+  var TOOL = sec.getAttribute('data-tool');
+  var ENDPOINT = sec.getAttribute('data-endpoint');
+  var SITEKEY = sec.getAttribute('data-turnstile-sitekey') || '';
+  var form = document.getElementById('lrForm');
+  var emailEl = document.getElementById('lrEmail');
+  var consentEl = document.getElementById('lrConsent');
+  var statusEl = document.getElementById('lrStatus');
+  var btn = document.getElementById('lrSubmit');
+  var hp = document.getElementById('lrWebsite');
+  var tsWrap = document.getElementById('lrTurnstile');
+  var tsToken = '';
+  var sending = false;
+
+  function show(kind, msg) { statusEl.className = 'lr-status ' + kind; statusEl.textContent = msg; }
+
+  /* The page's own script (loaded after this box) exposes window.__leadReport
+     for tool 'cbam': getSummary() returns the diagnosis that is on the
+     page right now, nothingToSend() says whether an in-scope result is on screen.
+     Read the hook at submit time, never at load time. */
+  function pageHook() { return window.__leadReport && window.__leadReport.tool === TOOL ? window.__leadReport : null; }
+  function buildSummary() {
+    var h = pageHook();
+    if (!h) return null;
+    if (typeof h.getSummary === 'function') return h.getSummary();
+    if (typeof h.buildSummary === 'function') return h.buildSummary();
+    return null;
+  }
+  function nothingToSend(sum) {
+    var h = pageHook();
+    if (!sum) return true;
+    if (h && typeof h.nothingToSend === 'function') return h.nothingToSend(sum);
+    return sum.verdict === 'neutral' || sum.verdict === '' || ((sum.counts.red + sum.counts.amber + sum.counts.pass) === 0);
+  }
+
+  /* exposed for QA only — does NOT replace the page's window.__leadReport */
+  window.__leadBox = { tool: TOOL, buildSummary: buildSummary, nothingToSend: nothingToSend };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var email = (emailEl.value || '').trim().toLowerCase();
+    if (!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) || email.length > 254) {
+      show('err', 'Enter a valid email address (e.g. you@company.com).');
+      emailEl.focus();
+      return;
+    }
+    var summary = buildSummary();
+    if (nothingToSend(summary)) {
+      show('err', 'Enter an in-scope CN code in the checker first — the email is built from the result.');
+      return;
+    }
+    sending = true;
+    btn.disabled = true;
+    show('info', 'Sending…');
+    var payload = {
+      email: email,
+      tool: TOOL,
+      updatesOptIn: !!(consentEl && consentEl.checked),
+      summary: summary,
+      website: hp ? hp.value : '',
+      turnstileToken: tsToken,
+      source: location.href
+    };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.json().catch(function () { return { ok: false, error: 'server_error' }; }).then(function (j) {
+          return { status: r.status, json: j || {} };
+        });
+      })
+      .then(function (res) {
+        sending = false;
+        btn.disabled = false;
+        var j = res.json || {};
+        if (res.status === 200 && j.ok) show('ok', j.message || 'Check your inbox — your report is on its way.');
+        else show('err', j.message || ('Could not send the email (' + (j.error || res.status) + '). Please try again.'));
+        if (SITEKEY && window.turnstile) {
+          try { window.turnstile.reset(); } catch (e) {}
+          tsToken = '';
+        }
+      })
+      .catch(function () {
+        sending = false;
+        btn.disabled = false;
+        show('err', 'Network error — please try again.');
+      });
+  });
+
+  /* ---------- Turnstile (optional; rendered only when a site key is set) ---------- */
+  function loadTurnstile() {
+    if (!SITEKEY) return;
+    tsWrap.hidden = false;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      try {
+        window.turnstile.render(tsWrap, {
+          sitekey: SITEKEY,
+          action: 'lead_report',
+          callback: function (t) { tsToken = t; },
+          'expired-callback': function () { tsToken = ''; },
+          'error-callback': function () { tsToken = ''; }
+        });
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+  loadTurnstile();
+})();
+</script>
+
+<section class="sec" id="points">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">02 — The reference</span>
+      <h2>The ten points a CBAM verifier looks at — and the trap in each.</h2>
+      <p class="sub">EU CBAM is in its definitive period from 1 January 2026 (Regulation (EU) 2023/956, as amended by (EU) 2025/2083); the UK CBAM starts on 1 January 2027 (Finance Act 2026, Part 5 and Sch. 17). Here is what each of the ten points asks for, and what a Chinese supplier reply usually gets wrong.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="ref-table">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">What the check looks for</th><th scope="col">The trap to look for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td>
+            <td><b>CN code — is it an Annex I good?</b><span class="q">CN codes under the Combined Nomenclature — Annex I, Reg. (EU) 2023/956 as amended; UK: Finance Act 2026, Sch. 16</span></td>
+            <td class="trapcell">A 6-digit HS code on the invoice is not the 8-digit CN code. Ferro-alloys (7202 …), ferrous scrap (7204), 3105 60 00 and aluminium scrap (7602) are excepted; electricity is an EU-only good.</td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><b>EU 50-tonne threshold</b><span class="q">“single mass-based threshold … 50 tonnes of net mass” (Art. 2a; Annex VII — inserted by Reg. (EU) 2025/2083)</span></td>
+            <td class="trapcell">Treating 50 t as per product, per shipment or as a value test. It is the total net mass of all Annex I goods, all CN codes, per importer, per calendar year — and electricity and hydrogen have no de minimis at all (Art. 2a(4)).</td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><b>UK £50,000 threshold</b><span class="q">“aggregate value of £50,000 or more … during the preceding 12 months” (Finance Act 2026, Sch. 17 para 2(2)(a))</span></td>
+            <td class="trapcell">Using the EU mass rule. The UK test is customs value: look back 12 months on the 1st of each month, or expect ≥ £50,000 within the next 30 days (para 2(2)(b)) — the earlier date starts liability.</td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><b>Direct emissions — from the installation operator</b><span class="q">“emissions from the production processes of goods, including … heating and cooling that is consumed during the production processes” (Art. 3(21))</span></td>
+            <td class="trapcell">Figures from the trading company, a catalogue average or a sister plant. It has to be the operator's own monitored, per-tonne number for 1 Jan – 31 Dec 2026 (Art. 7(2)(a), Annex IV).</td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><b>Indirect emissions — only where charged</b><span class="q">“for goods listed in Annex II only direct emissions shall be calculated and taken into account” (Art. 7(1))</span></td>
+            <td class="trapcell">Chasing the supplier's electricity factor for steel or aluminium. Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only; the UK charges direct emissions only in every sector. Cement and fertilisers pay on direct + indirect in the EU.</td>
+          </tr>
+          <tr>
+            <td class="num">6</td>
+            <td><b>Precursors included — upstream goods and their emissions</b><span class="q">“embedded emissions” includes the embedded emissions of precursors (Art. 3(22); Annex IV points 2–3; IR (EU) 2025/2547)</span></td>
+            <td class="trapcell">“Our direct emissions are X” with no upstream: sinter or pellets, pig iron, DRI, crude steel, hot-rolled coil; alumina, primary aluminium, anodes; clinker; ammonia.</td>
+          </tr>
+          <tr>
+            <td class="num">7</td>
+            <td><b>Verified 2026 emissions report — accredited verifier</b><span class="q">“verified in accordance with Article 8” (Art. 6(2)(d), Annex VI; IR (EU) 2025/2546 — materiality 5%)</span></td>
+            <td class="trapcell">An unverified spreadsheet sent as “actual”. Actual values need an accredited verifier's report — EU: EN ISO/IEC 17029:2019; UK: ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope (SI 2026/995 reg. 12).</td>
+          </tr>
+          <tr>
+            <td class="num">8</td>
+            <td><b>Precursor mass — tonnes per tonne of good</b><span class="q">Annex IV points 2–3 — embedded emissions per tonne of good; IR (EU) 2025/2547</span></td>
+            <td class="trapcell">A CO2e figure with no tonnes. The verifier reconciles tCO2e per tonne of good: the quantity consumed (t/t) plus the emission factor for each precursor.</td>
+          </tr>
+          <tr>
+            <td class="num">9</td>
+            <td><b>Default-value mark-up exposure</b><span class="q">“the mark-up shall be 10 % for the year 2026, 20 % for the year 2027 and 30 % for the year 2028 and onwards” (IR (EU) 2025/2621, Annex I)</span></td>
+            <td class="trapcell">Comparing a default value with actuals without the mark-up — or filing on defaults and expecting to fix it later. EU: 10 → 20 → 30% (fertilisers 1%, electricity none). UK: +10% except fertiliser 0%, 2027–28; a default-value UK return cannot be amended.</td>
+          </tr>
+          <tr>
+            <td class="num">10</td>
+            <td><b>Installation operator identity, production route, monitoring plan</b><span class="q">records “sufficiently detailed to enable verifiers … to verify the embedded emissions” (Art. 7(5); Annex V)</span></td>
+            <td class="trapcell">Only the trading company is named. Ask the installation operator (生产设施运营方) for its legal name, USCC, plant address, production route, monitoring plan and a signatory.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="srcnote"><b>Beyond the ten.</b> First EU CBAM declaration and surrender: 30 September 2027 for calendar 2026 (Art. 6(1), 22(1)). Certificates go on sale from 1 February 2027 (Art. 20(1)); their price is the weekly average of EU ETS auction clearing prices from 2027, and for 2026 emissions the quarterly average of the quarter of importation (Art. 21(1a); IR (EU) 2025/2548). From 2027 an authorised CBAM declarant must hold at least 50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)), first due at the end of the quarter after the threshold is exceeded (Art. 22(2a)). The free-allocation adjustment under Art. 31 (IR (EU) 2025/2620) follows the CBAM factor: 97.5% in 2026 → 95% in 2027 → 90% in 2028 → 0% in 2034. Records: until the end of the fourth year after the year of the declaration (Art. 7(6)). UK: keep records from 1 January 2027 for 6 years (SI 2026/802 reg. 5–6); registration opens 1 January 2028; the first accounting period is 1 January – 31 December 2027, return and payment due 31 May 2028 (SI 2026/830); Q1 2027 rates per tCO<sub>2</sub>e are £10.33 iron &amp; steel · £10.43 aluminium · £9.36 cement · £1.55 fertiliser · £9.85 hydrogen (HMRC, 17 December 2026).</p>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">03 — EU vs UK</span>
+      <h2>Two borders, two rulebooks — the same Chinese mill.</h2>
+      <p class="sub">The UK's own carbon border tax starts on 1 January 2027 (Finance Act 2026, Part 5 and Sch. 17; SI 2026/809, 830, 995, 802). It has a different threshold, a different rate and its own verifier rules — on the same installation data. Here is where the two diverge.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tablewrap">
+        <table class="ref-table cmp-table">
+          <thead>
+            <tr><th scope="col">Criteria</th><th scope="col">EU CBAM</th><th scope="col">UK CBAM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="crit">Legal basis</td><td>Regulation (EU) 2023/956 — consolidated text of 20 Oct 2025, as amended by Regulation (EU) 2025/2083<small>Art. 2a, 6(1), 20(1), 21, 22(2), 31 · Annexes I–IV, VII</small></td><td>Finance Act 2026, Part 5 (ss. 142–158) and Sch. 16–17; SI 2026/809 (rate) · 2026/995 (emissions &amp; verification) · 2026/830 (first-year timetable) · 2026/802 (administration)<small>HMRC: CBAM Policy summary, updated 17 Dec 2026</small></td></tr>
+            <tr><td class="crit">In force</td><td>Definitive regime from 1 Jan 2026 — transitional reporting ran 1 Oct 2023 – 31 Dec 2025<small>Art. 32</small></td><td>1 Jan 2027 — the tax point<small>goods imported into the UK on or after that date</small></td></tr>
+            <tr><td class="crit">Goods covered</td><td>Cement · iron &amp; steel · aluminium · fertilisers · electricity · hydrogen<small>Annex I (CN codes); exclusions for ferro-alloys, ferrous scrap etc.</small></td><td>Iron &amp; steel · aluminium · cement · fertiliser · hydrogen — no electricity; aluminium and steel scrap excluded<small>Finance Act 2026, Sch. 16</small></td></tr>
+            <tr><td class="crit">Threshold</td><td><b>50 tonnes</b> net mass per calendar year — all CN codes aggregated per importer (Art. 2a; Annex VII). No de minimis for electricity or hydrogen (Art. 2a(4)).</td><td><b>£50,000</b> aggregate value — rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)). Value = customs value.</td></tr>
+            <tr><td class="crit">What is charged</td><td>Embedded emissions: direct, plus indirect for cement, fertilisers and electricity only — Annex II excludes iron &amp; steel, aluminium and hydrogen<small>Art. 7(1) and Annex II</small></td><td>Direct emissions embodied in the good and its relevant precursors<small>HMRC policy summary</small></td></tr>
+            <tr><td class="crit">Price / rate</td><td>CBAM certificate = weekly average of EU ETS auction clearing prices from 2027; 2026 emissions at the quarterly average of the quarter of importation (Art. 21(1a)); certificates on sale from 1 Feb 2027 (Art. 20(1))<small>IR (EU) 2025/2548</small></td><td>One rate per sector each quarter: UK ETS auction mean less the free-allocation adjustment. Q1 2027 per tCO<sub>2</sub>e: steel £10.33 · aluminium £10.43 · cement £9.36 · fertiliser £1.55 · hydrogen £9.85<small>HMRC, 17 Dec 2026; SI 2026/809</small></td></tr>
+            <tr><td class="crit">Default values</td><td>IR (EU) 2025/2621, Annex I — mark-up +10% (2026) → +20% (2027) → +30% (2028+); fertilisers +1%; electricity none</td><td>One value per CN code; +10% in every sector except fertiliser (0%); 2027–2028; country-specific from 2029; notice still draft (updated 18 Dec 2026); a default-value return cannot later be amended with actual data</td></tr>
+            <tr><td class="crit">First return</td><td>30 Sep 2027 for calendar 2026; surrender by the same date<small>Art. 6(1), 22(1) — as amended by (EU) 2025/2083</small></td><td>First accounting period 1 Jan – 31 Dec 2027; return and payment due 31 May 2028<small>SI 2026/830</small></td></tr>
+            <tr><td class="crit">Registration</td><td>Authorised CBAM declarant status before import, via the CBAM registry (Art. 4, 5); an importer not established in the EU needs an indirect customs representative holding the status (Art. 5(2))</td><td>Registration opens 1 Jan 2028; register within 30 days of triggering — 31 Jan 2028 for a trigger in 2027<small>SI 2026/830</small></td></tr>
+            <tr><td class="crit">Quarterly holding</td><td>From 2027: ≥50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)); first due at the end of the quarter after the threshold is exceeded (Art. 22(2a))</td><td>Quarterly accounting periods from 1 Jan 2028; returns due on the last working day of the month, moving to a 2-month window<small>SI 2026/830</small></td></tr>
+            <tr><td class="crit">Verification</td><td>Accredited verifier — Art. 8, Annex VI; IR (EU) 2025/2546 (materiality 5% per tonne of good); EN ISO/IEC 17029:2019; IR (EU) 2025/2551 (accreditation)</td><td>Verifier independent of the importer and the installation; accredited to ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope (SI 2026/995 reg. 12); carbon-price form also ISO 14064-3:2019 / ISO 14066:2023</td></tr>
+            <tr><td class="crit">Records</td><td>Until the end of the fourth year after the year of the CBAM declaration (Art. 7(6))</td><td>6 years from creation or the end of the accounting period (SI 2026/802 reg. 6); records from 1 Jan 2027 even below the threshold</td></tr>
+            <tr><td class="crit">Origin · carbon price paid</td><td>Out of scope: Iceland, Liechtenstein, Norway, Switzerland (and Büsingen, Heligoland, Livigno, Ceuta, Melilla) (Art. 2(4), Annex III); a carbon price paid in a third country is deducted (Art. 9)</td><td>EU, EEA and Swiss-origin goods exempt (draft legislation, 23 Nov 2026); Carbon Price Relief for a carbon price paid at production, or at import (EU CBAM is a recognised import-based scheme)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="tcheck" aria-labelledby="tcTitle">
+        <h3 id="tcTitle">Threshold check</h3>
+        <p class="tc-sub">Enter the two annual figures to see which threshold is crossed — before you touch the checker.</p>
+        <div class="tcfld"><label for="thEuMass">EU · net mass in 2026 (tonnes)</label><input type="number" id="thEuMass" inputmode="decimal" min="0" step="any" placeholder="e.g. 120"></div>
+        <div class="tcfld"><label for="thUkVal">UK · value in the last 12 months (£)</label><input type="number" id="thUkVal" inputmode="decimal" min="0" step="any" placeholder="e.g. 180000"></div>
+        <div id="threshOut" role="status" aria-live="polite"><b>EU · UK</b>Enter a figure above.</div>
+        <p class="hint">EU: 50 t net mass per calendar year, all CN codes aggregated (Art. 2a); electricity and hydrogen have no exemption. UK: £50,000 customs value — rolling 12 months on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)).</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="message">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">04 — The message</span>
+      <h2>Ask the installation operator for what is missing — in 中文.</h2>
+      <p class="sub">Built from your check. Send the Chinese version by WeChat or email; keep the English one for your file. Anything in 【…】 comes from the optional details in the checker — leave it as a placeholder if you have not filled it in. The request asks for the same 12 data points the CBAM China Desk works from.</p>
+    </div>
+    <div class="msg-grid">
+      <div class="panel msg-panel">
+        <div class="tabs" role="tablist" aria-label="Message language">
+          <button type="button" class="tab on" id="tab-zh" role="tab" aria-selected="true" aria-controls="zh-msg">中文</button>
+          <button type="button" class="tab" id="tab-en" role="tab" aria-selected="false" aria-controls="en-msg">English</button>
+        </div>
+        <pre class="zh" id="zh-msg" role="tabpanel" aria-labelledby="tab-zh"></pre>
+        <pre class="en" id="en-msg" role="tabpanel" aria-labelledby="tab-en" hidden></pre>
+      </div>
+      <aside class="msg-aside">
+        <button type="button" class="btn primary" id="copyZh">Copy 中文 message</button>
+        <button type="button" class="btn ghost" id="copyEn">Copy English message</button>
+        <p class="msg-meta" id="msgMeta">Waiting for a CN code</p>
+        <hr>
+        <div class="mini-cta">
+          <b>Want it sent and chased for you?</b>
+          <p>The CBAM China Supplier Data Desk writes to the Chinese installation operator in 中文, chases the reply over email, WeChat and phone, and hands you a checked Supplier Data Desk Pack.</p>
+          <a class="btn sm primary" href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">China Desk · $149 / supplier →</a>
+        </div>
+        <a class="aside-link" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">2-page sample desk pack (PDF) →</a>
+        <a class="aside-link" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 supplier request kit (PDF) →</a>
+        <a class="aside-link" href="https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/" target="_blank" rel="noopener">China steel — default vs actual value guide →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="traps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">05 — The traps</span>
+      <h2>Six ways a Chinese supplier's CBAM reply fails the check.</h2>
+      <p class="sub">These are data traps, not accusations — each has a line in the Regulation or the UK rules you can point to in your reply.</p>
+    </div>
+    <div class="traps">
+      <article class="trap">
+        <span class="tnum">TRAP 01</span>
+        <h3>The seller's number, not the plant's.</h3>
+        <p>The customs invoice names a trading company. CBAM data has to come from the installation operator (生产设施运营方) — its legal name, plant address, production route and monitored figures (Art. 3(31), Art. 7(2)(a); Annex IV).</p>
+        <p class="zh-quote">请在回复中注明：贵司是生产设施运营方（工厂），还是贸易公司？CBAM 数据须由生产设施运营方提供。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 02</span>
+        <h3>“50 tonnes” read as per product or per shipment.</h3>
+        <p>The threshold is the total net mass of all Annex I goods, all CN codes, per importer, per calendar year (Art. 2a(1), Annex VII). Cross it and all obligations apply to all emissions of all goods imported that year (Art. 2a(2)).</p>
+        <p class="zh-quote">50 吨是同一进口商、同一日历年内全部 CBAM 货物的净重合计（按 CN 编码汇总），不是每批货或每个产品的 50 吨。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 03</span>
+        <h3>The UK threshold measured in tonnes.</h3>
+        <p>Not mass: the UK tests £50,000 aggregate customs value — rolling 12 months checked on the 1st of each month, or expected within 30 days (Sch. 17 para 2(2)). Electricity is outside the UK scheme; scrap is excluded.</p>
+        <p class="zh-quote">英国 CBAM 的门槛是货值 £50,000（滚动 12 个月，每月 1 日检查；或未来 30 天内预计达到），不是重量。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 04</span>
+        <h3>A CO<sub>2</sub> number with no tonnes.</h3>
+        <p>“1.42 tCO<sub>2</sub>e” and no quantity. The verifier reconciles specific embedded emissions per tonne of good: each precursor needs its quantity (t consumed per t of good) and its emission factor. This is the most common gap after a Chinese reply.</p>
+        <p class="zh-quote">请提供前体物（precursor）的名称、每吨产品消耗数量（吨/吨）及其嵌入排放 —— 只给一个 CO2 数值、没有用料数量，无法核对。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 05</span>
+        <h3>Indirect emissions chased for steel or aluminium.</h3>
+        <p>Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only — the EU does not charge indirect emissions for them (Art. 7(1)); the UK charges direct emissions only in every sector. In the EU, cement and fertilisers pay on direct + indirect.</p>
+        <p class="zh-quote">钢铁、铝、氢属于 Annex II 直接排放类别，欧盟不计算间接排放，英国也不征收间接排放 —— 无需索取电力排放因子。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 06</span>
+        <h3>Default values filed, then “we'll fix it later”.</h3>
+        <p>UK: a return that uses default values cannot later be amended with actual data. EU: default values carry a mark-up of 10% (2026) → 20% (2027) → 30% (2028+); fertilisers 1%; electricity none (IR (EU) 2025/2621, Annex I). Actual values need an accredited verifier's report (Art. 8).</p>
+        <p class="zh-quote">如需按实际排放申报，请提供认可核查机构（accredited verifier）出具的核查报告；否则只能按默认值申报并适用加价（2026 年 +10%，2027 年 +20%，2028 年起 +30%）。</p>
+      </article>
+    </div>
+    <a class="guide-link" href="https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/" target="_blank" rel="noopener">Read the WeChat &amp; email templates for Chinese suppliers →</a>
+  </div>
+</section>
+
+<section class="cta-band" id="desk">
+  <div class="wrap">
+    <p class="eyebrow">CBAM China Supplier Data Desk</p>
+    <h2>Want the 中文 request made, and the data checked, for you?</h2>
+    <p>RosyBloom Studio's CBAM China Desk writes to your Chinese installation operator in Simplified Chinese, chases the reply over email, WeChat and phone, and hands you a checked Supplier Data Desk Pack for the 2026 reporting year — in 3–10 business days after we receive the supplier contact.</p>
+    <div class="price-row">
+      <div class="price"><b>$149</b><span>1 supplier</span></div>
+      <div class="price"><b>$349</b><span>3 suppliers</span></div>
+      <div class="price"><b>$99<small>/month</small></b><span>tracking</span></div>
+    </div>
+    <div class="cta-actions">
+      <a class="btn light-primary" href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">Open the CBAM China Desk →</a>
+      <a class="btn light-ghost" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf" target="_blank" rel="noopener">2-page sample pack (PDF)</a>
+      <a class="btn light-ghost" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 request kit (PDF)</a>
+    </div>
+    <p class="cta-fine">We are a supplier data collection and pre-check desk — not an accredited verifier under the EU or UK scheme. Not tax, customs, or legal advice. Flat USD prices before VAT — Gumroad, as merchant of record, adds your country's VAT at checkout. The clock starts the day we receive your supplier contact (name + WeChat or email).</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">06 — Questions</span>
+      <h2>What importers ask about EU and UK CBAM.</h2>
+      <p class="sub">Six answers, with the article to quote back to the supplier.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need to do anything if I import less than 50 tonnes a year?</summary>
+        <div class="ans"><p>Under the EU CBAM, an importer whose total net mass of Annex I goods in a calendar year does not exceed 50 tonnes is exempt for that year and declares the exemption in the customs declaration (Art. 2a(1); Annex VII). If the cumulative mass later exceeds 50 tonnes, all obligations apply to all emissions of all goods imported that year (Art. 2a(2)) and authorised declarant status is needed before the next import (Art. 5(1b)). The exemption does not apply to electricity or hydrogen (Art. 2a(4)). The UK threshold is different: £50,000 of value, not mass — below it you are not liable to register, but you still keep records from 1 January 2027 for 6 years (SI 2026/802).</p></div>
+      </details>
+      <details>
+        <summary>How is the UK threshold different from the EU one?</summary>
+        <div class="ans"><p>EU: 50 tonnes of net mass per calendar year, aggregated across all CBAM CN codes per importer. UK: £50,000 of aggregate value — on the 1st of each month you look back over the preceding 12 months, and on any day you test whether you expect to import £50,000 or more within the next 30 days (Finance Act 2026, Sch. 17 para 2(2)); the earlier date applies. Registration opens on 1 January 2028, and a person who first triggered registration in 2027 has until 31 January 2028 to register (SI 2026/830).</p></div>
+      </details>
+      <details>
+        <summary>Are indirect (electricity) emissions counted?</summary>
+        <div class="ans"><p>In the EU, only for cement, fertilisers and electricity. Annex II to Regulation (EU) 2023/956 lists iron &amp; steel, aluminium and hydrogen as goods for which only direct emissions are calculated (Art. 7(1)) — do not chase the electricity factor for those. The UK CBAM charges direct emissions embodied in the good and its relevant precursors only.</p></div>
+      </details>
+      <details>
+        <summary>What happens if our supplier never sends verified data?</summary>
+        <div class="ans"><p>You declare on default values. EU: the default value carries a mark-up of 10% (2026), 20% (2027) and 30% (2028 onward); fertilisers 1%; electricity none (IR (EU) 2025/2621, Annex I). UK: one default value per CN code, +10% in every sector except fertiliser (0%), for 2027–2028, with country-specific values from 2029 (draft notice, updated 18 December 2026). Unverified figures cannot be declared as actual emissions (Art. 8), and a UK return that used default values cannot later be amended with actual data.</p></div>
+      </details>
+      <details>
+        <summary>When is the first CBAM return due?</summary>
+        <div class="ans"><p>EU: the first annual CBAM declaration for calendar 2026 is due by 30 September 2027, with surrender of certificates by the same date (Art. 6(1), 22(1) as amended by (EU) 2025/2083). CBAM certificates are sold from 1 February 2027 (Art. 20(1)), and from 2027 an authorised declarant must hold at least 50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)). UK: the first accounting period is 1 January – 31 December 2027, with the return and payment due by 31 May 2028 (SI 2026/830).</p></div>
+      </details>
+      <details>
+        <summary>Are you an accredited verifier?</summary>
+        <div class="ans"><p>No. RosyBloom Studio is a supplier data collection and pre-check desk. We ask the Chinese installation operator in 中文, chase the reply and check it for plausibility. We do not verify emissions figures, issue verification reports, certificates or attestations, or give legal or tax advice — that stays with an accredited verifier (Art. 8; IR (EU) 2025/2546; UK: SI 2026/995) and your advisers.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>RosyBloom Studio</b> — EU compliance data desk for importers buying from China.</p>
+    <p class="disc"><b>Not tax, customs, or legal advice. Not an accredited CBAM verifier.</b> This self-check applies the published rules of Regulation (EU) 2023/956 (consolidated text of 20 October 2025, as amended by Regulation (EU) 2025/2083), the implementing regulations on verification (EU) 2025/2546, calculation methods (EU) 2025/2547, certificate price (EU) 2025/2548, free-allocation adjustment (EU) 2025/2620 and default values (EU) 2025/2621, and of the UK CBAM (Finance Act 2026, Part 5 and Sch. 16–17; SI 2026/802, 809, 830, 995; HMRC policy summary, rates and default-value notice, December 2026) to the facts you type. It does not read your customs declarations or your supplier's documents, does not verify emissions figures or verifier reports, and does not replace advice from a lawyer, customs adviser or accredited verifier.</p>
+    <p class="disc">Privacy: the checker runs entirely in your browser — nothing you enter is sent anywhere, and you can use it without sending anything. Only if you press <b>Send report</b> in the email box above do your email address and the diagnosis shown on this page go to our server (Cloudflare Worker) to send that one email. No cookies, no analytics, no advertising trackers. <a href="/privacy/">Privacy policy</a>.</p>
+    <p class="links">
+      <a href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">CBAM China Supplier Data Desk</a>
+      <a href="https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/" target="_blank" rel="noopener">China steel — default vs actual</a>
+      <a href="https://rosybloomstudio.com/cbam-china-desk/china-aluminium-default-vs-actual/" target="_blank" rel="noopener">China aluminium — default vs actual</a>
+      <a href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 supplier request kit (PDF)</a>
+      <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0956-20251020" target="_blank" rel="noopener">Regulation (EU) 2023/956 (EUR-Lex)</a>
+      <a href="https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary" target="_blank" rel="noopener">HMRC CBAM policy summary</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "EU & UK CBAM Checker — 50 tonnes or £50,000 and the 10-point supplier evidence check",
+      "url": "https://rosybloomstudio.com/cbam-checker/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Runs in the browser; no upload",
+      "description": "Check whether EU CBAM (50 tonnes net mass, definitive from 1 January 2026) or UK CBAM (£50,000 rolling 12-month value, from 1 January 2027) applies to your Chinese steel, aluminium, cement or fertiliser imports, score 10 supplier evidence points, and generate a 中文 CBAM data request.",
+      "inLanguage": "en",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "isBasedOn": "https://rosybloomstudio.com/cbam-china-desk/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "RosyBloom Studio", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "CBAM China Supplier Data Desk", "item": "https://rosybloomstudio.com/cbam-china-desk/"},
+        {"@type": "ListItem", "position": 3, "name": "EU & UK CBAM Checker", "item": "https://rosybloomstudio.com/cbam-checker/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do I need to do anything if I import less than 50 tonnes a year?", "acceptedAnswer": {"@type": "Answer", "text": "Under the EU CBAM an importer whose total net mass of Annex I goods in a calendar year does not exceed 50 tonnes is exempt for that year and declares the exemption in the customs declaration (Art. 2a(1); Annex VII). If the cumulative mass exceeds 50 tonnes, all obligations apply to all emissions of all goods imported that year (Art. 2a(2)). The exemption does not apply to electricity or hydrogen (Art. 2a(4)). The UK threshold is £50,000 of value; below it you are not liable to register but still keep records from 1 January 2027 for 6 years (SI 2026/802)."}},
+        {"@type": "Question", "name": "How is the UK threshold different from the EU one?", "acceptedAnswer": {"@type": "Answer", "text": "EU: 50 tonnes of net mass per calendar year, aggregated across all CBAM CN codes per importer. UK: £50,000 of aggregate value — on the 1st of each month look back over the preceding 12 months, and on any day test whether £50,000 or more is expected within the next 30 days (Finance Act 2026, Sch. 17 para 2(2)); the earlier date applies. Registration opens 1 January 2028; a person who first triggered registration in 2027 has until 31 January 2028 (SI 2026/830)."}},
+        {"@type": "Question", "name": "Are indirect (electricity) emissions counted?", "acceptedAnswer": {"@type": "Answer", "text": "In the EU only for cement, fertilisers and electricity. Annex II lists iron & steel, aluminium and hydrogen as direct-only (Art. 7(1)). The UK CBAM charges direct emissions embodied in the good and its relevant precursors only."}},
+        {"@type": "Question", "name": "What happens if our supplier never sends verified data?", "acceptedAnswer": {"@type": "Answer", "text": "You declare on default values. EU mark-up: 10% (2026), 20% (2027), 30% (2028 onward); fertilisers 1%; electricity none (IR (EU) 2025/2621, Annex I). UK: +10% in every sector except fertiliser (0%), 2027–2028, country-specific from 2029. Unverified figures cannot be declared as actual emissions (Art. 8), and a UK return using default values cannot later be amended."}},
+        {"@type": "Question", "name": "When is the first CBAM return due?", "acceptedAnswer": {"@type": "Answer", "text": "EU: the first annual declaration for calendar 2026 is due by 30 September 2027, with surrender by the same date (Art. 6(1), 22(1)). Certificates are sold from 1 February 2027 (Art. 20(1)); from 2027 hold at least 50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)). UK: first accounting period 1 January – 31 December 2027, return and payment due 31 May 2028 (SI 2026/830)."}},
+        {"@type": "Question", "name": "Are you an accredited verifier?", "acceptedAnswer": {"@type": "Answer", "text": "No. RosyBloom Studio is a supplier data collection and pre-check desk. We do not verify emissions figures, issue verification reports or certificates, or give legal or tax advice — that stays with an accredited verifier (Art. 8; IR (EU) 2025/2546; UK: SI 2026/995) and your advisers."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* CORE-START */
+/* RosyBloom Studio · EU & UK CBAM Checker — pure core (no DOM, no network).
+   Rules checked against primary texts, 2026-12-31:
+   - Regulation (EU) 2023/956, consolidated text of 20 Oct 2025 (CELEX 02023R0956-20251020),
+     as amended by Regulation (EU) 2025/2083 — Art. 2a, 4, 5, 6(1), 7, 8, 20(1), 21, 22, 31,
+     Annexes I, II, III, VII.
+   - Implementing Regulations (EU) 2025/2546 (verification), 2025/2547 (calculation),
+     2025/2548 (certificate price), 2025/2551 (accreditation), 2025/2620 (free allocation),
+     2025/2621 (default values, as corrected by 2026/1740).
+   - UK: Finance Act 2026 Part 5 and Sch. 16–17; SI 2026/802, 2026/809, 2026/830, 2026/995;
+     HMRC CBAM Policy summary (updated 17 Dec 2026), Rates (17 Dec 2026), Default Values
+     notice (updated 18 Dec 2026).
+   The tool is an informational self-check — not tax, customs, or legal advice; not an
+   accredited CBAM verifier. */
+(function (root) {
+  'use strict';
+
+  var EU_THRESHOLD_T = 50;
+  var UK_THRESHOLD_GBP = 50000;
+  var UK_START = '2027-01-01';
+
+  var REF = {
+    cn: 'Reg. (EU) 2023/956 Annex I; UK: Finance Act 2026 Sch. 16',
+    euThreshold: 'Art. 2a(1)–(4), Annex VII — inserted by Reg. (EU) 2025/2083',
+    ukThreshold: 'Finance Act 2026 Sch. 17 para 2(2); SI 2026/830',
+    authorised: 'Art. 4; Art. 5(1), (1b), (2)',
+    direct: 'Art. 3(21), Art. 7(2)(a); Annex IV',
+    indirect: 'Art. 7(1), Annex II; UK policy summary (direct only)',
+    precursor: 'Art. 3(22); Annex IV points 2–3; IR (EU) 2025/2547',
+    verified: 'Art. 8, Annex VI; IR (EU) 2025/2546; UK SI 2026/995 reg. 12',
+    precursorMass: 'Annex IV points 2–3; IR (EU) 2025/2547',
+    markup: 'IR (EU) 2025/2621 Annex I; UK Default Values notice (18 Dec 2026)',
+    operator: 'Art. 7(5), Annex V; IR (EU) 2025/2547; UK SI 2026/995'
+  };
+
+  var POINTS = [
+    { no: 1,  id: 'cn',            name: 'CN code — Annex I good' },
+    { no: 2,  id: 'euThreshold',   name: 'EU 50-tonne threshold' },
+    { no: 3,  id: 'ukThreshold',   name: 'UK £50,000 threshold' },
+    { no: 4,  id: 'direct',        name: 'Direct emissions from the operator' },
+    { no: 5,  id: 'indirect',      name: 'Indirect emissions — only where charged' },
+    { no: 6,  id: 'precursor',     name: 'Precursors included' },
+    { no: 7,  id: 'verified',      name: 'Verified 2026 report' },
+    { no: 8,  id: 'precursorMass', name: 'Precursor mass — t per t' },
+    { no: 9,  id: 'markup',        name: 'Default-value mark-up exposure' },
+    { no: 10, id: 'operator',      name: 'Operator identity, route, monitoring plan' }
+  ];
+
+  var SECTOR_LABEL = {
+    cement: 'Cement', iron_steel: 'Iron & steel', aluminium: 'Aluminium',
+    fertilisers: 'Fertilisers', electricity: 'Electricity', hydrogen: 'Hydrogen'
+  };
+  var SECTOR_ZH = {
+    cement: '水泥', iron_steel: '钢铁', aluminium: '铝',
+    fertilisers: '化肥', electricity: '电力', hydrogen: '氢'
+  };
+  var SECTOR_GHG = {
+    cement: 'carbon dioxide',
+    iron_steel: 'carbon dioxide',
+    aluminium: 'carbon dioxide and perfluorocarbons (PFCs)',
+    fertilisers: 'carbon dioxide and nitrous oxide',
+    electricity: 'carbon dioxide',
+    hydrogen: 'carbon dioxide'
+  };
+  var PRECURSOR_EN = {
+    iron_steel: 'sinter or iron-ore pellets, pig iron, DRI, crude steel, hot-rolled coil',
+    aluminium: 'alumina, unwrought (primary) aluminium, prebaked anodes',
+    cement: 'clinker (2523 10 00), calcined clay',
+    fertilisers: 'ammonia (2814), nitric acid (2808 00 00)',
+    hydrogen: 'natural gas or other feedstock and fuel inputs — hydrogen 2804 10 00 is a simple good',
+    electricity: ''
+  };
+  var PRECURSOR_ZH = {
+    iron_steel: '烧结矿/铁矿石球团、生铁、直接还原铁（DRI）、粗钢、热轧卷板',
+    aluminium: '氧化铝、未锻轧铝（原铝，7601）、预焙阳极',
+    cement: '熟料（2523 10 00）、煅烧黏土',
+    fertilisers: '合成氨（2814）、硝酸（2808 00 00）',
+    hydrogen: '天然气等原料与燃料投入（氢气 2804 10 00 属简单产品）',
+    electricity: ''
+  };
+
+  var GAP_ZH = {
+    direct: '缺少生产设施运营方（工厂）的直接排放数据（第 6 项）；',
+    indirect: '缺少间接排放（外购电力）数据（第 7 项，水泥、化肥适用）；',
+    precursor: '缺少前体物（precursor）的名称、数量及嵌入排放（第 8 项）；',
+    precursorMass: '前体物只给了排放量，缺少每吨产品的消耗数量（吨/吨）（第 8 项）；',
+    verified: '尚未提供认可核查机构（accredited verifier）出具的核查报告（第 11 项）；',
+    operator: '缺少设施运营方全称/地址、生产路线、监测计划等主体资料（第 1、3、4、10 项）；'
+  };
+  var GAP_EN = {
+    direct: 'Direct emissions from the installation operator (item 6)',
+    indirect: 'Indirect (electricity) emissions — cement and fertiliser only (item 7)',
+    precursor: 'Precursors — name, quantity and embedded emissions (item 8)',
+    precursorMass: 'Precursor mass per tonne of good — the quantity (t/t) is missing (item 8)',
+    verified: 'Accredited verifier’s report for 2026 (item 11)',
+    operator: 'Operator identity, production route and monitoring plan (items 1, 3, 4, 10)'
+  };
+
+  /* ---------- helpers ---------- */
+  function str(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
+  function digits(s) { return str(s).replace(/\D/g, ''); }
+  function fmtCn(v) {
+    var d = digits(v);
+    if (d.length === 8) return d.slice(0, 4) + ' ' + d.slice(4, 6) + ' ' + d.slice(6, 8);
+    if (d.length === 6) return d.slice(0, 4) + ' ' + d.slice(4, 6);
+    return d;
+  }
+  function toNum(v) {
+    if (typeof v === 'number') return isFinite(v) && v >= 0 ? v : null;
+    var s = str(v).trim().replace(/,/g, '').replace(/[£$€\s]/g, '');
+    if (s === '') return null;
+    var n = Number(s);
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+  function fmtNum(n) {
+    if (n == null) return '';
+    var s = (Math.round(n * 100) / 100).toString();
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function tri(v) { return v === 'yes' || v === 'no' ? v : 'unsure'; }
+
+  /* ---------- CN classification (Annex I, Reg. (EU) 2023/956, as amended) ---------- */
+  var IRON73 = ['7301', '7302', '7303', '7304', '7305', '7306', '7307', '7308', '7309', '7310', '7311', '7318', '7326'];
+  var ALU76 = ['7601', '7603', '7604', '7605', '7606', '7607', '7608', '7609', '7610', '7611', '7612', '7613', '7614', '7616'];
+  var EXCL72 = ['72023000', '72025000', '72027000', '72028000', '72029100', '72029200', '72029300', '72029910', '72029930', '72029980'];
+  var CEMENT2523 = ['25231000', '25232100', '25232900', '25233000', '25239000'];
+
+  function classify(cn) {
+    var d = digits(cn);
+    var r = { d: d, sector: null, inEU: false, inUK: false, excluded: false, why: '', partial: d.length < 8 };
+    if (d.length < 4) return r;
+    var p2 = d.slice(0, 2), p4 = d.slice(0, 4), p6 = d.slice(0, 6);
+    var full = d.length >= 8;
+    var s8 = full ? d.slice(0, 8) : '';
+
+    function set(sector, excluded, why) {
+      if (excluded) { r.excluded = true; r.why = why || ''; r.sector = null; r.inEU = false; r.inUK = false; return r; }
+      r.sector = sector;
+      r.inEU = true;
+      r.inUK = sector !== 'electricity';
+      return r;
+    }
+
+    /* cement */
+    if (s8 === '25070080' || (!full && p6 === '250700' && d.length >= 6)) return set('cement');
+    if (p4 === '2523') {
+      if (!full || CEMENT2523.indexOf(s8) >= 0) return set('cement');
+      return set('cement');
+    }
+    /* electricity (EU only) */
+    if (p4 === '2716' && (!full || s8 === '27160000')) return set('electricity');
+    /* fertilisers */
+    if (s8 === '28080000' || (!full && p6 === '280800' && d.length >= 6)) return set('fertilisers');
+    if (p4 === '2814' || p4 === '3102') return set('fertilisers');
+    if (p4 === '3105') {
+      if (full && s8 === '31056000') return set(null, true, '3105 60 00 (phosphorus + potassium fertilisers) is excepted from Annex I');
+      if (!full && p6 === '310560') return set(null, true, '3105 60 00 is excepted from Annex I');
+      return set('fertilisers');
+    }
+    if (!full && p6 === '283421' && d.length >= 6) return set('fertilisers');
+    if (s8 === '28342100') return set('fertilisers');
+    /* iron & steel */
+    if (s8 === '26011200' || (!full && p6 === '260112' && d.length >= 6)) return set('iron_steel');
+    if (p2 === '72') {
+      if (p4 === '7204') return set(null, true, '7204 ferrous waste and scrap is excepted from Annex I');
+      if (full) {
+        if (s8.slice(0, 5) === '72022') return set(null, true, 'ferro-silicon (7202 2) is excepted from Annex I');
+        if (EXCL72.indexOf(s8) >= 0) return set(null, true, 'this 7202 ferro-alloy is excepted from Annex I');
+      }
+      return set('iron_steel');
+    }
+    if (p2 === '73') {
+      if (IRON73.indexOf(p4) >= 0) return set('iron_steel');
+      return r;
+    }
+    /* aluminium */
+    if (p2 === '76') {
+      if (ALU76.indexOf(p4) >= 0) return set('aluminium');
+      return r;
+    }
+    /* hydrogen */
+    if (s8 === '28041000' || (!full && p6 === '280410' && d.length >= 6)) return set('hydrogen');
+    return r;
+  }
+
+  /* ---------- evaluation ---------- */
+  function neutralResult() {
+    return {
+      verdict: 'neutral',
+      verdictLabel: 'WAITING FOR A CN CODE',
+      headline: 'Enter your CN code — or load an example',
+      sub: 'The checker applies the EU 50-tonne and UK £50,000 thresholds, classifies the CN code against Annex I, then scores the ten points a verifier looks at. Each comes back RED (fix before you import or file), AMBER (ask the supplier / default values otherwise), PASS, or NOTE.',
+      counts: { red: 0, amber: 0, pass: 0, note: 0 },
+      findings: [],
+      meta: { destination: 'eu', cn: '', cnDigits: '', sector: null, sectorLabel: '', euMass: null, ukValue: null, euInScope: null, ukInScope: null, outOfScope: false, outReason: '', valid8: false }
+    };
+  }
+
+  function evaluate(inp) {
+    inp = inp || {};
+    var dest = inp.destination === 'uk' ? 'uk' : (inp.destination === 'both' ? 'both' : 'eu');
+    var wantEU = dest !== 'uk';
+    var wantUK = dest !== 'eu';
+    var d = digits(inp.cn);
+    if (d.length < 4) return neutralResult();
+
+    var cl = classify(d);
+    var sector = cl.sector;
+    var valid8 = d.length === 8;
+    var secLabel = sector ? SECTOR_LABEL[sector] : '';
+    var euMass = toNum(inp.euTonnes);
+    var ukValue = toNum(inp.ukValue);
+    var authorised = str(inp.authorised) === 'yes' || str(inp.authorised) === 'no' ? str(inp.authorised) : 'unsure';
+    var direct = tri(inp.direct), indirect = tri(inp.indirect), precursor = tri(inp.precursor);
+    var verified = tri(inp.verified), precursorMass = tri(inp.precursorMass), operator = tri(inp.operator);
+
+    var findings = [];
+    var counts = { red: 0, amber: 0, pass: 0, note: 0 };
+    function add(no, id, sev, title, detail, ref) {
+      counts[sev] += 1;
+      findings.push({ no: no, id: id, sev: sev, title: title, detail: detail, ref: ref || '' });
+    }
+
+    /* ---- 1. CN code ---- */
+    var cnFmt = fmtCn(d);
+    if (!sector) {
+      if (cl.excluded) add(1, 'cn', 'note', 'CN ' + cnFmt + ' is excepted from Annex I — no CBAM due',
+        cl.why ? (cl.why.charAt(0).toUpperCase() + cl.why.slice(1) + '.') : 'Excepted from the Annex I goods list.',
+        REF.cn);
+      else add(1, 'cn', 'note', 'CN ' + cnFmt + ' is not a CBAM good — no CBAM due',
+        'This code is not in Annex I of Regulation (EU) 2023/956 or Sch. 16 of the UK Finance Act 2026. CBAM codes sit in steel (72–73), aluminium (76), cement (2523), fertilisers (2808 00 00, 2814, 2834 21 00, 3102, 3105 except 3105 60 00), hydrogen (2804 10 00) and — EU only — electricity (2716 00 00). Check the 8-digit code on the customs declaration.',
+        REF.cn);
+    } else if (!valid8) {
+      add(1, 'cn', 'amber', 'CN ' + d + ' — enter the full 8-digit CN code',
+        'The code matches ' + secLabel + ' at heading level. CBAM is checked on the 8-digit CN code on the customs declaration (e.g. 7318 15 90).',
+        REF.cn);
+    } else if (sector === 'electricity' && wantUK && !wantEU) {
+      add(1, 'cn', 'note', 'Electricity (2716 00 00) is an EU CBAM good only — not a UK CBAM good',
+        'The UK CBAM list (Finance Act 2026, Sch. 16) covers iron & steel, aluminium, cement, fertiliser and hydrogen — no electricity.',
+        REF.cn);
+    } else {
+      add(1, 'cn', 'pass', 'CN ' + cnFmt + ' — ' + secLabel + ' · Annex I good',
+        'Listed in Annex I; greenhouse gases counted: ' + SECTOR_GHG[sector] + '.' +
+        (sector === 'electricity' ? ' EU good only — electricity is not in the UK CBAM list.' : '') +
+        (cl.d.slice(0, 8) === '25070080' ? ' Only calcined kaolinic clays are listed (ex 2507 00 80).' : ''),
+        REF.cn);
+    }
+
+    /* ---- 2. EU 50 t threshold ---- */
+    var euInScope = null;
+    if (!wantEU) {
+      add(2, 'euThreshold', 'note', 'UK only — the EU 50-tonne threshold is not assessed',
+        'Switch the destination to EU or EU + UK to test it.', REF.euThreshold);
+    } else if (!sector) {
+      add(2, 'euThreshold', 'note', 'Not applicable — this CN code is not an EU CBAM good',
+        '', REF.euThreshold);
+    } else if (sector === 'electricity' || sector === 'hydrogen') {
+      euInScope = true;
+      add(2, 'euThreshold', 'pass', 'No 50-tonne exemption for ' + secLabel.toLowerCase() + ' — in scope at any volume',
+        'The de minimis exemption (Art. 2a) covers iron & steel, aluminium, cement and fertilisers only; it does not apply to imports of electricity or hydrogen (Art. 2a(4)).',
+        REF.euThreshold);
+    } else if (euMass === null) {
+      add(2, 'euThreshold', 'amber', '2026 net mass not entered — the 50 t threshold is not checked',
+        'Enter the total net mass (tonnes) of all CBAM goods you imported in 2026 — every CN code aggregated, not per shipment or per product.',
+        REF.euThreshold);
+    } else if (euMass > EU_THRESHOLD_T) {
+      euInScope = true;
+      add(2, 'euThreshold', 'pass', 'Over 50 tonnes — in scope for the whole of 2026',
+        'The threshold is the total net mass of all Annex I goods under all CN codes, aggregated per importer per calendar year (Art. 2a(1); Annex VII — 50 tonnes of net mass). Once exceeded, all obligations apply to all emissions embedded in all goods imported that calendar year (Art. 2a(2)).',
+        REF.euThreshold);
+    } else {
+      euInScope = false;
+      add(2, 'euThreshold', 'note', 'Below 50 tonnes — the EU de minimis exemption applies for this calendar year',
+        'Exempt from CBAM obligations for the year (Art. 2a(1)) — declare the exemption in the customs declaration. Crossing 50 t later in the year brings the whole year into scope (Art. 2a(2)); apply for authorised declarant status before the next import (Art. 5(1b)). The test is mass across every CN code — not value, and not 50 t per product.',
+        REF.euThreshold);
+    }
+
+    /* ---- 3. UK £50,000 threshold ---- */
+    var ukInScope = null;
+    if (!wantUK) {
+      add(3, 'ukThreshold', 'note', 'EU only — the UK £50,000 threshold is not assessed',
+        'Switch the destination to UK or EU + UK to test it.', REF.ukThreshold);
+    } else if (!sector) {
+      add(3, 'ukThreshold', 'note', 'Not applicable — this CN code is not a UK CBAM good', '', REF.ukThreshold);
+    } else if (sector === 'electricity') {
+      ukInScope = false;
+      add(3, 'ukThreshold', 'note', 'Electricity is not a UK CBAM good — no UK threshold test', '', REF.ukThreshold);
+    } else if (ukValue === null) {
+      add(3, 'ukThreshold', 'amber', 'UK value not entered — the £50,000 threshold is not checked',
+        'Enter the value (customs value, GBP) of CBAM goods imported into the UK in the last 12 months — or expected within the next 30 days.',
+        REF.ukThreshold);
+    } else if (ukValue >= UK_THRESHOLD_GBP) {
+      ukInScope = true;
+      add(3, 'ukThreshold', 'pass', 'Over £50,000 — UK CBAM registration is triggered',
+        'Two tests (Finance Act 2026, Sch. 17 para 2(2)): on the 1st of each month, look back over the preceding 12 months (backward test); on any day, expect ≥ £50,000 within the next 30 days (forward test). The earlier date starts liability; register within 30 days — for a trigger in 2027 the deadline is 31 January 2028 (SI 2026/830). Registration opens 1 January 2028. Value, not mass — the EU 50-tonne rule does not carry over.',
+        REF.ukThreshold);
+    } else {
+      ukInScope = false;
+      add(3, 'ukThreshold', 'note', 'Below £50,000 — no UK registration trigger yet',
+        'Re-test on the 1st of each month (rolling 12 months) and on the 30-day forward test. Even below the threshold you must keep records of CBAM goods from 1 January 2027 for 6 years (SI 2026/802 reg. 5–6).',
+        REF.ukThreshold);
+    }
+
+    var scopeEU = sector ? (wantEU ? euInScope : false) : false;
+    var scopeUK = sector ? (wantUK ? ukInScope : false) : false;
+    var outOfScope = sector === null || (scopeEU === false && scopeUK === false);
+
+    /* ---- flag: EU authorised CBAM declarant (Art. 4, 5) ---- */
+    if (wantEU && sector && scopeEU !== false) {
+      if (authorised === 'no') {
+        add(0, 'authorised', 'red', 'Not an authorised CBAM declarant — EU goods may be imported only by one (Art. 4)',
+          'Goods listed in Annex I may be imported into the EU customs territory only by an authorised CBAM declarant (Art. 4). Apply through the CBAM registry before the next import (Art. 5); an importer not established in the EU needs an indirect customs representative that holds the status (Art. 5(2)).',
+          REF.authorised);
+      } else if (authorised === 'yes') {
+        add(0, 'authorised', 'pass', 'Authorised CBAM declarant (EU) — status confirmed',
+          'Annual CBAM declaration and surrender of certificates by 30 September each year, first for 2026 in 2027 (Art. 6(1), 22(1)).', REF.authorised);
+      } else {
+        add(0, 'authorised', 'amber', 'Authorised CBAM declarant status not confirmed (EU)',
+          'From 1 January 2026 only an authorised CBAM declarant may import Annex I goods (Art. 4). Confirm the status in the CBAM registry — or that your indirect customs representative holds it (Art. 5(2)).',
+          REF.authorised);
+      }
+    }
+
+    /* ---- 4–10 evidence points ---- */
+    var outNote = function (no, id, ref) {
+      add(no, id, 'note', POINTS[no - 1].name + ' — not scored (out of scope)',
+        'Outside CBAM on the facts entered — the evidence checklist is not scored until the good and the threshold bring you in scope.', ref);
+    };
+
+    /* 4 — direct emissions */
+    if (outOfScope) outNote(4, 'direct', REF.direct);
+    else if (direct === 'no' && verified === 'yes') {
+      add(4, 'direct', 'red', 'Contradiction — a verified report cannot exist without the operator’s direct emissions',
+        'A verifier signs off the installation operator’s own monitored emissions report (Art. 8, Annex VI). Fix which of the two answers is wrong before you file.',
+        REF.direct);
+    } else if (direct === 'yes') {
+      add(4, 'direct', 'pass', 'Direct emissions — installation operator’s own figure held',
+        'Direct emissions = emissions from the production processes of the good, including heating and cooling consumed in production (Art. 3(21)) — in tCO2e per tonne for 1 January – 31 December 2026 (Art. 7(2)(a); Annex IV).',
+        REF.direct);
+    } else if (direct === 'no') {
+      add(4, 'direct', 'amber', 'No operator direct-emissions figure — default values will apply',
+        'Without the installation operator’s actual direct emissions, the declaration falls back to the default value for this CN code (Art. 7(2)(b)) — with the mark-up in point 9.',
+        REF.direct);
+    } else {
+      add(4, 'direct', 'amber', 'Direct emissions not confirmed — confirm the figure is the operator’s own',
+        'A trading company’s estimate, a catalogue average or figures copied from another plant cannot be declared as actual emissions: Art. 7(2)(a) requires the operator’s monitored data under Annex IV.',
+        REF.direct);
+    }
+
+    /* 5 — indirect emissions, only where charged */
+    if (outOfScope) outNote(5, 'indirect', REF.indirect);
+    else if (sector === 'electricity') {
+      add(5, 'indirect', 'note', 'Imported electricity — direct and indirect emissions are determined together',
+        'Embedded emissions of imported electricity are determined by default values (Art. 7(3)), unless the criteria in point 5 of Annex IV are met — there is no separate indirect figure to request.',
+        REF.indirect);
+    } else if (sector === 'iron_steel' || sector === 'aluminium' || sector === 'hydrogen') {
+      add(5, 'indirect', 'note', 'Indirect (electricity) emissions are not counted for ' + secLabel.toLowerCase() + ' — Annex II',
+        'Annex II lists iron & steel, aluminium and hydrogen as direct-only: do not chase the supplier’s electricity factor for this good (Art. 7(1)). The UK CBAM charges direct emissions embodied in the good and its relevant precursors only.',
+        REF.indirect);
+    } else if (!wantEU && wantUK) {
+      add(5, 'indirect', 'note', 'UK CBAM charges direct emissions only — indirect emissions are not charged',
+        'The UK charge is on direct emissions embodied in the good and its relevant precursors — not on electricity consumed in production.',
+        REF.indirect);
+    } else if (indirect === 'yes') {
+      add(5, 'indirect', 'pass', 'Indirect emissions held — ' + secLabel.toLowerCase() + ' pay on direct + indirect in the EU',
+        'Indirect emissions = emissions from the electricity consumed in production (Art. 3(22), Art. 7(4)); default values exist if the supplier cannot give actuals (Annex II to IR (EU) 2025/2621). The UK CBAM does not charge indirect emissions.',
+        REF.indirect);
+    } else if (indirect === 'no') {
+      add(5, 'indirect', 'amber', 'Indirect emissions missing — cement and fertiliser pay on direct + indirect in the EU',
+        'For cement and fertilisers the EU embedded emissions include indirect (electricity) emissions (Art. 7(1) and Annex II do not exempt them; Art. 7(4)). Ask the operator for the electricity consumed and the emission factor, in tCO2e per tonne.',
+        REF.indirect);
+    } else {
+      add(5, 'indirect', 'amber', 'Indirect emissions not confirmed — cement and fertiliser pay on direct + indirect in the EU',
+        'Ask the operator for the electricity consumed (kWh) and the emission factor used, in tCO2e per tonne, for the 2026 calendar year (Art. 7(4)).',
+        REF.indirect);
+    }
+
+    /* 6 — precursors */
+    if (outOfScope) outNote(6, 'precursor', REF.precursor);
+    else if (sector === 'electricity') {
+      add(6, 'precursor', 'note', 'Electricity — no precursor list; the default value or the Art. 7(3) criteria set the figure',
+        '', REF.precursor);
+    } else if (precursor === 'yes') {
+      add(6, 'precursor', 'pass', 'Precursors included — upstream goods and their emissions are in the figure',
+        'Complex goods carry the embedded emissions of their precursors (Art. 3(22) “embedded emissions”; Annex IV points 2–3). For this sector: ' + PRECURSOR_EN[sector] + '. Each precursor needs its own installation, production route and emission figure.',
+        REF.precursor);
+    } else if (precursor === 'no') {
+      add(6, 'precursor', 'amber', 'Precursors missing — upstream goods are not in the figure',
+        'Without the precursor emissions the good’s embedded emissions are incomplete — the verifier will reject the figure and default values will apply. Typical precursors for this sector: ' + PRECURSOR_EN[sector] + '.',
+        REF.precursor);
+    } else {
+      add(6, 'precursor', 'amber', 'Precursors not confirmed — list the upstream goods',
+        'Ask the operator which precursors it consumes and whether their embedded emissions are included. For this sector: ' + PRECURSOR_EN[sector] + '.',
+        REF.precursor);
+    }
+
+    /* 7 — verified report */
+    if (outOfScope) outNote(7, 'verified', REF.verified);
+    else if (verified === 'yes') {
+      add(7, 'verified', 'pass', 'Verified 2026 emissions report — accredited verifier',
+        'Actual emissions may be declared only if verified by an accredited verifier (Art. 8, Annex VI; IR (EU) 2025/2546 — materiality 5% per tonne of good). EU: verifier accredited to EN ISO/IEC 17029:2019; UK: ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope (SI 2026/995 reg. 12).',
+        REF.verified);
+    } else if (verified === 'no') {
+      add(7, 'verified', 'amber', 'No accredited verification for 2026 — you will declare on default values',
+        'Unverified figures cannot be declared as actual emissions (Art. 8). The first EU CBAM declaration for calendar 2026 is due 30 September 2027 (Art. 6(1)); the UK’s first accounting period ends 31 December 2027, with the return and payment due 31 May 2028.',
+        REF.verified);
+    } else {
+      add(7, 'verified', 'amber', 'Verifier report not confirmed',
+        'Ask the operator whether an accredited verifier has been engaged, the verifier’s name and the stage (planned / booked / report issued). Without the report, default values apply (Art. 8).',
+        REF.verified);
+    }
+
+    /* 8 — precursor mass */
+    if (outOfScope) outNote(8, 'precursorMass', REF.precursorMass);
+    else if (sector === 'electricity') {
+      add(8, 'precursorMass', 'note', 'Electricity — no precursor mass to state', '', REF.precursorMass);
+    } else if (precursor === 'no') {
+      add(8, 'precursorMass', 'amber', 'Precursor mass not received — ask for tonnes per tonne of good',
+        'Each precursor needs its quantity consumed per tonne of good (t/t) plus its emission factor — see point 6: ' + PRECURSOR_EN[sector] + '.',
+        REF.precursorMass);
+    } else if (precursorMass === 'yes') {
+      add(8, 'precursorMass', 'pass', 'Precursor mass stated — tonnes per tonne of good',
+        'Each precursor carries its quantity consumed per tonne of good (t/t) and its emission factor: the verifier reconciles tCO2e per tonne of the good from those two numbers (Annex IV points 2–3; IR (EU) 2025/2547).',
+        REF.precursorMass);
+    } else if (precursorMass === 'no') {
+      add(8, 'precursorMass', 'amber', 'Precursor mass missing — a CO2e number without tonnes cannot be reconciled',
+        'The most common gap after a Chinese supplier reply: an emissions figure with no quantity. Ask for the tonnes of each precursor consumed per tonne of good, with the source record.',
+        REF.precursorMass);
+    } else {
+      add(8, 'precursorMass', 'amber', 'Precursor mass not confirmed — tonnes per tonne of good',
+        'Confirm the reply states how many tonnes of each precursor are consumed per tonne of good, not only a CO2e figure (Annex IV points 2–3).',
+        REF.precursorMass);
+    }
+
+    /* 9 — default-value mark-up */
+    if (outOfScope) outNote(9, 'markup', REF.markup);
+    else if (verified === 'yes') {
+      add(9, 'markup', 'pass', 'Actual-value route — the default-value mark-up is avoided',
+        'Verified actual values replace the default value (Art. 7(2)(a)). For comparison, the EU default-value mark-up runs 10% (2026) → 20% (2027) → 30% (2028+); fertilisers 1% from 2026; electricity none (IR (EU) 2025/2621, Annex I). The UK mark-up is 10% in every sector except fertiliser (0%), 2027–2028.',
+        REF.markup);
+    } else {
+      add(9, 'markup', 'amber', 'Default values would apply — mark-up 10% (2026) → 20% (2027) → 30% (2028+)',
+        'EU: IR (EU) 2025/2621 Annex I — cement, iron & steel, aluminium and hydrogen +10% in 2026, +20% in 2027, +30% from 2028; fertilisers +1% each year; electricity no mark-up. UK: +10% in every sector except fertiliser (0%), 2027–2028; country-specific values from 2029 (draft notice, updated 18 December 2026). A UK return filed on default values cannot later be amended with actual data.',
+        REF.markup);
+    }
+
+    /* 10 — operator identity, production route, monitoring plan */
+    if (outOfScope) outNote(10, 'operator', REF.operator);
+    else if (operator === 'yes') {
+      add(10, 'operator', 'pass', 'Operator identity, production route and monitoring plan held',
+        'Verifier-ready file: installation operator’s legal name, USCC and plant address; 8-digit CN code; production route (BF/BOF, DRI/EAF, EAF, primary or secondary aluminium); monitoring plan; source documents; signatory (Art. 7(5); Annex V).',
+        REF.operator);
+    } else if (operator === 'no') {
+      add(10, 'operator', 'amber', 'Operator identity / production route records incomplete',
+        'Ask the installation operator (生产设施运营方) — not only the trading company on the invoice — for its legal name, USCC, plant address, production route, monitoring plan and a signatory (Annex V; IR (EU) 2025/2547; UK SI 2026/995).',
+        REF.operator);
+    } else {
+      add(10, 'operator', 'amber', 'Operator identity / production route not confirmed',
+        'Confirm you hold the installation operator’s legal name, USCC, plant address, production route and monitoring plan — not only the trading company on the invoice (Annex V; IR (EU) 2025/2547).',
+        REF.operator);
+    }
+
+    /* ---- verdict ---- */
+    var verdict, verdictLabel, headline, sub, outReason = '';
+    if (outOfScope) {
+      verdict = 'out';
+      if (!sector) {
+        outReason = cl.excluded ? 'excluded' : 'not_cbam';
+        if (cl.excluded) {
+          verdictLabel = 'OUT OF SCOPE — EXCEPTED GOOD';
+          headline = 'CN ' + cnFmt + ' is excepted from Annex I — no CBAM due';
+          sub = (cl.why ? cl.why.charAt(0).toUpperCase() + cl.why.slice(1) + '. ' : '') + 'Excepted goods carry no CBAM obligation.';
+        } else {
+          verdictLabel = 'OUT OF SCOPE — NOT A CBAM GOOD';
+          headline = 'CN ' + cnFmt + ' is not a CBAM good — no CBAM due';
+          sub = 'Annex I of Regulation (EU) 2023/956 (and Sch. 16 of the UK Finance Act 2026) list the CN codes in scope: steel 72–73, aluminium 76, cement 2523, fertilisers 2808 00 00 / 2814 / 3102 / 3105, hydrogen 2804 10 00 — and, EU only, electricity 2716 00 00. Check the 8-digit code on the customs declaration.';
+        }
+      } else if (sector === 'electricity' && wantUK && !wantEU) {
+        outReason = 'uk_electricity';
+        verdictLabel = 'OUT OF SCOPE — NOT A UK CBAM GOOD';
+        headline = 'Electricity is not a UK CBAM good — no UK CBAM due';
+        sub = 'The UK CBAM list (Finance Act 2026, Sch. 16) covers iron & steel, aluminium, cement, fertiliser and hydrogen — no electricity. Electricity (CN 2716 00 00) is an EU CBAM good.';
+      } else if (wantEU && wantUK) {
+        outReason = 'below_both';
+        verdictLabel = 'OUT OF SCOPE — BELOW BOTH THRESHOLDS';
+        headline = 'Below both thresholds — outside EU and UK CBAM on these figures';
+        sub = 'The EU 50-tonne de minimis (Art. 2a(1)) and the UK £50,000 threshold are both unmet on the figures entered. Re-check if your volume or value grows within the calendar year — crossing a threshold brings the whole year into scope (EU, Art. 2a(2)).';
+      } else if (wantEU) {
+        outReason = 'below_eu';
+        verdictLabel = 'OUT OF SCOPE — BELOW 50 TONNES';
+        headline = 'Below 50 tonnes — the EU de minimis exemption applies for 2026';
+        sub = 'Net mass of 50 t or less in the calendar year → exempt (Art. 2a(1)); declare the exemption in the customs declaration. Crossing 50 t later in the year brings the whole year into scope (Art. 2a(2)). UK: the test is £50,000 of value, not mass.';
+      } else {
+        outReason = 'below_uk';
+        verdictLabel = 'OUT OF SCOPE — BELOW £50,000';
+        headline = 'Below £50,000 — no UK CBAM registration trigger yet';
+        sub = '£50,000 of value or more triggers UK registration (Sch. 17 para 2(2)) — re-test on the 1st of each month and on the 30-day forward test. Records from 1 January 2027 still apply (6 years, SI 2026/802).';
+      }
+    } else if (counts.red > 0) {
+      verdict = 'red';
+      verdictLabel = 'RED — FIX BEFORE YOU IMPORT OR FILE';
+      headline = 'Fix the red flags before you import or file';
+      sub = 'Fix the red flags first. Each red is a duty or a contradiction that does not fix itself — clear it before the next import and before the 30 September 2027 return (UK: 31 May 2028).';
+    } else if (counts.amber > 0) {
+      verdict = 'amber';
+      verdictLabel = 'AMBER — GAPS TO CLOSE';
+      headline = 'Close the gaps — or declare on default values';
+      sub = 'As it stands you would declare on default values — with the mark-up in point 9 — or on unverified figures. Send the 中文 request below and close the amber items.';
+    } else {
+      verdict = 'green';
+      verdictLabel = 'GREEN — EVIDENCE READY';
+      headline = 'The 2026 evidence stack holds together — declare on actual values';
+      sub = 'All ten points pass for the destination(s) selected. Keep the verifier’s report and the operator’s records — EU: to the end of the fourth year after the year of the declaration (Art. 7(6)); UK: 6 years from 1 January 2027 (SI 2026/802).';
+    }
+
+    return {
+      verdict: verdict,
+      verdictLabel: verdictLabel,
+      headline: headline,
+      sub: sub,
+      counts: counts,
+      findings: findings,
+      meta: {
+        destination: dest,
+        cn: d.length === 8 ? fmtCn(d) : d,
+        cnDigits: d,
+        sector: sector,
+        sectorLabel: secLabel,
+        euMass: euMass,
+        ukValue: ukValue,
+        euInScope: scopeEU,
+        ukInScope: scopeUK,
+        outOfScope: outOfScope,
+        outReason: outReason,
+        valid8: valid8
+      }
+    };
+  }
+
+  /* ---------- threshold widget (section 03) ---------- */
+  function thresholdWidget(massIn, valIn) {
+    var m = toNum(massIn), v = toNum(valIn);
+    var eu, uk;
+    if (m === null) eu = { state: 'wait', text: 'Enter the 2026 net mass to test the EU 50 t threshold.' };
+    else if (m > EU_THRESHOLD_T) eu = { state: 'pass', text: 'Over 50 t → in scope: authorised CBAM declarant + annual CBAM declaration; certificates on sale from 1 February 2027.' };
+    else eu = { state: 'note', text: '50 t or less → exempt for the calendar year (Art. 2a(1)); declare the exemption in the customs declaration. Crossing 50 t later → the whole year is in scope.' };
+    if (v === null) uk = { state: 'wait', text: 'Enter the last-12-month value to test the UK £50,000 threshold.' };
+    else if (v >= UK_THRESHOLD_GBP) uk = { state: 'pass', text: '£50,000 or more → registration triggered. Register by 31 January 2028 for a 2027 trigger (registration opens 1 January 2028); records from 1 January 2027.' };
+    else uk = { state: 'note', text: 'Below £50,000 → not liable now. Re-test on the 1st of each month; keep records from 1 January 2027 for 6 years.' };
+    return { eu: eu, uk: uk };
+  }
+
+  /* ---------- 中文 / English message ---------- */
+  function buildMessage(res, opts) {
+    opts = opts || {};
+    if (!res || !res.meta || res.verdict === 'neutral' || res.verdict === 'out') return { zh: '', en: '' };
+    var m = res.meta;
+    var dest = m.destination;
+    var destZh = dest === 'eu' ? '欧盟' : (dest === 'uk' ? '英国' : '欧盟及英国');
+    var destEn = dest === 'eu' ? 'EU' : (dest === 'uk' ? 'UK' : 'EU + UK');
+    var cnTxt = m.cn || '【CN 编码】';
+    var product = str(opts.product).trim();
+    var supplier = str(opts.supplier).trim();
+    var deadline = str(opts.deadline).trim();
+    var importer = str(opts.importer).trim();
+    var sector = m.sector;
+    var secLabel = SECTOR_LABEL[sector] || 'CBAM good';
+    var secZh = SECTOR_ZH[sector] || 'CBAM 货物';
+    var precEn = PRECURSOR_EN[sector] || '';
+    var precZh = PRECURSOR_ZH[sector] || '';
+
+    var gaps = [];
+    for (var i = 0; i < res.findings.length; i++) {
+      var f = res.findings[i];
+      if (f.no >= 1 && f.no <= 10 && (f.sev === 'red' || f.sev === 'amber') && GAP_ZH[f.id]) gaps.push(f.id);
+    }
+
+    var indirectZh, indirectEn;
+    if (sector === 'cement' || sector === 'fertilisers') {
+      indirectZh = '7. 每吨产品的间接排放（外购电力，tCO2e/吨）及外购电量（kWh）与排放因子；';
+      indirectEn = '7. Indirect emissions per tonne of product (purchased electricity, tCO2e/t), with kWh consumed and the emission factor;';
+    } else if (sector === 'iron_steel' || sector === 'aluminium' || sector === 'hydrogen') {
+      indirectZh = '7. 间接排放：本类别（' + secZh + '）在欧盟属 Annex II 直接排放类别，不计算间接排放，此项无需提供（如已统计外购电量，请一并注明）；';
+      indirectEn = '7. Indirect emissions: ' + secLabel.toLowerCase() + ' is an Annex II direct-only category in the EU — not required (if you already report purchased electricity, add it for completeness);';
+    } else {
+      indirectZh = '7. 每吨产品的间接排放及电力排放因子（如适用）；';
+      indirectEn = '7. Indirect emissions and the electricity emission factor, where applicable;';
+    }
+
+    var zh = [], en = [];
+
+    if (gaps.length) {
+      /* ---- request ---- */
+      zh.push('【' + destZh + ' CBAM 排放数据请求】' + (product || '【产品名称】') + '（CN ' + cnTxt + '）— 2026 年度');
+      zh.push('');
+      zh.push(supplier ? supplier + '，您好：' : '您好：');
+      zh.push('');
+      zh.push('我方正在准备' + destZh + ' CBAM 申报。请由生产设施运营方（而非贸易商）提供下列产品 2026 年 1 月 1 日至 12 月 31 日的嵌入排放数据，并以公司抬头、签字并盖章的 PDF 回复：');
+      zh.push('产品：' + (product || '【产品名称】') + '；CN 编码：' + cnTxt + '；类别：' + secZh);
+      zh.push('');
+      zh.push('【请优先补充 / 确认】');
+      for (var g = 0; g < gaps.length; g++) zh.push((g + 1) + '. ' + GAP_ZH[gaps[g]]);
+      zh.push('');
+      zh.push('请按以下 12 项逐项回复：');
+      zh.push('1. 生产设施运营方全称、统一社会信用代码（USCC）及注册地址；');
+      zh.push('2. 8 位 CN 编码及产品描述；');
+      zh.push('3. 生产设施（厂区）名称、详细地址及所在省市；');
+      zh.push('4. 生产路线（如 BF/BOF、EAF、DRI/EAF；铝：一次铝或二次铝）；');
+      zh.push('5. 报告期（2026 年 1 月 1 日至 12 月 31 日）的产量及出口数量；');
+      zh.push('6. 每吨产品的直接排放（tCO2e/吨）及其计算方法；');
+      zh.push(indirectZh);
+      zh.push('8. 前体物（precursor）的名称、每吨产品消耗数量（吨/吨）及其嵌入排放；本产品常见前体物：' + precZh + '；');
+      zh.push('9. 外购电力消耗量（kWh）及所用排放因子（如适用）；');
+      zh.push('10. 监测计划（monitoring plan）、数据来源与原始凭证（发票、电费单、生产记录等）；');
+      zh.push('11. 是否已由认可核查机构（accredited verifier）出具核查报告；如无，请说明预计时间；');
+      zh.push('12. 数据确认人姓名、职务、电话、邮箱及签字。');
+      zh.push('');
+      zh.push('请于 ' + (deadline || '【日期】') + ' 前回复。如某项暂时无法提供，请明确注明“暂无”，不要估算，也不要用贸易商数据代替设施运营方数据。谢谢！');
+      zh.push('');
+      zh.push(importer || '【进口商名称】');
+
+      en.push('Subject: [' + destEn + ' CBAM data request] ' + (product || '[product]') + ' (CN ' + cnTxt + ') — calendar year 2026');
+      en.push('');
+      en.push(supplier ? 'Dear ' + supplier + ',' : 'Dear Sir or Madam,');
+      en.push('');
+      en.push('We are preparing our ' + destEn + ' CBAM return. Please provide the embedded-emissions data below for calendar year 2026 (1 January – 31 December 2026), in a signed and stamped PDF on the installation operator’s letterhead. The figures must come from the installation operator (生产设施运营方), not from the trading company on the invoice.');
+      en.push('Product: ' + (product || '[product]') + ' · CN code: ' + cnTxt + ' · Sector: ' + secLabel);
+      en.push('');
+      en.push('Still missing / please confirm first:');
+      for (var g2 = 0; g2 < gaps.length; g2++) en.push((g2 + 1) + '. ' + GAP_EN[gaps[g2]]);
+      en.push('');
+      en.push('Please answer these 12 points:');
+      en.push('1. Legal name of the installation operator, USCC and registered address;');
+      en.push('2. 8-digit CN code and product description;');
+      en.push('3. Installation name, plant address, province and city;');
+      en.push('4. Production route (e.g. BF/BOF, EAF, DRI/EAF; primary or secondary aluminium);');
+      en.push('5. Reporting period — output and export volume for 1 January – 31 December 2026;');
+      en.push('6. Direct emissions per tonne of product (tCO2e/t) and the calculation method;');
+      en.push(indirectEn);
+      en.push('8. Precursors — name, quantity consumed per tonne of product (t/t) and embedded emissions; common precursors for this sector: ' + precEn + ';');
+      en.push('9. Purchased electricity (kWh) and the emission factor used (where applicable);');
+      en.push('10. Monitoring plan, data sources and source documents (invoices, electricity bills, production records);');
+      en.push('11. Whether an accredited verifier has issued a verification report; if not, the expected date;');
+      en.push('12. Name, title, phone, email and signature of the person confirming the data.');
+      en.push('');
+      en.push('Please reply by ' + (deadline || '[date]') + '. If an item is not available yet, please write “not available” — do not estimate, and do not substitute trading-company figures for the operator’s own data.');
+      en.push('');
+      en.push(importer || '[Importer legal name]');
+    } else {
+      /* ---- confirmation ---- */
+      zh.push('【' + destZh + ' CBAM 排放数据确认】' + (product || '【产品名称】') + '（CN ' + cnTxt + '）— 2026 年度');
+      zh.push('');
+      zh.push(supplier ? supplier + '，您好：' : '您好：');
+      zh.push('');
+      zh.push('感谢贵司提供 ' + (product || '【产品名称】') + '（CN ' + cnTxt + '，' + secZh + '）2026 年度嵌入排放数据及认可核查机构出具的核查报告。我方已按以下 12 项核对，暂无进一步问题：');
+      zh.push('① 设施运营方全称、USCC 及注册地址；② 8 位 CN 编码及产品描述；③ 生产设施名称及地址；④ 生产路线；⑤ 2026 年度产量及出口数量；⑥ 每吨产品直接排放；⑦ 间接排放（如适用）；⑧ 前体物名称、每吨消耗数量及嵌入排放；⑨ 外购电量及排放因子（如适用）；⑩ 监测计划与原始凭证；⑪ 认可核查机构核查报告；⑫ 数据确认人及签字。');
+      zh.push('');
+      zh.push('如 2026 年度数据后续有修订，或核查机构出具更新报告，请第一时间告知。谢谢！');
+      zh.push('');
+      zh.push(importer || '【进口商名称】');
+
+      en.push('Subject: [' + destEn + ' CBAM data confirmation] ' + (product || '[product]') + ' (CN ' + cnTxt + ') — calendar year 2026');
+      en.push('');
+      en.push(supplier ? 'Dear ' + supplier + ',' : 'Dear Sir or Madam,');
+      en.push('');
+      en.push('Thank you for the 2026 embedded-emissions data and the accredited verifier’s report for ' + (product || '[product]') + ' (CN ' + cnTxt + ', ' + secLabel + '). We have checked the 12 points below and have no further questions at this stage:');
+      en.push('① legal name, USCC and address of the installation operator; ② 8-digit CN code and product description; ③ installation name and address; ④ production route; ⑤ 2026 output and export volume; ⑥ direct emissions per tonne; ⑦ indirect emissions (where applicable); ⑧ precursors — name, quantity per tonne and embedded emissions; ⑨ purchased electricity and emission factor (where applicable); ⑩ monitoring plan and source documents; ⑪ accredited verifier’s report; ⑫ person confirming the data and signature.');
+      en.push('');
+      en.push('If the 2026 figures are revised, or the verifier issues an updated report, please let us know first. Thank you.');
+      en.push('');
+      en.push(importer || '[Importer legal name]');
+    }
+
+    return { zh: zh.join('\n'), en: en.join('\n') };
+  }
+
+  /* ---------- samples ---------- */
+  var SAMPLES = {
+    'eu-steel-ok': {
+      label: 'EU steel · verified', chip: true,
+      input: { destination: 'eu', cn: '73181590', euTonnes: '120', ukValue: '', authorised: 'yes', direct: 'yes', indirect: 'yes', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' }
+    },
+    'eu-steel-defaults': {
+      label: 'EU steel · default values', chip: true,
+      input: { destination: 'eu', cn: '73181590', euTonnes: '120', ukValue: '', authorised: 'yes', direct: 'no', indirect: 'unsure', precursor: 'no', verified: 'no', precursorMass: 'no', operator: 'unsure' }
+    },
+    'eu-steel-unauth': {
+      label: 'EU steel · not authorised', chip: true,
+      input: { destination: 'eu', cn: '73063080', euTonnes: '310', ukValue: '', authorised: 'no', direct: 'no', indirect: 'no', precursor: 'no', verified: 'no', precursorMass: 'no', operator: 'no' }
+    },
+    'eu-below-50': {
+      label: 'EU · 31 t · below 50 t', chip: true,
+      input: { destination: 'eu', cn: '76042990', euTonnes: '31', ukValue: '', authorised: 'no', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
+    },
+    'uk-alu-ok': {
+      label: 'UK aluminium · £180k', chip: true,
+      input: { destination: 'uk', cn: '76042990', euTonnes: '', ukValue: '180000', authorised: 'unsure', direct: 'yes', indirect: 'yes', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' }
+    },
+    'both-cement-indirect': {
+      label: 'EU + UK cement · indirect gap', chip: true,
+      input: { destination: 'both', cn: '25231000', euTonnes: '4000', ukValue: '600000', authorised: 'yes', direct: 'yes', indirect: 'no', precursor: 'yes', verified: 'yes', precursorMass: 'no', operator: 'yes' }
+    },
+    'not-cbam': {
+      label: 'Not a CBAM good', chip: true,
+      input: { destination: 'eu', cn: '84713000', euTonnes: '500', ukValue: '', authorised: 'unsure', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
+    },
+    /* extras for tests (no chip on the page) */
+    'uk-below-50k': {
+      label: 'UK · £22,000 · below £50,000', chip: false,
+      input: { destination: 'uk', cn: '25232900', euTonnes: '', ukValue: '22000', authorised: 'unsure', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
+    },
+    'eu-electricity': {
+      label: 'EU · electricity · 10 t', chip: false,
+      input: { destination: 'eu', cn: '27160000', euTonnes: '10', ukValue: '', authorised: 'no', direct: 'yes', indirect: 'yes', precursor: 'unsure', verified: 'yes', precursorMass: 'unsure', operator: 'yes' }
+    },
+    'eu-scrap': {
+      label: 'EU · ferrous scrap 7204 · excepted', chip: false,
+      input: { destination: 'eu', cn: '72044990', euTonnes: '900', ukValue: '', authorised: 'unsure', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
+    }
+  };
+
+  /* ---------- self-test ---------- */
+  function selfTest() {
+    var checks = [];
+    function t(name, cond, info) { checks.push({ name: name, pass: !!cond, info: info == null ? '' : String(info) }); }
+    function run(id, over) {
+      var s = SAMPLES[id];
+      var inp = {}; for (var k in s.input) inp[k] = s.input[k];
+      if (over) for (var j in over) inp[j] = over[j];
+      return evaluate(inp);
+    }
+    function f(r, id) { for (var i = 0; i < r.findings.length; i++) if (r.findings[i].id === id) return r.findings[i]; return null; }
+
+    /* classification */
+    t('classify 7318 15 90 → iron_steel', classify('73181590').sector === 'iron_steel');
+    t('classify 7604 29 90 → aluminium', classify('76042990').sector === 'aluminium');
+    t('classify 2523 10 00 → cement', classify('25231000').sector === 'cement');
+    t('classify 2804 10 00 → hydrogen', classify('28041000').sector === 'hydrogen');
+    t('classify 2716 00 00 → electricity (EU only)', classify('27160000').sector === 'electricity' && classify('27160000').inEU && !classify('27160000').inUK);
+    t('classify 7204 49 90 → excluded scrap', classify('72044990').excluded === true && !classify('72044990').sector);
+    t('classify 7202 30 00 → excluded ferro-alloy', classify('72023000').excluded === true);
+    t('classify 7202 21 00 → excluded ferro-silicon', classify('72022100').excluded === true);
+    t('classify 3105 60 00 → excluded fertiliser', classify('31056000').excluded === true);
+    t('classify 3105 30 00 → fertilisers', classify('31053000').sector === 'fertilisers');
+    t('classify 8471 30 00 → not a CBAM good', classify('84713000').sector === null && !classify('84713000').excluded);
+    t('classify 7602 00 00 (Al scrap) → not listed', classify('76020000').sector === null);
+    t('classify 7312 (wire rope) → not listed', classify('73120000').sector === null);
+    t('classify 2507 00 80 → cement (calcined kaolin)', classify('25070080').sector === 'cement');
+
+    /* 1 — EU steel verified → GREEN */
+    var r = run('eu-steel-ok');
+    t('eu-steel-ok → GREEN', r.verdict === 'green', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('eu-steel-ok → 9 pass incl. authorised flag', r.counts.pass === 9 && r.counts.red === 0 && r.counts.amber === 0, JSON.stringify(r.counts));
+    t('eu-steel-ok → UK threshold note, indirect note', f(r, 'ukThreshold').sev === 'note' && f(r, 'indirect').sev === 'note');
+    t('eu-steel-ok → CN pass title', /Annex I good/.test(f(r, 'cn').title));
+    t('eu-steel-ok → meta euInScope true, ukInScope false', r.meta.euInScope === true && r.meta.ukInScope === false);
+    t('eu-steel-ok → outOfScope false', r.meta.outOfScope === false);
+
+    /* 2 — default values → AMBER */
+    r = run('eu-steel-defaults');
+    t('eu-steel-defaults → AMBER', r.verdict === 'amber', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('eu-steel-defaults → markup amber', f(r, 'markup').sev === 'amber' && /10%/.test(f(r, 'markup').title));
+    t('eu-steel-defaults → direct/precursor/verified/mass amber', f(r, 'direct').sev === 'amber' && f(r, 'precursor').sev === 'amber' && f(r, 'verified').sev === 'amber' && f(r, 'precursorMass').sev === 'amber');
+    t('eu-steel-defaults → indirect note (Annex II)', f(r, 'indirect').sev === 'note');
+
+    /* 3 — not authorised → RED */
+    r = run('eu-steel-unauth');
+    t('eu-steel-unauth → RED', r.verdict === 'red' && r.counts.red === 1, r.verdict + ' ' + JSON.stringify(r.counts));
+    t('eu-steel-unauth → authorised red', f(r, 'authorised').sev === 'red' && f(r, 'authorised').no === 0 && /Art\. 4/.test(f(r, 'authorised').title));
+    t('eu-steel-unauth → 310 t over 50 t pass', f(r, 'euThreshold').sev === 'pass');
+
+    /* 4 — below 50 t → OUT */
+    r = run('eu-below-50');
+    t('eu-below-50 → out', r.verdict === 'out' && r.meta.outReason === 'below_eu', r.verdict + ' ' + r.meta.outReason);
+    t('eu-below-50 → no red/amber; CN pass + 9 note', r.counts.red === 0 && r.counts.amber === 0 && r.counts.pass === 1 && r.counts.note === 9, JSON.stringify(r.counts));
+    t('eu-below-50 → authorised flag not raised', f(r, 'authorised') === null);
+    t('eu-below-50 → dial has 10 findings numbered 1..10', r.findings.length === 10 && r.findings[0].no === 1 && r.findings[9].no === 10);
+
+    /* 5 — UK aluminium verified → GREEN */
+    r = run('uk-alu-ok');
+    t('uk-alu-ok → GREEN', r.verdict === 'green', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('uk-alu-ok → UK threshold pass, EU note', f(r, 'ukThreshold').sev === 'pass' && f(r, 'euThreshold').sev === 'note');
+    t('uk-alu-ok → no authorised flag (UK only)', f(r, 'authorised') === null);
+    t('uk-alu-ok → UK value 180000 parsed', r.meta.ukValue === 180000);
+
+    /* 6 — EU + UK cement, indirect + mass gap → AMBER */
+    r = run('both-cement-indirect');
+    t('both-cement → AMBER, 2 amber', r.verdict === 'amber' && r.counts.amber === 2, r.verdict + ' ' + JSON.stringify(r.counts));
+    t('both-cement → indirect amber', f(r, 'indirect').sev === 'amber' && /cement and fertiliser/.test(f(r, 'indirect').title));
+    t('both-cement → precursorMass amber', f(r, 'precursorMass').sev === 'amber');
+    t('both-cement → EU and UK thresholds both pass', f(r, 'euThreshold').sev === 'pass' && f(r, 'ukThreshold').sev === 'pass');
+    t('both-cement → in scope EU & UK', r.meta.euInScope === true && r.meta.ukInScope === true);
+
+    /* 7 — not a CBAM good → OUT */
+    r = run('not-cbam');
+    t('not-cbam → out / not_cbam', r.verdict === 'out' && r.meta.outReason === 'not_cbam', r.verdict + ' ' + r.meta.outReason);
+    t('not-cbam → all note', r.counts.note === 10 && r.counts.pass === 0);
+
+    /* 8 — UK below → OUT */
+    r = run('uk-below-50k');
+    t('uk-below-50k → out / below_uk', r.verdict === 'out' && r.meta.outReason === 'below_uk', r.verdict + ' ' + r.meta.outReason);
+
+    /* 9 — EU electricity: no de minimis */
+    r = run('eu-electricity');
+    t('eu-electricity → in scope at 10 t, EU threshold pass', f(r, 'euThreshold').sev === 'pass' && r.meta.euInScope === true);
+    t('eu-electricity → authorised red (not authorised)', r.verdict === 'red' && f(r, 'authorised').sev === 'red');
+    t('eu-electricity → indirect note (electricity)', f(r, 'indirect').sev === 'note');
+
+    /* 10 — scrap excepted */
+    r = run('eu-scrap');
+    t('eu-scrap → out / excluded', r.verdict === 'out' && r.meta.outReason === 'excluded', r.verdict + ' ' + r.meta.outReason);
+
+    /* 11 — hydrogen: no threshold exemption */
+    r = evaluate({ destination: 'eu', cn: '28041000', euTonnes: '1', authorised: 'yes', direct: 'yes', indirect: 'yes', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' });
+    t('hydrogen 1 t → in scope (Art. 2a(4))', r.meta.euInScope === true && f(r, 'euThreshold').sev === 'pass');
+
+    /* 12 — electricity + UK only → out */
+    r = evaluate({ destination: 'uk', cn: '27160000', ukValue: '900000' });
+    t('electricity UK-only → out (uk_electricity)', r.verdict === 'out' && r.meta.outReason === 'uk_electricity');
+
+    /* 13 — threshold boundary */
+    r = evaluate({ destination: 'eu', cn: '73181590', euTonnes: '50', authorised: 'yes' });
+    t('exactly 50 t → exempt (not > 50)', r.verdict === 'out' && r.meta.outReason === 'below_eu');
+    r = evaluate({ destination: 'eu', cn: '73181590', euTonnes: '50.01', authorised: 'yes' });
+    t('50.01 t → in scope', r.meta.euInScope === true);
+    r = evaluate({ destination: 'uk', cn: '73181590', ukValue: '50000' });
+    t('exactly £50,000 → UK in scope (≥)', r.meta.ukInScope === true && r.meta.outOfScope === false);
+    r = evaluate({ destination: 'uk', cn: '73181590', ukValue: '49999' });
+    t('£49,999 → UK out', r.meta.ukInScope === false && r.verdict === 'out');
+
+    /* 14 — partial code, missing figures, neutral */
+    r = evaluate({ destination: 'eu', cn: '7318' });
+    t('partial CN 7318 → AMBER (need 8 digits)', f(r, 'cn').sev === 'amber' && r.verdict === 'amber');
+    r = evaluate({ destination: 'eu', cn: '73181590' });
+    t('CN only → AMBER (mass not entered)', f(r, 'euThreshold').sev === 'amber' && f(r, 'authorised').sev === 'amber');
+    r = evaluate({ destination: 'eu', cn: '' });
+    t('empty CN → neutral, no findings', r.verdict === 'neutral' && r.findings.length === 0);
+    r = evaluate({ destination: 'eu', cn: '12' });
+    t('short CN → neutral', r.verdict === 'neutral');
+
+    /* 15 — contradiction: verified yes + direct no → RED */
+    r = run('eu-steel-ok', { direct: 'no' });
+    t('verified yes + direct no → RED contradiction', f(r, 'direct').sev === 'red' && r.verdict === 'red');
+
+    /* 16 — both destinations, below EU but over UK → still assessed */
+    r = evaluate({ destination: 'both', cn: '76042990', euTonnes: '20', ukValue: '80000', authorised: 'unsure', direct: 'yes', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' });
+    t('EU below 50 t but UK over → not out, UK pass', r.verdict !== 'out' && f(r, 'ukThreshold').sev === 'pass' && f(r, 'euThreshold').sev === 'note');
+    t('EU below but UK in scope → authorised flag stays silent', f(r, 'authorised') === null);
+
+    /* 17 — threshold widget */
+    var tw = thresholdWidget('120', '180000');
+    t('threshold widget: over both', tw.eu.state === 'pass' && tw.uk.state === 'pass');
+    tw = thresholdWidget('31', '');
+    t('threshold widget: EU note, UK wait', tw.eu.state === 'note' && tw.uk.state === 'wait');
+
+    /* 18 — messages */
+    var msg = buildMessage(run('eu-steel-ok'), { importer: 'Nordwind GmbH', product: 'steel bolts', supplier: '张经理', deadline: '20 January 2027' });
+    t('green message: 中文 confirmation', msg.zh.indexOf('CBAM 排放数据确认') >= 0 && msg.zh.indexOf('Nordwind GmbH') >= 0 && msg.zh.indexOf('张经理') >= 0);
+    t('green message: English confirmation', msg.en.indexOf('CBAM data confirmation') >= 0 && msg.en.indexOf('12 points below') >= 0 && msg.en.indexOf('Nordwind GmbH') >= 0);
+    msg = buildMessage(run('eu-steel-defaults'), { importer: 'Nordwind GmbH', product: 'steel bolts', supplier: '张经理', deadline: '20 January 2027' });
+    t('amber message: 中文 request lists gaps', msg.zh.indexOf('CBAM 排放数据请求') >= 0 && msg.zh.indexOf('请优先补充') >= 0 && msg.zh.indexOf('直接把') === -1 && msg.zh.indexOf('（第 6 项）') >= 0);
+    t('amber message: 12 items + CN code present', msg.zh.indexOf('12. 数据确认人') >= 0 && msg.zh.indexOf('7318 15 90') >= 0 && msg.zh.indexOf('北京') === -1);
+    t('amber message: English request 12 items + gap', msg.en.indexOf('(CN 7318 15 90)') >= 0 && msg.en.indexOf('12. Name, title') >= 0 && msg.en.indexOf('Direct emissions from the installation operator') >= 0);
+    t('red message: unauthorised user still gets supplier gaps (no authorised line)', buildMessage(run('eu-steel-unauth'), {}).zh.indexOf('授权申报人') === -1);
+    msg = buildMessage(run('both-cement-indirect'), {});
+    t('cement message: indirect + precursor mass gaps in 中文', msg.zh.indexOf('缺少间接排放') >= 0 && msg.zh.indexOf('前体物只给了排放量') >= 0);
+    t('cement message: indirect line asks for kWh + factor', msg.zh.indexOf('每吨产品的间接排放（外购电力') >= 0 && msg.en.indexOf('Indirect emissions per tonne of product') >= 0);
+    t('steel message: indirect line says Annex II not required', buildMessage(run('eu-steel-defaults'), {}).zh.indexOf('Annex II 直接排放类别') >= 0);
+    t('neutral message empty', buildMessage(evaluate({ cn: '' }), {}).zh === '' && buildMessage(evaluate({ cn: '' }), {}).en === '');
+    t('out message empty', buildMessage(run('eu-below-50'), {}).zh === '');
+    t('placeholders left when opts empty', buildMessage(run('eu-steel-defaults'), {}).zh.indexOf('【进口商名称】') >= 0 && buildMessage(run('eu-steel-defaults'), {}).en.indexOf('[Importer legal name]') >= 0);
+
+    var pass = 0; for (var q = 0; q < checks.length; q++) if (checks[q].pass) pass++;
+    return { pass: pass, total: checks.length, checks: checks };
+  }
+
+  var api = {
+    EU_THRESHOLD_T: EU_THRESHOLD_T,
+    UK_THRESHOLD_GBP: UK_THRESHOLD_GBP,
+    UK_START: UK_START,
+    POINTS: POINTS,
+    REF: REF,
+    SAMPLES: SAMPLES,
+    classify: classify,
+    evaluate: evaluate,
+    thresholdWidget: thresholdWidget,
+    buildMessage: buildMessage,
+    fmtCn: fmtCn,
+    fmtNum: fmtNum,
+    selfTest: selfTest
+  };
+  root.CbamCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+/* CORE-END */
+
+</script>
+<script>
+/* RosyBloom Studio · EU & UK CBAM Checker — UI wiring (no network). */
+(function () {
+  'use strict';
+  var C = window.CbamCore;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  var TAG = { red: 'RED', amber: 'AMBER', pass: 'PASS', note: 'NOTE' };
+  var QKEYS = ['direct', 'indirect', 'precursor', 'verified', 'precursorMass', 'operator'];
+  var lastResult = null;
+  var lastInput = null;
+  var listeners = [];
+
+  function radioVal(name) {
+    var n = document.querySelector('input[name="' + name + '"]:checked');
+    return n ? n.value : 'unsure';
+  }
+  function readInput() {
+    var destEl = document.querySelector('input[name="destination"]:checked');
+    return {
+      destination: destEl ? destEl.value : 'eu',
+      cn: $('cn').value,
+      euTonnes: $('euTonnes').value,
+      ukValue: $('ukValue').value,
+      authorised: $('authorised').value,
+      direct: radioVal('direct'),
+      indirect: radioVal('indirect'),
+      precursor: radioVal('precursor'),
+      verified: radioVal('verified'),
+      precursorMass: radioVal('precursorMass'),
+      operator: radioVal('operator')
+    };
+  }
+  function readOpts() {
+    return {
+      importer: $('f-importer').value,
+      product: $('f-product').value,
+      supplier: $('f-supplier').value,
+      deadline: $('f-deadline').value
+    };
+  }
+
+  /* ---------- summary hook for a future Resend lead capture (no network here) ---------- */
+  function buildSummary() {
+    if (!lastResult) return null;
+    var r = lastResult, inp = lastInput || {};
+    var fs = [];
+    ['red', 'amber', 'pass'].forEach(function (sev) {
+      for (var i = 0; i < r.findings.length; i++) {
+        var f = r.findings[i];
+        if (f.sev === sev && fs.length < 8) fs.push({ sev: sev, title: f.title });
+      }
+    });
+    var v = r.verdict;
+    return {
+      verdict: (v === 'green' || v === 'out') ? 'ok' : v,
+      verdictLabel: r.verdictLabel,
+      headline: r.headline,
+      counts: { red: r.counts.red, amber: r.counts.amber, pass: r.counts.pass, note: r.counts.note },
+      findings: fs,
+      cbam: {
+        destination: r.meta.destination,
+        cn: r.meta.cnDigits || '',
+        sector: r.meta.sector || '',
+        euTonnes: r.meta.euMass,
+        ukValue: r.meta.ukValue,
+        euInScope: r.meta.euInScope,
+        ukInScope: r.meta.ukInScope,
+        outOfScope: !!r.meta.outOfScope,
+        outReason: r.meta.outReason || '',
+        authorised: inp.authorised || 'unsure',
+        direct: inp.direct || 'unsure',
+        indirect: inp.indirect || 'unsure',
+        precursor: inp.precursor || 'unsure',
+        verified: inp.verified || 'unsure',
+        precursorMass: inp.precursorMass || 'unsure',
+        operator: inp.operator || 'unsure'
+      }
+    };
+  }
+  function nothingToSend(sum) {
+    sum = sum || buildSummary();
+    if (!sum || sum.verdict === 'neutral' || sum.verdict === '') return true;
+    if (sum.cbam && sum.cbam.outOfScope) return true;
+    return (sum.counts.red + sum.counts.amber + sum.counts.pass) === 0;
+  }
+
+  window.__leadReport = {
+    tool: 'cbam',
+    version: 'cbam-v1',
+    buildSummary: buildSummary,
+    nothingToSend: nothingToSend,
+    getSummary: function () { return buildSummary(); },
+    subscribe: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      listeners.push(fn);
+      try { fn(buildSummary()); } catch (e) {}
+      return function () { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); };
+    }
+  };
+
+  function notifyLead() {
+    var sum = buildSummary();
+    for (var i = 0; i < listeners.length; i++) { try { listeners[i](sum); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('leadreport:change', { detail: sum })); } catch (e2) {}
+  }
+
+  /* ---------- render ---------- */
+  function renderVerdictClass(verdict) {
+    if (verdict === 'out') return 'v-green';
+    if (verdict === 'red' || verdict === 'amber' || verdict === 'green') return 'v-' + verdict;
+    return 'v-neutral';
+  }
+
+  function render(result) {
+    lastResult = result;
+
+    var v = document.querySelector('#resultBody .verdict');
+    v.className = 'verdict ' + renderVerdictClass(result.verdict);
+    v.querySelector('.v-tag').textContent = result.verdictLabel;
+    v.querySelector('.v-title').textContent = result.headline;
+    v.querySelector('.v-sub').textContent = result.sub;
+    var cw = v.querySelector('.v-counts');
+    cw.textContent = '';
+    var cnt = result.counts;
+    cw.appendChild(el('span', 'c ' + (cnt.red ? 'c-red' : 'c-note'), cnt.red + ' RED'));
+    cw.appendChild(el('span', 'c ' + (cnt.amber ? 'c-amber' : 'c-note'), cnt.amber + ' AMBER'));
+    cw.appendChild(el('span', 'c ' + (cnt.pass ? 'c-ok' : 'c-note'), cnt.pass + ' PASS'));
+    cw.appendChild(el('span', 'c c-note', cnt.note + ' NOTE'));
+
+    /* meta chips */
+    var meta = $('meta');
+    meta.textContent = '';
+    var m = result.meta;
+    if (result.verdict === 'neutral') {
+      meta.appendChild(el('span', 'mchip', 'No CN code yet'));
+    } else {
+      meta.appendChild(el('span', 'mchip', 'CN ' + (m.cn || '—')));
+      if (m.sector) meta.appendChild(el('span', 'mchip', m.sectorLabel));
+      var wantEU = m.destination !== 'uk', wantUK = m.destination !== 'eu';
+      if (wantEU && m.sector) {
+        if (m.euInScope === true) {
+          var euTxt = 'EU: in scope';
+          if (m.euMass != null && m.sector !== 'electricity' && m.sector !== 'hydrogen') euTxt += ' · ' + C.fmtNum(m.euMass) + ' t';
+          meta.appendChild(el('span', 'mchip ok', euTxt));
+        } else if (m.euInScope === false) {
+          meta.appendChild(el('span', 'mchip', 'EU: below 50 t'));
+        } else {
+          meta.appendChild(el('span', 'mchip warn', 'EU: mass not entered'));
+        }
+      }
+      if (wantUK && m.sector && m.sector !== 'electricity') {
+        if (m.ukInScope === true) {
+          meta.appendChild(el('span', 'mchip ok', 'UK: in scope · £' + C.fmtNum(m.ukValue)));
+        } else if (m.ukInScope === false) {
+          meta.appendChild(el('span', 'mchip', 'UK: below £50,000'));
+        } else {
+          meta.appendChild(el('span', 'mchip warn', 'UK: value not entered'));
+        }
+      }
+    }
+
+    /* dial nodes */
+    var nodes = $('dialNodes');
+    while (nodes.firstChild) nodes.removeChild(nodes.firstChild);
+    var byNo = {};
+    for (var i = 0; i < result.findings.length; i++) {
+      if (result.findings[i].no >= 1) byNo[result.findings[i].no] = result.findings[i];
+    }
+    for (var n = 1; n <= 10; n++) {
+      var f = byNo[n];
+      var sev = f ? f.sev : 'note';
+      var ang = (-90 + (n - 1) * 36) * Math.PI / 180;
+      var cx = 215 + 125 * Math.cos(ang), cy = 180 + 125 * Math.sin(ang);
+      var g = svgEl('g', { 'class': 'node n-' + sev, 'transform': 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')' });
+      g.appendChild(svgEl('circle', { r: '13' }));
+      var tx = svgEl('text', { y: '3.6' });
+      tx.textContent = String(n);
+      g.appendChild(tx);
+      var titleEl = svgEl('title', {});
+      titleEl.textContent = n + '. ' + (f ? (TAG[f.sev] + ' — ' + f.title) : 'NOTE');
+      g.appendChild(titleEl);
+      nodes.appendChild(g);
+    }
+    var av = $('dialVerdict');
+    var vtxt = result.verdict === 'red' ? 'RED' : result.verdict === 'amber' ? 'AMBER' : result.verdict === 'green' ? 'GREEN' : result.verdict === 'out' ? 'OUT' : '—';
+    var vcol = result.verdict === 'red' ? '#9D2C20' : result.verdict === 'amber' ? '#8A6118' : result.verdict === 'green' ? '#2F5B3C' : '#6E6B62';
+    av.textContent = vtxt;
+    av.setAttribute('fill', vcol);
+
+    /* findings */
+    var list = $('findings');
+    list.textContent = '';
+    if (result.verdict === 'neutral') {
+      var li0 = el('li', 'finding lv-note');
+      li0.appendChild(el('span', 'ftag', 'NOTE'));
+      var fb0 = el('div', 'fbody');
+      fb0.appendChild(el('b', null, 'No CN code yet'));
+      fb0.appendChild(el('p', null, 'Enter the 8-digit CN code on the left, or press one of the examples to see how the check behaves.'));
+      li0.appendChild(fb0);
+      list.appendChild(li0);
+      $('findingsNote').textContent = 'in point order';
+    } else {
+      for (var k = 0; k < result.findings.length; k++) {
+        var ff = result.findings[k];
+        var li = el('li', 'finding lv-' + ff.sev);
+        li.appendChild(el('span', 'ftag', TAG[ff.sev]));
+        var fb = el('div', 'fbody');
+        var b = el('b');
+        if (ff.no >= 1) b.appendChild(el('span', 'pnum', (ff.no < 10 ? '0' : '') + ff.no + '.'));
+        else b.appendChild(el('span', 'pnum', 'FLAG'));
+        b.appendChild(document.createTextNode(ff.title));
+        fb.appendChild(b);
+        fb.appendChild(el('p', null, ff.detail));
+        if (ff.ref) fb.appendChild(el('code', 'fref', ff.ref));
+        li.appendChild(fb);
+        list.appendChild(li);
+      }
+      $('findingsNote').textContent = result.counts.red + ' red · ' + result.counts.amber + ' amber · ' + result.counts.pass + ' pass · ' + result.counts.note + ' note';
+    }
+
+    /* messages */
+    var msgs = C.buildMessage(result, readOpts());
+    var zh = $('zh-msg'), en = $('en-msg');
+    if (msgs.zh) {
+      zh.textContent = msgs.zh; en.textContent = msgs.en;
+      $('copyZh').disabled = false; $('copyEn').disabled = false;
+      $('msgMeta').textContent = result.verdict === 'green'
+        ? 'Confirmation message · ready to send'
+        : 'Built from ' + result.counts.red + ' red · ' + result.counts.amber + ' amber findings';
+    } else if (result.verdict === 'out') {
+      zh.textContent = 'Outside CBAM on the facts entered — no supplier request needed. Change the CN code or the figure to test another case.';
+      en.textContent = 'Outside CBAM on the facts entered — no supplier request needed.';
+      $('copyZh').disabled = true; $('copyEn').disabled = true;
+      $('msgMeta').textContent = 'Out of scope · nothing to request';
+    } else {
+      zh.textContent = 'Enter your CN code (or load an example) — the 中文 message is built from the check.';
+      en.textContent = 'Enter your CN code (or load an example) — the English message is built from the check.';
+      $('copyZh').disabled = true; $('copyEn').disabled = true;
+      $('msgMeta').textContent = 'Waiting for a CN code';
+    }
+
+    notifyLead();
+  }
+
+  function run() {
+    lastInput = readInput();
+    var result = C.evaluate(lastInput);
+    render(result);
+  }
+
+  /* ---------- copy ---------- */
+  function copyWithFeedback(text, btn) {
+    if (!text) return;
+    var orig = btn.getAttribute('data-orig') || btn.textContent;
+    btn.setAttribute('data-orig', orig);
+    function done(ok) {
+      btn.classList.toggle('copied', !!ok);
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text';
+      window.setTimeout(function () { btn.classList.remove('copied'); btn.textContent = orig; }, 1800);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- samples ---------- */
+  function markChip(id) {
+    var chips = document.querySelectorAll('#samples .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-sample') === id);
+  }
+  function setRadio(name, value) {
+    var elr = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (elr) elr.checked = true;
+  }
+  function applySample(id) {
+    var s = C.SAMPLES[id];
+    if (!s) return;
+    var inp = s.input;
+    setRadio('destination', inp.destination || 'eu');
+    $('cn').value = inp.cn || '';
+    $('euTonnes').value = inp.euTonnes || '';
+    $('ukValue').value = inp.ukValue || '';
+    $('authorised').value = inp.authorised || 'unsure';
+    QKEYS.forEach(function (k) { setRadio(k, inp[k] || 'unsure'); });
+    markChip(id);
+    run();
+  }
+  function clearAll() {
+    setRadio('destination', 'eu');
+    $('cn').value = '';
+    $('euTonnes').value = '';
+    $('ukValue').value = '';
+    $('authorised').value = 'unsure';
+    QKEYS.forEach(function (k) { setRadio(k, 'unsure'); });
+    markChip(null);
+    run();
+  }
+
+  /* ---------- threshold widget ---------- */
+  function renderThreshold() {
+    var r = C.thresholdWidget($('thEuMass').value, $('thUkVal').value);
+    var out = $('threshOut');
+    out.textContent = '';
+    out.appendChild(el('b', null, 'EU · UK threshold test'));
+    var eu = el('div', 'to-eu');
+    eu.appendChild(el('span', 'tn-' + r.eu.state, 'EU — ' + r.eu.text));
+    out.appendChild(eu);
+    var uk = el('div', 'to-eu');
+    uk.appendChild(el('span', 'tn-' + r.uk.state, 'UK — ' + r.uk.text));
+    out.appendChild(uk);
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(which) {
+    var zhTab = $('tab-zh'), enTab = $('tab-en');
+    zhTab.classList.toggle('on', which === 'zh');
+    enTab.classList.toggle('on', which === 'en');
+    zhTab.setAttribute('aria-selected', which === 'zh' ? 'true' : 'false');
+    enTab.setAttribute('aria-selected', which === 'en' ? 'true' : 'false');
+    $('zh-msg').hidden = which !== 'zh';
+    $('en-msg').hidden = which !== 'en';
+  }
+
+  /* ---------- day counter (UK CBAM starts 1 Jan 2027) ---------- */
+  function renderDDay() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = Date.UTC(2027, 0, 1);
+    var d = Math.round((target - today) / 86400000);
+    $('ddays').textContent = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : 'DAY +' + (-d));
+  }
+
+  /* ---------- wire ---------- */
+  function init() {
+    var ids = ['cn', 'euTonnes', 'ukValue', 'authorised', 'f-importer', 'f-product', 'f-supplier', 'f-deadline'];
+    ids.forEach(function (id) {
+      var n = $(id);
+      if (!n) return;
+      n.addEventListener('input', function () { if (id === 'cn') markChip(null); run(); });
+      n.addEventListener('change', function () { if (id === 'authorised') run(); });
+    });
+    var cnEl = $('cn');
+    cnEl.addEventListener('input', function () { cnEl.value = cnEl.value.replace(/\D/g, '').slice(0, 8); });
+
+    var radios = document.querySelectorAll('input[name="destination"], input[name="direct"], input[name="indirect"], input[name="precursor"], input[name="verified"], input[name="precursorMass"], input[name="operator"]');
+    for (var i = 0; i < radios.length; i++) radios[i].addEventListener('change', function () { markChip(null); run(); });
+
+    var chips = document.querySelectorAll('#samples .chip');
+    for (var j = 0; j < chips.length; j++) {
+      (function (chip) {
+        chip.addEventListener('click', function () { applySample(chip.getAttribute('data-sample')); });
+      })(chips[j]);
+    }
+    $('clearBtn').addEventListener('click', clearAll);
+    $('copyZh').addEventListener('click', function () { copyWithFeedback($('zh-msg').textContent, this); });
+    $('copyEn').addEventListener('click', function () { copyWithFeedback($('en-msg').textContent, this); });
+    $('tab-zh').addEventListener('click', function () { setTab('zh'); });
+    $('tab-en').addEventListener('click', function () { setTab('en'); });
+    $('thEuMass').addEventListener('input', renderThreshold);
+    $('thUkVal').addEventListener('input', renderThreshold);
+
+    renderDDay();
+    renderThreshold();
+    run();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
