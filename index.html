@@ -70,14 +70,26 @@
       "publisher": { "@id": "https://rosybloomstudio.com/#organization" }
     },
     {
+      "@type": "DigitalDocument",
+      "@id": "https://rosybloomstudio.com/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf#document",
+      "name": "What a clean public record looks like — Midea Group (3-page case study PDF)",
+      "url": "https://rosybloomstudio.com/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf",
+      "encodingFormat": "application/pdf",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "description": "Illustrative public-record walkthrough using Midea Group public filings — not affiliated with or endorsed by Midea Group. USCC 91440606722473344C decoded and checksum-verified, one identity field matched across four official filings, and an OFAC · UN · EU sanctions screen. Not a Supplier Check report, not an audit or a credit rating.",
+      "publisher": { "@id": "https://rosybloomstudio.com/#organization" }
+    },
+    {
       "@type": "ItemList",
       "name": "Free showcase — free tools and resources",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "USCC Identity & Red-Flag Checker", "url": "https://rosybloomstudio.com/uscc-checker/" },
         { "@type": "ListItem", "position": 2, "name": "EUDR Coordinate Trap Checker", "url": "https://rosybloomstudio.com/eudr-coord-checker/" },
-        { "@type": "ListItem", "position": 3, "name": "Free Pre-Deposit China Supplier Checklist 2027", "url": "https://rosybloomstudio.com/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" },
-        { "@type": "ListItem", "position": 4, "name": "The Annex Brief", "url": "https://annexbrief.substack.com/" },
-        { "@type": "ListItem", "position": 5, "name": "Free Checklist on Gumroad", "url": "https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027" }
+        { "@type": "ListItem", "position": 3, "name": "Midea Group public-record walkthrough — What a clean public record looks like (3-page case study PDF)", "url": "https://rosybloomstudio.com/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf", "item": { "@id": "https://rosybloomstudio.com/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf#document" } },
+        { "@type": "ListItem", "position": 4, "name": "Free Pre-Deposit China Supplier Checklist 2027", "url": "https://rosybloomstudio.com/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf" },
+        { "@type": "ListItem", "position": 5, "name": "The Annex Brief", "url": "https://annexbrief.substack.com/" },
+        { "@type": "ListItem", "position": 6, "name": "Free Checklist on Gumroad", "url": "https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027" }
       ]
     }
   ]
@@ -137,6 +149,8 @@
   .spec ul{list-style:none;margin:0;padding:0}
   .spec li{padding:0 0 3px}
   .spec li::before{content:"— ";color:#6E6B62}
+  .lead-note{display:block;margin:14px 0 0;padding:9px 12px;border-left:2px solid #D9A28F;background:#1F1E1B;color:#E9E4D8;font-size:12px;line-height:1.62;max-width:62ch;word-break:keep-all}
+  .lead-note b{color:#F0C7B6;font-weight:600}
 
   .showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule);margin-top:14px}
   .showcase a{display:flex;flex-direction:column;text-decoration:none;padding:24px 26px 22px;border-right:1px solid var(--rule);transition:background .15s ease}
@@ -151,6 +165,18 @@
   .showcase a:hover{background:#F5F2EB}
   .showcase a:first-child:hover{margin-left:-16px;padding-left:16px;margin-right:-16px;padding-right:16px}
   .showcase a:last-child:hover{margin-right:-16px;padding-right:16px;margin-left:-16px;padding-left:26px}
+
+  /* 01 — Midea Group public-record case study card */
+  .case{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;margin-top:16px;padding:22px 24px;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--accent);text-decoration:none;transition:background .15s ease}
+  .case:hover{background:#F5F2EB}
+  .case:hover h3{color:var(--accent)}
+  .case-shot{display:block;border:1px solid var(--rule);overflow:hidden;background:#fff}
+  .case-shot img{display:block;width:100%;height:auto}
+  .case .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .case h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.4vw,27px);line-height:1.25;letter-spacing:-.012em;margin:0 0 9px;transition:color .15s ease;word-break:keep-all}
+  .case p{margin:0 0 12px;color:var(--soft);font-size:13.8px;line-height:1.68;max-width:74ch;word-break:keep-all}
+  .case .case-note{display:block;margin:0 0 14px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .case .go2{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 
   /* 02 — China Desk 3+1 */
   .desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:0}
@@ -238,6 +264,8 @@
     .showcase a,.showcase a:not(:first-child),.showcase a:last-child{padding:20px 0 18px;border-right:0;border-bottom:1px solid var(--rule)}
     .showcase a:last-child{border-bottom:0}
     .showcase a:first-child:hover,.showcase a:last-child:hover{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+    .case{grid-template-columns:1fr;gap:16px;padding:18px}
+    .case-shot{max-width:340px}
     .desks{grid-template-columns:1fr}
     .plus{grid-template-columns:1fr;gap:14px;padding:24px 22px}
     .plus-cta{border-left:0;border-top:1px solid var(--rule);padding:16px 0 0}
@@ -261,6 +289,8 @@
     .sec-head{flex-wrap:wrap;gap:6px 10px}
     .sec-meta{margin-left:0;width:100%}
     .feature{padding:24px 20px 22px}
+    .lead-note{font-size:11.5px}
+    .case{padding:15px 14px}
     .spec code{font-size:11.5px}
     .desk{padding:24px 20px 22px}
     .plus-no{font-size:40px}
@@ -312,9 +342,10 @@
 
     <a class="feature" href="/uscc-checker/">
       <span>
-        <span class="pills"><span class="pill new">New · Free tool</span><span class="pill">中文 / EN</span></span>
+        <span class="pills"><span class="pill new">New · Free tool</span><span class="pill">中文 / EN</span><span class="pill new">Email me the result + free PDF</span></span>
         <h3>USCC Identity &amp; Red-Flag Checker</h3>
         <p>중국 사업자등록증의 18자리 통일사회신용코드(统一社会信用代码)를 붙여넣으면 GB 32100-2015 검증 숫자와 등록기관·기업유형·성·시를 해부하고, 사업자등록증 ↔ 은행 수취인 ↔ PI ↔ 계약의 회사 이름을 대조해 붉은 깃발을 표시합니다. 공급사에 보낼 中文 확인 메시지 초안까지 — 브라우저 안에서만 동작하며 GSXT 조회는 하지 않습니다.</p>
+        <span class="lead-note"><b>Email me the result + free PDF</b> — 체커에서 <b>Send report</b>를 누르면 지금 화면의 진단 결과와 무료 체크리스트 2종(Pre-deposit 10항목 2쪽 · 中文 7문항 1쪽)이 메일 한 통으로 옵니다. 가입 없음 · 선택 업데이트 동의칸은 기본 미체크.</span>
         <span class="go">Open the free USCC Checker →</span>
       </span>
       <span class="spec">
@@ -331,9 +362,10 @@
 
     <a class="feature" href="/eudr-coord-checker/">
       <span>
-        <span class="pills"><span class="pill new">New · Free tool</span><span class="pill">EUDR · 中文 / EN</span></span>
+        <span class="pills"><span class="pill new">New · Free tool</span><span class="pill">EUDR · 中文 / EN</span><span class="pill new">Email me the result + free PDF</span></span>
         <h3>EUDR Coordinate Trap Checker</h3>
         <p>중국 공급사가 고덕(Amap)·텐센트·위챗·바이두 지도에서 찍어 보낸 좌표(GCJ-02 / BD-09)를 EUDR이 요구하는 WGS84와 비교해 오프셋 거리·방향을 레이더로 보여주고, 제9조 체크리스트(소수점 6자리, 4 ha 점/폴리곤, 폐합, 혼합섬유)의 붉은 깃발을 판정한 뒤 공급사에 보낼 中文 재요청문까지 만들어 줍니다. 어느 지도를 썼는지는 확정할 수 없어 가설을 나란히 제시하며, 브라우저 안에서만 동작합니다.</p>
+        <span class="lead-note"><b>Email me the result + free PDF</b> — 체커에서 <b>Send report</b>를 누르면 지금 화면의 진단 결과와 EUDR 中文 supplier request kit(PDF)가 메일 한 통으로 옵니다. 가입 없음 · 선택 업데이트 동의칸은 기본 미체크.</span>
         <span class="go">Open the EUDR Coordinate Trap Checker →</span>
       </span>
       <span class="spec">
@@ -368,6 +400,17 @@
         <span class="go2">Get it on Gumroad →</span>
       </a>
     </div>
+
+    <a class="case" href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf" target="_blank" rel="noopener">
+      <span class="case-shot"><img src="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.preview.jpg" width="1200" height="836" alt="Case study preview — What a clean public record looks like, Midea Group: pages 1 and 2 of the 3-page walkthrough, USCC 91440606722473344C decoded and checksum-verified, the four-document identity match matrix and the OFAC · UN · EU sanctions screen log." loading="lazy"></span>
+      <span>
+        <span class="k">Free case study · 3-page PDF · public-record walkthrough</span>
+        <h3>What a clean public record looks like — Midea Group</h3>
+        <p>상장사 Midea Group의 공시를 그대로 따라가며 공개기록이 스스로 일치하는 모습을 보여줍니다 — 18자리 USCC <code>91440606722473344C</code> 해부와 체크섬 검증, 공식 문서 4종(SZSE 연차보고서 · 정관 · HKEX 상장문서 · 거래소 종목 조회)에서 같은 신원 필드 교차 확인, OFAC · UN · EU 제재 0건. 중국 밖에서 열리지 않는 GSXT · 信用中国은 조회하지 않았다고 밝힙니다.</p>
+        <span class="case-note">Illustrative public-record walkthrough using Midea Group public filings — not affiliated with or endorsed by Midea Group. Not a Supplier Check report — an illustrative walkthrough of how one is built, not an audit or a credit rating.</span>
+        <span class="go2">Open the 3-page case study (PDF) →</span>
+      </span>
+    </a>
   </section>
 
   <section id="desks" class="section">
@@ -704,8 +747,9 @@
   <div class="en">
     <h2>What this site is</h2>
     <ul>
-      <li><strong>USCC Identity &amp; Red-Flag Checker</strong> — free, runs in your browser: paste the 18-character Unified Social Credit Code (统一社会信用代码) from a Chinese business licence, check the GB 32100-2015 check character (MOD 31-1), decode the registry, entity type, province and city, compare the licence name against the bank beneficiary, proforma invoice and contract, and copy the 中文 follow-up message. Does not query GSXT. <a href="/uscc-checker/">Open the USCC Checker</a>.</li>
-      <li><strong>EUDR Coordinate Trap Checker</strong> — free, runs in your browser: paste a coordinate your Chinese supplier sent from Amap, Tencent, WeChat or Baidu and see the estimated 300–600 m GCJ-02 / BD-09 offset to WGS84 on a relative grid, the Article 9 red-flag checklist (6 decimals, 4-hectare point or polygon, closed ring, mixed fibre) and a ready 中文 re-request message. <a href="/eudr-coord-checker/">Open the EUDR Coordinate Trap Checker</a>.</li>
+      <li><strong>USCC Identity &amp; Red-Flag Checker</strong> — free, runs in your browser: paste the 18-character Unified Social Credit Code (统一社会信用代码) from a Chinese business licence, check the GB 32100-2015 check character (MOD 31-1), decode the registry, entity type, province and city, compare the licence name against the bank beneficiary, proforma invoice and contract, and copy the 中文 follow-up message. Does not query GSXT. Press <strong>Send report</strong> on the page to get this result and the free checklists (2-page pre-deposit checklist + 中文 7 questions) by email — no account, and the optional updates box is unticked by default. <a href="/uscc-checker/">Open the USCC Checker</a>.</li>
+      <li><strong>EUDR Coordinate Trap Checker</strong> — free, runs in your browser: paste a coordinate your Chinese supplier sent from Amap, Tencent, WeChat or Baidu and see the estimated 300–600 m GCJ-02 / BD-09 offset to WGS84 on a relative grid, the Article 9 red-flag checklist (6 decimals, 4-hectare point or polygon, closed ring, mixed fibre) and a ready 中文 re-request message. Press <strong>Send report</strong> on the page to get this diagnosis and the 中文 EUDR supplier request kit (PDF) by email — no account, and the optional updates box is unticked by default. <a href="/eudr-coord-checker/">Open the EUDR Coordinate Trap Checker</a>.</li>
+      <li><strong>Midea Group public-record case study (3-page PDF)</strong> — what a clean public record looks like: the 18-character USCC 91440606722473344C decoded and checksum-verified, one identity field matched across four official filings (SZSE annual report, Articles of Association, HKEX listing document, exchange stock-code lookup) and an OFAC · UN · EU sanctions screen, including the portals that could not be read (GSXT, 信用中国). Illustrative public-record walkthrough using Midea Group public filings — not affiliated with or endorsed by Midea Group. Not a Supplier Check report, not an audit or a credit rating. <a href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf">Open the 3-page case study (PDF)</a>.</li>
       <li><strong>Free Pre-Deposit China Supplier Checklist (2027)</strong> — a 2-page PDF (EN / 中文): 10 checks before the deposit leaves, a copy-paste 中文 request and four HOLD red lights. <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">Download the free PDF</a> · <a href="https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027">get it on Gumroad ($0+)</a>.</li>
       <li><strong>2027 habit tracker &amp; weekly planner</strong> — build a print-ready planner in your browser (A4 / US Letter, seven languages).</li>
       <li><strong>50/30/20 budget calculator</strong> — split take-home pay and see months to your savings goal.</li>
@@ -738,7 +782,7 @@
   </div>
 
   <footer>
-    <p>모든 계산은 브라우저에서만 실행되며 입력값은 저장·전송되지 않습니다. · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/services/">업무 자동화 외주</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/budget-calculator/">예산</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/">FBA</a> · <a href="/2027-planner-generator/trade-docs-generator/">무역 서류</a> · <a href="/2027-planner-generator/roas-breakeven-calculator/">ROAS 계산기</a> · <a href="/2027-planner-generator/shopify-roas-calculator/">Shopify ROAS</a> · <a href="/2027-planner-generator/yearend-tax-simulator/">연말정산 시뮬레이터</a> · <a href="/2027-planner-generator/etsy-fee-calculator/">Etsy 수수료 계산기</a> · <a href="/en/1688-margin-helper/">1688 확장</a> · <a href="/guides/1688-margin-guide/">사입 마진 가이드</a> · <a href="/en/etsy-listing-audit/">Etsy 리스팅 점검 가이드</a> · <a href="/2027-planner-generator/china-cosmetic-factories/">China Cosmetic Factories</a> · <a href="/2027-planner-generator/treaty-wht-calculator/">조세조약 원천징수·Gross-up 계산기</a> · <a href="/2027-planner-generator/korea-vat-check/">한국 부가세 체크</a> · <a href="/2027-planner-generator/global-statutory-audit-check/">글로벌 외부감사 판정기</a> · <a href="/2027-planner-generator/korea-inbound-watch/">한국 인바운드 컴플라이언스 달력</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/us-tariff/">미국 관세 브리프</a> · <a href="/treaty-wht/">조세조약 브리프</a> · <a href="/uscc-checker/">USCC Checker</a> · <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">무료 체크리스트 PDF</a> · <a href="/cbam-china-desk/">CBAM China Desk</a> · <a href="/eudr-china-desk/">EUDR China Desk</a> · <a href="/eudr-coord-checker/">EUDR Coordinate Trap Checker</a> · <a href="/machinery-china-desk/">EU Machinery 2027 China Desk</a> · <a href="/supplier-check/">Pre-Deposit China Supplier Check</a> · <a href="/sku-audit/">CosIng SKU Audit</a> · <a href="https://annexbrief.substack.com/" target="_blank" rel="noopener">The Annex Brief</a> · <a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="/apis/">Korea Data APIs</a> · <a href="/cosing-watch/">CosIng Watch</a> · <a href="/guides/korea-crypto-kimchi-premium-api/">Kimchi premium API 가이드</a> · <a href="/guides/korea-stock-kospi-disclosures-api/">KOSPI 공시 API 가이드</a> · <a href="/en/landlord-guides/">Landlord guides</a></p>
+    <p>모든 계산은 브라우저에서만 실행되며 입력값은 저장·전송되지 않습니다. · <a href="/about/">사이트 소개</a> · <a href="/contact/">문의</a> · <a href="/guides/">가이드·브리프 모음</a> · <a href="/methodology/">데이터 기준과 편집 원칙</a> · <a href="/services/">업무 자동화 외주</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/refund/">환불 정책</a> · <a href="/2027-planner-generator/">플래너</a> · <a href="/2027-planner-generator/budget-calculator/">예산</a> · <a href="/2027-planner-generator/1688-margin-pro/">1688 마진</a> · <a href="/2027-planner-generator/alibaba-fba-calculator/">FBA</a> · <a href="/2027-planner-generator/trade-docs-generator/">무역 서류</a> · <a href="/2027-planner-generator/roas-breakeven-calculator/">ROAS 계산기</a> · <a href="/2027-planner-generator/shopify-roas-calculator/">Shopify ROAS</a> · <a href="/2027-planner-generator/yearend-tax-simulator/">연말정산 시뮬레이터</a> · <a href="/2027-planner-generator/etsy-fee-calculator/">Etsy 수수료 계산기</a> · <a href="/en/1688-margin-helper/">1688 확장</a> · <a href="/guides/1688-margin-guide/">사입 마진 가이드</a> · <a href="/en/etsy-listing-audit/">Etsy 리스팅 점검 가이드</a> · <a href="/2027-planner-generator/china-cosmetic-factories/">China Cosmetic Factories</a> · <a href="/2027-planner-generator/treaty-wht-calculator/">조세조약 원천징수·Gross-up 계산기</a> · <a href="/2027-planner-generator/korea-vat-check/">한국 부가세 체크</a> · <a href="/2027-planner-generator/global-statutory-audit-check/">글로벌 외부감사 판정기</a> · <a href="/2027-planner-generator/korea-inbound-watch/">한국 인바운드 컴플라이언스 달력</a> · <a href="/landed-cost/">Landed-Cost 계산기</a> · <a href="/us-tariff/">미국 관세 브리프</a> · <a href="/treaty-wht/">조세조약 브리프</a> · <a href="/uscc-checker/">USCC Checker</a> · <a href="/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf">무료 체크리스트 PDF</a> · <a href="/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf">Midea 공개기록 사례 PDF</a> · <a href="/cbam-china-desk/">CBAM China Desk</a> · <a href="/eudr-china-desk/">EUDR China Desk</a> · <a href="/eudr-coord-checker/">EUDR Coordinate Trap Checker</a> · <a href="/machinery-china-desk/">EU Machinery 2027 China Desk</a> · <a href="/supplier-check/">Pre-Deposit China Supplier Check</a> · <a href="/sku-audit/">CosIng SKU Audit</a> · <a href="https://annexbrief.substack.com/" target="_blank" rel="noopener">The Annex Brief</a> · <a href="https://rosybloom01.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="/apis/">Korea Data APIs</a> · <a href="/cosing-watch/">CosIng Watch</a> · <a href="/guides/korea-crypto-kimchi-premium-api/">Kimchi premium API 가이드</a> · <a href="/guides/korea-stock-kospi-disclosures-api/">KOSPI 공시 API 가이드</a> · <a href="/en/landlord-guides/">Landlord guides</a></p>
   </footer>
 </main>
 <!-- Cloudflare Web Analytics -->

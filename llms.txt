@@ -27,6 +27,12 @@ Site: https://rosybloomstudio.com/
 - [Guides](https://rosybloomstudio.com/guides/): explainers and data briefs on US export tariffs, treaty withholding, 1688 sourcing margins, US/UK/Canada rental income tax and Korea data APIs.
 - [APIs](https://rosybloomstudio.com/apis/): Korea data APIs — KOSPI/KOSDAQ disclosures, crypto kimchi premium, KOFIC box office and China beauty compliance data.
 
+## Free PDFs, case study and email reports
+
+- [Midea Group public-record case study — What a clean public record looks like (3-page PDF)](https://rosybloomstudio.com/supplier-check/downloads/Case-Study-Public-Record-Walkthrough.pdf): the 18-character USCC 91440606722473344C decoded and checksum-verified under GB 32100-2015, one identity field matched across four official filings (SZSE annual report, Articles of Association, HKEX listing document, exchange stock-code lookup) and an OFAC · UN · EU sanctions screen, with the portals not read from outside mainland China (GSXT, 信用中国) marked as such. Illustrative public-record walkthrough using Midea Group public filings — not affiliated with or endorsed by Midea Group. Not a Supplier Check report, not an audit or a credit rating.
+- [Pre-Deposit China Supplier Checklist 2027 (2-page PDF, EN / 中文)](https://rosybloomstudio.com/supplier-check/downloads/Pre-Deposit-China-Supplier-Checklist-2027.pdf): 10 checks before the deposit leaves, a copy-paste 中文 request and four HOLD red lights. Also free on [Gumroad ($0+)](https://rosybloom01.gumroad.com/l/pre-deposit-china-supplier-checklist-2027).
+- Email report (Resend): on the [USCC Checker](https://rosybloomstudio.com/uscc-checker/) and the [EUDR Coordinate Trap Checker](https://rosybloomstudio.com/eudr-coord-checker/), pressing "Send report" sends one email with the on-page diagnosis and the free PDF (USCC: the 2-page pre-deposit checklist + the 中文 7-question sheet; EUDR: the 中文 EUDR supplier request kit). No account and no box to tick — the optional "occasional EU-compliance updates" box is unticked by default. Sent from alerts@rosybloomstudio.com; see the [Privacy policy](https://rosybloomstudio.com/privacy/).
+
 ## CBAM guides (China Desk)
 
 - [China steel CBAM default values vs actual supplier data (2026–2028)](https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/): China's default values for 14 steel CN codes (e.g. CN 7207 12 10: 3.169 tCO2e/t), the 10% → 20% → 30% mark-up for 2026–2028, and what a Chinese installation operator must provide for verified actual values.
