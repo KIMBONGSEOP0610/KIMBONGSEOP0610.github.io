@@ -1,3 +1,1 @@
-# RosyBloomStudio app-ads.txt
-# AdMob 게시자 ID가 나오면 아래 줄 맨 앞의 # 을 지우고 pub- 번호를 바꿔 주세요.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-1784227380756048, DIRECT, f08c47fec0942fa0
