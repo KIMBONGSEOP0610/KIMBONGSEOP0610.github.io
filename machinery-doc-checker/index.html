@@ -1,0 +1,2169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- RosyBloom Studio · EU Machinery 2027 DoC Checker · live 2026-12-31 -->
+<title>EU Machinery DoC Checker — Regulation (EU) 2023/1230 Annex V, Part A self-check (China) | RosyBloom Studio</title>
+<meta name="description" content="Paste the EU declaration of conformity your Chinese machine supplier sent: get a 10-point check against Annex V, Part A of Regulation (EU) 2023/1230 (applies 20 January 2027), the red flags importers must catch under Article 13(2), and a ready 中文 message asking the manufacturer for what is missing. Free, runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://rosybloomstudio.com/machinery-doc-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RosyBloom Studio">
+<meta property="og:title" content="EU Machinery DoC Checker — Regulation (EU) 2023/1230 Annex V, Part A self-check">
+<meta property="og:description" content="A Chinese supplier's 'CE certificate' is not a DoC. Check the EU declaration of conformity against the ten particulars of Annex V, Part A, see the red flags, and send the 中文 request.">
+<meta property="og:url" content="https://rosybloomstudio.com/machinery-doc-checker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23FAF9F6' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='49' cy='15' r='5' fill='%23A6452B'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#141413; --soft:#45433D; --muted:#6E6B62;
+    --rule:#E2DED4; --rule-strong:#C9C4B6; --fill:#F3F1EA; --card:#FFFFFF;
+    --accent:#A6452B; --accent-deep:#87351F; --accent-tint:#F6E7E1;
+    --ok:#2F5B3C; --ok-bg:#EAF0EA; --ok-line:#BFD3C4;
+    --amber:#8A6118; --amber-dot:#B07A1E; --amber-bg:#FBF1DC; --amber-line:#E6D3A8;
+    --red:#9D2C20; --red-bg:#F8E7E4; --red-line:#E4C1BB;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Charter",Georgia,"Noto Serif KR","Noto Serif CJK KR",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,svg{max-width:100%}
+  a{color:var(--accent-deep);text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  h1,h2,h3,h4{color:var(--ink)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* topbar */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+  .bar-in{max-width:var(--wrap);margin:0 auto;padding:0 28px;min-height:60px;display:flex;align-items:center;gap:20px}
+  .brand{font-family:var(--serif);font-size:19px;text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .brand span{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase}
+  .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--accent)}
+  .bar nav a.nav-cta{color:var(--paper);background:var(--accent);padding:9px 15px;border-radius:2px;letter-spacing:.08em}
+  .bar nav a.nav-cta:hover{background:var(--accent-deep);color:var(--paper)}
+  @media (max-width:940px){
+    .bar-in{padding:0 18px;min-height:54px}
+    .brand span{display:none}
+    .bar nav a:not(.nav-cta){display:none}
+    .bar nav a.nav-cta{padding:8px 12px;font-size:10px}
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;font-weight:500;line-height:1.25;text-align:center}
+  .btn:hover{background:#2B2A27;color:var(--paper)}
+  .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+  .btn.ghost:hover{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn.sm{padding:9px 13px;font-size:10.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.copied,.copy-mini.copied{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+  button{font-family:inherit}
+
+  /* hero */
+  .hero{padding:52px 0 42px;border-bottom:1px solid var(--ink)}
+  .hero .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.6vw,62px);line-height:1.05;letter-spacing:-.028em;margin:0 0 20px;max-width:19ch;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lede{font-size:17px;line-height:1.7;color:var(--soft);max-width:68ch;margin:0 0 24px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+  .fact{padding:14px 14px 16px 16px;border-left:1px solid var(--rule);min-width:0}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .fact dd{margin:0;font-family:var(--serif);font-size:16px;line-height:1.35;letter-spacing:-.005em}
+  .fact dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .hero-fine{font-size:12.5px;color:var(--muted);margin:0}
+  @media (max-width:820px){
+    .hero{padding:36px 0 32px}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}
+    .fact:nth-child(3),.fact:nth-child(4){padding-top:14px}
+  }
+
+  /* sections */
+  .sec{padding:56px 0 10px;scroll-margin-top:70px}
+  .sec-head .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.3vw,38px);letter-spacing:-.018em;line-height:1.15;margin:0 0 10px;max-width:28ch;text-wrap:balance}
+  .sec-head .sub{color:var(--soft);font-size:15.5px;max-width:74ch;margin:0 0 24px}
+  .band{background:var(--fill);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:56px 0 60px;margin-top:56px;scroll-margin-top:70px}
+  .band .sec-head .sub{margin-bottom:26px}
+
+  /* checker layout */
+  .work{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px 20px 18px;min-width:0}
+  .work > *{min-width:0}
+  #result{scroll-margin-top:70px}
+  @media (max-width:980px){.work{grid-template-columns:minmax(0,1fr)}}
+
+  /* input panel */
+  .field{margin-bottom:18px}
+  .field:last-of-type{margin-bottom:10px}
+  .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:0 0 8px}
+  .lbl .opt{color:var(--muted);font-weight:400;letter-spacing:.06em}
+  .lbl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .lbl-row .lbl{margin:0}
+  .mini-act{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--rule-strong);padding:1px 0;cursor:pointer}
+  .mini-act:hover{color:var(--accent-deep);border-color:var(--accent)}
+  select{font-family:var(--sans);font-size:13px;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink);max-width:100%;width:100%}
+  select:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  textarea#docText{width:100%;font-family:var(--sans);font-size:13px;line-height:1.6;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink);resize:vertical;min-height:132px;display:block}
+  textarea#docText:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  input[type="text"],input[type="date"]{width:100%;font-family:var(--sans);font-size:13px;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  input[type="text"]:focus,input[type="date"]:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  .hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+  .hint a{color:var(--accent-deep)}
+  .samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .samples .st{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .chip{border:1px dashed var(--rule-strong);background:transparent;border-radius:999px;padding:5px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--soft);cursor:pointer;line-height:1.4}
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep);border-style:solid}
+  .chip.on{border-style:solid;border-color:var(--accent);color:var(--accent-deep);background:#FBF4F0}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+  @media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+  .fld label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:.01em}
+  .checks{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;cursor:pointer}
+  .chk input{accent-color:var(--accent);width:16px;height:16px;margin:2px 0 0;flex:none}
+  .chk b{display:block;font-weight:600}
+  .chk small{display:block;font-size:11px;color:var(--muted);line-height:1.4}
+  details.extra{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+  details.extra summary{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--soft)}
+  details.extra summary:hover{color:var(--accent-deep)}
+  details.extra .f4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
+  @media (max-width:560px){details.extra .f4{grid-template-columns:minmax(0,1fr)}}
+  .f4 label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+  .f4 input{width:100%;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+  .f4 input:focus{outline:2px solid rgba(166,69,43,.22);border-color:var(--accent);background:#fff}
+  .sub-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+
+  /* result panel */
+  .verdict{border:1px solid var(--rule-strong);border-left:4px solid var(--muted);border-radius:3px;padding:15px 18px 14px;background:#fff;margin-bottom:14px}
+  .verdict.v-red{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-line);border-left-color:var(--red)}
+  .verdict.v-amber{border-left-color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line);border-left-color:var(--amber)}
+  .verdict.v-green{border-left-color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line);border-left-color:var(--ok)}
+  .v-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .v-tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:600}
+  .v-red .v-tag{color:var(--red)} .v-amber .v-tag{color:var(--amber)} .v-green .v-tag{color:var(--ok)} .v-neutral .v-tag{color:var(--muted)}
+  .v-counts{display:flex;gap:5px;flex-wrap:wrap}
+  .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border-radius:2px;border:1px solid transparent;white-space:nowrap}
+  .c-red{background:var(--red);color:#fff} .c-amber{background:var(--amber);color:#fff} .c-ok{background:var(--ok);color:#fff}
+  .c-note{background:transparent;color:var(--muted);border-color:var(--rule-strong)}
+  .v-title{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+  .v-red .v-title{color:var(--red)} .v-amber .v-title{color:#6F4D10} .v-green .v-title{color:var(--ok)}
+  .v-sub{margin:6px 0 0;font-size:13.5px;color:var(--soft);line-height:1.6}
+  .v-jump{margin:10px 0 0;font-size:12.5px}
+  .v-jump a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+  .meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+  .mchip{font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:4px 8px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);color:var(--soft);white-space:nowrap}
+  .mchip.warn{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+  .mchip.ok{border-color:var(--ok-line);color:var(--ok);background:var(--ok-bg)}
+  .block{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+  .b-h{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;line-height:1.3}
+  .b-note{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+  /* DoC anatomy SVG */
+  .anat-wrap{margin-top:2px;background:#FBF9F4;border:1px solid var(--rule);border-radius:3px;padding:12px 12px 10px}
+  .anat{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+  .anat .pg{fill:#fff;stroke:var(--rule-strong);stroke-width:1}
+  .anat .ln{stroke:var(--rule);stroke-width:5;stroke-linecap:round}
+  .anat .ln.ink{stroke:var(--ink);opacity:.75}
+  .anat .node circle{stroke:#fff;stroke-width:2}
+  .anat .node text{font-family:var(--mono);font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+  .anat .node.n-red circle{fill:var(--red)} .anat .node.n-amber circle{fill:var(--amber-dot)}
+  .anat .node.n-pass circle{fill:var(--ok)} .anat .node.n-note circle{fill:#A9A498}
+  .anat .node .tick{fill:none;stroke:#fff;stroke-width:1.6}
+  .anat .cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;fill:var(--muted)}
+  .anat-key{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+  .anat-key li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+  .anat-key .k{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
+  .k-red{background:var(--red)} .k-amber{background:var(--amber-dot)} .k-pass{background:var(--ok)} .k-note{background:#A9A498}
+  @media (max-width:560px){.anat-key{grid-template-columns:minmax(0,1fr)}}
+
+  /* findings */
+  .counts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .findings{list-style:none;margin:0;padding:0}
+  .finding{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);min-width:0}
+  .finding:first-child{border-top:0;padding-top:4px}
+  .ftag{font-family:var(--mono);font-size:9px;letter-spacing:.11em;font-weight:600;padding:4px 0;height:fit-content;text-align:center;border-radius:2px;display:block}
+  .lv-red .ftag{background:var(--red);color:#fff}
+  .lv-amber .ftag{background:var(--amber);color:#fff}
+  .lv-pass .ftag{background:var(--ok);color:#fff}
+  .lv-note .ftag{background:var(--fill);color:var(--muted);border:1px solid var(--rule-strong)}
+  .fbody{min-width:0}
+  .fbody b{display:block;font-size:15px;font-weight:650;line-height:1.4}
+  .fbody p{margin:3px 0 0;font-size:13.5px;color:var(--soft);line-height:1.65;overflow-wrap:break-word}
+  .fref{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);background:var(--fill);border:1px solid var(--rule);border-radius:2px;padding:2px 6px;line-height:1.5}
+  .lv-red .fbody b{color:var(--red)}
+  .lv-amber .fbody b{color:#6F4D10}
+  .lv-pass .fbody b{color:var(--ok)}
+  .pnum{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-right:6px}
+  @media (max-width:560px){.finding{grid-template-columns:58px minmax(0,1fr);gap:10px}}
+
+  /* reference table */
+  .ref-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .ref-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+  .ref-table td{padding:12px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.6}
+  .ref-table td b{font-family:var(--serif);font-size:16px;font-weight:600;display:block;line-height:1.3}
+  .ref-table .num{font-family:var(--mono);font-size:11.5px;color:var(--accent-deep);font-weight:600;white-space:nowrap}
+  .ref-table .trapcell{color:var(--red)}
+  .ref-table .q{display:block;font-style:italic;color:var(--soft);font-size:12.5px;margin-top:3px}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  .tablewrap .ref-table{min-width:780px}
+  .srcnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;max-width:94ch}
+
+  /* transition */
+  .tr-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.82fr);gap:22px;align-items:start}
+  @media (max-width:980px){.tr-grid{grid-template-columns:minmax(0,1fr)}}
+  .tr-table td.old{color:var(--muted);width:31%}
+  .tr-table td.new{font-weight:500}
+  .tr-table td small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);margin-top:3px;font-weight:400}
+  .tr-grid .tablewrap .ref-table{min-width:0}
+  .tr-grid .ref-table{font-size:12.8px}
+  .tr-grid .ref-table td{padding:10px 10px}
+  .tr-grid .ref-table th{padding:10px 10px}
+  .tr-grid .ref-table td b{font-size:15px}
+  .tcheck{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 18px 16px;position:sticky;top:76px}
+  @media (max-width:980px){.tcheck{position:static}}
+  .tcheck h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .tcheck p.tc-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  #placeOut{margin:12px 0 0;font-size:13.5px;line-height:1.65;border:1px solid var(--rule);border-left:4px solid var(--muted);border-radius:3px;padding:11px 13px;background:var(--paper);color:var(--soft)}
+  #placeOut.tc-legacy{border-left-color:var(--amber-dot);background:var(--amber-bg);border-color:var(--amber-line);color:#5E4410}
+  #placeOut.tc-new{border-left-color:var(--red);background:var(--red-bg);border-color:var(--red-line);color:#5F2018}
+  #placeOut b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+
+  /* message */
+  .msg-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:22px;align-items:start}
+  @media (max-width:980px){.msg-grid{grid-template-columns:minmax(0,1fr)}}
+  .msg-panel{padding:20px 22px}
+  .tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--rule-strong);background:transparent;color:var(--soft);border-radius:2px;cursor:pointer}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  pre.zh,pre.en{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:13.2px;line-height:1.85;margin:0;color:var(--ink);max-height:560px;overflow:auto}
+  .msg-aside{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+  @media (max-width:980px){.msg-aside{position:static}}
+  .msg-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+  .msg-aside hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
+  .mini-cta b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:4px}
+  .mini-cta p{font-size:13px;color:var(--soft);margin:0 0 10px;line-height:1.6}
+  .aside-link{font-size:12.5px}
+
+  /* traps */
+  .traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:820px){.traps{grid-template-columns:minmax(0,1fr)}}
+  .trap{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:18px 18px 16px}
+  .trap .tnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;display:block}
+  .trap h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 8px;line-height:1.25;letter-spacing:-.01em}
+  .trap p{font-size:13.5px;color:var(--soft);margin:0 0 12px;line-height:1.65}
+  .zh-quote{font-size:12.5px;line-height:1.75;background:var(--fill);border-left:2px solid var(--accent);padding:9px 12px;margin:0;color:var(--ink)}
+  .guide-link{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(166,69,43,.35)}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:#EDE9DF;padding:64px 0 58px;margin-top:56px}
+  .cta-band .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#E0A28F;margin:0 0 14px}
+  .cta-band h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.02em;color:#FAF9F6;margin:0 0 16px;max-width:26ch;text-wrap:balance}
+  .cta-band p{color:#C9C4B6;font-size:15px;max-width:68ch;line-height:1.7}
+  .price-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+  .price{border:1px solid #3B3934;background:#1C1B19;padding:14px 20px 12px;min-width:128px}
+  .price b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;color:#FAF9F6;line-height:1.1}
+  .price b small{font-size:14px;color:#C9C4B6}
+  .price span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#A9A498}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .btn.light-primary{background:#FAF9F6;border-color:#FAF9F6;color:var(--ink)}
+  .btn.light-primary:hover{background:#E8E3D6;border-color:#E8E3D6;color:var(--ink)}
+  .btn.light-ghost{background:transparent;border-color:#4A4842;color:#EDE9DF}
+  .btn.light-ghost:hover{background:transparent;border-color:#FAF9F6;color:#FAF9F6}
+  .cta-fine{font-size:11.5px;color:#8F8B80;margin:0}
+
+  /* FAQ */
+  .faq{max-width:860px}
+  .faq details{border-top:1px solid var(--rule)}
+  .faq details:last-of-type{border-bottom:1px solid var(--rule)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;position:relative;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-family:var(--mono);font-size:20px;font-weight:400;color:var(--accent)}
+  .faq details[open] summary::after{content:"–"}
+  .faq .ans{padding:0 0 20px;font-size:14.5px;color:var(--soft);line-height:1.75;max-width:78ch}
+  .faq .ans p{margin:0 0 8px}
+
+  /* footer */
+  .foot{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:0}
+  .foot p{margin:0 0 8px;max-width:94ch}
+  .foot a{color:var(--accent-deep)}
+  .foot b{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+  .foot .links{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .foot .disc{font-size:11.5px;line-height:1.65}
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .sec{padding:40px 0 6px}
+    .band{padding:40px 0 44px;margin-top:40px}
+    .panel{padding:16px 14px 14px}
+    .cta-band{padding:44px 0 42px;margin-top:40px}
+    .hero .lede{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">RosyBloom Studio<span>EU Machinery 2027 · DoC check</span></a>
+    <nav aria-label="Page sections">
+      <a href="#checker">The check</a>
+      <a href="#points">10 points</a>
+      <a href="#transition">Transition</a>
+      <a href="#message">中文 message</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://rosybloomstudio.com/machinery-china-desk/" target="_blank" rel="noopener">China Desk →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Regulation (EU) 2023/1230 · applies 20 January 2027 · <span id="ddays">D-20</span></p>
+    <h1>Your Chinese supplier's <em>DoC</em> — will it pass on 20 January 2027?</h1>
+    <p class="lede">Paste the EU declaration of conformity your machine came with. In about five minutes you get a <b>10-point check against Annex V, Part A</b> of Regulation (EU) 2023/1230, the red flags an importer is expected to catch before placing the machine on the market (Article 13(2)), and a ready <b>中文</b> message asking the manufacturer for exactly what is missing.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#checker">Run the 5-minute check ↓</a>
+      <a class="btn ghost" href="https://rosybloomstudio.com/machinery-china-desk/downloads/machinery-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 supplier request kit (PDF) →</a>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Applies</dt><dd>20 Jan 2027<small>No transition period. Directive 2006/42/EC is repealed from that date (Art. 51(2), 54 — as corrected, OJ L 169, 4.7.2023).</small></dd></div>
+      <div class="fact"><dt>Annex V, Part A</dt><dd>10 particulars<small>The model structure of the EU declaration of conformity (Art. 21(2)). Miss one and the declaration is incomplete.</small></dd></div>
+      <div class="fact"><dt>Annex I</dt><dd>6 + 19 categories<small>High-risk machinery: Part A needs a notified body (B+C, G or H); Part B allows Module A only on harmonised standards covering all EHSR (Art. 25).</small></dd></div>
+      <div class="fact"><dt>10 years</dt><dd>DoC + Annex IV, Part A<small>Manufacturer keeps both (Art. 10(3)); the importer keeps a copy of the DoC and can get the technical file (Art. 13(8)).</small></dd></div>
+    </dl>
+    <p class="hero-fine">Runs entirely in your browser — nothing you paste is uploaded or stored. Not legal advice, not a Notified Body assessment. Nothing here replaces the manufacturer's declaration of conformity.</p>
+  </div>
+</section>
+
+<section class="sec" id="checker">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">01 — The check</span>
+      <h2>Paste the DoC. Tick what only you can see.</h2>
+      <p class="sub">The checker reads the text for the Annex V, Part A structure and for the classic China-supplier traps — a lab "CE certificate", a DoC that still cites Directive 2006/42/EC, an Annex I machine with no four-digit notified body number, a Chinese factory address printed as "EU authorised representative". It cannot verify that a certificate, a notified body or the technical file is genuine — it tells you what to ask.</p>
+    </div>
+
+    <div class="work">
+      <!-- ============ INPUT PANEL ============ -->
+      <div class="panel" id="inputPanel">
+        <div class="field">
+          <div class="lbl-row">
+            <label class="lbl" for="docText">The EU declaration of conformity — paste the text</label>
+            <button type="button" class="mini-act" id="clearDoc">Clear</button>
+          </div>
+          <textarea id="docText" spellcheck="false" autocomplete="off" placeholder="Paste the whole DoC here — heading, product identification, legislation, standards, notified body (if any) and the signature block with its date…"></textarea>
+          <p class="hint">Tip: paste the whole page. The signature block, the date and the footnotes are where most of the red flags hide. Nothing is uploaded.</p>
+          <div class="samples" id="samples" role="group" aria-label="Load an example DoC">
+            <span class="st">Examples</span>
+            <button type="button" class="chip" data-sample="legacy">2006/42 DoC only</button>
+            <button type="button" class="chip" data-sample="cecert">Lab "CE certificate"</button>
+            <button type="button" class="chip" data-sample="annexa">Annex I Part A · no NB number</button>
+            <button type="button" class="chip" data-sample="clean">Clean 2023/1230 DoC</button>
+            <button type="button" class="chip" data-sample="rp">China address as "EU rep"</button>
+            <button type="button" class="chip" data-sample="partb">Part B saw · Module A</button>
+          </div>
+        </div>
+
+        <p class="sub-h">Facts only you can see</p>
+        <div class="two">
+          <div class="fld">
+            <label for="category">Is the machine an Annex I category?</label>
+            <select id="category">
+              <option value="none">Not Annex I (Module A)</option>
+              <option value="A">Annex I, Part A — 6 categories</option>
+              <option value="B">Annex I, Part B — 19 categories</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="module">Conformity assessment procedure stated on the DoC</label>
+            <select id="module">
+              <option value="A">Module A — internal control</option>
+              <option value="BC">Module B+C — type examination</option>
+              <option value="G">Module G — unit verification</option>
+              <option value="H">Module H — quality assurance</option>
+              <option value="unsure">Not sure / not stated</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="nbNumber">4-digit notified body number (if any)</label>
+            <input type="text" id="nbNumber" inputmode="numeric" autocomplete="off" placeholder="e.g. 1370">
+          </div>
+          <div class="fld">
+            <label for="docModel">Model / type on the DoC</label>
+            <input type="text" id="docModel" autocomplete="off" placeholder="read from the text if left blank">
+          </div>
+          <div class="fld">
+            <label for="invModel">Model on the invoice (and nameplate)</label>
+            <input type="text" id="invModel" autocomplete="off" placeholder="e.g. VF-520">
+          </div>
+        </div>
+
+        <div class="checks" style="margin-top:14px">
+          <label class="chk" for="hasTechFile"><input type="checkbox" id="hasTechFile"><span><b>We have seen the Annex IV, Part A technical documentation</b><small>The index or the file — not just the promise of a file.</small></span></label>
+          <label class="chk" for="langOk"><input type="checkbox" id="langOk"><span><b>The DoC is in the language required by the destination Member State</b><small>Art. 21(2) — e.g. German for Germany, French for France, Dutch for Belgium.</small></span></label>
+          <label class="chk" for="importerOnProduct"><input type="checkbox" id="importerOnProduct"><span><b>Our (importer) name and address are on the machine, its packaging or an accompanying document</b><small>Art. 13(3) — your details, not the factory's.</small></span></label>
+        </div>
+
+        <details class="extra">
+          <summary>Optional — details for the 中文 / English message</summary>
+          <div class="f4">
+            <div><label for="f-importer">Your company (importer)</label><input type="text" id="f-importer" autocomplete="off" placeholder="e.g. Nordwind GmbH"></div>
+            <div><label for="f-product">Machine · model</label><input type="text" id="f-product" autocomplete="off" placeholder="e.g. vehicle lift · VF-520"></div>
+            <div><label for="f-supplier">Supplier contact</label><input type="text" id="f-supplier" autocomplete="off" placeholder="e.g. 王经理 / Ms Wang"></div>
+            <div><label for="f-deadline">Reply by</label><input type="text" id="f-deadline" autocomplete="off" placeholder="e.g. 15 January 2027"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ============ RESULT PANEL ============ -->
+      <div class="panel" id="result" aria-live="polite">
+        <div id="resultBody">
+          <div class="verdict v-neutral">
+            <div class="v-head">
+              <span class="v-tag">WAITING FOR A DoC</span>
+              <span class="v-counts"><span class="c c-note">0 RED</span><span class="c c-note">0 AMBER</span><span class="c c-note">0 PASS</span><span class="c c-note">0 NOTE</span></span>
+            </div>
+            <strong class="v-title">Paste a DoC — or load an example</strong>
+            <p class="v-sub">The ten particulars of Annex V, Part A are checked in order. Each one comes back RED (fix before filing), AMBER (ask the supplier), PASS, or NOTE.</p>
+          </div>
+          <div class="meta" id="meta"><span class="mchip">No text yet</span></div>
+
+          <div class="block">
+            <h3 class="b-h">Annex V, Part A — the ten particulars <span class="b-note">live status</span></h3>
+            <div class="anat-wrap">
+              <svg id="anat" class="anat" viewBox="0 0 430 360" role="img" aria-label="The ten particulars of Annex V, Part A, coloured by check status">
+                <circle cx="215" cy="180" r="125" fill="none" stroke="#E2DED4" stroke-width="1"/>
+                <circle cx="215" cy="180" r="92" fill="#fff" stroke="#E2DED4" stroke-width="1"/>
+                <text x="215" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#6E6B62" id="anatVerdict">—</text>
+                <text x="215" y="198" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.4" fill="#6E6B62">ANNEX V · PART A</text>
+                <g id="anatNodes"></g>
+              </svg>
+              <ul class="anat-key">
+                <li><span class="k k-red"></span><span><b>Red</b> — fix before the machine is placed on the market</span></li>
+                <li><span class="k k-amber"></span><span><b>Amber</b> — ask the supplier / confirm</span></li>
+                <li><span class="k k-pass"></span><span><b>Pass</b> — found in the text or confirmed by you</span></li>
+                <li><span class="k k-note"></span><span><b>Note</b> — not scored (add a fact to check it)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="b-h">Findings <span class="b-note" id="findingsNote">in Annex V, Part A order</span></h3>
+            <ul class="findings" id="findings">
+              <li class="finding lv-note"><span class="ftag">NOTE</span><div class="fbody"><b>No DoC yet</b><p>Paste the text of the EU declaration of conformity on the left, or press one of the examples to see how the check behaves.</p></div></li>
+            </ul>
+          </div>
+          <p class="hero-fine" style="margin-top:14px">Not legal advice, not a Notified Body assessment. The checker reads only the text you paste — it cannot confirm that a certificate is genuine, that a notified body is notified for your category, or that the technical file exists. Check the notified body number in <a href="https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies" target="_blank" rel="noopener">NANDO</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style id="lead-report-style">
+  #leadReport{padding:40px 0}
+  #leadReport .lr-box{background:var(--card,#fff);border:1px solid var(--line,var(--rule,#e2ded4));border-radius:12px;padding:24px 24px 18px;max-width:820px}
+  #leadReport .lr-eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#a6452b);font-weight:700}
+  #leadReport .lr-h{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 8px;color:var(--ink,#141413)}
+  #leadReport .lr-sub{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft,var(--soft,#45433d));max-width:66ch}
+  #leadReport .lr-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink,#141413)}
+  #leadReport .lr-row{display:flex;flex-wrap:wrap;gap:10px}
+  #leadReport #lrEmail{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line-strong,var(--rule-strong,#b6c4d2));border-radius:8px;background:#fff;color:var(--ink,#141413)}
+  #leadReport #lrEmail:focus{outline:2px solid var(--accent,#a6452b);outline-offset:1px}
+  #leadReport .lr-btn{flex:0 0 auto;font:inherit;font-size:15px;font-weight:700;padding:11px 18px;border:0;border-radius:8px;background:var(--accent,#a6452b);color:#fff;cursor:pointer}
+  #leadReport .lr-btn:hover{filter:brightness(.94)}
+  #leadReport .lr-btn:disabled{opacity:.55;cursor:default}
+  #leadReport .lr-consent{display:flex;gap:8px;align-items:flex-start;margin:13px 0 0;font-size:13.5px;color:var(--ink,#141413);cursor:pointer}
+  #leadReport .lr-consent input{margin:3px 0 0;width:16px;height:16px;flex:none;accent-color:var(--accent,#a6452b)}
+  #leadReport .lr-turnstile{margin:12px 0 0}
+  #leadReport .lr-fine{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#6e6b62)}
+  #leadReport .lr-fine a{color:var(--accent,#a6452b)}
+  #leadReport .lr-status{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.2em}
+  #leadReport .lr-status.ok{color:var(--ok,#2f5b3c)}
+  #leadReport .lr-status.err{color:var(--red,#9d2c20)}
+  #leadReport .lr-status.info{color:var(--muted,#6e6b62);font-weight:500}
+  #leadReport .lr-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+  @media (max-width:560px){#leadReport .lr-box{padding:18px 16px 14px}#leadReport .lr-btn{flex:1 1 100%}}
+</style>
+
+<section id="leadReport" data-tool="machinery" data-endpoint="https://mcp.rosybloomstudio.com/api/lead-report" data-turnstile-sitekey="">
+  <div class="wrap">
+    <div class="lr-box">
+      <p class="lr-eyebrow">Free by email</p>
+      <h2 class="lr-h">Email me this result + the free 中文 request kit</h2>
+      <p class="lr-sub">The checker runs in your browser. When you press <b>Send report</b> we send <b>one</b> email: a copy of the 10-point DoC diagnosis shown on this page right now and the free 中文 supplier request kit (PDF). No box needs ticking — the optional box below is only for occasional updates.</p>
+      <form id="lrForm" novalidate>
+        <label class="lr-label" for="lrEmail">Your email</label>
+        <div class="lr-row">
+          <input id="lrEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@company.com" aria-describedby="lrFine">
+          <button id="lrSubmit" type="submit" class="lr-btn">Send report</button>
+        </div>
+        <!-- honeypot: real visitors never see or fill this -->
+        <input class="lr-hp" type="text" name="website" id="lrWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="lr-consent" for="lrConsent">
+          <input type="checkbox" id="lrConsent" name="updatesOptIn" value="yes">
+          <span>Also send me occasional EU-compliance updates (no spam, unsubscribe anytime).</span>
+        </label>
+        <div id="lrTurnstile" class="lr-turnstile" hidden></div>
+        <p class="lr-fine" id="lrFine">We use this address to send this report. The box above is optional and unticked — if you tick it we will also send occasional EU-compliance updates, and every email has an unsubscribe link. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="/unsubscribe/">Unsubscribe</a>. What you pasted in the checker (the DoC text, model and serial numbers) stays in your browser and is not sent — the email carries only the diagnosis shown on this page, and our server keeps your email, the tool name and the verdict counts.</p>
+        <p id="lrStatus" class="lr-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script id="lead-report-script">
+(function () {
+  'use strict';
+  var sec = document.getElementById('leadReport');
+  if (!sec) return;
+  var TOOL = sec.getAttribute('data-tool');
+  var ENDPOINT = sec.getAttribute('data-endpoint');
+  var SITEKEY = sec.getAttribute('data-turnstile-sitekey') || '';
+  var form = document.getElementById('lrForm');
+  var emailEl = document.getElementById('lrEmail');
+  var consentEl = document.getElementById('lrConsent');
+  var statusEl = document.getElementById('lrStatus');
+  var btn = document.getElementById('lrSubmit');
+  var hp = document.getElementById('lrWebsite');
+  var tsWrap = document.getElementById('lrTurnstile');
+  var tsToken = '';
+  var sending = false;
+
+  function show(kind, msg) { statusEl.className = 'lr-status ' + kind; statusEl.textContent = msg; }
+
+  /* The page's own script (loaded after this box) exposes window.__leadReport
+     for tool 'machinery': getSummary() returns the diagnosis that is on the
+     page right now, nothingToSend() says whether a DoC has been checked yet.
+     Read the hook at submit time, never at load time. */
+  function pageHook() { return window.__leadReport && window.__leadReport.tool === TOOL ? window.__leadReport : null; }
+  function buildSummary() {
+    var h = pageHook();
+    if (!h) return null;
+    if (typeof h.getSummary === 'function') return h.getSummary();
+    if (typeof h.buildSummary === 'function') return h.buildSummary();
+    return null;
+  }
+  function nothingToSend(sum) {
+    var h = pageHook();
+    if (!sum) return true;
+    if (h && typeof h.nothingToSend === 'function') return h.nothingToSend(sum);
+    return sum.verdict === 'neutral' || sum.verdict === '' || ((sum.counts.red + sum.counts.amber + sum.counts.pass) === 0);
+  }
+
+  /* exposed for QA only — does NOT replace the page's window.__leadReport */
+  window.__leadBox = { tool: TOOL, buildSummary: buildSummary, nothingToSend: nothingToSend };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var email = (emailEl.value || '').trim().toLowerCase();
+    if (!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) || email.length > 254) {
+      show('err', 'Enter a valid email address (e.g. you@company.com).');
+      emailEl.focus();
+      return;
+    }
+    var summary = buildSummary();
+    if (nothingToSend(summary)) {
+      show('err', 'Paste a DoC in the checker first — the email is built from the result.');
+      return;
+    }
+    sending = true;
+    btn.disabled = true;
+    show('info', 'Sending…');
+    var payload = {
+      email: email,
+      tool: TOOL,
+      updatesOptIn: !!(consentEl && consentEl.checked),
+      summary: summary,
+      website: hp ? hp.value : '',
+      turnstileToken: tsToken,
+      source: location.href
+    };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.json().catch(function () { return { ok: false, error: 'server_error' }; }).then(function (j) {
+          return { status: r.status, json: j || {} };
+        });
+      })
+      .then(function (res) {
+        sending = false;
+        btn.disabled = false;
+        var j = res.json || {};
+        if (res.status === 200 && j.ok) show('ok', j.message || 'Check your inbox — your report is on its way.');
+        else show('err', j.message || ('Could not send the email (' + (j.error || res.status) + '). Please try again.'));
+        if (SITEKEY && window.turnstile) {
+          try { window.turnstile.reset(); } catch (e) {}
+          tsToken = '';
+        }
+      })
+      .catch(function () {
+        sending = false;
+        btn.disabled = false;
+        show('err', 'Network error — please try again.');
+      });
+  });
+
+  /* ---------- Turnstile (optional; rendered only when a site key is set) ---------- */
+  function loadTurnstile() {
+    if (!SITEKEY) return;
+    tsWrap.hidden = false;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      try {
+        window.turnstile.render(tsWrap, {
+          sitekey: SITEKEY,
+          action: 'lead_report',
+          callback: function (t) { tsToken = t; },
+          'expired-callback': function () { tsToken = ''; },
+          'error-callback': function () { tsToken = ''; }
+        });
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+  loadTurnstile();
+})();
+</script>
+
+<section class="sec" id="points">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">02 — The reference</span>
+      <h2>The ten particulars of Annex V, Part A — and the trap in each.</h2>
+      <p class="sub">Article 21(2) says the EU declaration of conformity “shall have the model structure set out in Annex V, Part A”. Here is what each particular asks for, word for word where it matters, and what a Chinese machine supplier's DoC usually gets wrong.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="ref-table">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">What Annex V, Part A requires</th><th scope="col">The trap to look for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td>
+            <td><b>The machinery or related product</b><span class="q">“product, type, model, batch or serial number” (A.1)</span></td>
+            <td class="trapcell">The DoC names a whole “series”; the invoice and nameplate name a model. Check the exact string.</td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><b>Manufacturer — name and address</b><span class="q">“…and, where applicable, its authorised representative” (A.2; Art. 12)</span></td>
+            <td class="trapcell">A Chinese factory address printed as “EU authorised representative”. An Art. 12 representative acts in the Union and needs a written mandate; it is optional, not a decoration.</td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><b>Place of installation — only for certain lifting machinery</b><span class="q">lifting machinery permanently installed in a building or structure that cannot be assembled at the manufacturer's premises (A.3)</span></td>
+            <td class="trapcell">Left as “N/A” when it applies (e.g. a permanently installed lift). For other machines it does not apply.</td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><b>“This declaration of conformity is issued under the sole responsibility of the manufacturer.”</b><span class="q">(A.4; Art. 21(4))</span></td>
+            <td class="trapcell">Missing exactly when a lab, a trading company or an “authorised agent” wants to be the one who declares.</td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><b>Object of the declaration</b><span class="q">identification allowing traceability; a colour image of sufficient clarity where necessary (A.5)</span></td>
+            <td class="trapcell">Model on the DoC ≠ model on the nameplate and invoice — e.g. VF-520 vs SPM-VF520.</td>
+          </tr>
+          <tr>
+            <td class="num">6</td>
+            <td><b>The Union harmonisation legislation</b><span class="q">“is in conformity with the following Union harmonisation legislation” (A.6); one DoC for several acts, with their publication references (Art. 21(3))</span></td>
+            <td class="trapcell">A DoC that still cites only Directive 2006/42/EC. From 20 January 2027 the reference is <b>Regulation (EU) 2023/1230</b> (OJ L 165, 29.6.2023, p. 1).</td>
+          </tr>
+          <tr>
+            <td class="num">7</td>
+            <td><b>Harmonised standards or common specifications applied — with the date of the OJ publication of the reference — or other technical specifications, including their date</b><span class="q">partial application must say which parts (A.7; Art. 20)</span></td>
+            <td class="trapcell">EN standards listed with no OJ date; standards cited only under the Directive's list. <b>As of 31 Dec 2026 no harmonised standards have yet been cited under 2023/1230</b> — see the note below.</td>
+          </tr>
+          <tr>
+            <td class="num">8</td>
+            <td><b>Notified body — where applicable</b><span class="q">name, number, EU type-examination (Module B) certificate reference, followed by conformity to type (C), unit verification (G) or full quality assurance (H) (A.8; Art. 25(2))</span></td>
+            <td class="trapcell">An Annex I, Part A machine on Module A with no four-digit number. Or a number from a body that is not notified under 2023/1230, or not for this category.</td>
+          </tr>
+          <tr>
+            <td class="num">9</td>
+            <td><b>Module A — internal production control, where applicable</b><span class="q">(A.9; Art. 25(4))</span></td>
+            <td class="trapcell">Module A is the procedure for machines <em>not</em> listed in Annex I. On an Annex I, Part A machine it is not available.</td>
+          </tr>
+          <tr>
+            <td class="num">10</td>
+            <td><b>Signature block</b><span class="q">signed for and on behalf of — place and date of issue — name, function, signature (A.10)</span></td>
+            <td class="trapcell">An unsigned PDF, a date from 2019, or a function with no name. The declaration has to be signed and dated.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="srcnote"><b>Beyond the ten.</b> The DoC must be translated into the language(s) required by the Member State where the machine is placed on the market or put into service (Art. 21(2)); it must accompany the machine, or the instructions must give the internet address or machine-readable code where it can be accessed (Art. 10(8)); the manufacturer keeps it with the Annex IV, Part A technical documentation for at least 10 years (Art. 10(3)); the importer keeps a copy of the DoC and can make the technical documentation available on request (Art. 13(8)).</p>
+    <p class="srcnote"><b>Standards, as of 31 December 2026.</b> The only list in force is Commission Implementing Decision (EU) 2023/1586 — harmonised standards drafted for <em>Directive 2006/42/EC</em>, last amended by Decision (EU) 2026/2015 and repealed from 20 January 2027. The Commission says a first list under Regulation (EU) 2023/1230 is being prepared. Until it is cited in the Official Journal, ask the manufacturer for the OJ citation it relies on and check it on the day you file. Notified bodies: about 40 are notified under Regulation (EU) 2023/1230 (NANDO list generated 31 Dec 2026), against roughly 150 under the Directive.</p>
+  </div>
+</section>
+
+<section class="band" id="transition">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">03 — 20 January 2027</span>
+      <h2>What changes — and the transition checklist.</h2>
+      <p class="sub">Directive 2006/42/EC is repealed with effect from 20 January 2027 (Art. 51(2)) and Regulation (EU) 2023/1230 applies from that date (Art. 54). Only machinery placed on the EU market before 20 January 2027 in conformity with the Directive may continue to be made available (Art. 52(1)). There is no transition period for machines placed on the market from 20 January 2027.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tablewrap">
+        <table class="ref-table tr-table">
+          <thead>
+            <tr><th scope="col">Directive 2006/42/EC</th><th scope="col">Regulation (EU) 2023/1230 — from 20 Jan 2027</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="old">Directive 2006/42/EC (OJ L 157, 9.6.2006)</td><td class="new">Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023; corrected OJ L 169, 4.7.2023) — directly applicable<small>Art. 51(2), Art. 54</small></td></tr>
+            <tr><td class="old">Declaration of conformity — Annex II, 1.A</td><td class="new">Annex V, Part A — 10 particulars; a single DoC where several Union acts apply<small>Art. 21(2), (3)</small></td></tr>
+            <tr><td class="old">Technical file — Annex VII</td><td class="new">Annex IV, Part A — kept 10 years with the DoC; importer can call it up<small>Art. 10(2), (3); Art. 13(8)</small></td></tr>
+            <tr><td class="old">Annex I machinery: EC type-examination + notified body</td><td class="new">Annex I, Part A (6 categories): Module B+C, G or H only. Part B (19 categories): Module A only on harmonised standards / common specifications covering all EHSR, otherwise B+C, G or H<small>Art. 25(2), (3); Annex I</small></td></tr>
+            <tr><td class="old">CE marking; 4-digit body number where involved</td><td class="new">CE marking followed by the 4-digit number of the notified body — notified under 2023/1230 for that category<small>Art. 24(3); Annex V, A.8</small></td></tr>
+            <tr><td class="old">Instructions on paper</td><td class="new">Digital instructions allowed with conditions; paper safety information for non-professional users; language of the Member State<small>Art. 10(7)</small></td></tr>
+            <tr><td class="old">—</td><td class="new">Digital DoC online for the expected lifetime and at least 10 years; safety software protected; source code on reasoned request<small>Art. 10(3), (8)</small></td></tr>
+            <tr><td class="old">Harmonised standards: Decision (EU) 2023/1586 (repealed from 20 Jan 2027)</td><td class="new">No harmonised standards cited under 2023/1230 in the OJ yet (31 Dec 2026); first list being prepared<small>Art. 20</small></td></tr>
+            <tr><td class="old">≈150 notified bodies under the Directive</td><td class="new">≈40 notified bodies under 2023/1230 (NANDO, 31 Dec 2026)<small>Annex VII; Art. 26–42</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="tcheck" aria-labelledby="tcTitle">
+        <h3 id="tcTitle">Transition check</h3>
+        <p class="tc-sub">When will the machine be placed on the EU market (first made available)?</p>
+        <label class="sr-only" for="placeDate">Placing-on-the-market date</label>
+        <input type="date" id="placeDate" value="2027-01-20">
+        <div id="placeOut" role="status" aria-live="polite"><b>From 20 Jan 2027</b>…</div>
+        <p class="hint">Placing on the market is the first making available in the Union — the date on the customs/placing documents matters, not the shipping date.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="message">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">04 — The message</span>
+      <h2>Ask the manufacturer for what is missing — in 中文.</h2>
+      <p class="sub">Built from your check. Send the Chinese version on WeChat or email; keep the English one for your file. Anything in 【…】 comes from the optional details in the checker — leave it as a placeholder if you have not filled it in.</p>
+    </div>
+    <div class="msg-grid">
+      <div class="panel msg-panel">
+        <div class="tabs" role="tablist" aria-label="Message language">
+          <button type="button" class="tab on" id="tab-zh" role="tab" aria-selected="true" aria-controls="zh-msg">中文</button>
+          <button type="button" class="tab" id="tab-en" role="tab" aria-selected="false" aria-controls="en-msg">English</button>
+        </div>
+        <pre class="zh" id="zh-msg" role="tabpanel" aria-labelledby="tab-zh"></pre>
+        <pre class="en" id="en-msg" role="tabpanel" aria-labelledby="tab-en" hidden></pre>
+      </div>
+      <aside class="msg-aside">
+        <button type="button" class="btn primary" id="copyZh">Copy 中文 message</button>
+        <button type="button" class="btn ghost" id="copyEn">Copy English message</button>
+        <p class="msg-meta" id="msgMeta">Waiting for a DoC</p>
+        <hr>
+        <div class="mini-cta">
+          <b>Want it sent and chased for you?</b>
+          <p>The EU Machinery 2027 China Desk writes to the manufacturer in 中文, follows up on email and WeChat and hands you a checked Supplier Document Pack.</p>
+          <a class="btn sm primary" href="https://rosybloomstudio.com/machinery-china-desk/" target="_blank" rel="noopener">China Desk · $99 / machine →</a>
+        </div>
+        <a class="aside-link" href="https://rosybloomstudio.com/machinery-china-desk/downloads/machinery-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 supplier request kit (PDF) →</a>
+        <a class="aside-link" href="https://rosybloomstudio.com/machinery-china-desk/eu-2023-1230-article-13-china-supplier-checklist/" target="_blank" rel="noopener">The Article 13 supplier checklist guide →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="traps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">05 — The traps</span>
+      <h2>Six ways a Chinese supplier's “DoC” fails the check.</h2>
+      <p class="sub">These are document traps, not accusations — each has a line in the Regulation you can point to in your reply.</p>
+    </div>
+    <div class="traps">
+      <article class="trap">
+        <span class="tnum">TRAP 01</span>
+        <h3>“CE Certificate” is not a DoC.</h3>
+        <p>A test report or a certificate from a lab is not the EU declaration of conformity. The DoC is drawn up and signed by the manufacturer under its sole responsibility (Annex V, Part A, point 4; Art. 21(4)).</p>
+        <p class="zh-quote">我们收到的是检测机构出具的“CE 证书”，不是贵司作为制造商签署的 EU 符合性声明（DoC）。请提供按 Annex V Part A 出具的 DoC。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 02</span>
+        <h3>A DoC that still cites Directive 2006/42/EC only.</h3>
+        <p>For a machine placed on the market from 20 January 2027 the declaration must reference Regulation (EU) 2023/1230 (Annex V, Part A, point 6). The Directive is repealed from that date (Art. 51(2)).</p>
+        <p class="zh-quote">DoC 仍只引用 Directive 2006/42/EC。自 2027年1月20日 起，声明必须引用 Regulation (EU) 2023/1230（OJ L 165, 29.6.2023, p. 1）。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 03</span>
+        <h3>Annex I with Module A and no 4-digit number.</h3>
+        <p>Annex I, Part A categories need Module B+C, G or H and a notified body; its four-digit number follows the CE marking (Art. 24(3), 25(2)) and is named in point 8. About 40 bodies are notified under 2023/1230 (NANDO, 31 Dec 2026) — check the number there, for your category, not just that a number exists.</p>
+        <p class="zh-quote">该产品属于 Annex I 高风险类别，不能只用 Module A。请提供公告机构（Notified Body）名称、4 位编号及 EU 型式检验证书编号。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 04</span>
+        <h3>A Chinese address printed as “EU authorised representative”.</h3>
+        <p>Under Art. 12 an authorised representative is optional, acts in the Union and is appointed by written mandate. An address in China cannot be it. Your own importer details go on the machine, its packaging or an accompanying document (Art. 13(3)).</p>
+        <p class="zh-quote">DoC 上写的“欧盟授权代表”地址在中国境内，这不是法规第 12 条意义上的授权代表。请删除或更正。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 05</span>
+        <h3>Standards with no OJ date — or only an old OJ citation.</h3>
+        <p>Annex V, Part A, point 7 asks for the date of the publication of the reference in the Official Journal. As of 31 December 2026 no harmonised standards have been cited under 2023/1230; Decision (EU) 2023/1586 lists standards under the Directive and is repealed from 20 January 2027.</p>
+        <p class="zh-quote">请注明每项协调标准在欧盟官方公报（OJ）上的引用日期，并确认该引用是依据 Regulation (EU) 2023/1230 发布的。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 06</span>
+        <h3>Invoice model ≠ DoC model.</h3>
+        <p>VF-520 on the invoice, SPM-VF520 on the DoC and the nameplate. The declaration must identify the machinery or related product actually placed on the market (Annex V, Part A, points 1 and 5) — and the importer must check the manufacturer has complied (Art. 13(2)).</p>
+        <p class="zh-quote">发票和铭牌上的型号与 DoC 上的型号不一致。请统一型号，并确保 DoC 识别的就是实际投放欧盟市场的机器。</p>
+      </article>
+    </div>
+    <a class="guide-link" href="https://rosybloomstudio.com/machinery-china-desk/eu-2023-1230-article-13-china-supplier-checklist/" target="_blank" rel="noopener">Read the Article 13 supplier checklist guide →</a>
+  </div>
+</section>
+
+<section class="cta-band" id="desk">
+  <div class="wrap">
+    <p class="eyebrow">EU Machinery 2027 China Desk</p>
+    <h2>Want the 中文 request made, and the papers checked, for you?</h2>
+    <p>RosyBloom Studio's EU Machinery 2027 China Desk writes to your Chinese machine manufacturer in Simplified Chinese, chases the reply by email and WeChat, and hands you a checked Supplier Document Pack for the Article 13(2) check — in 3–10 business days after we receive the supplier contact.</p>
+    <div class="price-row">
+      <div class="price"><b>$99</b><span>1 machine</span></div>
+      <div class="price"><b>$199</b><span>up to 3 machines</span></div>
+      <div class="price"><b>$99<small>/month</small></b><span>watch</span></div>
+    </div>
+    <div class="cta-actions">
+      <a class="btn light-primary" href="https://rosybloomstudio.com/machinery-china-desk/" target="_blank" rel="noopener">Open the EU Machinery 2027 China Desk →</a>
+      <a class="btn light-ghost" href="https://rosybloomstudio.com/machinery-china-desk/downloads/machinery-china-desk-sample-pack-2p.pdf" target="_blank" rel="noopener">2-page sample pack (PDF)</a>
+      <a class="btn light-ghost" href="https://rosybloomstudio.com/machinery-china-desk/downloads/machinery-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 request kit (PDF)</a>
+    </div>
+    <p class="cta-fine">We are a document collection and pre-check desk, not a notified body. Not legal advice, not a conformity assessment, and it does not replace the manufacturer's EU declaration of conformity. The manufacturer signs the DoC; the importer remains responsible under Article 13 of Regulation (EU) 2023/1230. Checkout on Gumroad — VAT/sales tax added at checkout.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">06 — Questions</span>
+      <h2>What importers ask about the 2023/1230 DoC.</h2>
+      <p class="sub">Six answers, with the article or annex to quote back to the supplier.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is a “CE Certificate” from a lab the same as the EU declaration of conformity?</summary>
+        <div class="ans"><p>No. The EU declaration of conformity is drawn up by the manufacturer and states that the essential health and safety requirements of Annex III have been demonstrated (Art. 21(1)); it follows the model structure of Annex V, Part A and is issued under the sole responsibility of the manufacturer (Annex V, Part A, point 4). A test report or a third-party “CE certificate” is not that document and does not replace it.</p></div>
+      </details>
+      <details>
+        <summary>Does a machine shipped before 20 January 2027 need the new DoC?</summary>
+        <div class="ans"><p>It depends on when the machine is <em>placed on the market</em> — first made available in the Union — not on when it is shipped. Machinery placed on the market before 20 January 2027 in conformity with Directive 2006/42/EC may continue to be made available (Art. 52(1)); the Directive is repealed with effect from 20 January 2027 (Art. 51(2)) and the Regulation applies from that date (Art. 54). Use the transition check above with your placing-on-the-market date.</p></div>
+      </details>
+      <details>
+        <summary>My machine is on Annex I — what changes?</summary>
+        <div class="ans"><p>Annex I, Part A lists 6 categories (removable mechanical transmission devices and their guards, vehicle servicing lifts, portable cartridge-operated fixing and other impact machinery, safety components with self-evolving machine-learning behaviour, and machinery embedding such systems). For those, only Module B+C, G or H are available and a notified body must be involved (Art. 25(2)) — its four-digit number follows the CE marking (Art. 24(3)). Annex I, Part B lists 19 categories (wood saws, band-saws, presses, plastics/rubber moulding machinery, ROPS, FOPS, logic units and others); Module A is allowed only if the machine was designed to harmonised standards or common specifications covering all the relevant EHSR for that category (Art. 25(3)).</p></div>
+      </details>
+      <details>
+        <summary>Does the manufacturer need an EU authorised representative?</summary>
+        <div class="ans"><p>No — Art. 12 says a manufacturer <em>may</em>, by written mandate, appoint an authorised representative; it is optional and it acts in the Union. If the DoC names one, it should be a genuine representative appointed in writing, not the factory's Chinese address. That is separate from the importer's own duties under Art. 13: the importer's name and address go on the machine, packaging or an accompanying document (Art. 13(3)), and the importer keeps a copy of the DoC for at least 10 years (Art. 13(8)).</p></div>
+      </details>
+      <details>
+        <summary>Have harmonised standards been cited under 2023/1230 yet?</summary>
+        <div class="ans"><p>As of 31 December 2026, no list of harmonised standards under Regulation (EU) 2023/1230 has been published in the Official Journal. The list in force, Commission Implementing Decision (EU) 2023/1586, was adopted under Directive 2006/42/EC and is repealed from 20 January 2027; the Commission says a first list under the Regulation is being prepared. Ask the manufacturer for the OJ citation it relies on, and check the OJ on the day you place the machine on the market (Art. 20).</p></div>
+      </details>
+      <details>
+        <summary>What must the importer hold before placing the machine on the market?</summary>
+        <div class="ans"><p>Article 13(2): the importer ensures the conformity assessment has been carried out by the manufacturer, that the Annex IV, Part A technical documentation has been drawn up, that the machine bears the CE marking, that it is accompanied by the required documents (the DoC and instructions), and that the manufacturer has complied with Art. 10(5), (6) and (8). Article 13(8): keep a copy of the DoC for at least 10 years and ensure the technical documentation can be made available to market surveillance on request. The manufacturer keeps the technical documentation and the DoC for at least 10 years (Art. 10(3)).</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>RosyBloom Studio</b> — EU compliance document desk for importers buying from China.</p>
+    <p class="disc"><b>Not legal advice. Not a Notified Body assessment.</b> This self-check reads the text you paste and compares it with the structure of Annex V, Part A of Regulation (EU) 2023/1230. It does not verify certificates, notified body notifications, technical documentation or the machine itself, and it does not replace the manufacturer's EU declaration of conformity or the advice of a lawyer or a notified body. The manufacturer signs the DoC; the importer remains responsible under Article 13 of Regulation (EU) 2023/1230. Legal texts: Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023, p. 1, as corrected by OJ L 169, 4.7.2023, p. 35, and as amended by Regulations (EU) 2024/2748 and (EU) 2026/1744) — consolidated text of 27 July 2026.</p>
+    <p class="disc">Privacy: the checker runs entirely in your browser — nothing you paste is sent anywhere, and you can use it without sending anything. Only if you press <b>Send report</b> in the email box above do your email address and the diagnosis shown on this page go to our server (Cloudflare Worker) to send that one email. No cookies, no analytics, no advertising trackers. <a href="/privacy/">Privacy policy</a>.</p>
+    <p class="links">
+      <a href="https://rosybloomstudio.com/machinery-china-desk/" target="_blank" rel="noopener">EU Machinery 2027 China Desk</a>
+      <a href="https://rosybloomstudio.com/machinery-china-desk/eu-2023-1230-article-13-china-supplier-checklist/" target="_blank" rel="noopener">Article 13 supplier checklist guide</a>
+      <a href="https://rosybloomstudio.com/machinery-china-desk/downloads/machinery-china-supplier-request-kit.pdf" target="_blank" rel="noopener">Free 中文 request kit (PDF)</a>
+      <a href="https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies" target="_blank" rel="noopener">NANDO — notified bodies</a>
+      <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1230 (EUR-Lex)</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "EU Machinery DoC Checker — Regulation (EU) 2023/1230 Annex V, Part A self-check",
+      "url": "https://rosybloomstudio.com/machinery-doc-checker/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Runs in the browser; no upload",
+      "description": "Paste the EU declaration of conformity a Chinese machine supplier sent and get a 10-point check against Annex V, Part A of Regulation (EU) 2023/1230 (applies 20 January 2027), the red flags and a ready 中文 message.",
+      "inLanguage": "en",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "RosyBloom Studio", "url": "https://rosybloomstudio.com/"},
+      "isBasedOn": "https://rosybloomstudio.com/machinery-china-desk/eu-2023-1230-article-13-china-supplier-checklist/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "RosyBloom Studio", "item": "https://rosybloomstudio.com/"},
+        {"@type": "ListItem", "position": 2, "name": "EU Machinery 2027 China Desk", "item": "https://rosybloomstudio.com/machinery-china-desk/"},
+        {"@type": "ListItem", "position": 3, "name": "EU Machinery DoC Checker", "item": "https://rosybloomstudio.com/machinery-doc-checker/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is a CE Certificate from a lab the same as the EU declaration of conformity?", "acceptedAnswer": {"@type": "Answer", "text": "No. The EU declaration of conformity is drawn up by the manufacturer under its sole responsibility and follows the model structure of Annex V, Part A of Regulation (EU) 2023/1230 (Art. 21). A test report or a third-party CE certificate is not that document and does not replace it."}},
+        {"@type": "Question", "name": "Does a machine shipped before 20 January 2027 need the new DoC?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on when the machine is placed on the market. Machinery placed on the EU market before 20 January 2027 in conformity with Directive 2006/42/EC may continue to be made available (Art. 52(1)); the Directive is repealed and Regulation (EU) 2023/1230 applies from 20 January 2027 (Art. 51(2), 54)."}},
+        {"@type": "Question", "name": "My machine is on Annex I — what changes?", "acceptedAnswer": {"@type": "Answer", "text": "Annex I, Part A categories need Module B+C, G or H with a notified body (Art. 25(2)); Annex I, Part B categories may use Module A only if designed to harmonised standards or common specifications covering all relevant EHSR (Art. 25(3)), otherwise B+C, G or H."}},
+        {"@type": "Question", "name": "Does the manufacturer need an EU authorised representative?", "acceptedAnswer": {"@type": "Answer", "text": "No. Article 12 lets a manufacturer appoint an authorised representative by written mandate; it is optional and acts in the Union. The importer's own name and address go on the machine, packaging or accompanying document (Art. 13(3)) and the importer keeps a copy of the DoC for at least 10 years (Art. 13(8))."}},
+        {"@type": "Question", "name": "Have harmonised standards been cited under Regulation (EU) 2023/1230 yet?", "acceptedAnswer": {"@type": "Answer", "text": "As of 31 December 2026 no list of harmonised standards under Regulation (EU) 2023/1230 has been published in the Official Journal. Decision (EU) 2023/1586 lists standards under Directive 2006/42/EC and is repealed from 20 January 2027."}},
+        {"@type": "Question", "name": "What must the importer hold before placing the machine on the market?", "acceptedAnswer": {"@type": "Answer", "text": "Under Article 13(2) the importer ensures the conformity assessment was carried out, the Annex IV, Part A technical documentation was drawn up, the CE marking is affixed, the DoC and instructions accompany the machine, and Art. 10(5), (6) and (8) are met. Under Article 13(8) the importer keeps a copy of the DoC for at least 10 years and can make the technical documentation available on request."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* CORE-START */
+/* RosyBloom Studio · EU Machinery 2027 DoC Checker — pure core (no DOM, no network).
+   Source of the rules: Regulation (EU) 2023/1230, consolidated text of 27 July 2026
+   (OJ L 165, 29.6.2023, p. 1; corrigendum OJ L 169, 4.7.2023, p. 35; amended by
+   Reg. (EU) 2024/2748 and Reg. (EU) 2026/1744). Annex V, Part A · Art. 10, 12, 13, 21,
+   24, 25, 51, 52, 54 · Annex I, Parts A and B. */
+(function (root) {
+  'use strict';
+
+  var APPLICATION_DATE = '2027-01-20';
+
+  var POINTS = [
+    { no: 1, id: 'manufacturer', ref: 'Annex V, Part A, point 2; Art. 10(5), (6); Art. 12' },
+    { no: 2, id: 'object',        ref: 'Annex V, Part A, points 1 and 5' },
+    { no: 3, id: 'regulation',    ref: 'Annex V, Part A, points 4 and 6; Art. 21(2), (4)' },
+    { no: 4, id: 'standards',     ref: 'Annex V, Part A, point 7; Art. 20' },
+    { no: 5, id: 'notifiedBody',  ref: 'Annex V, Part A, point 8; Art. 24(3); Art. 25(2), (3); Annex I' },
+    { no: 6, id: 'signature',     ref: 'Annex V, Part A, point 10' },
+    { no: 7, id: 'invoice',       ref: 'Annex V, Part A, points 1 and 5; Art. 10(5); Art. 13(2)' },
+    { no: 8, id: 'techFile',      ref: 'Art. 10(2), (3); Art. 13(2), (8); Annex IV, Part A' },
+    { no: 9, id: 'language',      ref: 'Art. 21(2); Art. 10(7)' },
+    { no: 10, id: 'importerRP',   ref: 'Art. 12; Art. 13(3), (8); Annex V, Part A, point 2' }
+  ];
+
+  /* ---------- helpers ---------- */
+  function str(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
+  function normModel(s) { return str(s).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function uniq(a) { var out = [], seen = {}; for (var i = 0; i < a.length; i++) { if (!seen[a[i]]) { seen[a[i]] = 1; out.push(a[i]); } } return out; }
+  function escRe(s) { return str(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  var RE = {
+    y2023: /2023\s*\/\s*1230/,
+    y2006: /2006\s*\/\s*42/,
+    docPhrase: /declaration\s+of\s+conformity|eu\s+declaration\s+of\s+conformity|conformity\s+declaration|符合性声明/i,
+    docIncorp: /declaration\s+of\s+incorporation/i,
+    soleResp: /issued\s+under\s+the\s+sole\s+responsibility\s+of\s+the\s+manufacturer/i,
+    certWord: /certificate|certification|test\s+report|检测报告|合格证|证书/i,
+    ceCertMention: /ce[\s-]?certificat|ce\s+certificate/i,
+    harmonised: /harmonis(?:ed|z)ed\s+standard|common\s+specification/i,
+    otherTech: /other\s+technical\s+specification/i,
+    ojDate: /\boj\s*(?:l|c)?\s*[a-z]?\s*\d|official\s+journal|\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4}\b/i,
+    nbNear: /notified|body|\bnb\b|certificate|公告机构|编号|认证机构/i,
+    euTypeExam: /eu[\s-]*type[\s-]*examination|ec[\s-]*type[\s-]*examination|型式检验/i,
+    certRef: /(?:certificate|cert\.)\s*(?:no\.?|number|ref\.?)?\s*[:：]?\s*([A-Z0-9][A-Z0-9\-\/\.]{3,})/i,
+    moduleA: /\bmodule\s+a\b/i, moduleB: /\bmodule\s+b\b/i, moduleC: /\bmodule\s+c\b/i,
+    moduleG: /\bmodule\s+g\b/i, moduleH: /\bmodule\s+h\b/i,
+    sigBlock: /signed\s+for\s+and\s+on\s+behalf\s+of/i,
+    sigHint: /signature\s*[:：]|签名|\(signature\)|signature\s*\)|\/s\/|signed\s*by/i,
+    dateMonth: /\b(?:\d{1,2}[\s.\/-]+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?[\s,.\/-]+\d{4}\b/i,
+    dateNum: /\b\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}\b|\b\d{4}[-.\/]\d{1,2}[-.\/]\d{1,2}\b|\d{4}\s*年\s*\d{1,2}\s*月/,
+    company: /co\.,?\s*ltd|company\s+limited|\bltd\b|\blimited\b|gmbh|s\.?p\.?a\.?|\bb\.?v\.?\b|\bs\.?a\.?\b|\binc\b|corporation|\bcorp\b|sarl|s\.?r\.?l\.?|sp\.?\s*z\s*o\.?\s*o\.?|有限公司|股份公司|集团|厂/i,
+    address: /no\.?\s*\d+|\b\d{1,5}\s+[A-Za-z][A-Za-z]+|\b(?:street|road|avenue|boulevard|lane|drive|platz|strasse|straße|rue|via|viale|plein|weg|district|province|zip|postal|p\.?o\.?\s*box|floor|building|room|industrial\s+park|zone)\b|[\u4e00-\u9fff]{2,}(?:省|市|区|镇|路|街|号|县)/i,
+    arMention: /authoris(?:ed|z)ed\s+representative|eu\s+(?:authorised\s+|authorized\s+)?representative|eu\s+rp\b|european\s+representative|欧盟授权代表|欧盟代表/i,
+    china: /\bchina\b|p\.?\s*r\.?\s*china|\bprc\b|中国|广东|浙江|江苏|山东|福建|上海|北京|深圳|佛山|宁波|青岛|杭州|苏州|无锡|东莞|广州|天津|河北|河南|四川|重庆|安徽|湖北|湖南|江西|厦门|中山|珠海|南通|湖州|青岛|黄岛/i,
+    techDoc: /technical\s+(?:file|documentation)|annex\s+iv|技术文件|技术文档/i,
+    emailWeb: /[\w.+-]+@[\w-]+\.[\w.]+|www\.|https?:\/\//i
+  };
+
+  var STD_RE = /\b(?:EN\s+ISO|EN\s+IEC|EN|ISO|IEC)\s*\d[\d.\-]*(?:\s*:\s*\d{4})?(?:\s*(?:\+|A)\d+\s*:\s*\d{4})?(?:\s*\/\s*A\d+\s*:\s*\d{4})?/gi;
+  var OJ_ONLY = /\boj\s*(?:l|c)?\s*[a-z]?\s*\d|official\s+journal|\b\d{1,2}\.\d{1,2}\.\d{4}\b/i;
+
+  /* ---------- parseDoc ---------- */
+  function parseDoc(text) {
+    var t = str(text);
+    var flat = t.replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+    var chars = flat.replace(/\s+/g, '').length;
+    var cjkChars = (flat.match(/[\u3400-\u9fff]/g) || []).length;
+    var p = {};
+    p.chars = chars;
+    p.cjkRatio = chars ? cjkChars / chars : 0;
+    p.has2023 = RE.y2023.test(flat);
+    p.has2006 = RE.y2006.test(flat);
+    p.docPhrase = RE.docPhrase.test(flat);
+    p.docIncorp = RE.docIncorp.test(flat);
+    p.soleResp = RE.soleResp.test(flat);
+    p.certWord = RE.certWord.test(flat);
+    p.ceCertMention = RE.ceCertMention.test(flat);
+    p.ceCertOnly = !p.docPhrase && p.certWord;
+    p.harmonised = RE.harmonised.test(flat);
+    p.otherTech = RE.otherTech.test(flat);
+    p.euTypeExam = RE.euTypeExam.test(flat);
+    p.moduleA = RE.moduleA.test(flat); p.moduleB = RE.moduleB.test(flat); p.moduleC = RE.moduleC.test(flat);
+    p.moduleG = RE.moduleG.test(flat); p.moduleH = RE.moduleH.test(flat);
+    p.moduleMentioned = { A: p.moduleA, B: p.moduleB, C: p.moduleC, G: p.moduleG, H: p.moduleH };
+    p.techDoc = RE.techDoc.test(flat);
+    p.importerWord = /\bimporter\b|进口商/i.test(flat);
+    p.hasEmailWeb = RE.emailWeb.test(flat);
+
+    /* standards + whether an OJ citation sits next to them */
+    var stds = [], m, stdOj = false;
+    STD_RE.lastIndex = 0;
+    while ((m = STD_RE.exec(flat)) !== null) {
+      var s = m[0].replace(/\s+/g, ' ').trim();
+      if (/^EN\s+(?:19|20)\d\d$/i.test(s)) continue;            /* a bare year is not a standard */
+      if (s.replace(/[^0-9]/g, '').length < 2) continue;
+      stds.push(s);
+      var win = flat.slice(Math.max(0, m.index - 90), m.index + m[0].length + 110);
+      if (OJ_ONLY.test(win)) stdOj = true;
+    }
+    p.standards = uniq(stds);
+    p.stdCount = p.standards.length;
+    p.stdOj = stdOj;
+
+    /* 4-digit notified body numbers near a body/certificate word */
+    var nbs = [], reNum = /\b(\d{4})\b/g, nm;
+    while ((nm = reNum.exec(flat)) !== null) {
+      var n = parseInt(nm[1], 10);
+      if (n >= 1900 && n <= 2099) continue;                    /* years */
+      var prev = nm.index > 0 ? flat.charAt(nm.index - 1) : '';
+      var next = flat.charAt(nm.index + 4);
+      if (prev === '/' || next === '/' || /[0-9]/.test(prev) || /[0-9]/.test(next)) continue; /* 2023/1230 etc. */
+      var w = flat.slice(Math.max(0, nm.index - 60), nm.index + 64);
+      if (RE.nbNear.test(w)) nbs.push(nm[1]);
+    }
+    p.nbNumbers = uniq(nbs);
+    var cr = RE.certRef.exec(flat);
+    p.certRef = cr ? cr[1] : '';
+
+    /* signature block */
+    p.sigBlock = RE.sigBlock.test(flat);
+    p.sigHint = RE.sigHint.test(flat);
+    p.hasDate = RE.dateMonth.test(flat) || RE.dateNum.test(flat);
+    p.hasNameFunction = /(?:name|function|title|position|姓名|职务)[^.\n]{0,20}[:：]/i.test(flat) || /manager|director|ceo|owner|engineer|representative|总经理|经理|职位|工程师/i.test(flat);
+
+    /* manufacturer */
+    p.company = RE.company.test(flat);
+    p.address = RE.address.test(flat);
+    p.mfrLabel = /\bmanufacturer\b|manufactured\s+by|制造商|生产商/i.test(flat);
+
+    /* authorised representative: is a China address printed as the EU representative? */
+    p.arMention = RE.arMention.test(flat);
+    p.arChinaTrap = false;
+    if (p.arMention) {
+      var lines = flat.split(/\r?\n/);
+      for (var i = 0; i < lines.length; i++) {
+        if (RE.arMention.test(lines[i])) {
+          var chunk = lines[i] + ' ' + (lines[i + 1] || '') + ' ' + (lines[i + 2] || '');
+          if (RE.china.test(chunk)) { p.arChinaTrap = true; break; }
+        }
+      }
+    }
+
+    /* model / serial (best-effort; an explicit field wins) */
+    var mm = /(?:model|type|型号)\s*(?:no\.?|number)?\s*[:：]\s*([A-Za-z0-9][A-Za-z0-9\-\/\. ]{1,28})/i.exec(flat);
+    p.model = mm ? mm[1].replace(/[\s.,;]+$/, '').trim() : '';
+    if (!p.model) {
+      var loose = /(?:model|type|型号)([^:：\n]{0,30})[:：]\s*([A-Za-z0-9][A-Za-z0-9\-\/\. ]{1,28})/gi, lm;
+      while ((lm = loose.exec(flat)) !== null) {
+        if (/serial|batch|s\/n|序列|批次/i.test(lm[1])) continue;
+        if (!/[0-9]/.test(lm[2])) continue;
+        p.model = lm[2].replace(/[\s.,;]+$/, '').trim(); break;
+      }
+    }
+    if (!p.model) {
+      var mm2 = /(?:model|型号)\s+([A-Z][A-Z0-9\-\/]{2,20})\b/.exec(flat);
+      if (mm2) p.model = mm2[1];
+    }
+    var sm = /(?:serial|batch|s\/n)\s*(?:no\.?|number)?\s*[:：]\s*([A-Za-z0-9][A-Za-z0-9\-\/\. ]{0,28})/i.exec(flat);
+    p.serial = sm ? sm[1].replace(/[\s.,;]+$/, '').trim() : '';
+    return p;
+  }
+
+  /* ---------- evaluate ---------- */
+  function evaluate(input) {
+    input = input || {};
+    var text = str(input.text);
+    var p = parseDoc(text);
+    var category = input.category || 'none';
+    var module = input.module || 'A';
+    var nbInput = str(input.nbNumber).replace(/\D/g, '').slice(0, 4);
+    var nb = nbInput || (p.nbNumbers[0] || '');
+    var docModel = str(input.docModel).trim() || p.model;
+    var invoiceModel = str(input.invoiceModel).trim();
+    var hasTechFile = !!input.hasTechFile;
+    var langOk = !!input.langOk;
+    var importerOnProduct = !!input.importerOnProduct;
+
+    var findings = [];
+    function add(no, id, sev, title, detail, ref, zh, en) {
+      findings.push({ no: no, id: id, sev: sev, title: title, detail: detail, ref: ref, zh: zh || '', en: en || '' });
+    }
+
+    if (p.chars < 8) {
+      return {
+        verdict: 'neutral',
+        verdictLabel: 'WAITING FOR A DoC',
+        headline: 'Paste a DoC — or load an example',
+        sub: 'The ten particulars of Annex V, Part A are checked in order. Each one comes back RED (fix before filing), AMBER (ask the supplier), PASS, or NOTE.',
+        counts: { red: 0, amber: 0, pass: 0, note: 0 },
+        findings: [],
+        meta: { category: category, module: module, nb: nb, modelMatch: 'none', chars: p.chars },
+        parsed: p
+      };
+    }
+
+    /* --- global: a certificate is not a DoC --- */
+    if (p.ceCertOnly) {
+      add(0, 'cecert', 'red',
+        'This is a certificate, not an EU declaration of conformity',
+        'The text reads like a test certificate or report. Under Art. 21 the EU declaration of conformity is drawn up and signed by the manufacturer under its sole responsibility (Annex V, Part A, point 4); a lab "CE certificate" does not replace it.',
+        'Art. 21; Annex V, Part A',
+        '目前提供的是一份检测机构/第三方出具的“CE 证书”或检测报告，不是制造商签署的 EU 符合性声明（DoC）。',
+        'The document is a certificate / test report, not the manufacturer\'s EU declaration of conformity (Art. 21).');
+    }
+
+    /* --- 1. manufacturer --- */
+    if (p.company && p.address) {
+      add(1, 'manufacturer', 'pass',
+        'Manufacturer name and address found',
+        'The text names a company and a postal address. Confirm it is the manufacturer\'s own registered address (Annex V, Part A, point 2)' + (p.hasEmailWeb ? ' and keep the email or website alongside it (Art. 10(6)).' : ' — and ask for an email or website contact (Art. 10(6)).'),
+        POINTS[0].ref);
+    } else {
+      add(1, 'manufacturer', 'amber',
+        'Manufacturer name or full address not found',
+        'Annex V, Part A, point 2 requires the name and address of the manufacturer (and, where applicable, its authorised representative). Ask for the registered address as it appears on the business licence — not just the brand or the trading company on the invoice.',
+        POINTS[0].ref,
+        'DoC 缺少制造商名称或完整地址（Annex V Part A 第 2 项）。',
+        'The manufacturer\'s name and full postal address are missing (Annex V, Part A, point 2).');
+    }
+
+    /* --- 2. object --- */
+    var hasSerial = !!p.serial || /\b(?:serial|batch|s\/n)\b|序列号|批次/i.test(text);
+    if (docModel) {
+      add(2, 'object', 'pass',
+        'Object of the declaration identified — ' + docModel,
+        'Model/type on the DoC: ' + docModel + (hasSerial ? ' with a batch or serial reference' : ' (no serial or batch number found — add one if the machine has it)') + '. Annex V, Part A, points 1 and 5: check the same string on the invoice and the nameplate.',
+        POINTS[1].ref);
+    } else {
+      add(2, 'object', 'amber',
+        'Model / type or serial number not found',
+        'Annex V, Part A, points 1 and 5 require the machinery or related product — product, type, model, batch or serial number — and identification allowing traceability. If it is on the DoC, type it into "Model / type on the DoC".',
+        POINTS[1].ref,
+        'DoC 未能识别具体型号/序列号（Annex V Part A 第 1、5 项）。',
+        'The DoC does not identify the product model / serial number (Annex V, Part A, points 1 and 5).');
+    }
+
+    /* --- 3. regulation cited --- */
+    if (p.has2023 && p.soleResp) {
+      add(3, 'regulation', 'pass',
+        'Regulation (EU) 2023/1230 cited — with the sole-responsibility sentence',
+        'Point 6 cites the Regulation and the point 4 sentence is present. Make sure the OJ reference is included (OJ L 165, 29.6.2023, p. 1) and that any other Union act that applies is listed in the same declaration (Art. 21(3)).',
+        POINTS[2].ref);
+    } else if (p.has2023 && !p.soleResp) {
+      add(3, 'regulation', 'amber',
+        '2023/1230 cited — but the sole-responsibility sentence is missing',
+        'Annex V, Part A, point 4 requires the sentence: “This declaration of conformity is issued under the sole responsibility of the manufacturer.” Ask for it to be added above the signature block.',
+        POINTS[2].ref,
+        'DoC 缺少“本符合性声明由制造商全权负责出具”这句话（Annex V Part A 第 4 项）。',
+        'The sentence "This declaration of conformity is issued under the sole responsibility of the manufacturer" is missing (Annex V, Part A, point 4).');
+    } else if (!p.has2023 && p.has2006) {
+      add(3, 'regulation', 'red',
+        'The DoC still cites Directive 2006/42/EC only',
+        'From 20 January 2027 the declaration must reference Regulation (EU) 2023/1230 (Annex V, Part A, point 6). Directive 2006/42/EC is repealed with effect from that date (Art. 51(2)). Ask the manufacturer for the Annex V, Part A DoC that cites Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023, p. 1).',
+        POINTS[2].ref,
+        'DoC 仍只引用 Directive 2006/42/EC，未引用 Regulation (EU) 2023/1230。',
+        'The DoC still cites Directive 2006/42/EC only — it must reference Regulation (EU) 2023/1230 (Annex V, Part A, point 6).');
+    } else if (p.has2023 && p.has2006) {
+      add(3, 'regulation', 'amber',
+        'Both Regulation (EU) 2023/1230 and Directive 2006/42/EC are cited',
+        'That can be legitimate where the declaration covers several acts (Art. 21(3)) — or it can be an old DoC with the Regulation added in a footnote. Confirm the declaration is made under Regulation (EU) 2023/1230 and names its OJ reference (OJ L 165, 29.6.2023, p. 1).',
+        POINTS[2].ref,
+        'DoC 同时引用了 2023/1230 和 2006/42/EC，请确认声明依据的是 Regulation (EU) 2023/1230。',
+        'Both Regulation (EU) 2023/1230 and Directive 2006/42/EC are cited — confirm which one the declaration is made under.');
+    } else {
+      var noLawSev = p.chars > 120 ? 'red' : 'amber';
+      add(3, 'regulation', noLawSev,
+        'No Union harmonisation legislation found',
+        'Annex V, Part A, point 6 requires the declaration to state the Union harmonisation legislation the product is in conformity with — for this machine, Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023, p. 1).',
+        POINTS[2].ref,
+        '文件中未找到所符合的欧盟协调立法（Annex V Part A 第 6 项，应为 Regulation (EU) 2023/1230）。',
+        'No Union harmonisation legislation is cited (Annex V, Part A, point 6) — it should be Regulation (EU) 2023/1230.');
+    }
+
+    /* --- 4. standards --- */
+    var stdList = p.standards.slice(0, 4).join(', ') + (p.standards.length > 4 ? ' +' + (p.standards.length - 4) + ' more' : '');
+    if (p.stdCount > 0 && p.stdOj) {
+      add(4, 'standards', 'pass',
+        'Standards cited with an OJ reference (' + p.stdCount + ')',
+        'Found: ' + stdList + '. Confirm each citation is a harmonised standard cited under Regulation (EU) 2023/1230 (Art. 20) on the day you place the machine on the market — as of 31 December 2026 no list under the new Regulation had been published in the OJ (see the note below).',
+        POINTS[3].ref);
+    } else if (p.stdCount > 0 && !p.stdOj) {
+      add(4, 'standards', 'amber',
+        'Standards listed without an OJ publication date',
+        'Found: ' + stdList + '. Annex V, Part A, point 7 requires the date of the publication of the reference in the Official Journal (or the date of other technical specifications), and which parts were applied where a standard is only partly applied.',
+        POINTS[3].ref,
+        'DoC 列出了协调标准，但没有注明其在欧盟官方公报（OJ）上的引用日期（Annex V Part A 第 7 项）。',
+        'Standards are listed without the date of the OJ publication of the reference (Annex V, Part A, point 7).');
+    } else if (p.otherTech) {
+      if (p.hasDate) {
+        add(4, 'standards', 'pass',
+          '“Other technical specifications” cited',
+          'The DoC refers to other technical specifications instead of harmonised standards. Annex V, Part A, point 7 accepts them with their date — confirm the date is stated next to each specification.',
+          POINTS[3].ref);
+      } else {
+        add(4, 'standards', 'amber',
+          '“Other technical specifications” mentioned — no date found',
+          'Annex V, Part A, point 7 asks for references to the other technical specifications, including their date.',
+          POINTS[3].ref,
+          '“其他技术规范”未注明日期（Annex V Part A 第 7 项）。',
+          'Other technical specifications are mentioned without their date (Annex V, Part A, point 7).');
+      }
+    } else {
+      add(4, 'standards', 'amber',
+        'No harmonised standards or technical specifications found',
+        'Point 7 expects references to the harmonised standards applied (with the OJ date) or to other technical specifications (with their date). If none were applied, ask the manufacturer to say what conformity is declared against.',
+        POINTS[3].ref,
+        'DoC 未列出所采用的协调标准或其他技术规范（Annex V Part A 第 7 项）。',
+        'No harmonised standards or other technical specifications are listed (Annex V, Part A, point 7).');
+    }
+
+    /* --- 5. notified body / Annex I --- */
+    var nbSev = '', nbTitle = '', nbDetail = '', nbZh = '', nbEn = '';
+    if (category === 'A') {
+      if (module === 'A') {
+        nbSev = 'red'; nbTitle = 'Annex I, Part A machine on Module A — no notified body';
+        nbDetail = 'Annex I, Part A categories cannot use internal production control (Module A). The choices are Module B+C, G or H, with a notified body (Art. 25(2)) — its four-digit number follows the CE marking (Art. 24(3)) and is named in Annex V, Part A, point 8.';
+        nbZh = '该产品属于 Annex I Part A 高风险类别，不能只用 Module A；必须由公告机构参与（Module B+C、G 或 H），并在 CE 标志后标注公告机构 4 位编号。';
+        nbEn = 'Annex I, Part A machinery cannot use Module A — a notified body (Module B+C, G or H) and its four-digit number are required (Art. 25(2)).';
+      } else if (module === 'BC' || module === 'G' || module === 'H') {
+        if (nb) {
+          nbSev = 'pass'; nbTitle = 'Annex I, Part A — notified body number ' + nb + ' with Module ' + module;
+          nbDetail = 'A four-digit number is given with a notified-body module. Confirm the body is notified under Regulation (EU) 2023/1230 for this Annex I category, and that the EU type-examination certificate reference is on the DoC (Annex V, Part A, point 8; Art. 24(3)).';
+        } else {
+          nbSev = 'red'; nbTitle = 'Annex I, Part A — the notified body number is missing';
+          nbDetail = 'Annex I, Part A with Module ' + module + ': the notified body\'s name, its four-digit number and the EU type-examination certificate reference must be on the DoC (Annex V, Part A, point 8), and the number must follow the CE marking (Art. 24(3)).';
+          nbZh = '该产品属于 Annex I Part A，DoC 缺少公告机构名称、4 位编号及 EU 型式检验证书编号（Annex V Part A 第 8 项、法规第 24(3) 条）。';
+          nbEn = 'Annex I, Part A: the notified body name, its four-digit number and the EU type-examination certificate reference are missing (Annex V, Part A, point 8; Art. 24(3)).';
+        }
+      } else {
+        if (nb) {
+          nbSev = 'pass'; nbTitle = 'Annex I, Part A — four-digit number ' + nb + ' present (module not stated)';
+          nbDetail = 'A four-digit number is present. Confirm the procedure is Module B+C, G or H (Annex I, Part A excludes Module A) and that the certificate reference is quoted in point 8.';
+        } else {
+          nbSev = 'amber'; nbTitle = 'Annex I, Part A — module not stated, no four-digit number found';
+          nbDetail = 'Annex I, Part A categories need Module B+C, G or H with a notified body (Art. 25(2)) and its four-digit number after the CE marking (Art. 24(3)). If the supplier says "Module A", the DoC fails.';
+          nbZh = '该产品属于 Annex I Part A：请说明所用的合格评定程序（Module B+C、G 或 H），并提供公告机构名称与 4 位编号。';
+          nbEn = 'Annex I, Part A: state the procedure (Module B+C, G or H) and give the notified body name and four-digit number.';
+        }
+      }
+    } else if (category === 'B') {
+      if (module === 'A') {
+        nbSev = 'amber'; nbTitle = 'Annex I, Part B on Module A — allowed only on harmonised standards covering all EHSR';
+        nbDetail = 'Annex I, Part B: Module A is allowed only if the machine was designed and constructed using harmonised standards or common specifications covering all the relevant essential health and safety requirements for that category (Art. 25(3)). As of 31 December 2026 no harmonised standards have yet been cited under Regulation (EU) 2023/1230 — confirm the route (B+C, G or H needs a notified body) before you rely on Module A.';
+        nbZh = '该产品属于 Annex I Part B：只有在全部适用卫生安全要求均有协调标准/共同规范覆盖时才能用 Module A；目前 2023/1230 项下尚无 OJ 引用的协调标准，请确认是否改用 Module B+C、G 或 H（需公告机构）。';
+        nbEn = 'Annex I, Part B: Module A is allowed only with harmonised standards covering all relevant EHSR (Art. 25(3)) — none have been cited under 2023/1230 yet; confirm the route (B+C, G or H needs a notified body).';
+      } else if (module === 'BC' || module === 'G' || module === 'H') {
+        if (nb) {
+          nbSev = 'pass'; nbTitle = 'Annex I, Part B — notified body number ' + nb + ' with Module ' + module;
+          nbDetail = 'A four-digit number is given with a notified-body module. Confirm the body is notified under Regulation (EU) 2023/1230 for this Annex I category (Annex V, Part A, point 8; Art. 24(3)).';
+        } else {
+          nbSev = 'red'; nbTitle = 'Annex I, Part B with Module ' + module + ' — the notified body number is missing';
+          nbDetail = 'Where a notified body is involved, its name, four-digit number and the certificate reference must be on the DoC (Annex V, Part A, point 8) and the number must follow the CE marking (Art. 24(3)).';
+          nbZh = 'DoC 缺少公告机构名称、4 位编号及证书编号（Annex V Part A 第 8 项、法规第 24(3) 条）。';
+          nbEn = 'The notified body name, four-digit number and certificate reference are missing (Annex V, Part A, point 8; Art. 24(3)).';
+        }
+      } else {
+        if (nb) {
+          nbSev = 'pass'; nbTitle = 'Annex I, Part B — four-digit number ' + nb + ' present (module not stated)';
+          nbDetail = 'Confirm the procedure (Module A only on harmonised standards covering all EHSR; otherwise B+C, G or H with a notified body — Art. 25(3)).';
+        } else {
+          nbSev = 'amber'; nbTitle = 'Annex I, Part B — module not stated, no four-digit number found';
+          nbDetail = 'Part B allows Module A only with harmonised standards covering all relevant EHSR; otherwise a notified body (B+C, G or H) is needed (Art. 25(3)).';
+          nbZh = '该产品属于 Annex I Part B：请说明合格评定程序及（如适用）公告机构名称与 4 位编号。';
+          nbEn = 'Annex I, Part B: state the conformity assessment procedure and, where applicable, the notified body name and four-digit number.';
+        }
+      }
+    } else if (category === 'none') {
+      if (nb || module === 'BC' || module === 'G' || module === 'H') {
+        nbSev = 'amber'; nbTitle = 'Not an Annex I category — but a notified-body module is shown';
+        nbDetail = 'For machinery not listed in Annex I the manufacturer applies Module A, internal production control (Art. 25(4)). A notified-body module on a non-Annex I machine is not the Art. 25(4) procedure — confirm the product category and what the certificate covers.';
+        nbZh = '该产品不属于 Annex I 类别，但文件中出现了公告机构程序；法规第 25(4) 条对应的是 Module A（内部生产控制），请确认产品分类。';
+        nbEn = 'The machine is not in an Annex I category, but a notified-body module is shown — Art. 25(4) applies Module A; confirm the product category.';
+      } else {
+        nbSev = 'pass'; nbTitle = 'Not an Annex I category — Module A (internal production control)';
+        nbDetail = 'For machinery not listed in Annex I the manufacturer applies Module A (Art. 25(4)); no notified body number is required. Confirm the category yourself against Annex I, Part A (6 categories) and Part B (19 categories).';
+      }
+    } else {
+      nbSev = 'amber'; nbTitle = 'Annex I category not selected';
+      nbDetail = 'Annex I, Part A lists 6 high-risk categories (e.g. removable mechanical transmission devices and their guards, vehicle servicing lifts, portable cartridge-operated fixing machinery, safety components with self-evolving machine-learning behaviour); Part B lists 19 (wood saws, band-saws, presses, moulding machinery, ROPS, FOPS, logic units…). Choose "Not Annex I", Part A or Part B.';
+      nbZh = '请确认产品是否属于 Annex I 高风险类别（Part A 共 6 类，Part B 共 19 类）。';
+      nbEn = 'Confirm whether the machine is in an Annex I category (Part A: 6 categories; Part B: 19 categories).';
+    }
+    add(5, 'notifiedBody', nbSev, nbTitle, nbDetail, POINTS[4].ref, nbZh, nbEn);
+
+    /* --- 6. signature --- */
+    if (p.sigBlock && p.hasDate && p.sigHint) {
+      add(6, 'signature', 'pass',
+        'Signature block present with a date',
+        'Check that the signatory is a named person with a function, that the place is a real place (not a template) and that the date is the date of issue (Annex V, Part A, point 10).',
+        POINTS[5].ref);
+    } else if (p.sigBlock && !p.hasDate) {
+      add(6, 'signature', 'amber',
+        'Signature block present — no date of issue found',
+        'Annex V, Part A, point 10 asks for the place and date of issue, the name, function and signature.',
+        POINTS[5].ref,
+        'DoC 缺少签署地点和日期（Annex V Part A 第 10 项）。',
+        'The place and date of issue are missing (Annex V, Part A, point 10).');
+    } else if (!p.sigBlock && p.hasDate) {
+      add(6, 'signature', 'amber',
+        '“Signed for and on behalf of” block not found',
+        'Annex V, Part A, point 10 asks for: signed for and on behalf of, place and date of issue, name, function, signature.',
+        POINTS[5].ref,
+        'DoC 缺少“Signed for and on behalf of”签署栏（地点、日期、姓名、职务、签名）。',
+        'The "Signed for and on behalf of" signature block is missing (Annex V, Part A, point 10).');
+    } else {
+      add(6, 'signature', 'amber',
+        'No signature block or date of issue found',
+        'The DoC must be signed for and on behalf of the manufacturer, with the place and date of issue, name, function and signature (Annex V, Part A, point 10).',
+        POINTS[5].ref,
+        'DoC 缺少制造商签署栏及日期（Annex V Part A 第 10 项）。',
+        'No signature block or date of issue found (Annex V, Part A, point 10).');
+    }
+
+    /* --- 7. invoice match --- */
+    var invN = normModel(invoiceModel), docN = normModel(docModel);
+    var modelMatch = 'none';
+    if (!invN && !docN) {
+      add(7, 'invoice', 'note', 'Add the invoice model to compare',
+        'Type the model on the commercial invoice (and nameplate) and the model on the DoC — the checker compares them.',
+        POINTS[6].ref);
+    } else if (!invN) {
+      add(7, 'invoice', 'note', 'Invoice model not entered',
+        'Model on the DoC: ' + docModel + '. Add the model on the invoice and nameplate to compare them.',
+        POINTS[6].ref);
+    } else if (!docN) {
+      modelMatch = 'none';
+      add(7, 'invoice', 'amber', 'No model on the DoC to compare with the invoice',
+        'The invoice shows ' + invoiceModel + ', but no model was found on the DoC. Annex V, Part A, points 1 and 5 require the product to be identified.',
+        POINTS[6].ref,
+        'DoC 上未找到型号，无法与发票（' + invoiceModel + '）核对。',
+        'No model was found on the DoC to compare with the invoice (' + invoiceModel + ').');
+    } else if (invN === docN) {
+      modelMatch = 'match';
+      add(7, 'invoice', 'pass', 'Model matches the invoice exactly — ' + docModel,
+        'Invoice: "' + invoiceModel + '" · DoC: "' + docModel + '". Check the same string on the nameplate (Art. 10(5)).',
+        POINTS[6].ref);
+    } else if (invN.indexOf(docN) >= 0 || docN.indexOf(invN) >= 0) {
+      modelMatch = 'close';
+      add(7, 'invoice', 'amber', 'Model on the DoC is not identical to the invoice',
+        'Invoice: "' + invoiceModel + '" · DoC: "' + docModel + '". The declaration must identify the machine actually placed on the market (Annex V, Part A, points 1 and 5). Ask the manufacturer to use the invoice/nameplate model, or to explain the difference in writing.',
+        POINTS[6].ref,
+        '发票型号（' + invoiceModel + '）与 DoC 型号（' + docModel + '）不完全一致，请统一为实际投放市场的型号。',
+        'The invoice model ("' + invoiceModel + '") and the DoC model ("' + docModel + '") are not identical.');
+    } else {
+      modelMatch = 'mismatch';
+      add(7, 'invoice', 'red', 'The DoC model does not match the invoice',
+        'Invoice: "' + invoiceModel + '" · DoC: "' + docModel + '". The declaration must identify the machinery actually placed on the market (Annex V, Part A, points 1 and 5), and the importer must check the manufacturer has complied (Art. 13(2)).',
+        POINTS[6].ref,
+        '发票型号（' + invoiceModel + '）与 DoC 型号（' + docModel + '）不一致，DoC 必须识别实际投放欧盟市场的机器。',
+        'The DoC model ("' + docModel + '") does not match the invoice model ("' + invoiceModel + '").');
+    }
+
+    /* --- 8. technical documentation --- */
+    if (hasTechFile) {
+      add(8, 'techFile', 'pass', 'Annex IV, Part A technical documentation — confirmed seen',
+        'You have seen the index or the file. Keep a copy with the DoC: the importer keeps the DoC and can make the technical documentation available to market surveillance on request (Art. 13(8)).',
+        POINTS[7].ref);
+    } else {
+      add(8, 'techFile', 'amber', 'Annex IV, Part A technical documentation — not confirmed',
+        'Before placing the machine on the market the manufacturer must have drawn up the Annex IV, Part A technical documentation (Art. 10(2)) and keep it, with the DoC, for at least 10 years (Art. 10(3)). The importer must be able to make it available on request (Art. 13(8)). Ask for the Annex IV, Part A index.',
+        POINTS[7].ref,
+        '尚未确认 Annex IV Part A 技术文件是否已编制（制造商应保存至少 10 年，进口商应能按要求提供）。',
+        'The Annex IV, Part A technical documentation is not confirmed (Art. 10(2), (3); Art. 13(8)).');
+    }
+
+    /* --- 9. language --- */
+    if (p.cjkRatio > 0.2) {
+      add(9, 'language', 'red', 'The DoC text is in Chinese',
+        'The declaration must be translated into the language or languages required by the Member State where the machine is placed on the market or put into service (Art. 21(2)). Ask for the DoC in that language and keep the Chinese original for reference.',
+        POINTS[8].ref,
+        'DoC 需按目的地成员国要求的语言出具译文（法规第 21(2) 条）。',
+        'The DoC must be translated into the language required by the destination Member State (Art. 21(2)).');
+    } else if (langOk) {
+      add(9, 'language', 'pass', 'DoC language confirmed for the destination Member State',
+        'The instructions and safety information must also be in a language that users easily understand (Art. 10(7)).',
+        POINTS[8].ref);
+    } else {
+      add(9, 'language', 'amber', 'Language of the DoC not confirmed',
+        'Art. 21(2): the DoC must be translated into the language(s) required by the Member State where the machine is placed on the market. The instructions and safety information must be in a language users easily understand (Art. 10(7)).',
+        POINTS[8].ref,
+        '请确认 DoC 及使用说明书已按目的地成员国要求的语言出具（法规第 21(2)、10(7) 条）。',
+        'Confirm the DoC (and instructions) are in the language required by the destination Member State (Art. 21(2); Art. 10(7)).');
+    }
+
+    /* --- 10. EU authorised representative / importer --- */
+    if (p.arChinaTrap) {
+      add(10, 'importerRP', 'red', 'A Chinese address is printed as the "EU authorised representative"',
+        'An authorised representative under Art. 12 acts for the manufacturer in the Union and is appointed by written mandate — an address in China cannot be it. Remove the entry or name a genuine representative. Your own details as importer go on the machine, its packaging or an accompanying document (Art. 13(3)).',
+        POINTS[9].ref,
+        'DoC 上写的“欧盟授权代表”地址在中国境内，这不是法规第 12 条意义上的授权代表，请删除或更正。',
+        'The "EU authorised representative" address on the DoC is in China — an Art. 12 representative acts in the Union and needs a written mandate.');
+    } else if (importerOnProduct) {
+      add(10, 'importerRP', 'pass', 'Importer details confirmed on the machine or packaging',
+        (p.arMention ? 'An authorised representative is named: optional under Art. 12 — keep the written mandate on file. ' : 'An authorised representative is optional (Art. 12); none is named. ') + 'Keep a copy of the DoC for at least 10 years (Art. 13(8)).',
+        POINTS[9].ref);
+    } else {
+      add(10, 'importerRP', 'amber', 'Importer name and address — not confirmed on the machine or packaging',
+        'Art. 13(3): the importer indicates its name, registered trade name or trade mark and postal address on the machine, or where that is not possible on its packaging or an accompanying document. An authorised representative is optional (Art. 12).',
+        POINTS[9].ref,
+        '请确认进口商名称和地址已标注在机器、包装或随附文件上（法规第 13(3) 条）。',
+        'Confirm the importer\'s name and address are on the machine, its packaging or an accompanying document (Art. 13(3)).');
+    }
+
+    /* --- notes (not scored) --- */
+    if (p.stdCount > 0 || p.has2023) {
+      add(0, 'note-standards', 'note', 'Harmonised standards under 2023/1230 — none cited in the OJ yet (31 Dec 2026)',
+        'The only list in force is Commission Implementing Decision (EU) 2023/1586, adopted under Directive 2006/42/EC (last amended by Decision (EU) 2026/2015) and repealed from 20 January 2027. A standard cited only under the Directive is not a harmonised standard for this Regulation — check the OJ on the day you place the machine on the market (Art. 20).',
+        'Art. 20; Art. 25');
+    }
+    if (nb) {
+      add(0, 'note-nando', 'note', 'Check the four-digit number in NANDO — ' + nb,
+        'About 40 bodies are notified under Regulation (EU) 2023/1230 (NANDO list generated 31 December 2026) against roughly 150 under the Directive. Confirm the number is notified for your Annex I category — not just that a number exists.',
+        'Art. 24(3); Art. 25; Annex I');
+    }
+
+    /* --- counts + verdict --- */
+    var counts = { red: 0, amber: 0, pass: 0, note: 0 };
+    for (var i = 0; i < findings.length; i++) counts[findings[i].sev]++;
+    var verdict, verdictLabel, headline, sub;
+    if (counts.red > 0) {
+      verdict = 'red'; verdictLabel = 'RED — DO NOT FILE YET';
+      headline = 'Ask the manufacturer before you place the machine on the market';
+      sub = 'Fix the red flags first. Each one is a particular of Annex V, Part A, or a duty you have as importer under Article 13(2).';
+    } else if (counts.amber > 0) {
+      verdict = 'amber'; verdictLabel = 'AMBER — ASK THE SUPPLIER';
+      headline = 'The DoC is close — some points are still unconfirmed';
+      sub = 'Send the 中文 message below and get the missing items in writing before the machine is placed on the market.';
+    } else {
+      verdict = 'green'; verdictLabel = 'GREEN — STRUCTURE OK';
+      headline = 'The DoC has the Annex V, Part A structure';
+      sub = 'The text has the required particulars and you confirmed the rest. This is not a conformity assessment: the notified body, the technical file and the machine itself still have to check out.';
+    }
+
+    return {
+      verdict: verdict, verdictLabel: verdictLabel, headline: headline, sub: sub,
+      counts: counts, findings: findings,
+      meta: {
+        category: category, module: module, nb: nb, modelMatch: modelMatch,
+        docModel: docModel, invoiceModel: invoiceModel, chars: p.chars
+      },
+      parsed: p
+    };
+  }
+
+  /* ---------- message builder (中文 + English) ---------- */
+  function trimOr(v, d) { var s = str(v).trim(); return s || d; }
+
+  var TEN_ZH = [
+    '产品、型式、型号、批次或序列号；',
+    '制造商名称和地址（如有授权代表，一并写明）；',
+    '永久安装在建筑物或结构物内的起重机械：安装地点地址（如适用）；',
+    '“本符合性声明由制造商全权负责出具（This declaration of conformity is issued under the sole responsibility of the manufacturer.）”；',
+    '声明标的（可追溯的识别信息，必要时附清晰彩色图片）；',
+    '所符合的欧盟协调立法：Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023, p. 1)；',
+    '所采用的协调标准（含 OJ 引用日期）或其他技术规范（含日期）；部分采用的，注明适用部分；',
+    '如适用：公告机构名称、4 位编号、EU 型式检验（Module B）证书编号，及后续程序（Module C / G / H）；',
+    '如适用：内部生产控制（Module A）；',
+    '签署地点和日期、姓名、职务、签名。'
+  ];
+  var TEN_EN = [
+    'the machinery or related product — product, type, model, batch or serial number;',
+    'name and address of the manufacturer and, where applicable, its authorised representative;',
+    'for lifting machinery permanently installed in a building or structure: the address of the place of installation (where applicable);',
+    '"This declaration of conformity is issued under the sole responsibility of the manufacturer.";',
+    'the object of the declaration — identification allowing traceability (a colour image where necessary);',
+    'the Union harmonisation legislation: Regulation (EU) 2023/1230 (OJ L 165, 29.6.2023, p. 1);',
+    'the harmonised standards applied (with the date of the OJ publication of the reference) or other technical specifications (with their date), stating which parts were applied where partial;',
+    'where applicable: the notified body name, its four-digit number, the EU type-examination (Module B) certificate reference and the procedure that follows (Module C / G / H);',
+    'where applicable: internal production control (Module A);',
+    'place and date of issue, name, function, signature.'
+  ];
+  var CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+
+  function buildMessage(result, opts) {
+    opts = opts || {};
+    if (!result || result.verdict === 'neutral') return { zh: '', en: '' };
+    var zhImp = trimOr(opts.importer, '【欧盟进口商名称】');
+    var enImp = trimOr(opts.importer, '[EU importer name]');
+    var model = trimOr(opts.model || (result.meta && result.meta.docModel) || (result.meta && result.meta.invoiceModel), '');
+    var zhProd = trimOr(opts.product, model ? model : '【产品名称 / 型号】');
+    var enProd = trimOr(opts.product, model ? model : '[machine · model]');
+    var zhSup = trimOr(opts.supplier, '【供应商联系人】');
+    var enSup = trimOr(opts.supplier, '[supplier contact]');
+    var zhDl = trimOr(opts.deadline, '【回复期限】');
+    var enDl = trimOr(opts.deadline, '[reply date]');
+
+    var issues = [];
+    for (var i = 0; i < result.findings.length; i++) {
+      var f = result.findings[i];
+      if (f.sev !== 'red' && f.sev !== 'amber') continue;
+      if (!f.zh && !f.en) continue;
+      issues.push(f);
+    }
+
+    var zh, en;
+    if (result.verdict === 'green') {
+      zh = [
+        '【欧盟机械法规 (EU) 2023/1230 — EU 符合性声明（DoC）确认】', '',
+        zhSup + '：', '',
+        '您好。我们已审核了 ' + zhProd + ' 的 EU 符合性声明（DoC），其结构符合 Regulation (EU) 2023/1230 Annex V, Part A 的要求。',
+        '',
+        '为完成进口前的文件核对，请再书面确认以下事项：',
+        '1. 该 DoC 已按目的地成员国要求的语言出具；',
+        '2. Annex IV, Part A 技术文件（含目录）已编制完成，并自投放市场之日起保存至少 10 年；',
+        '3. 铭牌和商业发票上的型号与 DoC 完全一致；',
+        '4. 如适用：公告机构（Notified Body）名称、4 位编号及证书编号；',
+        '5. 该 DoC 依据 Regulation (EU) 2023/1230（2027年1月20日起适用，无过渡期）出具。', '',
+        '请于 ' + zhDl + ' 前回复。谢谢！', zhImp
+      ].join('\n');
+      en = [
+        '[EU Machinery Regulation (EU) 2023/1230 — EU declaration of conformity check]', '',
+        enSup + ':', '',
+        'Hello, we have reviewed the EU declaration of conformity for ' + enProd + '. Its structure follows Annex V, Part A of Regulation (EU) 2023/1230.',
+        '',
+        'Before we place the machine on the EU market, please confirm in writing:',
+        '1. the DoC is in the language required by the destination Member State;',
+        '2. the Annex IV, Part A technical documentation (with its index) has been drawn up and is kept for at least 10 years after placing on the market;',
+        '3. the model on the nameplate and the commercial invoice is identical to the DoC;',
+        '4. where applicable: the notified body name, its four-digit number and the certificate reference;',
+        '5. the DoC is issued under Regulation (EU) 2023/1230 (applies from 20 January 2027, no transition period).', '',
+        'Please reply by ' + enDl + '. Thank you.', enImp
+      ].join('\n');
+      return { zh: zh, en: en };
+    }
+
+    zh = ['【欧盟机械法规 (EU) 2023/1230 — EU 符合性声明（DoC）补充请求】', '',
+      zhSup + '：', '',
+      '您好。我们正在核对 ' + zhProd + ' 的出口文件。法规 (EU) 2023/1230 将于 2027年1月20日 起适用，没有过渡期；自该日期起投放欧盟市场的机器，必须随附由制造商签署、符合 Annex V, Part A 的 EU 符合性声明（EU Declaration of Conformity）。', '',
+      '目前这份文件存在以下问题，需要贵司作为制造商补充或更正：'];
+    for (var a = 0; a < issues.length; a++) zh.push((a + 1) + '. ' + (issues[a].zh || issues[a].en));
+    zh.push('', '请重新提供一份完整的 EU 符合性声明（Annex V, Part A），并包含以下 10 项：');
+    for (var b = 0; b < TEN_ZH.length; b++) zh.push(CIRCLED[b] + ' ' + TEN_ZH[b]);
+    zh.push('', '另请一并提供：Annex IV, Part A 技术文件目录；目的地成员国语言版本的 DoC；以及铭牌/发票型号与 DoC 一致的说明。', '', '请于 ' + zhDl + ' 前回复。谢谢！', zhImp);
+
+    en = ['[EU Machinery Regulation (EU) 2023/1230 — EU declaration of conformity: request for completion]', '',
+      enSup + ':', '',
+      'Hello, we are checking the export documents for ' + enProd + '. Regulation (EU) 2023/1230 applies from 20 January 2027 with no transition period: machinery placed on the EU market from that date must be accompanied by an EU declaration of conformity drawn up and signed by the manufacturer in the Annex V, Part A format.', '',
+      'This document has the following issues that need to be completed or corrected by you as the manufacturer:'];
+    for (var c = 0; c < issues.length; c++) en.push((c + 1) + '. ' + (issues[c].en || issues[c].zh));
+    en.push('', 'Please send a complete EU declaration of conformity (Annex V, Part A) containing the ten particulars:');
+    for (var d = 0; d < TEN_EN.length; d++) en.push('(' + (d + 1) + ') ' + TEN_EN[d]);
+    en.push('', 'Please also send the Annex IV, Part A technical documentation index, the DoC in the language required by the destination Member State, and confirmation that the nameplate / invoice model matches the DoC.', '', 'Please reply by ' + enDl + '. Thank you.', enImp);
+
+    return { zh: zh.join('\n'), en: en.join('\n') };
+  }
+
+  /* ---------- transition check ---------- */
+  function transition(dateStr) {
+    var s = str(dateStr);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      return { state: 'unknown', title: 'Pick a date', body: 'Enter the date the machine is first made available in the Union.' };
+    }
+    if (s < APPLICATION_DATE) {
+      return {
+        state: 'legacy',
+        title: 'Before 20 Jan 2027 — Directive 2006/42/EC',
+        body: 'A machine placed on the EU market on this date in conformity with Directive 2006/42/EC may continue to be made available (Art. 52(1)). The Directive is repealed with effect from 20 January 2027 (Art. 51(2)) — if placing slips past that date, the Annex V, Part A DoC under Regulation (EU) 2023/1230 applies.'
+      };
+    }
+    return {
+      state: 'new',
+      title: 'From 20 Jan 2027 — Regulation (EU) 2023/1230, no transition',
+      body: 'Regulation (EU) 2023/1230 applies from 20 January 2027 (Art. 54). The machine needs the Annex V, Part A DoC, the Annex IV, Part A technical documentation (Art. 10(2)) and, for an Annex I category, a notified body notified under this Regulation (Art. 25(2), (3)).'
+    };
+  }
+
+  /* ---------- samples ---------- */
+  var SAMPLES = {
+    legacy: {
+      label: '2006/42 DoC only',
+      input: { category: 'none', module: 'A', nbNumber: '', docModel: 'EB-320', invoiceModel: 'EB-320', hasTechFile: false, langOk: false, importerOnProduct: false },
+      text: [
+        'EC DECLARATION OF CONFORMITY', '',
+        'We, Foshan Ruide Machinery Co., Ltd., No. 18 Xingye Road, Shunde District, Foshan, Guangdong, China, declare under our sole responsibility that the machinery:', '',
+        'Product: Automatic edge-banding machine',
+        'Model: EB-320',
+        'Serial No.: 2026-0417', '',
+        'is in conformity with Directive 2006/42/EC of the European Parliament and of the Council of 17 May 2006 on machinery.', '',
+        'Harmonised standards applied: EN ISO 12100:2010, EN 60204-1:2018.', '',
+        'Signed for and on behalf of: Foshan Ruide Machinery Co., Ltd.',
+        'Place and date: Foshan, 20 May 2026',
+        'Name, function: Chen Hao, Export Manager',
+        'Signature: Chen Hao'
+      ].join('\n')
+    },
+    cecert: {
+      label: 'Lab "CE certificate"',
+      input: { category: 'A', module: 'A', nbNumber: '', docModel: '', invoiceModel: 'VF-520', hasTechFile: false, langOk: false, importerOnProduct: false },
+      text: [
+        'CERTIFICATE OF CONFORMITY', '',
+        'Certificate No.: CTT-2026-0812',
+        'Applicant: Foshan Borui Machinery Equipment Co., Ltd.',
+        'Address: No. 6 Jinsha Road, Nanhai District, Foshan, Guangdong, China',
+        'Product: Vehicle servicing lift',
+        'Model: VF-520', '',
+        'This is to certify that the above product has been tested and found to comply with the applicable requirements of Directive 2006/42/EC.', '',
+        'Test report: CTT-2026-0812-R1',
+        'Issued by: Guangdong CCTT Testing Technology Co., Ltd.',
+        'Date of issue: 12 November 2026'
+      ].join('\n')
+    },
+    annexa: {
+      label: 'Annex I Part A · no NB number',
+      input: { category: 'A', module: 'A', nbNumber: '', docModel: 'VF-520', invoiceModel: 'VF-520', hasTechFile: true, langOk: true, importerOnProduct: true },
+      text: [
+        'EU DECLARATION OF CONFORMITY', '',
+        'This declaration of conformity is issued under the sole responsibility of the manufacturer.', '',
+        '1. Machinery: Vehicle servicing lift, Model VF-520, Serial No. VL-2026-0148',
+        '2. Manufacturer: Foshan Borui Machinery Equipment Co., Ltd., No. 6 Jinsha Road, Nanhai District, Foshan, Guangdong, China',
+        '4. Object of the declaration: Vehicle servicing lift VF-520, 4.5 t two-post lift',
+        '6. This declaration of conformity is issued under Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 (OJ L 165, 29.6.2023, p. 1).',
+        '7. Harmonised standards applied: EN ISO 12100:2010 (OJ L 194, 2.8.2023), EN 1493:2022 (OJ L 194, 2.8.2023).',
+        '9. Conformity assessment procedure: internal production control (Module A).', '',
+        'Signed for and on behalf of: Foshan Borui Machinery Equipment Co., Ltd.',
+        'Place and date of issue: Foshan, 10 December 2026',
+        'Name, function: Li Wei, Export Manager',
+        'Signature: Li Wei'
+      ].join('\n')
+    },
+    clean: {
+      label: 'Clean 2023/1230 DoC',
+      input: { category: 'none', module: 'A', nbNumber: '', docModel: 'FPE-40', invoiceModel: 'FPE-40', hasTechFile: true, langOk: true, importerOnProduct: true },
+      text: [
+        'EU DECLARATION OF CONFORMITY', '',
+        'This declaration of conformity is issued under the sole responsibility of the manufacturer.', '',
+        'The machinery or related product: Hydraulic pipe-bending machine',
+        'Product, type, model, batch or serial number: FPE-40, Serial No. HB26-0391',
+        'Name and address of the manufacturer: Zhejiang Hengli Machinery Co., Ltd., No. 77 Kaiyuan Road, Huzhou, Zhejiang, China',
+        'Object of the declaration: Hydraulic pipe-bending machine FPE-40 (colour image on page 2)', '',
+        'This declaration of conformity is issued under Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 (OJ L 165, 29.6.2023, p. 1).', '',
+        'Harmonised standards applied: EN ISO 12100:2010 (OJ L 194, 2.8.2023), EN 60204-1:2018 (OJ L 194, 2.8.2023).',
+        'Conformity assessment procedure: internal production control (Module A).', '',
+        'Signed for and on behalf of: Zhejiang Hengli Machinery Co., Ltd.',
+        'Place and date of issue: Huzhou, 8 December 2026',
+        'Name, function: Zhang Min, Quality Manager',
+        'Signature: Zhang Min'
+      ].join('\n')
+    },
+    rp: {
+      label: 'China address as "EU rep"',
+      input: { category: 'none', module: 'A', nbNumber: '', docModel: 'BC-500', invoiceModel: 'BC-550', hasTechFile: false, langOk: false, importerOnProduct: false },
+      text: [
+        'EU DECLARATION OF CONFORMITY', '',
+        'This declaration of conformity is issued under the sole responsibility of the manufacturer.', '',
+        'Product: Benchtop CNC milling machine',
+        'Model: BC-500',
+        'Serial No.: 26-1187',
+        'Manufacturer: Jiangsu Taihe Machine Tool Co., Ltd., No. 9 Changjiang Road, Nantong, Jiangsu, China', '',
+        'EU Authorised Representative: Nantong Taihe International Trade Co., Ltd.',
+        'Address: Room 1203, Building A, No. 9 Changjiang Road, Nantong, Jiangsu, China', '',
+        'This declaration of conformity is issued under Regulation (EU) 2023/1230.', '',
+        'Harmonised standards applied: EN ISO 12100:2010, EN 60204-1:2018.', '',
+        'Signed for and on behalf of: Jiangsu Taihe Machine Tool Co., Ltd.',
+        'Place and date of issue: Nantong, 2 December 2026',
+        'Name, function: Xu Lei, Manager',
+        'Signature: Xu Lei'
+      ].join('\n')
+    },
+    partb: {
+      label: 'Part B saw · Module A',
+      input: { category: 'B', module: 'A', nbNumber: '', docModel: 'MJ-6132', invoiceModel: 'MJ-6132', hasTechFile: false, langOk: true, importerOnProduct: true },
+      text: [
+        'EU DECLARATION OF CONFORMITY', '',
+        'This declaration of conformity is issued under the sole responsibility of the manufacturer.', '',
+        '1. Machinery: Manual panel saw, Model MJ-6132, Serial No. PS-2026-2210',
+        '2. Manufacturer: Qingdao Hongyuan Woodworking Machinery Co., Ltd., No. 55 Huaihe East Road, Huangdao District, Qingdao, Shandong, China',
+        '6. Regulation (EU) 2023/1230 of the European Parliament and of the Council of 14 June 2023 (OJ L 165, 29.6.2023, p. 1)',
+        '7. Harmonised standards applied: EN ISO 19085-1:2022, EN ISO 19085-5:2024',
+        '9. Conformity assessment procedure: internal production control (Module A).', '',
+        'Signed for and on behalf of: Qingdao Hongyuan Woodworking Machinery Co., Ltd.',
+        'Place and date of issue: Qingdao, 1 December 2026',
+        'Name, function: Liu Gang, Export Director',
+        'Signature: Liu Gang'
+      ].join('\n')
+    }
+  };
+
+  /* ---------- self-test ---------- */
+  function selfTest() {
+    var checks = [];
+    function t(name, cond, info) { checks.push({ name: name, pass: !!cond, info: info == null ? '' : String(info) }); }
+    function run(id, over) {
+      var s = SAMPLES[id];
+      var inp = {}; for (var k in s.input) inp[k] = s.input[k];
+      inp.text = s.text;
+      if (over) for (var j in over) inp[j] = over[j];
+      return evaluate(inp);
+    }
+
+    var r;
+    r = run('legacy');
+    t('legacy → RED', r.verdict === 'red', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('legacy → cites 2006/42 only flagged', r.findings.some(function (f) { return f.id === 'regulation' && f.sev === 'red' && /2006\/42/.test(f.title); }));
+    t('legacy → standards without OJ date = amber', r.findings.some(function (f) { return f.id === 'standards' && f.sev === 'amber'; }));
+
+    r = run('cecert');
+    t('ce certificate → RED, ce-cert global flag', r.verdict === 'red' && r.findings.some(function (f) { return f.id === 'cecert' && f.sev === 'red'; }));
+    t('ce certificate → Annex I Part A on Module A = RED', r.findings.some(function (f) { return f.id === 'notifiedBody' && f.sev === 'red'; }));
+
+    r = run('annexa');
+    t('annexa (Module A, Part A) → RED at notifiedBody', r.verdict === 'red' && r.findings.some(function (f) { return f.id === 'notifiedBody' && f.sev === 'red'; }), JSON.stringify(r.counts));
+    t('annexa → regulation pass', r.findings.some(function (f) { return f.id === 'regulation' && f.sev === 'pass'; }));
+    t('annexa → standards with OJ date pass', r.findings.some(function (f) { return f.id === 'standards' && f.sev === 'pass'; }));
+
+    r = run('annexa', { module: 'BC', nbNumber: '1370' });
+    t('annexa + Module BC + NB 1370 → notifiedBody pass, verdict green', r.findings.some(function (f) { return f.id === 'notifiedBody' && f.sev === 'pass'; }) && r.verdict === 'green', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('annexa + NB → NANDO note', r.findings.some(function (f) { return f.id === 'note-nando' && f.sev === 'note'; }));
+
+    r = run('annexa', { module: 'BC', nbNumber: '' });
+    t('annexa + Module BC, no NB number → RED', r.findings.some(function (f) { return f.id === 'notifiedBody' && f.sev === 'red'; }));
+
+    r = run('clean');
+    t('clean → GREEN', r.verdict === 'green', r.verdict + ' ' + JSON.stringify(r.counts));
+    t('clean → 10 scored items all pass', r.findings.filter(function (f) { return f.no >= 1 && f.no <= 10 && f.sev === 'pass'; }).length === 10);
+    t('clean → one note (standards OJ)', r.findings.some(function (f) { return f.id === 'note-standards' && f.sev === 'note'; }));
+
+    r = run('rp');
+    t('rp → RED (China address as EU rep)', r.findings.some(function (f) { return f.id === 'importerRP' && f.sev === 'red' && /Chinese address/.test(f.title); }));
+    t('rp → invoice mismatch RED (BC-550 vs BC-500)', r.findings.some(function (f) { return f.id === 'invoice' && f.sev === 'red'; }));
+    t('rp → standards amber', r.findings.some(function (f) { return f.id === 'standards' && f.sev === 'amber'; }));
+
+    r = run('partb');
+    t('partb (Module A) → AMBER', r.verdict === 'amber' && r.findings.some(function (f) { return f.id === 'notifiedBody' && f.sev === 'amber'; }), r.verdict);
+
+    r = run('clean', { invoiceModel: 'SPM-FPE-40' });
+    t('model close (SPM-FPE-40 vs FPE-40) → amber, not red', r.findings.some(function (f) { return f.id === 'invoice' && f.sev === 'amber'; }));
+
+    r = run('clean', { text: SAMPLES.clean.text.replace(/[\s\S]*/, '符合性声明\n制造商：浙江恒力机械有限公司\n型号：FPE-40\n本声明由制造商全权负责出具。\n依据 Regulation (EU) 2023/1230。\nEN ISO 12100:2010 (OJ L 194, 2.8.2023)\n签署地点和日期：湖州，2026年12月8日\n签名：张敏') });
+    t('Chinese-language DoC → language RED', r.findings.some(function (f) { return f.id === 'language' && f.sev === 'red'; }));
+
+    r = evaluate({ text: '   ', category: 'none', module: 'A' });
+    t('empty → neutral, no findings', r.verdict === 'neutral' && r.findings.length === 0);
+
+    r = run('clean');
+    var msg = buildMessage(r, { importer: 'Nordwind GmbH', product: 'pipe bender FPE-40', supplier: '张经理', deadline: '15 January 2027' });
+    t('green message: 中文 confirmation with placeholders filled', msg.zh.indexOf('Nordwind GmbH') >= 0 && msg.zh.indexOf('张经理') >= 0 && msg.zh.indexOf('Annex V, Part A') >= 0);
+    t('green message: English present', msg.en.indexOf('Nordwind GmbH') >= 0 && msg.en.indexOf('15 January 2027') >= 0);
+    r = run('legacy');
+    msg = buildMessage(r, {});
+    t('red message: lists issues + ten particulars in 中文', msg.zh.indexOf('1. ') >= 0 && msg.zh.indexOf('⑦') >= 0 && msg.zh.indexOf('【欧盟进口商名称】') >= 0 && msg.zh.indexOf('2027年1月20日') >= 0);
+    t('red message: English lists (1)-(10)', msg.en.indexOf('(10)') >= 0 && msg.en.indexOf('Regulation (EU) 2023/1230') >= 0);
+    t('neutral message empty', buildMessage(evaluate({ text: '' }), {}).zh === '');
+
+    t('transition before date → legacy', transition('2027-01-19').state === 'legacy');
+    t('transition on date → new', transition('2027-01-20').state === 'new');
+    t('transition bad date → unknown', transition('').state === 'unknown');
+
+    var pass = 0; for (var q = 0; q < checks.length; q++) if (checks[q].pass) pass++;
+    return { pass: pass, total: checks.length, checks: checks };
+  }
+
+  var api = {
+    APPLICATION_DATE: APPLICATION_DATE,
+    POINTS: POINTS,
+    SAMPLES: SAMPLES,
+    parseDoc: parseDoc,
+    evaluate: evaluate,
+    buildMessage: buildMessage,
+    transition: transition,
+    selfTest: selfTest,
+    normModel: normModel
+  };
+  root.MachineryCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
+/* CORE-END */
+
+</script>
+<script>
+/* RosyBloom Studio · EU Machinery 2027 DoC Checker — UI wiring (no network). */
+(function () {
+  'use strict';
+  var C = window.MachineryCore;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  var CAT_LABEL = { none: 'Not Annex I · Module A', A: 'Annex I · Part A', B: 'Annex I · Part B', unsure: 'Annex I category ?' };
+  var MOD_LABEL = { A: 'Module A', BC: 'Module B+C', G: 'Module G', H: 'Module H', unsure: 'Module ?' };
+  var TAG = { red: 'RED', amber: 'AMBER', pass: 'PASS', note: 'NOTE' };
+
+  var activeSample = null;
+  var lastResult = null;
+  var lastInput = null;
+  var listeners = [];
+
+  function readInput() {
+    return {
+      text: $('docText').value,
+      category: $('category').value,
+      module: $('module').value,
+      nbNumber: $('nbNumber').value,
+      docModel: $('docModel').value,
+      invoiceModel: $('invModel').value,
+      hasTechFile: $('hasTechFile').checked,
+      langOk: $('langOk').checked,
+      importerOnProduct: $('importerOnProduct').checked
+    };
+  }
+  function readOpts(res) {
+    var m = res && res.meta ? (res.meta.docModel || res.meta.invoiceModel || '') : '';
+    return {
+      importer: $('f-importer').value,
+      product: $('f-product').value,
+      supplier: $('f-supplier').value,
+      deadline: $('f-deadline').value,
+      model: m
+    };
+  }
+
+  /* ---------- summary hook for a future Resend lead capture (no network here) ---------- */
+  function buildSummary() {
+    if (!lastResult) return null;
+    var r = lastResult, inp = lastInput || {};
+    var fs = [];
+    ['red', 'amber', 'pass'].forEach(function (sev) {
+      var mapped = sev === 'red' ? 'stop' : (sev === 'amber' ? 'ask' : 'pass');
+      for (var i = 0; i < r.findings.length; i++) {
+        var f = r.findings[i];
+        if (f.sev === sev && fs.length < 8) fs.push({ sev: mapped, title: f.title });
+      }
+    });
+    return {
+      verdict: r.verdict,
+      verdictLabel: r.verdictLabel,
+      headline: r.headline,
+      counts: { red: r.counts.red, amber: r.counts.amber, pass: r.counts.pass, note: r.counts.note },
+      findings: fs,
+      machinery: {
+        category: r.meta.category,
+        module: r.meta.module,
+        nbNumber: r.meta.nb || '',
+        modelMatch: r.meta.modelMatch,
+        hasTechFile: !!inp.hasTechFile,
+        langOk: !!inp.langOk,
+        importerOnProduct: !!inp.importerOnProduct,
+        cites2023: !!(r.parsed && r.parsed.has2023),
+        cites2006: !!(r.parsed && r.parsed.has2006),
+        standardsCount: r.parsed ? r.parsed.stdCount : 0,
+        chars: r.parsed ? r.parsed.chars : 0
+      }
+    };
+  }
+  function nothingToSend(sum) {
+    sum = sum || buildSummary();
+    if (!sum || sum.verdict === 'neutral' || sum.verdict === '') return true;
+    return (sum.counts.red + sum.counts.amber + sum.counts.pass) === 0;
+  }
+
+  window.__leadReport = {
+    tool: 'machinery',
+    version: 'machinery-doc-v1',
+    buildSummary: buildSummary,
+    nothingToSend: nothingToSend,
+    getSummary: function () { return buildSummary(); },
+    subscribe: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      listeners.push(fn);
+      try { fn(buildSummary()); } catch (e) {}
+      return function () { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); };
+    }
+  };
+
+  function notifyLead() {
+    var sum = buildSummary();
+    for (var i = 0; i < listeners.length; i++) { try { listeners[i](sum); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('leadreport:change', { detail: sum })); } catch (e2) {}
+  }
+
+  /* ---------- render ---------- */
+  function render(result) {
+    lastResult = result;
+
+    /* verdict block */
+    var v = document.querySelector('#resultBody .verdict');
+    v.className = 'verdict v-' + result.verdict;
+    v.querySelector('.v-tag').textContent = result.verdictLabel;
+    v.querySelector('.v-title').textContent = result.headline;
+    v.querySelector('.v-sub').textContent = result.sub;
+    var cw = v.querySelector('.v-counts');
+    cw.textContent = '';
+    var cnt = result.counts;
+    cw.appendChild(el('span', 'c ' + (cnt.red ? 'c-red' : 'c-note'), cnt.red + ' RED'));
+    cw.appendChild(el('span', 'c ' + (cnt.amber ? 'c-amber' : 'c-note'), cnt.amber + ' AMBER'));
+    cw.appendChild(el('span', 'c ' + (cnt.pass ? 'c-ok' : 'c-note'), cnt.pass + ' PASS'));
+    cw.appendChild(el('span', 'c c-note', cnt.note + ' NOTE'));
+
+    /* meta chips */
+    var meta = $('meta');
+    meta.textContent = '';
+    if (result.verdict === 'neutral') {
+      meta.appendChild(el('span', 'mchip', 'No text yet'));
+    } else {
+      meta.appendChild(el('span', 'mchip', CAT_LABEL[result.meta.category] || result.meta.category));
+      meta.appendChild(el('span', 'mchip', MOD_LABEL[result.meta.module] || result.meta.module));
+      if (result.meta.nb) meta.appendChild(el('span', 'mchip', 'NB ' + result.meta.nb));
+      var mm = result.meta.modelMatch;
+      if (mm === 'match') meta.appendChild(el('span', 'mchip ok', 'Model: exact match'));
+      else if (mm === 'close') meta.appendChild(el('span', 'mchip', 'Model: close, not identical'));
+      else if (mm === 'mismatch') meta.appendChild(el('span', 'mchip warn', 'Model: mismatch'));
+      else meta.appendChild(el('span', 'mchip', 'Model: not compared'));
+      meta.appendChild(el('span', 'mchip', (result.meta.chars || 0) + ' chars read'));
+    }
+
+    /* anatomy ring */
+    var nodes = $('anatNodes');
+    while (nodes.firstChild) nodes.removeChild(nodes.firstChild);
+    var byNo = {};
+    for (var i = 0; i < result.findings.length; i++) { if (result.findings[i].no >= 1) byNo[result.findings[i].no] = result.findings[i]; }
+    for (var n = 1; n <= 10; n++) {
+      var f = byNo[n];
+      var sev = f ? f.sev : 'note';
+      var ang = (-90 + (n - 1) * 36) * Math.PI / 180;
+      var cx = 215 + 125 * Math.cos(ang), cy = 180 + 125 * Math.sin(ang);
+      var g = svgEl('g', { 'class': 'node n-' + sev, 'transform': 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')' });
+      g.appendChild(svgEl('circle', { r: '13' }));
+      var tx = svgEl('text', { y: '3.6' });
+      tx.textContent = String(n);
+      g.appendChild(tx);
+      var titleEl = svgEl('title', {});
+      titleEl.textContent = n + '. ' + (f ? (TAG[f.sev] + ' — ' + f.title) : 'NOTE');
+      g.appendChild(titleEl);
+      nodes.appendChild(g);
+    }
+    var av = $('anatVerdict');
+    av.textContent = result.verdict === 'red' ? 'RED' : result.verdict === 'amber' ? 'AMBER' : result.verdict === 'green' ? 'OK' : '—';
+    av.setAttribute('fill', result.verdict === 'red' ? '#9D2C20' : result.verdict === 'amber' ? '#8A6118' : result.verdict === 'green' ? '#2F5B3C' : '#6E6B62');
+
+    /* findings */
+    var list = $('findings');
+    list.textContent = '';
+    if (result.verdict === 'neutral') {
+      var li0 = el('li', 'finding lv-note');
+      li0.appendChild(el('span', 'ftag', 'NOTE'));
+      var fb0 = el('div', 'fbody');
+      fb0.appendChild(el('b', null, 'No DoC yet'));
+      fb0.appendChild(el('p', null, 'Paste the text of the EU declaration of conformity on the left, or press one of the examples to see how the check behaves.'));
+      li0.appendChild(fb0);
+      list.appendChild(li0);
+      $('findingsNote').textContent = 'in Annex V, Part A order';
+    } else {
+      for (var k = 0; k < result.findings.length; k++) {
+        var ff = result.findings[k];
+        var li = el('li', 'finding lv-' + ff.sev);
+        li.appendChild(el('span', 'ftag', TAG[ff.sev]));
+        var fb = el('div', 'fbody');
+        var b = el('b');
+        if (ff.no >= 1) b.appendChild(el('span', 'pnum', ff.no + '.'));
+        b.appendChild(document.createTextNode(ff.title));
+        fb.appendChild(b);
+        fb.appendChild(el('p', null, ff.detail));
+        if (ff.ref) fb.appendChild(el('code', 'fref', ff.ref));
+        li.appendChild(fb);
+        list.appendChild(li);
+      }
+      $('findingsNote').textContent = result.counts.red + ' red · ' + result.counts.amber + ' amber · ' + result.counts.pass + ' pass · ' + result.counts.note + ' note';
+    }
+
+    /* messages */
+    var msgs = C.buildMessage(result, readOpts(result));
+    var zh = $('zh-msg'), en = $('en-msg');
+    if (msgs.zh) {
+      zh.textContent = msgs.zh; en.textContent = msgs.en;
+      $('copyZh').disabled = false; $('copyEn').disabled = false;
+      $('msgMeta').textContent = result.verdict === 'green'
+        ? 'Confirmation message · ready to send'
+        : 'Built from ' + result.counts.red + ' red · ' + result.counts.amber + ' amber findings';
+    } else {
+      zh.textContent = 'Paste a DoC on the left (or load an example) — the 中文 message is built from the check.';
+      en.textContent = 'Paste a DoC on the left (or load an example) — the English message is built from the check.';
+      $('copyZh').disabled = true; $('copyEn').disabled = true;
+      $('msgMeta').textContent = 'Waiting for a DoC';
+    }
+
+    notifyLead();
+  }
+
+  function run() {
+    lastInput = readInput();
+    var result = C.evaluate(lastInput);
+    render(result);
+  }
+
+  /* ---------- copy ---------- */
+  function copyWithFeedback(text, btn) {
+    if (!text) return;
+    var orig = btn.getAttribute('data-orig') || btn.textContent;
+    btn.setAttribute('data-orig', orig);
+    function done(ok) {
+      btn.classList.toggle('copied', !!ok);
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text';
+      window.setTimeout(function () { btn.classList.remove('copied'); btn.textContent = orig; }, 1800);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- samples ---------- */
+  function markChip(id) {
+    var chips = document.querySelectorAll('#samples .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-sample') === id);
+    activeSample = id;
+  }
+  function applySample(id) {
+    var s = C.SAMPLES[id];
+    if (!s) return;
+    $('docText').value = s.text;
+    $('category').value = s.input.category;
+    $('module').value = s.input.module;
+    $('nbNumber').value = s.input.nbNumber || '';
+    $('docModel').value = s.input.docModel || '';
+    $('invModel').value = s.input.invoiceModel || '';
+    $('hasTechFile').checked = !!s.input.hasTechFile;
+    $('langOk').checked = !!s.input.langOk;
+    $('importerOnProduct').checked = !!s.input.importerOnProduct;
+    markChip(id);
+    run();
+  }
+  function clearDoc() {
+    $('docText').value = '';
+    markChip(null);
+    run();
+  }
+
+  /* ---------- transition widget ---------- */
+  function renderPlace() {
+    var r = C.transition($('placeDate').value);
+    var out = $('placeOut');
+    out.className = r.state === 'legacy' ? 'tc-legacy' : (r.state === 'new' ? 'tc-new' : '');
+    out.textContent = '';
+    out.appendChild(el('b', null, r.title));
+    out.appendChild(document.createTextNode(r.body));
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(which) {
+    var zhTab = $('tab-zh'), enTab = $('tab-en');
+    zhTab.classList.toggle('on', which === 'zh');
+    enTab.classList.toggle('on', which === 'en');
+    zhTab.setAttribute('aria-selected', which === 'zh' ? 'true' : 'false');
+    enTab.setAttribute('aria-selected', which === 'en' ? 'true' : 'false');
+    $('zh-msg').hidden = which !== 'zh';
+    $('en-msg').hidden = which !== 'en';
+  }
+
+  /* ---------- day counter ---------- */
+  function renderDDay() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = Date.UTC(2027, 0, 20);
+    var d = Math.round((target - today) / 86400000);
+    $('ddays').textContent = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : 'DAY +' + (-d));
+  }
+
+  /* ---------- wire ---------- */
+  function init() {
+    var ids = ['docText', 'category', 'module', 'nbNumber', 'docModel', 'invModel', 'hasTechFile', 'langOk', 'importerOnProduct', 'f-importer', 'f-product', 'f-supplier', 'f-deadline'];
+    ids.forEach(function (id) {
+      var n = $(id);
+      if (!n) return;
+      n.addEventListener('input', function () { if (id === 'docText') markChip(null); run(); });
+      n.addEventListener('change', function () { if (id === 'category' || id === 'module') run(); });
+    });
+    var nb = $('nbNumber');
+    nb.addEventListener('input', function () { nb.value = nb.value.replace(/\D/g, '').slice(0, 4); });
+
+    var chips = document.querySelectorAll('#samples .chip');
+    for (var i = 0; i < chips.length; i++) {
+      (function (chip) {
+        chip.addEventListener('click', function () { applySample(chip.getAttribute('data-sample')); });
+      })(chips[i]);
+    }
+    $('clearDoc').addEventListener('click', clearDoc);
+    $('copyZh').addEventListener('click', function () { copyWithFeedback($('zh-msg').textContent, this); });
+    $('copyEn').addEventListener('click', function () { copyWithFeedback($('en-msg').textContent, this); });
+    $('tab-zh').addEventListener('click', function () { setTab('zh'); });
+    $('tab-en').addEventListener('click', function () { setTab('en'); });
+    $('placeDate').addEventListener('input', renderPlace);
+    $('placeDate').addEventListener('change', renderPlace);
+
+    renderDDay();
+    renderPlace();
+    run();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
