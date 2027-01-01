@@ -127,6 +127,15 @@
     .res dt{margin-top:6px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* pre-checkout friction block (added 2027-01-01) */
+  .pp{margin:22px 0 0;border:1px solid var(--rule-strong);border-left:3px solid var(--accent);background:var(--fill);padding:16px 20px 14px}
+  .pp .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .pp h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.012em;color:var(--ink);margin:0 0 6px}
+  .pp p{font-size:13.5px;line-height:1.62;color:var(--soft);margin:0 0 7px;max-width:94ch}
+  .pp p:last-child{margin-bottom:0}
+  .pp .go{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:2px;margin:2px 18px 0 0}
+  .pp .go:hover{color:var(--accent-deep)}
+  .pp .meta{font-size:11.5px;line-height:1.5;color:var(--muted)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CosIng Watch","url":"https://rosybloomstudio.com/cosing-watch/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"19","priceCurrency":"USD","description":"$19 per month or $149 per year"},{"@type":"Offer","name":"Team","price":"49","priceCurrency":"USD","description":"$49 per month or $390 per year"}],"description":"Free EU CosIng Annex II-VI ingredient lookup and public change log; watchlist change alerts on the Pro and Team plans.","publisher":{"@type":"Organization","name":"RosyBloom Studio"}}
@@ -251,6 +260,14 @@
       <a class="cta ghost" href="https://rosybloom01.gumroad.com/l/cosing-watch-team?utm_source=landing&amp;utm_medium=pricing&amp;utm_campaign=cosing-watch" target="_blank" rel="noopener">Yearly — $390</a>
     </div>
   </div>
+    <!-- pre-checkout block B — invoice / PO before paying (added 2027-01-01) -->
+    <div class="pp" id="invoice-or-po">
+      <span class="k">Before you subscribe · invoice or PO</span>
+      <h3>Need a company invoice or PO before you subscribe?</h3>
+      <p>If your company pays by invoice or purchase order (bank transfer), email us first — nothing is charged now. We reply within 1 business day (KST) with an invoice showing the exact amount and bank details. Same price as the checkout: Pro US$19/month or US$149/year · Team US$49/month or US$390/year. We send your licence key by email once payment is confirmed — the same terms as the Gumroad option.</p>
+      <p><a class="go" href="mailto:hello@rosybloomstudio.com?subject=Invoice%20request%20%E2%80%94%20CosIng%20Watch%20%E2%80%94%20%5BCompany%20name%5D&amp;body=Hello%20RosyBloom%20Studio%2C%0A%0AI%20would%20like%20to%20pay%20by%20invoice%20or%20purchase%20order%20instead%20of%20card%20at%20checkout.%0A%0AProduct%3A%20CosIng%20Watch%0ATier%3A%20Pro%20%E2%80%94%20US%2419%2Fmonth%20or%20US%24149%2Fyear%20%20%5Bor%3A%20Team%20%E2%80%94%20US%2449%2Fmonth%20or%20US%24390%2Fyear%5D%0A%0ACompany%20%28legal%20name%29%3A%0ACountry%3A%0AVAT%20%2F%20business%20registration%20number%20%28if%20any%29%3A%0ABilling%20email%3A%0AInvoice%20address%3A%0A%0APlan%20and%20billing%20period%20%28monthly%20%2F%20yearly%29%3A%0ANumber%20of%20brand%20or%20portfolio%20lists%20%28Team%29%3A%0ABilling%20email%3A%0A%0APlease%20confirm%20the%201-page%20scope%20and%20send%20the%20invoice%20with%20the%20exact%20amount%20and%20bank%20details.%20I%20will%20pay%20by%20bank%20transfer%20and%20send%20the%20supplier%20contact%20%2F%20inputs%20after%20payment.%0A">Email for an invoice — draft opens in your mail app →</a></p>
+      <p class="meta">Or write to hello@rosybloomstudio.com with the subject “Invoice request — CosIng Watch”. No card needed.</p>
+    </div>
   <p class="small" style="margin-top:12px">Payments are processed by Gumroad — choose the billing period (monthly or yearly) on the Gumroad page. Your Gumroad receipt contains the license key you enter below to activate your watchlist. <a href="https://rosybloom01.gumroad.com" target="_blank" rel="noopener">RosyBloom Studio on Gumroad</a>.</p>
   <p class="small" style="margin-top:8px">Checking a whole formula? <a href="/cosing-watch/formula/"><strong>Formula Watch</strong></a> scans a full INCI list against EU + US + KR — <strong>Founding Member: first 5 seats $9/month with code <code>FOUNDER9</code></strong> (regular $39/month). <a href="https://rosybloom01.gumroad.com/l/formula-watch/FOUNDER9?utm_source=landing&amp;utm_medium=note&amp;utm_campaign=cosing-watch" target="_blank" rel="noopener">Claim a Founding seat →</a></p>
 

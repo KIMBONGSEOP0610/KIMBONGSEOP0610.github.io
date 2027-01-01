@@ -840,6 +840,16 @@
     .contact .mail{font-size:24px;word-break:break-all}
   }
 
+  /* pre-checkout friction blocks (added 2027-01-01) */
+  .pp{margin:22px 0 0;border:1px solid var(--hair-2);border-left:3px solid var(--pine);border-radius:0 10px 10px 0;background:var(--white);padding:16px 20px 14px}
+  .pp+.pp{margin-top:12px}
+  .pp .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:0 0 5px}
+  .pp h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.012em;color:var(--ink);margin:0 0 6px}
+  .pp p{font-size:13.5px;line-height:1.62;color:var(--soft);margin:0 0 7px;max-width:94ch}
+  .pp p:last-child{margin-bottom:0}
+  .pp .go{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--pine);padding-bottom:2px;margin:2px 18px 0 0}
+  .pp .go:hover{color:var(--pine)}
+  .pp .meta{font-size:11.5px;line-height:1.5;color:var(--faint)}
 </style>
 </head>
 <body>
@@ -1131,6 +1141,21 @@
       </div>
     </div>
 
+    <!-- pre-checkout block A — 1-page / sample output (added 2027-01-01) -->
+    <div class="pp" id="sample-first">
+      <span class="k">Before you pay · sample report</span>
+      <h3>See the 6-page sample report first</h3>
+      <p>One fictional Chinese supplier — verdict HOLD, risk score, the 6-document × 8-field consistency matrix, conditions C1–C6 and six copy-paste 中文 questions. <b>SAMPLE / FICTIONAL DATA</b> — no email, no form.</p>
+      <p><a class="go" href="/supplier-check/downloads/supplier-check-sample-report.pdf" target="_blank" rel="noopener">Open the 6-page sample report (PDF) →</a></p>
+    </div>
+    <!-- pre-checkout block B — invoice / PO before paying (added 2027-01-01) -->
+    <div class="pp" id="invoice-or-po">
+      <span class="k">Before you pay · invoice or PO</span>
+      <h3>Need a company invoice or PO before you pay?</h3>
+      <p>If your company pays by invoice or purchase order (bank transfer), email us first — nothing is charged now. We reply within 1 business day (KST) with a 1-page scope confirmation and an invoice showing the exact amount and bank details. Same price as the checkout: US$99 Record Screen · US$149 Pre-Deposit Check · US$249 for two suppliers. Your turnaround starts when we hold the supplier's registered name or USCC and the documents — the same terms as the Gumroad option.</p>
+      <p><a class="go" href="mailto:hello@rosybloomstudio.com?subject=Invoice%20request%20%E2%80%94%20Pre-Deposit%20China%20Supplier%20Check%20%E2%80%94%20%5BCompany%20name%5D&amp;body=Hello%20RosyBloom%20Studio%2C%0A%0AI%20would%20like%20to%20pay%20by%20invoice%20or%20purchase%20order%20instead%20of%20card%20at%20checkout.%0A%0AProduct%3A%20Pre-Deposit%20China%20Supplier%20Check%0ATier%3A%20Pre-Deposit%20Check%20%E2%80%94%20US%24149%20%20%5Bor%3A%20Record%20Screen%20%E2%80%94%20US%2499%20%C2%B7%202-Supplier%20Pack%20%E2%80%94%20US%24249%5D%0A%0ACompany%20%28legal%20name%29%3A%0ACountry%3A%0AVAT%20%2F%20business%20registration%20number%20%28if%20any%29%3A%0ABilling%20email%3A%0AInvoice%20address%3A%0A%0ASupplier%20Chinese%20registered%20name%20%2F%20USCC%3A%0AOrder%20value%2C%20deposit%20%25%20%28e.g.%20USD%2048%2C600%20%C2%B7%2030%25%29%3A%0ADocuments%20ready%20%28licence%20%2F%20PI%20%2F%20contract%20%2F%20bank%20details%29%3A%0A%0APlease%20confirm%20the%201-page%20scope%20and%20send%20the%20invoice%20with%20the%20exact%20amount%20and%20bank%20details.%20I%20will%20pay%20by%20bank%20transfer%20and%20send%20the%20supplier%20contact%20%2F%20inputs%20after%20payment.%0A">Email for an invoice — draft opens in your mail app →</a></p>
+      <p class="meta">Or write to hello@rosybloomstudio.com with the subject “Invoice request — Pre-Deposit China Supplier Check”. No card needed.</p>
+    </div>
     <p class="paynote">Prices in USD. Payment, receipts, VAT and refunds are handled by Gumroad — each button opens the Gumroad checkout in a new tab. Need 3+ suppliers, a Hong Kong entity or a white-label version for your clients? Email <a href="mailto:hello@rosybloomstudio.com">hello@rosybloomstudio.com</a> with subject &ldquo;Supplier Check&rdquo;. <b>Coming next:</b> Hong Kong Invoice Entity Check — $199 (registry particulars, directors, shareholders, link to the mainland factory).</p>
   </div>
 </section>

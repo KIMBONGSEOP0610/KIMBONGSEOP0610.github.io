@@ -285,6 +285,16 @@
     .topbar .brand span{display:none}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  /* pre-checkout friction blocks (added 2027-01-01) */
+  .pp{margin:22px 0 0;border:1px solid var(--line-strong);border-left:3px solid var(--clay);border-radius:0 10px 10px 0;background:var(--card);padding:16px 20px 14px}
+  .pp+.pp{margin-top:12px}
+  .pp .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 5px}
+  .pp h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.012em;color:var(--ink);margin:0 0 6px}
+  .pp p{font-size:13.5px;line-height:1.62;color:var(--ink-soft);margin:0 0 7px;max-width:94ch}
+  .pp p:last-child{margin-bottom:0}
+  .pp .go{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:2px;margin:2px 18px 0 0}
+  .pp .go:hover{color:var(--clay-dark)}
+  .pp .meta{font-size:11.5px;line-height:1.5;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -588,6 +598,21 @@
         </div>
 
       </div>
+    <!-- pre-checkout block A — 1-page / sample output (added 2027-01-01) -->
+    <div class="pp" id="sample-first">
+      <span class="k">Before you pay · sample audit</span>
+      <h3>See a sample audit first</h3>
+      <p>Two pages, one fictional SKU — a Retinol 0.3% Night Serum for the EU/UK market: verdict badge, the Annex III entry, the 0.3% Retinol Equivalent cap, the mandatory label wording and both dates, with the EUR-Lex source on the page. <b>SAMPLE — fictional product</b>; no email, no form.</p>
+      <p><a class="go" href="/sku-audit/assets/SKU-Regulatory-Audit-Sample-Retinol.pdf" target="_blank" rel="noopener">Open the sample audit (PDF, 2 pages) →</a></p>
+    </div>
+    <!-- pre-checkout block B — invoice / PO before paying (added 2027-01-01) -->
+    <div class="pp" id="invoice-or-po">
+      <span class="k">Before you pay · invoice or PO</span>
+      <h3>Need a company invoice or PO before you pay?</h3>
+      <p>If your company pays by invoice or purchase order (bank transfer), email us first — nothing is charged now. We reply within 1 business day (KST) with a 1-page scope confirmation and an invoice showing the exact amount and bank details. Same price as the checkout: US$49 per SKU · US$195 for Pack 5 · US$349 for Pack 10. Your 3-business-day turnaround starts the day your payment arrives and your complete inputs reach us — the same terms as the Gumroad option.</p>
+      <p><a class="go" href="mailto:hello@rosybloomstudio.com?subject=Invoice%20request%20%E2%80%94%20EU%20SKU%20Audit%20%E2%80%94%20%5BCompany%20name%5D&amp;body=Hello%20RosyBloom%20Studio%2C%0A%0AI%20would%20like%20to%20pay%20by%20invoice%20or%20purchase%20order%20instead%20of%20card%20at%20checkout.%0A%0AProduct%3A%20EU%20SKU%20Audit%20%28Regulatory%20Change%20Audit%2C%20%2449%20per%20SKU%29%0ATier%3A%20Single%20audit%20%E2%80%94%20US%2449%20per%20SKU%20%20%5Bor%3A%20Pack%205%20%E2%80%94%20US%24195%20%C2%B7%20Pack%2010%20%E2%80%94%20US%24349%20%C2%B7%20Change%20Watch%20%E2%80%94%20US%2429%20per%20month%5D%0A%0ACompany%20%28legal%20name%29%3A%0ACountry%3A%0AVAT%20%2F%20business%20registration%20number%20%28if%20any%29%3A%0ABilling%20email%3A%0AInvoice%20address%3A%0A%0ANumber%20of%20SKUs%3A%0AProduct%20type%20%28e.g.%20leave-on%20face%20serum%29%3A%0ATarget%20market%20%28EU%20%2F%20UK%20%2F%20both%29%3A%0AINCI%20list%20attached%3F%20%28yes%2Fno%29%3A%0A%0APlease%20confirm%20the%201-page%20scope%20and%20send%20the%20invoice%20with%20the%20exact%20amount%20and%20bank%20details.%20I%20will%20pay%20by%20bank%20transfer%20and%20send%20the%20supplier%20contact%20%2F%20inputs%20after%20payment.%0A">Email for an invoice — draft opens in your mail app →</a></p>
+      <p class="meta">Or write to hello@rosybloomstudio.com with the subject “Invoice request — EU SKU Audit”. No card needed.</p>
+    </div>
       <p class="price-note">All prices in USD, paid upfront. Checkout is handled by Gumroad — each button opens the Gumroad checkout in a new tab. Send your INCI list, product type and target market at checkout or by email to <a href="mailto:hello@rosybloomstudio.com">hello@rosybloomstudio.com</a>. No subscription is started by buying an audit. Change Watch covers up to 10 SKUs; additional SKUs are quoted separately. Prices are per product (SKU = one formula + one product type). <a href="https://rosybloomstudio.com/refund/">Refund policy →</a></p>
 
       <details class="anchor">
