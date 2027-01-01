@@ -1,0 +1,439 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example — a packaging machine from Foshan, checked before the deposit and before 20 January 2027 | RosyBloom Studio</title>
+<meta name="description" content="A fictional case walked through end to end: a $99 supplier record screen before the deposit, the 9-point Article 13(2) request in 中文, what came back, and the Decision (EU) 2026/2813 restriction check on the standards the DoC cites. Fictional case; real regulation, Annex figures and standards entries.">
+<link rel="canonical" href="https://rosybloomstudio.com/machinery-china-desk/worked-example/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Worked example — a packaging machine from Foshan, checked before the deposit and before 20 January 2027">
+<meta property="og:description" content="A fictional Rotterdam importer, a Foshan VFFS packaging machine, and the whole file: the $99 supplier screen, the 中文 Article 13(2) request, and the Decision (EU) 2026/2813 restriction check (553 of 792 numbered standards carry restrictions).">
+<meta property="og:url" content="https://rosybloomstudio.com/machinery-china-desk/worked-example/">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8; --paper-2:#F3F2ED; --white:#FFFFFF;
+    --ink:#111315; --ink-2:#2C3136; --soft:#4A5057; --muted:#666C73; --faint:#8B9197;
+    --hair:#E3E1DA; --hair-2:#CBC8BE;
+    --pine:#0F3D3E; --pine-2:#14504F; --pine-tint:#E8EEEC;
+    --clay:#A6452B; --clay-deep:#87351F; --clay-tint:#F6E7E1;
+    --ok:#2F5B3C; --ok-bg:#EAF0EA;
+    --amber:#8A6118; --amber-bg:#FBF1DC;
+    --red:#9D2C20; --red-bg:#F8E7E4;
+    --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif KR",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Noto Sans CJK SC",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --pad:clamp(20px,4vw,44px); --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--clay-deep)}
+  .mono{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .hdr{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.95);backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid var(--hair)}
+  .hdr-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:var(--serif);font-size:20px;letter-spacing:-.015em;text-decoration:none;white-space:nowrap;font-weight:500;color:var(--ink)}
+  .brand span{color:var(--muted);font-weight:400;font-size:15px}
+  .hdr nav{display:flex;gap:22px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .hdr nav::-webkit-scrollbar{display:none}
+  .hdr nav a{font-size:13px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+  .hdr nav a:hover{color:var(--pine)}
+  .hdr-mail{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--pine);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:2px}
+  .hdr-mail:hover{border-color:var(--pine)}
+  .crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:30px 0 0;text-transform:uppercase}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--clay)}
+  .crumbs .sep{padding:0 6px;color:var(--hair-2)}
+  .crumbs .here{color:var(--ink)}
+  .hero{padding:26px 0 10px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:0 0 20px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.06;letter-spacing:-.024em;margin:0 0 24px;text-wrap:balance}
+  h1 em{font-style:italic;font-weight:300;color:var(--pine)}
+  .lede{font-size:17.5px;line-height:1.75;color:var(--ink-2);margin:0;max-width:74ch}
+  .byline{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:22px 0 0;text-transform:uppercase;line-height:1.8}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--hair-2);margin:30px 0 0}
+  .fact{padding:16px 16px 18px 18px;border-left:1px solid var(--hair)}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin:0 0 8px}
+  .fact span{display:block;font-size:12.6px;line-height:1.5;color:var(--soft)}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+  .toc a{color:var(--muted);text-decoration:none}
+  .toc a:hover{color:var(--pine)}
+  section.sec{padding:8px 0 0;margin:0}
+  .sec-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.16;letter-spacing:-.018em;margin:58px 0 14px;padding-top:20px;border-top:1px solid var(--ink);text-wrap:balance}
+  h2 .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--pine);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+  h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.24;letter-spacing:-.012em;margin:34px 0 10px}
+  p{max-width:78ch;margin:0 0 14px;color:var(--ink-2)}
+  ul,ol{max-width:78ch;color:var(--ink-2);padding-left:22px;margin:0 0 14px}
+  li{margin:6px 0}
+  li b{color:var(--ink)}
+  .note{border-left:3px solid var(--pine);background:var(--pine-tint);padding:16px 20px 12px;margin:20px 0;max-width:84ch;font-size:14.4px;line-height:1.62;color:var(--ink-2)}
+  .note p{font-size:14.4px;margin-bottom:8px}
+  .note .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin-bottom:6px}
+  .box{border:1px solid var(--ink);padding:20px 22px 12px;margin:22px 0;max-width:84ch}
+  .box .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+  .box p,.box li{font-size:14.4px}
+  .res{border:1px solid var(--ink);border-top:3px solid var(--pine);background:var(--white);padding:16px 20px;margin:18px 0 8px;font-size:15px;line-height:1.6;max-width:90ch}
+  .res b{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-right:8px}
+  .tw{overflow-x:auto;margin:12px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;line-height:1.5;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0}
+  th,td{text-align:left;vertical-align:top;padding:9px 11px;border-top:1px solid var(--hair);color:var(--ink-2)}
+  thead th{font-family:var(--mono);font-size:9.6px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--paper-2)}
+  tbody th{font-weight:600;color:var(--ink)}
+  table.tight{font-size:13px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border:1px solid currentColor;white-space:nowrap;font-weight:500}
+  .pill.ok{color:var(--ok);background:var(--ok-bg)}
+  .pill.warn{color:var(--amber);background:var(--amber-bg)}
+  .pill.bad{color:var(--red);background:var(--red-bg)}
+  .pill.na{color:var(--muted);background:var(--paper-2)}
+  .zh{font-family:var(--sans);background:var(--paper-2);border:1px solid var(--hair-2);border-left:3px solid var(--clay);padding:18px 22px 12px;margin:16px 0;max-width:88ch}
+  .zh p,.zh li{font-size:14.6px;line-height:1.8;color:var(--ink)}
+  .zh .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+  .zh ol{padding-left:20px}
+  .pp{border:1px solid var(--hair-2);border-left:3px solid var(--pine);border-radius:0 10px 10px 0;background:var(--white);padding:18px 22px 14px;margin:14px 0;max-width:88ch}
+  .pp .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:0 0 5px}
+  .pp h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 8px}
+  .pp p{font-size:14px;margin:0 0 8px}
+  .pp a.go{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--pine);padding-bottom:2px;margin:4px 18px 0 0}
+  .pp a.go:hover{color:var(--pine)}
+  .pp .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+  .src p{font-size:13.6px;margin:0 0 9px}
+  footer.foot{border-top:1px solid var(--hair-2);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:12.4px;line-height:1.75}
+  footer.foot p{font-size:12.4px;color:var(--muted);max-width:92ch}
+  footer.foot a{color:var(--soft);text-decoration:none}
+  footer.foot a:hover{color:var(--pine)}
+  .flag{display:inline-block;font-family:var(--mono);font-size:9.6px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);border:1px solid var(--clay);padding:2px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+  @media(max-width:820px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--hair)}
+    .hdr nav a:not(.keep){display:none}
+  }
+</style>
+</head>
+<body id="top">
+<header class="hdr"><div class="hdr-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio <span>· Worked example</span></a>
+  <nav>
+    <a class="keep" href="https://rosybloomstudio.com/machinery-china-desk/">Machinery China Desk</a>
+    <a href="https://rosybloomstudio.com/machinery-doc-checker/">DoC checker (free)</a>
+    <a href="https://rosybloomstudio.com/machinery-china-desk/downloads/sample-machinery-2027-1page.pdf">1-page sample (PDF)</a>
+    <a href="https://rosybloomstudio.com/about/">About</a>
+  </nav>
+  <a class="hdr-mail" href="mailto:hello@rosybloomstudio.com">hello@rosybloomstudio.com</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://rosybloomstudio.com/">RosyBloom Studio</a><span class="sep">/</span><a href="https://rosybloomstudio.com/machinery-china-desk/">EU Machinery 2027 China Desk</a><span class="sep">/</span><span class="here">Worked example — fictional case</span></nav>
+
+  <header class="hero">
+    <p class="eyebrow">Worked example · Fictional case · EU Machinery 2027 China Desk</p>
+    <h1>Worked example: a packaging machine from Foshan, <em>checked before the deposit</em> and before 20 January 2027</h1>
+    <p class="lede">A Rotterdam importer buys one automatic VFFS packaging machine from a Foshan manufacturer. This page is the whole file: the $99 supplier screen that came before the 30% deposit, the 9-point request in 中文 to the manufacturer, what came back, and the Decision (EU) 2026/2813 restriction check on the four standards the declaration cites.</p>
+    <p class="lede" style="margin-top:12px">The company, the people, the model and the order are invented — an illustrative example, not a client file. The regulation, the Annex figures, the standards entries and the prices are real, and each is linked to the text it comes from. Checked on 1 January 2027.</p>
+    <dl class="facts">
+      <div class="fact"><b>553 / 792</b><span>numbered standards in Decision (EU) 2026/2813 that carry restrictions — <b style="display:inline;font-family:inherit;font-size:inherit">69.8%</b>. The Annex has 793 references: 1 A-type, 93 B-type, 699 C-type.</span></div>
+      <div class="fact"><b>20 Jan 2027</b><span>Regulation (EU) 2023/1230 applies; Directive 2006/42/EC is repealed the same day (Art. 54, 51(2)) — no transition period.</span></div>
+      <div class="fact"><b>2 of 4</b><span>standards cited on the draft DoC that are <b style="display:inline;font-family:inherit;font-size:inherit">not</b> the reference listed in the Annex; both current references carry restrictions.</span></div>
+      <div class="fact"><b>$99 + $99</b><span>Record Screen (1 supplier, 2 business days) and the EU Machinery 2027 China Desk (1 machine, pack within 10 business days). Flat USD, before VAT.</span></div>
+    </dl>
+    <p class="byline">RosyBloom Studio · EU Machinery 2027 China Supplier Document Desk · Published and checked 1 January 2027 · <span class="flag">Fictional / illustrative example</span></p>
+    <ul class="toc">
+      <li><a href="#real">00 What is real</a></li>
+      <li><a href="#case">01 The case file</a></li>
+      <li><a href="#screen">02 Before the deposit</a></li>
+      <li><a href="#request">03 The 中文 request</a></li>
+      <li><a href="#recon">04 What came back</a></li>
+      <li><a href="#annex">05 Decision 2026/2813 check</a></li>
+      <li><a href="#next">06 The 中文 next ask</a></li>
+      <li><a href="#deliver">07 Deliverables &amp; prices</a></li>
+      <li><a href="#boundary">08 What this is not</a></li>
+      <li><a href="#sources">09 Sources</a></li>
+    </ul>
+  </header>
+</div>
+
+<!-- 00 ================================================================ -->
+<section class="sec" id="real"><div class="sec-in">
+  <h2><span class="num">00 — What is real on this page, and what is invented</span>Three columns of status, before the walkthrough starts</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Supplier (佛山示例包装机械有限公司 / Sample Packaging Machinery Co., Ltd.), the Hong Kong entity, the importer (Sample Importer B.V.), the USCC, the model, the serial number, the order value, the dates, what the supplier sent, and the nine-item statuses</td><td><b>Fictional</b> — an illustrative example written to show the format and the depth of the checks</td></tr>
+      <tr><td>Regulation (EU) 2023/1230, Decision (EU) 2026/2813 and the Annex counts (793 references · 792 numbered · 553 restricted · 69.8%), the Annex entries for the standards named on this page, the Article references</td><td><b>Real</b> — quoted from the Official Journal text (OJ L, 2026/2813, 31.12.2026) and from the Regulation; checked 1 January 2027</td></tr>
+      <tr><td>Prices ($99, $149, $199, $249, $99/month)</td><td><b>Real</b> — the published prices on the desk pages, USD before VAT</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="k">One note on the 1-page sample</span>
+    <p>The <a href="https://rosybloomstudio.com/machinery-china-desk/downloads/sample-machinery-2027-1page.pdf">1-page sample output</a> shows the same fictional supplier and the same four standards citations. Its own footnote says the standards entries and verdicts printed in it are fictional — it exists to show the page layout. The standards rows in Part 05 below are the actual Annex entries for those same four citations, read from the Official Journal text published on 31 December 2026.</p>
+  </div>
+</div></section>
+
+<!-- 01 ================================================================ -->
+<section class="sec" id="case"><div class="sec-in">
+  <h2><span class="num">01 — The case file (fictional)</span>One machine, one supplier, one beneficiary that is a different company</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><th>Importer</th><td>Sample Importer B.V., Rotterdam, the Netherlands — six staff, no in-house compliance team</td></tr>
+      <tr><th>Machine</th><td>Automatic VFFS (vertical form–fill–seal) packaging machine · model SPM-VF520 · nameplate reads VF-520 · serial SPM-2610-0142 · built October 2026 · CN 8422 30 00 (as stated by the supplier)</td></tr>
+      <tr><th>Supplier</th><td>佛山示例包装机械有限公司 / Sample Packaging Machinery Co., Ltd., Foshan, Guangdong · USCC 91440605MA5••••••• (masked; fictional)</td></tr>
+      <tr><th>Beneficiary on the proforma invoice</th><td>示例包装（香港）贸易有限公司 / Sample Packaging (HK) Trading Limited — a Hong Kong company, not the licensed Foshan company</td></tr>
+      <tr><th>Order</th><td>Quotation QT-2026-1202 (2 December 2026): EUR 38,600 FOB Shenzhen, lead time 45 days, 30% deposit / 70% before shipment. Deposit: EUR 11,580. Proforma invoice SPM-PI-2026-1204 (4 December 2026).</td></tr>
+      <tr><th>Timing</th><td>The machine would be placed on the EU market after 20 January 2027 — so Regulation (EU) 2023/1230 applies, with no transition period</td></tr>
+      <tr><th>Documents first sent</th><td>Business licence scan (中文) · an ISO 9001:2015 certificate · a laboratory “CE Certificate” · the quotation</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Sample calendar</b> (same dates as the 1-page sample): Record Screen ordered Mon 14 Dec 2026 → report Wed 16 Dec 2026; deposit paid Fri 18 Dec 2026; China Desk ordered Mon 4 Jan 2027 (Day 0) → 中文 request Tue 5 Jan 2027 → reminder Mon 11 Jan 2027 → pack Mon 18 Jan 2027 → the Regulation applies Wed 20 Jan 2027.</p>
+</div></section>
+
+<!-- 02 ================================================================ -->
+<section class="sec" id="screen"><div class="sec-in">
+  <h2><span class="num">02 — Step 1 · Before the deposit: the $99 Record Screen</span>Is the company the invoice points to a real company — and is it the one being paid?</h2>
+  <p><b>What the buyer sent:</b> the supplier's Chinese registered name or USCC, the business licence, the quotation and the proforma invoice, the bank beneficiary details, and the certificates.</p>
+  <h3>What was read, in 中文, at source</h3>
+  <ul>
+    <li><b>The business licence (营业执照).</b> 名称 佛山示例包装机械有限公司 · 统一社会信用代码 (USCC) 91440605MA5••••••• · 类型 有限责任公司 · 法定代表人 (named) · 注册资本 RMB 5,000,000 · 成立日期 14 March 2016 · 住所 佛山市南海区（示例工业路 8 号）· 经营范围 包装机械制造、加工、销售；机械零部件加工；货物进出口、技术进出口 · 登记机关 佛山市南海区市场监督管理局.</li>
+    <li><b>The USCC — 18 characters, GB 32100-2015.</b> Character 1 is the registration department (9 — market regulation), 2 the entity type (1 — enterprise), 3–8 the registering authority division (440605 — Nanhai District, Foshan), 9–17 the entity identifier, and the 18th the check character — a mod-31 function of the first 17. The check character passes. That proves the 18 characters fit the GB 32100-2015 rule; it does not prove that a company is registered under them.</li>
+    <li><b>The public record, read directly.</b> GACC customs registration and credit class — registered exporter, credit class 一般信用企业 (general credit) · Credit China — no administrative penalties listed · national bankruptcy and reorganisation platform — no filings · People's Court announcements — none found · SAMR administrative-penalty documents — none found · WIPO Global Brand Database — one trademark record · OFAC, UN and EU sanctions lists — no hits · World Bank and ADB debarment lists — no hits · UFLPA Entity List and BIS Entity List — no hits.</li>
+    <li><b>Read by the buyer, cross-checked here (marked buyer-supplied — not independently retrieved).</b> GSXT (国家企业信用信息公示系统) screenshots: status 存续 (in existence), no abnormal-operations entry, no serious-violations entry, 2025 annual report filed. Supreme People's Court enforcement portal (中国执行信息公开网): no entry under 被执行人, 失信被执行人 or 限制消费令.</li>
+    <li><b>Not read.</b> China Judgements Online — login-gated; not searched.</li>
+  </ul>
+  <p class="mono" style="font-size:12.5px;color:var(--muted)">SOURCE LOG — 15 sources · 11 read directly · 3 buyer-supplied and cross-checked · 1 not read</p>
+
+  <h3>What the screen found — HOLD (band C), conditions to close before the wire</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Finding</th><th>Condition to close before the deposit</th></tr></thead>
+    <tbody>
+      <tr><th>C1</th><td><b>The money was going to a different legal person.</b> Seller on the quotation and the PI: 佛山示例包装机械有限公司. Beneficiary on the PI: Sample Packaging (HK) Trading Limited, bank account in Hong Kong.</td><td>Pay to the licensed company's own mainland 对公账户 (account name = licensed name) — or, if the Hong Kong entity is to receive the money: (i) a 委托付款说明 on the Foshan company's letterhead, signed and stamped with its 公章, naming the Hong Kong entity, this PI number and the account; (ii) the Hong Kong company's particulars from ICRIS (HK$22) showing its directors and shareholders.</td></tr>
+      <tr><th>C2</th><td><b>The “CE Certificate” is a laboratory certificate, not an EU declaration of conformity.</b></td><td>Ask the manufacturer for the EU declaration of conformity in the Annex V, Part A model structure (this stays open into the document stage — Part 04).</td></tr>
+      <tr><th>C3</th><td><b>The ISO 9001:2015 certificate number was not found at the issuing body in IAF CertSearch.</b></td><td>Ask for the certificate scan, the certification body's name and its accreditation; verify at IAF CertSearch.</td></tr>
+      <tr><th>C4</th><td><b>Two model strings.</b> The quotation's specification sheet says VF-520; the PI says SPM-VF520.</td><td>Agree one model string across quotation, PI, contract, nameplate and DoC.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>What happened next (fictional).</b> Within two business days the supplier sent a stamped 委托付款说明 naming Sample Packaging (HK) Trading Limited for this contract, the Hong Kong company particulars, and a re-issued PI with the model written SPM-VF520. C1 and C4 were closed on 17 December 2026; the EUR 11,580 deposit was paid on Friday 18 December 2026. C2 and C3 stayed open and moved into the document stage.</p>
+  <div class="note"><span class="k">Why the screen is not a “clean” stamp</span>
+    <p>It answers three different questions: is the name on the licence the same name, character for character, on the quotation, invoice, contract and bank beneficiary; what does the public record show; and are the certificates what the supplier calls them. It is a remote public-record screen — no site visit, no inspection, no confirmation of bank account ownership (that needs a bank letter), no certification.</p>
+  </div>
+</div></section>
+
+<!-- 03 ================================================================ -->
+<section class="sec" id="request"><div class="sec-in">
+  <h2><span class="num">03 — Step 2 · The 中文 request: the nine Article 13(2) points</span>Who is written to, in what language, and within what time</h2>
+  <p>On <b>Monday 4 January 2027</b> the importer orders the EU Machinery 2027 China Desk for one machine ($99) and sends the supplier contact — an export manager's name and a WeChat ID. The clock starts that day: the day the supplier contact arrives, not the day of payment.</p>
+  <p><b>Tuesday 5 January 2027 (within 1 business day).</b> One request goes to the manufacturer — not only to the trading company printed on the invoice — by email and by WeChat, in Simplified Chinese. It is the nine-point Article 13(2) list:</p>
+  <ol>
+    <li><b>Conformity assessment</b> — which procedure under Article 25: internal production control (Module A), EU type-examination followed by internal production control (B+C), unit verification (G) or full quality assurance (H); the certificate reference if a notified body was involved.</li>
+    <li><b>Technical documentation, Annex IV, Part A</b> — written confirmation that the manufacturer drew it up, with its contents index (Art. 13(8): it must be able to be made available to market surveillance on request for at least 10 years).</li>
+    <li><b>EU declaration of conformity, Annex V, Part A</b> — signed by the manufacturer (place, date, name, function, signature), naming the product, model, serial number, year of construction, Regulation (EU) 2023/1230 and the harmonised standards applied.</li>
+    <li><b>CE marking</b> — a photo; the notified body's identification number after the CE marking where a notified body took part (Art. 24(3)).</li>
+    <li><b>Identification</b> — nameplate photo: model, year of construction, batch or serial number (Art. 10(5)).</li>
+    <li><b>Manufacturer's name, address and digital contact</b> (Art. 10(6)).</li>
+    <li><b>Importer details block</b> — where the importer's name, address and contact (Art. 13(3)) will appear on the machine, its packaging or an accompanying document.</li>
+    <li><b>Instructions for use and safety information in Dutch</b> — the language of the destination Member State (Art. 10(7), 13(4)).</li>
+    <li><b>Storage and transport conditions</b> that do not jeopardise conformity (Art. 13(5)).</li>
+  </ol>
+  <div class="zh" lang="zh-CN">
+    <span class="lbl">The email that went out — 中文, the desk's standard template with this file's details filled in</span>
+    <p><b>【EU 2023/1230 文件请求】欧盟符合性声明及附件 IV 技术文件确认 — Sample Importer B.V. — SPM-VF520 / SPM-2610-0142</b></p>
+    <p>【供应商联系人】您好：</p>
+    <p>我们是 Sample Importer B.V.。根据欧盟《机械法规》(EU) 2023/1230 第 13 条，我方在将向贵司采购的自动立式包装机 SPM-VF520（序列号 SPM-2610-0142，CN 编码：8422 30 00）投放欧盟市场前，必须核对以下 9 项文件。请于 2027-01-12 前回复：</p>
+    <ol>
+      <li>合格评定程序：该机型适用第 25 条下的哪一项程序（内部生产控制 / EU 型式检验 + 内部生产控制 / 全面质量保证 / 单台验证）？如涉及公告机构，请提供证书编号；</li>
+      <li>技术文件（附件 IV A 部分）：请书面确认制造商已编制，并附内容目录（第 13(8) 条：应欧盟市场监管机构要求可提供，至少 10 年）；</li>
+      <li>欧盟符合性声明（附件 V A 部分）：由制造商签发并签字（地点、日期、姓名、职务、签字），写明产品、型号、序列号、制造年份、法规 (EU) 2023/1230 及所依据的协调标准；如适用，注明公告机构名称、编号和证书编号；</li>
+      <li>CE 标志照片；如公告机构参与合格评定，CE 标志后应加注其公告编号（第 24(3) 条）；</li>
+      <li>铭牌照片：型号、系列或类型、制造年份、批次或序列号（第 10(5) 条），请与声明和发票上的型号保持一致；</li>
+      <li>制造商名称、注册商标、邮政地址及网站/邮箱等电子联系方式（第 10(6) 条）；</li>
+      <li>进口商信息位置：我方名称、地址和电子联系方式（第 13(3) 条）应加注在机器、包装或随附文件上，请确认加注方式；</li>
+      <li>使用说明书及安全信息：请提供荷兰语版本（第 10(7) 条、第 13(4) 条）；如提供电子版，请说明在线链接及至少 10 年的可访问安排；</li>
+      <li>储存和运输条件（第 13(5) 条）：请提供不损害符合性的储存和运输要求。</li>
+    </ol>
+    <p>如该机型由其他工厂生产，请同时提供实际制造商（铭牌上的生产厂）的名称和地址。</p>
+    <p>以上资料仅用于我方投放欧盟市场前的合规核对。谢谢配合！</p>
+    <p class="mono" style="font-family:var(--mono);font-size:11px;color:var(--muted)">Sample Importer B.V. / [contact] / [phone] / [email]</p>
+  </div>
+</div></section>
+
+<!-- 04 ================================================================ -->
+<section class="sec" id="recon"><div class="sec-in">
+  <h2><span class="num">04 — Step 3 · What came back: the nine-item reconciliation</span>Three replies, one reminder, and a list of titles instead of a technical file</h2>
+  <p class="mono" style="font-size:12.5px;color:var(--muted)">REPLY STATUS — 3 replies · 1 reminder · 10 business days from intake to pack</p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Date (2027)</th><th>Day</th><th>Channel</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>Mon 4 Jan</td><td>Day 0</td><td>—</td><td>Order received; supplier contact received; clock starts.</td></tr>
+      <tr><td>Tue 5 Jan</td><td>+1 business day</td><td>Email + WeChat</td><td>Nine-point Article 13(2) request in 中文 sent to the manufacturer's export manager.</td></tr>
+      <tr><td>Wed 6 Jan</td><td>+2</td><td>WeChat</td><td>Reply: 「我们的技术文件都齐全，随时可以提供」 plus two photos — an ISO 9001:2015 certificate and a laboratory “CE Certificate”. No documents attached.</td></tr>
+      <tr><td>Fri 8 Jan</td><td>+4</td><td>Email</td><td>A three-page PDF “CE Certificate” from a laboratory, and a one-page “Declaration of Conformity” that cites Directive 2006/42/EC, names four standards and is unsigned.</td></tr>
+      <tr><td>Mon 11 Jan</td><td>+7 days</td><td>WeChat + email</td><td>One reminder in 中文: the declaration is not the Annex V, Part A document; the standards citation and the model also need attention.</td></tr>
+      <tr><td>Tue 12 Jan</td><td>+6 business days</td><td>Email</td><td>An Excel list of 14 document titles, offered as the “Annex IV Part A index”. No document content.</td></tr>
+      <tr><td>Mon 18 Jan</td><td>+10 business days</td><td>PDF</td><td>2-page EU Machinery Supplier Document Pack delivered — two days before the Regulation applies.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The nine Article 13(2) items — 3 complete · 4 partial · 2 missing</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>#</th><th>Article 13(2) item</th><th>What the supplier sent</th><th>Status</th><th>What the check found</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td>Conformity assessment (Art. 25)</td><td>“CE certified, Module A” on the phone; nothing on paper</td><td><span class="pill warn">Partial</span></td><td>The procedure is not stated on the declaration (Annex V, Part A points 8–9). Module A is the route for machinery not listed in Annex I — for Annex I, Part B only where harmonised standards cover all the relevant EHSR, and for Part A not at all (Art. 25). The manufacturer has to state the procedure on the declaration, not assert “CE”.</td></tr>
+      <tr><th>2</th><td>Technical documentation, Annex IV, Part A</td><td>An Excel list of 14 document titles; 「技术文件在工厂，随时可以给海关看」</td><td><span class="pill bad">Missing</span></td><td>A list of titles is not an index you can reconcile: no document numbers, revisions or dates. Under Art. 13(8) the importer must be able to make the technical file available on request.</td></tr>
+      <tr><th>3</th><td>EU declaration of conformity, Annex V, Part A</td><td>A laboratory “CE Certificate” (3 pp) and a one-page “Declaration of Conformity”</td><td><span class="pill bad">Missing</span></td><td>A lab certificate is not a DoC. The one-page declaration cites Directive 2006/42/EC, repealed from 20 January 2027 (Art. 51(2)); it has no Annex V, Part A structure and is not signed (Art. 21(4)).</td></tr>
+      <tr><th>4</th><td>CE marking</td><td>CE mark on the nameplate photo</td><td><span class="pill ok">Complete</span></td><td>No notified body number on the plate — consistent with a non-Annex I machine under Module A; Art. 24(3) requires the number only where a notified body was involved.</td></tr>
+      <tr><th>5</th><td>Identification (Art. 10(5))</td><td>Nameplate photo: model VF-520 · S/N 2610-0142 · 2026</td><td><span class="pill warn">Partial</span></td><td>The nameplate reads VF-520; the PI and the declaration say SPM-VF520. Year of construction and serial number are present.</td></tr>
+      <tr><th>6</th><td>Manufacturer contact (Art. 10(6))</td><td>Name, address and email on the nameplate and in the manual</td><td><span class="pill ok">Complete</span></td><td>—</td></tr>
+      <tr><th>7</th><td>Importer details (Art. 13(3))</td><td>Not present; the manual's “EC authorised representative” block prints the Foshan factory address</td><td><span class="pill warn">Partial</span></td><td>The importer's name and address are not on the machine, its packaging or an accompanying document. A Chinese factory address labelled “EU authorised representative” is a trap: an Art. 12 representative must be established in the Union and act on a written mandate.</td></tr>
+      <tr><th>8</th><td>Instructions (Art. 10(7), 13(4))</td><td>Printed manual in 中文 and English</td><td><span class="pill warn">Partial</span></td><td>No Dutch, the language of the destination Member State; no importer block; the manual does not say where the EU declaration can be accessed.</td></tr>
+      <tr><th>9</th><td>Storage and transport (Art. 13(5))</td><td>“Keep dry, 5–40 °C, do not stack” in the manual</td><td><span class="pill ok">Complete</span></td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Top three risks</h3>
+  <ol>
+    <li><b>No EU declaration of conformity signed by the manufacturer.</b> Without a DoC in the Annex V, Part A structure the machine cannot be placed on the market from 20 January 2027 (Art. 13(2)). A laboratory certificate and an old-Directive draft do not fill the gap.</li>
+    <li><b>Two of the four standards the draft cites are not the references listed in Decision (EU) 2026/2813</b> — and both current references carry restrictions (Part 05). Even a corrected DoC will need the Annex IV, Part A file to evidence the restricted EHSR points outside the standard.</li>
+    <li><b>Model string (VF-520 vs SPM-VF520), no importer block, no Dutch manual.</b> Quick to fix; as they stand they make the file inconsistent and make a customs or market-surveillance check longer.</li>
+  </ol>
+</div></section>
+
+<!-- 05 ================================================================ -->
+<section class="sec" id="annex"><div class="sec-in">
+  <h2><span class="num">05 — Step 4 · The Decision (EU) 2026/2813 restriction check</span>Four citations read against the Annex printed in the Official Journal on 31 December 2026</h2>
+  <div class="note"><span class="k">The rule in one paragraph</span>
+    <p>Commission Implementing Decision (EU) 2026/2813 of 16 December 2026 (<b>OJ L, 2026/2813, 31.12.2026</b>) publishes the harmonised standards drawn up for Regulation (EU) 2023/1230, applicable from 20 January 2027. Its <a href="https://eur-lex.europa.eu/eli/dec_impl/2026/2813/oj/eng">Annex on EUR-Lex</a> has <b>793 references</b> — one A-type (EN ISO 12100:2010), 93 B-type and 699 C-type, which is <b>792 numbered standards</b>. <b>553 of the 792 numbered standards (69.8%) carry restrictions</b> (Restrictions:) to specific essential health and safety requirement (EHSR) points. A restricted standard does not confer a presumption of conformity for the EHSR points named in its entry. The Directive list, Decision (EU) 2023/1586, is repealed from 20 January 2027 (Decision (EU) 2026/2015). About 40 notified bodies are notified under Regulation (EU) 2023/1230 (NANDO, 31 December 2026) against about 150 under the Directive.</p>
+  </div>
+
+  <h3>The four standards the draft declaration cites — actual Annex entries</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>#</th><th>Standard cited on the DoC</th><th>Annex entry (OJ L, 2026/2813, 31.12.2026)</th><th>What the entry says</th><th>Verdict</th><th>Next ask</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td><b>EN ISO 12100:2010</b> (A-type) — no OJ date printed on the DoC</td><td>Part One, A-type No. 1 — listed as EN ISO 12100:2010; no restriction</td><td>A-type. The Annex note: applying an A-type standard alone does not give a full presumption of conformity.</td><td><span class="pill ok">Pass</span> — add the OJ date</td><td>Annex V, Part A point 7 asks for the date of the OJ publication of the reference: OJ L, 2026/2813, 31.12.2026.</td></tr>
+      <tr><th>2</th><td><b>EN 415-3:2010</b></td><td><b>NOT LISTED as cited.</b> The Annex reference is EN 415-3:2021 — C-type No. 16 — <b>restricted</b></td><td>No presumption of conformity for six EHSR points: 1.1.2 Principles of safety integration · 1.1.9 Protection against corruption · 1.2.6 Failure of the power supply or communication network · 1.6.2 Access to operating positions and servicing points · 1.7.4.2 Contents of the instructions for use · 4.1.2.3 Mechanical strength in case of reasonably foreseeable misuse</td><td><span class="pill bad">Not listed as cited → Hold</span></td><td>Cite EN 415-3:2021 and show where the six points are evidenced in the Annex IV, Part A file — e.g. 1.2.6: what the machine does when the power supply or communication network fails.</td></tr>
+      <tr><th>3</th><td><b>EN ISO 13849-1:2015</b></td><td><b>NOT LISTED as cited.</b> The Annex reference is EN ISO 13849-1:2023 — B-type No. 56 — <b>restricted</b></td><td>No presumption of conformity for 1.1.2 · 1.2.1 Safety and reliability of control systems (second paragraph, point (f)) and self-evolving control systems (third paragraph, points (a)–(c)) · 1.2.6 · 3.3 Control systems of autonomous mobile machinery · 3.3.5 Control circuit failure of autonomous mobile machinery — and for the general principles</td><td><span class="pill bad">Not listed as cited → Hold</span></td><td>Cite the 2023 edition. For a VFFS machine the points that bite are 1.2.1 and 1.2.6; 3.3 and 3.3.5 concern autonomous mobile machinery and do not apply here. Ask for the PL evidence the manufacturer relies on — the pack does not calculate PL.</td></tr>
+      <tr><th>4</th><td><b>EN 415-5:2006</b></td><td>Listed — as <b>EN 415-5:2006+A1:2009</b>, C-type No. 18; <b>unrestricted</b></td><td>No restriction entry</td><td><span class="pill ok">Pass</span> — cite the consolidated reference</td><td>Write EN 415-5:2006+A1:2009 with the OJ date; the base number alone is not the reference as printed in the Annex.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="res"><b>Result</b>4 citations — 2 listed and unrestricted · 2 not listed as cited, and both current references restricted → <b style="font-family:var(--mono);color:var(--clay-deep)">HOLD</b> — restricted or not-listed citations need evidence before you rely on the DoC.</p>
+
+  <div class="note"><span class="k">A note on the 1-page sample</span>
+    <p>The <a href="https://rosybloomstudio.com/machinery-china-desk/downloads/sample-machinery-2027-1page.pdf">1-page sample output</a> uses the same fictional supplier and the same four standards citations. Its footnote says the standards entries and verdicts printed in it are fictional — it is there to show the page layout (the sample's four verdicts are PASS / RESTRICTED / RESTRICTED / NO CITATION). The four rows above are the actual Annex entries for those same four citations, read from the Official Journal text published on 31 December 2026.</p>
+  </div>
+
+  <h3>Why one “is it listed?” search is not the check</h3>
+  <ul>
+    <li><b>793 references:</b> 1 A-type · 93 B-type · 699 C-type → 792 numbered standards. <b>553 restricted (69.8%):</b> B-type 37 of 93 (39.8%), C-type 516 of 699 (73.8%). 240 references are unrestricted (239 numbered standards plus the A-type).</li>
+    <li><b>120 entries</b> carry a restriction on the general principles, alongside or instead of point-specific restrictions.</li>
+    <li><b>59 entries</b> carry a withdrawal date — 13 September 2027 (11), 7 March 2028 (37), 20 July 2028 (9), 7 September 2028 (2). 43 of them also carry restrictions.</li>
+    <li><b>135 entries</b> carry an amendment or corrigendum reference in the designation (e.g. +A1, /AC).</li>
+    <li><b>31 distinct EHSR points</b> are named, 2,281 times. The five most frequent: 1.1.9 Protection against corruption (388) · 1.2.1 control systems, including self-evolving control systems (354) · 1.2.6 failure of the power supply or communication network (236) · 1.1.2 principles of safety integration (202) · 1.7.4.2 contents of the instructions for use (185).</li>
+  </ul>
+
+  <h3>Standards a packaging-machine declaration usually cites — the same check, four more entries</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Standard</th><th>Annex entry</th><th>Restriction</th></tr></thead>
+    <tbody>
+      <tr><td>EN 60204-1:2018</td><td>B-type No. 84</td><td>restricted: 1.1.9, 1.2.1, 1.2.6</td></tr>
+      <tr><td>EN ISO 14120:2015</td><td>B-type No. 70</td><td>restricted: 1.7.4.2</td></tr>
+      <tr><td>EN ISO 13855:2024</td><td>B-type No. 62</td><td>restricted: general principles, 1.1.2, 1.1.9, 1.2.1</td></tr>
+      <tr><td>EN ISO 13857:2019</td><td>B-type No. 66</td><td>unrestricted</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">So the check is not “find the standard in the Annex”. It is: which edition is cited; is that the reference printed in the Annex; which EHSR points does the entry exclude; which of those points actually apply to this machine; and what evidence does the Annex IV, Part A file hold for them. That is the row-by-row work above — the same work the 1-page sample shows the shape of.</p>
+</div></section>
+
+<!-- 06 ================================================================ -->
+<section class="sec" id="next"><div class="sec-in">
+  <h2><span class="num">06 — Step 5 · The 中文 next ask (copy-paste)</span>What the pack's second page ends with</h2>
+  <p>The pack's second page ends with the next message to the supplier, in 中文, ready to send. For this file:</p>
+  <div class="zh" lang="zh-CN">
+    <span class="lbl">Copy-paste — 中文</span>
+    <p>贵司发来的 EU 符合性声明（DoC）与 Regulation (EU) 2023/1230 的要求仍有以下差距，请于 2027-01-20 前回复：</p>
+    <ol>
+      <li>标准引用：贵司 DoC 引用的 EN 415-3:2010 未列入 Decision (EU) 2026/2813（OJ L, 2026/2813, 31.12.2026）的附件，附件引用的是 EN 415-3:2021（C 类第 16 项），且该条目对 1.1.2、1.1.9、1.2.6、1.6.2、1.7.4.2、4.1.2.3 不产生符合推定；EN ISO 13849-1:2015 同样未列入，附件引用的是 EN ISO 13849-1:2023（B 类第 56 项），对 1.1.2、1.2.1、1.2.6、3.3、3.3.5 及一般原则不产生符合推定。请改按附件引用版本填写，并说明上述要点在技术文件中的对应证据。</li>
+      <li>请按附件中的合并版本引用 EN 415-5:2006+A1:2009；并为 EN ISO 12100:2010 补充 OJ 引用（OJ L, 2026/2813, 31.12.2026）。</li>
+      <li>请提供由制造商签署、按 Annex V Part A 出具的 EU 符合性声明（第三方实验室的 “CE certificate” 不能替代），并附 Annex IV Part A 技术文件的内容目录。</li>
+      <li>铭牌型号 VF-520 与形式发票、DoC 上的 SPM-VF520 不一致，请统一；说明书目前只有中文和英文，请提供荷兰语版本，并在机器、包装或随附文件上标明进口商名称和地址（第 13(3) 条）。</li>
+    </ol>
+  </div>
+  <p><b>English, for the reader:</b> your EU declaration of conformity still falls short of Regulation (EU) 2023/1230 in four places. (1) Standards: EN 415-3:2010 is not listed in the Annex to Decision (EU) 2026/2813 (OJ L, 2026/2813, 31.12.2026); the reference is EN 415-3:2021 (C-type No. 16), which carries no presumption of conformity for 1.1.2, 1.1.9, 1.2.6, 1.6.2, 1.7.4.2 and 4.1.2.3. EN ISO 13849-1:2015 is likewise not listed; the reference is EN ISO 13849-1:2023 (B-type No. 56), restricted for 1.1.2, 1.2.1, 1.2.6, 3.3, 3.3.5 and the general principles. Cite the versions printed in the Annex and say where those points are evidenced in the technical file. (2) Cite EN 415-5:2006+A1:2009 as consolidated in the Annex, and add the OJ citation for EN ISO 12100:2010 (OJ L, 2026/2813, 31.12.2026). (3) Send the EU declaration of conformity signed by the manufacturer in the Annex V, Part A structure — a third-party laboratory “CE certificate” cannot replace it — with the contents index of the Annex IV, Part A technical file. (4) The nameplate model VF-520 and the model SPM-VF520 on the proforma invoice and the DoC do not match: make them one. The instructions are in 中文 and English only: send the Dutch version and show the importer's name and address on the machine, its packaging or an accompanying document (Art. 13(3)).</p>
+  <p>It is a request, not the technical answer: the Annex IV, Part A content is the manufacturer's to write.</p>
+</div></section>
+
+<!-- 07 ================================================================ -->
+<section class="sec" id="deliver"><div class="sec-in">
+  <h2><span class="num">07 — What the two deliverables contain — and what they cost</span>Flat USD prices before VAT; the same price at the checkout or by invoice</h2>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Check</th><th>What you receive</th><th>Price</th><th>Turnaround</th></tr></thead>
+    <tbody>
+      <tr><th>Record Screen</th><td>2-page PDF: the business licence read in 中文 (name, USCC checksum, legal representative, registered capital, address, business scope) · public-record screen (GACC customs credit, Credit China, bankruptcy platform, court announcements, WIPO trademark, OFAC/UN/EU, World Bank/ADB, UFLPA/BIS) · risk band A–D and the top three flags · full source-and-access log · buyer-assisted GSXT instructions in 中文 and English</td><td><b>$99</b> per supplier</td><td>2 business days</td></tr>
+      <tr><th>Pre-Deposit Check</th><td>Everything in Record Screen plus the 6-document × 8-field consistency audit (quotation · PI · CI · contract · bank beneficiary · licence), certificate checks at source (CE→NANDO, ISO→IAF CertSearch, lab→CNAS/ILAC), red-flag table and risk score, conditions C1–C6, six 中文 follow-up questions, one follow-up review within 14 days</td><td><b>$149</b> per supplier</td><td>2 business days</td></tr>
+      <tr><th>EU Machinery 2027 China Desk — single machine</th><td>中文 request (email + WeChat wording, the nine Article 13(2) items) within 1 business day · one reminder after 7 days · 2-page EU Machinery Supplier Document Pack: reply status, nine-item reconciliation, document pre-check, and the Decision (EU) 2026/2813 restriction check on the standards the DoC cites · gap log with 中文 follow-up wording</td><td><b>$99</b> per machine</td><td>within 10 business days of the supplier contact</td></tr>
+      <tr><th>Up to 3 machines</th><td>The same for up to three machines (or one machine plus a pre-contract check): two 中文 follow-ups, supplier reply comparison table, missing-item escalation wording, one pre-shipment re-check</td><td><b>$199</b></td><td>same</td></tr>
+      <tr><th>Monthly watch</th><td>Up to 3 new machines a month · regulation and guidance updates · corrective-action response log</td><td><b>$99/month</b>, cancel any month</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>In this file:</b> Record Screen $99 (ordered 14 Dec 2026, delivered 16 Dec 2026) + China Desk single machine $99 (ordered 4 Jan 2027, pack 18 Jan 2027). Both are flat USD before VAT; Gumroad, as merchant of record, adds the country's VAT at checkout (for example +10% in Korea).</p>
+
+  <div class="pp">
+    <span class="k">Before you pay · 1-page sample</span>
+    <h3>See a 1-page sample output first</h3>
+    <p>One page, one fictional Chinese machine supplier: the Decision (EU) 2026/2813 restriction check, the documents the supplier was missing, and the delivery checklist to 20 January 2027. <b>SAMPLE / FICTIONAL DATA</b> — no email, no form.</p>
+    <a class="go" href="https://rosybloomstudio.com/machinery-china-desk/downloads/sample-machinery-2027-1page.pdf" target="_blank" rel="noopener">Open the 1-page sample (PDF) →</a>
+    <a class="go" href="https://rosybloomstudio.com/machinery-doc-checker/">Run the free DoC checker →</a>
+  </div>
+
+  <div class="pp">
+    <span class="k">Before you pay · invoice or PO</span>
+    <h3>Need a company invoice or PO before you pay?</h3>
+    <p>If your company pays by invoice or purchase order (bank transfer), email us first — nothing is charged now. We reply within 1 business day (KST) with a 1-page scope confirmation and an invoice showing the exact amount and bank details. Same price as the checkout: US$99 for one machine · US$199 for up to three machines; Record Screen US$99 · Pre-Deposit Check US$149 · 2-Supplier Pack US$249. Your clock starts the day your payment arrives and we receive your supplier contact — the same terms as the Gumroad option.</p>
+    <a class="go" href="mailto:hello@rosybloomstudio.com?subject=Invoice%20request%20%E2%80%94%20EU%20Machinery%202027%20China%20Desk%20%E2%80%94%20%5BCompany%20name%5D&amp;body=Hello%20RosyBloom%20Studio%2C%0A%0AI%20would%20like%20to%20pay%20by%20invoice%20or%20purchase%20order%20instead%20of%20card%20at%20checkout.%0A%0AProduct%3A%20EU%20Machinery%202027%20China%20Desk%0ATier%3A%201%20machine%20%E2%80%94%20US%2499%20%20%5Bor%3A%20up%20to%203%20machines%20%E2%80%94%20US%24199%20%C2%B7%20Monthly%20watch%20%E2%80%94%20US%2499%20per%20month%5D%0A%0ACompany%20%28legal%20name%29%3A%0ACountry%3A%0AVAT%20%2F%20business%20registration%20number%20%28if%20any%29%3A%0ABilling%20email%3A%0AInvoice%20address%3A%0A%0ASupplier%20%28Chinese%20company%20name%20if%20you%20have%20it%29%3A%0ASupplier%20WeChat%20ID%20or%20email%3A%0AMachine%2C%20model%20and%20serial%3A%0ACN%20code%3A%0AIntended%20shipment%20date%3A%0A%0APlease%20confirm%20the%201-page%20scope%20and%20send%20the%20invoice%20with%20the%20exact%20amount%20and%20bank%20details.%20I%20will%20pay%20by%20bank%20transfer%20and%20send%20the%20supplier%20contact%20%2F%20inputs%20after%20payment.%0A">Email for an invoice — draft opens in your mail app →</a>
+    <p class="meta">Or write to hello@rosybloomstudio.com with the subject “Invoice request — EU Machinery 2027 China Desk”. No card needed.</p>
+  </div>
+</div></section>
+
+<!-- 08 ================================================================ -->
+<section class="sec" id="boundary"><div class="sec-in">
+  <h2><span class="num">08 — What this is not</span>Boundary · compliance preparation, not a conformity assessment</h2>
+  <div class="box">
+    <span class="k">Boundary · not a notified body · not legal advice</span>
+    <p>RosyBloom Studio is a supplier document collection and pre-check desk. <b>Not a notified body. Not a conformity assessment. Not legal, tax or customs advice.</b> This is a compliance-preparation desk check.</p>
+    <ul>
+      <li>The manufacturer signs the EU declaration of conformity; the importer remains responsible under Article 13 of Regulation (EU) 2023/1230.</li>
+      <li>We do not draft technical documentation, perform risk assessments or calculate performance levels (PL), sign the EU declaration of conformity, issue conformity certificates or certify CE compliance.</li>
+      <li>We cannot guarantee that a supplier will reply. We report what came back, including when nothing did.</li>
+      <li>The screen is a remote public-record screen: no site visit, no inspection, no verification of production capability, no confirmation of bank account ownership. Portals that block access from outside mainland China are named as not read, and anything the buyer sends is marked buyer-supplied.</li>
+      <li>The Annex figures on this page were read from the Official Journal text on 1 January 2027. A live pack is re-checked on the day it is written, and the standards position is re-checked on the day the machine is placed on the market (Art. 20).</li>
+    </ul>
+    <p><b>SAMPLE / FICTIONAL DATA</b> — the supplier, the Hong Kong entity, the importer, the USCC, the model, the serial number, the order value, the dates and the supplier's replies are fictional and exist only to show the format and depth of a RosyBloom Studio deliverable.</p>
+  </div>
+</div></section>
+
+<!-- 09 ================================================================ -->
+<section class="sec" id="sources"><div class="sec-in">
+  <h2><span class="num">09 — Sources, and how to check it yourself</span>Every figure on this page is traceable to the text it came from</h2>
+  <div class="src">
+    <p><b>Commission Implementing Decision (EU) 2026/2813</b> of 16 December 2026 on harmonised standards for machinery drafted in support of Regulation (EU) 2023/1230 — <a href="https://eur-lex.europa.eu/eli/dec_impl/2026/2813/oj/eng" target="_blank" rel="noopener">EUR-Lex, OJ L, 2026/2813, 31.12.2026</a> (C/2026/9191; checked 1 January 2027).</p>
+    <p><b>Regulation (EU) 2023/1230</b> — <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">EUR-Lex</a> (OJ L 165, 29.6.2023, p. 1; corrected OJ L 169, 4.7.2023).</p>
+    <p><b>Decision (EU) 2026/2015</b> — repeals Decision (EU) 2023/1586 (the Directive 2006/42/EC standards list) from 20 January 2027.</p>
+    <p><b>Regulation (EU) 2019/1020, Article 26(1)(a)</b> — customs may suspend release where the documentation required by Union law is missing or there is reasonable doubt as to its authenticity, accuracy or completeness.</p>
+    <p><b>Free first pass:</b> the <a href="https://rosybloomstudio.com/machinery-doc-checker/">EU Machinery DoC Checker</a> — paste the DoC, a 10-point Annex V, Part A check in the browser plus a 中文 message; the <a href="https://rosybloomstudio.com/uscc-checker/">USCC Checker</a> — the 18-character code and the four names.</p>
+    <p><b>The desk:</b> <a href="https://rosybloomstudio.com/machinery-china-desk/">EU Machinery 2027 China Desk</a> · <a href="https://rosybloomstudio.com/supplier-check/">Pre-Deposit China Supplier Check</a>.</p>
+    <p><b>About the desk:</b> <a href="https://rosybloomstudio.com/about/#who">/about/#who</a> · <b>Editorial standards:</b> <a href="https://rosybloomstudio.com/methodology/">/methodology/</a>.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><b>RosyBloom Studio</b> — EU Machinery 2027 China Supplier Document Desk · Worked example (fictional case) · Published and checked 1 January 2027.</p>
+  <p>We are not a notified body. This is not a conformity assessment, not legal, tax or customs advice, and does not replace the manufacturer's declaration of conformity. The manufacturer signs the EU declaration of conformity; the importer remains responsible under Article 13 of Regulation (EU) 2023/1230. Sample deliverable: all company names, USCC, models, values and replies are fictional; the regulation, the Annex figures and the standards entries are quoted from public EU sources as of 1 January 2027.</p>
+</div></footer>
+</body>
+</html>
