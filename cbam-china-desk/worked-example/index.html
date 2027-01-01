@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example — a steel and aluminium import line from Jiangyin, checked on both borders: EU 50 tonnes, UK £50,000 | RosyBloom Studio</title>
+<meta name="description" content="A fictional Rotterdam importer's steel and aluminium line from Jiangyin walked through end to end: the EU 50-tonne and UK £50,000 threshold arithmetic, the 12-item request in 中文, three replies and a HOLD verdict, and the six-year UK record log from 1 January 2027. Fictional case; real rules, rates and default values.">
+<link rel="canonical" href="https://rosybloomstudio.com/cbam-china-desk/worked-example/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Worked example — a steel and aluminium import line from Jiangyin, checked on both borders: EU 50 tonnes, UK £50,000">
+<meta property="og:description" content="A fictional importer, a Jiangyin steel and aluminium line, and the whole file: the EU 50 t / UK £50,000 tests, the 中文 request to the installation operator, the replies, the HOLD verdict and the six-year UK record log.">
+<meta property="og:url" content="https://rosybloomstudio.com/cbam-china-desk/worked-example/">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8; --paper-2:#F3F2ED; --white:#FFFFFF;
+    --ink:#111315; --ink-2:#2C3136; --soft:#4A5057; --muted:#666C73; --faint:#8B9197;
+    --hair:#E3E1DA; --hair-2:#CBC8BE;
+    --pine:#0F3D3E; --pine-2:#14504F; --pine-tint:#E8EEEC;
+    --clay:#A6452B; --clay-deep:#87351F; --clay-tint:#F6E7E1;
+    --ok:#2F5B3C; --ok-bg:#EAF0EA;
+    --amber:#8A6118; --amber-bg:#FBF1DC;
+    --red:#9D2C20; --red-bg:#F8E7E4;
+    --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif KR",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Noto Sans CJK SC",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --pad:clamp(20px,4vw,44px); --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--clay-deep)}
+  .mono{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .hdr{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.95);backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid var(--hair)}
+  .hdr-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:var(--serif);font-size:20px;letter-spacing:-.015em;text-decoration:none;white-space:nowrap;font-weight:500;color:var(--ink)}
+  .brand span{color:var(--muted);font-weight:400;font-size:15px}
+  .hdr nav{display:flex;gap:22px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .hdr nav::-webkit-scrollbar{display:none}
+  .hdr nav a{font-size:13px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+  .hdr nav a:hover{color:var(--pine)}
+  .hdr-mail{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--pine);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:2px}
+  .hdr-mail:hover{border-color:var(--pine)}
+  .crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:30px 0 0;text-transform:uppercase}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--clay)}
+  .crumbs .sep{padding:0 6px;color:var(--hair-2)}
+  .crumbs .here{color:var(--ink)}
+  .hero{padding:26px 0 10px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:0 0 20px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.06;letter-spacing:-.024em;margin:0 0 24px;text-wrap:balance}
+  h1 em{font-style:italic;font-weight:300;color:var(--pine)}
+  .lede{font-size:17.5px;line-height:1.75;color:var(--ink-2);margin:0;max-width:74ch}
+  .byline{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin:22px 0 0;text-transform:uppercase;line-height:1.8}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--hair-2);margin:30px 0 0}
+  .fact{padding:16px 16px 18px 18px;border-left:1px solid var(--hair)}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin:0 0 8px}
+  .fact span{display:block;font-size:12.6px;line-height:1.5;color:var(--soft)}
+  .toc{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+  .toc a{color:var(--muted);text-decoration:none}
+  .toc a:hover{color:var(--pine)}
+  section.sec{padding:8px 0 0;margin:0}
+  .sec-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.16;letter-spacing:-.018em;margin:58px 0 14px;padding-top:20px;border-top:1px solid var(--ink);text-wrap:balance}
+  h2 .num{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--pine);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+  h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.24;letter-spacing:-.012em;margin:34px 0 10px}
+  p{max-width:78ch;margin:0 0 14px;color:var(--ink-2)}
+  ul,ol{max-width:78ch;color:var(--ink-2);padding-left:22px;margin:0 0 14px}
+  li{margin:6px 0}
+  li b{color:var(--ink)}
+  .note{border-left:3px solid var(--pine);background:var(--pine-tint);padding:16px 20px 12px;margin:20px 0;max-width:84ch;font-size:14.4px;line-height:1.62;color:var(--ink-2)}
+  .note p{font-size:14.4px;margin-bottom:8px}
+  .note .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin-bottom:6px}
+  .box{border:1px solid var(--ink);padding:20px 22px 12px;margin:22px 0;max-width:84ch}
+  .box .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+  .box p,.box li{font-size:14.4px}
+  .res{border:1px solid var(--ink);border-top:3px solid var(--pine);background:var(--white);padding:16px 20px;margin:18px 0 8px;font-size:15px;line-height:1.6;max-width:90ch}
+  .res b{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-right:8px}
+  .tw{overflow-x:auto;margin:12px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;line-height:1.5;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0}
+  th,td{text-align:left;vertical-align:top;padding:9px 11px;border-top:1px solid var(--hair);color:var(--ink-2)}
+  thead th{font-family:var(--mono);font-size:9.6px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-top:0;font-weight:500;background:var(--paper-2)}
+  tbody th{font-weight:600;color:var(--ink)}
+  table.tight{font-size:13px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border:1px solid currentColor;white-space:nowrap;font-weight:500}
+  .pill.ok{color:var(--ok);background:var(--ok-bg)}
+  .pill.warn{color:var(--amber);background:var(--amber-bg)}
+  .pill.bad{color:var(--red);background:var(--red-bg)}
+  .pill.na{color:var(--muted);background:var(--paper-2)}
+  .zh{font-family:var(--sans);background:var(--paper-2);border:1px solid var(--hair-2);border-left:3px solid var(--clay);padding:18px 22px 12px;margin:16px 0;max-width:88ch}
+  .zh p,.zh li{font-size:14.6px;line-height:1.8;color:var(--ink)}
+  .zh .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+  .zh ol{padding-left:20px}
+  .pp{border:1px solid var(--hair-2);border-left:3px solid var(--pine);border-radius:0 10px 10px 0;background:var(--white);padding:18px 22px 14px;margin:14px 0;max-width:88ch}
+  .pp .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:0 0 5px}
+  .pp h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 8px}
+  .pp p{font-size:14px;margin:0 0 8px}
+  .pp a.go{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--pine);padding-bottom:2px;margin:4px 18px 0 0}
+  .pp a.go:hover{color:var(--pine)}
+  .pp .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+  .src p{font-size:13.6px;margin:0 0 9px}
+  footer.foot{border-top:1px solid var(--hair-2);margin-top:56px;padding:26px 0 44px;color:var(--muted);font-size:12.4px;line-height:1.75}
+  footer.foot p{font-size:12.4px;color:var(--muted);max-width:92ch}
+  footer.foot a{color:var(--soft);text-decoration:none}
+  footer.foot a:hover{color:var(--pine)}
+  .flag{display:inline-block;font-family:var(--mono);font-size:9.6px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);border:1px solid var(--clay);padding:2px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+  @media(max-width:820px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--hair)}
+    .hdr nav a:not(.keep){display:none}
+  }
+</style>
+</head>
+<body id="top">
+<header class="hdr"><div class="hdr-in">
+  <a class="brand" href="https://rosybloomstudio.com/">RosyBloom Studio <span>· Worked example</span></a>
+  <nav>
+    <a class="keep" href="https://rosybloomstudio.com/cbam-china-desk/">CBAM China Desk</a>
+    <a href="https://rosybloomstudio.com/cbam-checker/">CBAM checker (free)</a>
+    <a href="https://rosybloomstudio.com/cbam-china-desk/downloads/sample-cbam-uk-eu-1page.pdf">1-page sample (PDF)</a>
+    <a href="https://rosybloomstudio.com/about/">About</a>
+  </nav>
+  <a class="hdr-mail" href="mailto:hello@rosybloomstudio.com">hello@rosybloomstudio.com</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://rosybloomstudio.com/">RosyBloom Studio</a><span class="sep">/</span><a href="https://rosybloomstudio.com/cbam-china-desk/">CBAM China Supplier Data Desk</a><span class="sep">/</span><span class="here">Worked example — fictional case</span></nav>
+
+  <header class="hero">
+    <p class="eyebrow">Worked example · Fictional case · CBAM China Supplier Data Desk</p>
+    <h1>Worked example: a steel and aluminium import line from Jiangyin, <em>checked on both borders</em> — EU 50 tonnes and UK £50,000</h1>
+    <p class="lede">A Rotterdam importer buys hot-rolled steel bar and aluminium hollow profiles from a Jiangyin supplier. This page is the whole file: the threshold arithmetic on both borders, the 12-item request in 中文 sent to the installation operator, the three replies that came back, the reconciliation and the verdict, and the six-year UK record log that starts on 1 January 2027.</p>
+    <p class="lede" style="margin-top:12px">The importer, the supplier, the USCC, the values, the dates and the replies are invented — an illustrative example, not a client file. The rules, rates, thresholds and default values are real, and each is linked to the text it comes from. Checked on 1 January 2027.</p>
+    <dl class="facts">
+      <div class="fact"><b>62.4 t</b><span>EU net mass, calendar year 2026 — above the 50-tonne threshold. 44.0 t steel bar + 18.4 t aluminium profile, all Annex I CN codes added together (Art. 2a(1), Annex VII).</span></div>
+      <div class="fact"><b>£71,500</b><span>UK customs value of the same annual line — the £50,000 threshold is crossed on a month-start look-back: trigger 1 August 2027. UK CBAM starts 1 January 2027.</span></div>
+      <div class="fact"><b>£10.33 · £10.43</b><span>Q1 2027 UK CBAM rates per tCO₂e — iron and steel £10.33, aluminium £10.43 (HMRC, 17 December 2026), from a Q4 2026 UK ETS average of £61.97.</span></div>
+      <div class="fact"><b>$149</b><span>CBAM China Supplier Data Desk — one supplier, one reporting year: 12-item 中文 request within 1 business day, 3 follow-ups, 2–4 page desk pack in 10 business days.</span></div>
+    </dl>
+    <p class="byline">RosyBloom Studio · CBAM China Supplier Data Desk · Published and checked 1 January 2027 · <span class="flag">Fictional / illustrative example</span></p>
+    <ul class="toc">
+      <li><a href="#real">00 What is real</a></li>
+      <li><a href="#case">01 Case file &amp; thresholds</a></li>
+      <li><a href="#request">02 The 中文 request</a></li>
+      <li><a href="#recon">03 What came back</a></li>
+      <li><a href="#records">04 Six-year record log</a></li>
+      <li><a href="#deliver">05 Prices &amp; sample</a></li>
+      <li><a href="#boundary">06 What this is not</a></li>
+    </ul>
+  </header>
+</div>
+
+<!-- 00 ================================================================ -->
+<section class="sec" id="real"><div class="sec-in">
+  <h2><span class="num">00 — What is real on this page, and what is invented</span>What is quoted from the official texts, and what is invented for the example</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>The importer (Sample Metals Import B.V.), the supplier (示例特钢有限公司 / Sample Special Steel Co., Ltd., Jiangyin), the USCC, the EORI, the values, the dates, what the supplier sent and the 12-item statuses</td><td><b>Fictional</b> — an illustrative example written to show the format and the depth of the checks</td></tr>
+      <tr><td>Regulation (EU) 2023/956 as amended by (EU) 2025/2083 — the 50-tonne threshold (Art. 2a, Annex VII), Annex II, Art. 4–8, 20(1), 22; IR (EU) 2026/1740 China default values; HMRC's Q1 2027 CBAM rates, rate methodology (£61.97 × [1 − (87.1% × 97.5%)] = £9.36/tCO₂e), policy summary and record-keeping guidance; SI 2026/278 art. 19 (97.5% → 95% → 90% → 77.5%); the UK default values for the two CN codes</td><td><b>Real</b> — quoted from the official texts; checked 1 January 2027</td></tr>
+      <tr><td>Prices ($149 · $349 · $99/month · $99–$149 pre-deposit check)</td><td><b>Real</b> — the published prices on the desk pages, USD before VAT</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="k">One note on the 1-page sample</span>
+    <p>The <a href="https://rosybloomstudio.com/cbam-china-desk/downloads/sample-cbam-uk-eu-1page.pdf">1-page sample output</a> (Ref RB-CBAM-SMP-2027-01-01) shows the same fictional importer and the same two lines — 44.0 t steel bar and 18.4 t aluminium profile, 62.4 t and £71,500, check date 1 January 2027. This walkthrough uses the same figures and goes deeper: the request in 中文, the replies, the 12-item reconciliation, the gap log and the record log. One difference to note up front: the 1-page sample records the UK figure as “customs value, rolling 12 months at 1 December 2026” (the size of the annual line), while the statutory tests look only at goods that pass the tax point on or after 1 January 2027 — and for 2027 only back to 1 January 2027 (HMRC policy summary, §6). Part 01 therefore runs the same annual programme in 2027 and shows the month-start look-back that triggers.</p>
+  </div>
+</div></section>
+
+<!-- 01 ================================================================ -->
+<section class="sec" id="case"><div class="sec-in">
+  <h2><span class="num">01 — The case file (fictional), and the two thresholds</span>One line, two borders, two different tests — mass on one side, value on the other</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><th>Importer</th><td>Sample Metals Import B.V., Rotterdam, the Netherlands — authorised CBAM declarant (sample) · EORI NL••••••••• (sample)</td></tr>
+      <tr><th>Supplier on the invoice</th><td>示例特钢有限公司 / Sample Special Steel Co., Ltd., Jiangyin, Jiangsu · USCC 91320281MA1••••••• (masked; fictional) — a trading company; the plant that makes the goods is not named in the replies (gap G-03)</td></tr>
+      <tr><th>Line 1</th><td>Hot-rolled steel bar · CN 7214 99 10 (as advised by the supplier) · 44.0 t a year · customs value £48,200</td></tr>
+      <tr><th>Line 2</th><td>Aluminium hollow profile, alloy · CN 7604 21 00 (as advised by the supplier) · 18.4 t a year · customs value £23,300</td></tr>
+      <tr><th>Annual line</th><td>62.4 t · £71,500 — EU reporting year: calendar 2026 · UK: the same programme in 2027 · check date 1 January 2027</td></tr>
+      <tr><th>What the buyer sent first</th><td>the supplier's business licence scan, the invoice, the two CN codes and the value of each line, and a contact — an export sales manager's name and a WeChat ID</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>One code to confirm before anything else.</b> The invoice describes line 1 as “hot-rolled alloy steel bar”, but the official description of CN 7214 99 10 is “bars and rods of the type used for concrete reinforcement, smooth, of iron or non-alloy steel, only hot-rolled …, containing less than 0.25% of carbon” (HMRC iron and steel default values, 2026). The code on the customs declaration is the one that binds; a supplier's code is a starting point, not a classification. (The 1-page sample prints the same two lines with the note “codes as advised by the supplier”.)</p>
+
+  <h3>01-1 · EU CBAM — 50 tonnes of net mass in one calendar year</h3>
+  <ul>
+    <li><b>In force.</b> The definitive regime applies from 1 January 2026 (Regulation (EU) 2023/956).</li>
+    <li><b>The threshold.</b> 50 tonnes of net mass — all Annex I CN codes added together, per importer, per calendar year (Art. 2a(1), Annex VII). Not per product, not per shipment, and not a value test. 50.00 t is exempt; 50.01 t puts the whole year in scope, and then every tonne imported that year counts (Art. 2a(2)). No de minimis for electricity or hydrogen (Art. 2a(4)).</li>
+    <li><b>Who may import.</b> Only an authorised CBAM declarant (Art. 4; authorisation under Art. 5).</li>
+    <li><b>First return.</b> 30 September 2027 for calendar year 2026 (Art. 6(1), 22(1)). Certificates go on sale on 1 February 2027 (Art. 20(1)); from 2027 the declarant holds at least 50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)). The transitional portal closes on 4 January 2027.</li>
+    <li><b>What is charged.</b> Embedded emissions — direct, plus indirect only where Annex II says so (cement, fertilisers, electricity). Iron and steel and aluminium are direct-only (Art. 7(1), Annex II).</li>
+    <li><b>If no verified actual values.</b> China default values plus a mark-up: 10% in 2026, 20% in 2027, 30% in 2028 and after (IR (EU) 2026/1740, Annex I; IR (EU) 2025/2621 as corrected).</li>
+    <li><b>Records.</b> Until the end of the fourth year after the year of the CBAM declaration (Art. 7(6)).</li>
+  </ul>
+  <p style="margin-top:8px"><b>The 2026 EU line — quarterly deliveries (fictional)</b></p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Delivery (2026)</th><th>Line</th><th>CN code</th><th>Net mass (t)</th><th>Running total (t)</th></tr></thead>
+    <tbody>
+      <tr><td>10 Feb</td><td>Steel bar</td><td class="mono">7214 99 10</td><td>11.0</td><td>11.0</td></tr>
+      <tr><td>10 Feb</td><td>Aluminium profile</td><td class="mono">7604 21 00</td><td>4.6</td><td>15.6</td></tr>
+      <tr><td>12 May</td><td>Steel bar</td><td class="mono">7214 99 10</td><td>11.0</td><td>26.6</td></tr>
+      <tr><td>12 May</td><td>Aluminium profile</td><td class="mono">7604 21 00</td><td>4.6</td><td>31.2</td></tr>
+      <tr><td>11 Aug</td><td>Steel bar</td><td class="mono">7214 99 10</td><td>11.0</td><td>42.2</td></tr>
+      <tr><td>11 Aug</td><td>Aluminium profile</td><td class="mono">7604 21 00</td><td>4.6</td><td>46.8</td></tr>
+      <tr><td>10 Nov</td><td>Steel bar</td><td class="mono">7214 99 10</td><td>11.0</td><td><b>57.8</b></td></tr>
+      <tr><td>10 Nov</td><td>Aluminium profile</td><td class="mono">7604 21 00</td><td>4.6</td><td><b>62.4</b></td></tr>
+      <tr><td><b>Year</b></td><td><b>per importer</b></td><td class="mono">all Annex I codes</td><td><b>62.4</b></td><td><b>62.4 t &gt; 50 t — in scope</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="res"><b>Result · EU</b>At 46.8 t after the August delivery the year is still below the line. The 10 November delivery takes the year to 57.8 t, and the second line closes it at 62.4 t: the threshold is crossed on 10 November 2026, and from that moment the whole calendar year 2026 is in scope — the three earlier deliveries included (Art. 2a(2)). The declaration due 30 September 2027 covers all 62.4 t.</p>
+
+  <h3>01-2 · UK CBAM — £50,000 of customs value, tested on the 1st of each month, from 1 January 2027</h3>
+  <ul>
+    <li><b>In force.</b> 1 January 2027. It applies to CBAM goods imported into the UK on or after that date — iron and steel, aluminium, cement, fertiliser and hydrogen; no electricity; steel and aluminium scrap are excluded (Finance Act 2026, Part 5, Sch. 16–17; HMRC CBAM policy summary, updated 17 December 2026).</li>
+    <li><b>The threshold.</b> £50,000 — of value, not mass. Two tests: a forward test (on any day, do you expect £50,000 or more of CBAM goods to pass the tax point in the next 30 days?) and a backward test (on the 1st of each month, look back over the preceding 12 months). Where both are met, liability starts from the earlier date. For goods imported during 2027, the look-back only goes back to 1 January 2027 (HMRC policy summary, §6). The value is the customs value — the value used to calculate import duty. EU mass does not carry over.</li>
+    <li><b>The tax point.</b> When the good is imported into the UK and becomes liable to import duty (or would, but for the disapplication) — for goods with no duty, when they enter the UK (policy summary, §4).</li>
+    <li><b>Registration and returns.</b> Registration opens on 1 January 2028; a business that became liable during 2027 has until 31 January 2028 to register. The first accounting period is 1 January – 31 December 2027; the return and payment are due 31 May 2028; from 1 January 2028 accounting moves to a quarterly cycle (policy summary, §6–7; SI 2026/830).</li>
+    <li><b>The rate.</b> One per sector, set each quarter: the UK ETS auction average of the previous quarter, adjusted for free allocation. Q1 2027 (published 17 December 2026), per tCO₂e: iron and steel £10.33 · aluminium £10.43 · cement £9.36 · fertiliser £1.55 · hydrogen £9.85 (HMRC, Rates for CBAM).</li>
+    <li><b>What the rate is made of — HMRC's worked example, cement.</b> Average UK ETS price, Q4 2026: £61.97/tCO₂e. Cement baseline free-allocation percentage: 87.1%. Free-allowance phase-out reduction factor, 2027: 97.5%, the same for all five CBAM sectors. <b>£61.97 × [1 − (87.1% × 97.5%)] = £9.36/tCO₂e</b> (HMRC, Illustrative CBAM rates and worked example, updated 17 December 2026 — “Due to presentational rounding, totals may not exactly correspond to the calculation of individual items”). The reduction factor is set in law: 97.5% (2027) → 95% (2028) → 90% (2029) → 77.5% (2030) (SI 2026/278, art. 19 — new paragraph 14 of article 16 of the UK ETS Order).</li>
+    <li><b>What is charged.</b> Direct emissions only, in every sector (policy summary, §5). If actual values are not verified, the default value for the 8-digit commodity code applies — <b>2.562 tCO₂e/t for CN 72149910</b> and <b>3.894 tCO₂e/t for CN 76042100</b> (HMRC default values, published 16 October 2026, updated 19 November 2026) — and the draft Default Values notice applies a +10% mark-up in every sector except fertiliser (0%) for 2027–2028 (updated 18 December 2026; draft, with no force of law until it commences). A UK return filed on default values cannot later be amended with actual data.</li>
+    <li><b>Verification.</b> A verifier independent of the importer and the installation, accredited to ISO/IEC 17029:2019 and ISO 14065:2020 for the right activity scope (SI 2026/995, reg. 12); materiality 5% of the good's emissions intensity; a physical site visit (policy summary, §5).</li>
+    <li><b>Records.</b> Six years, from 1 January 2027, even below the threshold — Part 04.</li>
+  </ul>
+  <p style="margin-top:8px"><b>The 2027 UK programme (fictional) — the same annual line in four deliveries</b></p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Delivery (2027)</th><th>Steel bar</th><th>Aluminium profile</th><th>Customs value</th><th>Running 2027 total</th></tr></thead>
+    <tbody>
+      <tr><td>20 Jan</td><td>11.0 t</td><td>4.6 t</td><td>£17,875</td><td>£17,875</td></tr>
+      <tr><td>14 Apr</td><td>11.0 t</td><td>4.6 t</td><td>£17,875</td><td>£35,750</td></tr>
+      <tr><td>13 Jul</td><td>11.0 t</td><td>4.6 t</td><td>£17,875</td><td>£53,625</td></tr>
+      <tr><td>12 Oct</td><td>11.0 t</td><td>4.6 t</td><td>£17,875</td><td>£71,500</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px"><b>The month-start look-back — 12-month window, 2027 look-back only to 1 January 2027</b></p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Test date</th><th>Value in window</th><th>≥ £50,000?</th></tr></thead>
+    <tbody>
+      <tr><td>1 Feb 2027</td><td>£17,875</td><td>No</td></tr>
+      <tr><td>1 Mar 2027</td><td>£17,875</td><td>No</td></tr>
+      <tr><td>1 Apr 2027</td><td>£17,875</td><td>No</td></tr>
+      <tr><td>1 May 2027</td><td>£35,750</td><td>No</td></tr>
+      <tr><td>1 Jun 2027</td><td>£35,750</td><td>No</td></tr>
+      <tr><td>1 Jul 2027</td><td>£35,750</td><td>No</td></tr>
+      <tr><td><b>1 Aug 2027</b></td><td><b>£53,625</b></td><td><span class="pill warn">Yes — liability begins 1 August 2027</span></td></tr>
+      <tr><td>1 Sep 2027</td><td>£53,625</td><td>Yes</td></tr>
+      <tr><td>1 Oct 2027</td><td>£53,625</td><td>Yes</td></tr>
+      <tr><td>1 Nov 2027</td><td>£71,500</td><td>Yes</td></tr>
+      <tr><td>1 Dec 2027</td><td>£71,500</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="res"><b>Result · UK</b>On 1 August 2027 the look-back sees the January, April and July deliveries — £53,625 — and the test is met; liability begins that day. The 30-day forward test never fires on this pattern: a 30-day expectation of at most one quarterly delivery, £17,875, is below £50,000. Registration opens on 1 January 2028, and this business has until 31 January 2028 to register; the first return and payment are due 31 May 2028, covering 1 January – 31 December 2027.</p>
+
+  <h3>One line, two rulebooks</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th></th><th>EU CBAM — Reg. (EU) 2023/956, as amended by (EU) 2025/2083</th><th>UK CBAM — Finance Act 2026, Part 5, Sch. 16–17</th></tr></thead>
+    <tbody>
+      <tr><th>In force</th><td>definitive regime from 1 Jan 2026</td><td>1 Jan 2027</td></tr>
+      <tr><th>Threshold</th><td>50 t net mass, all Annex I CN codes, per importer, per calendar year</td><td>£50,000 customs value — 12-month look-back on the 1st of each month, or a 30-day forward test</td></tr>
+      <tr><th>In this file</th><td>62.4 t in 2026 → in scope (crossed 10 Nov 2026)</td><td>trigger 1 Aug 2027 (£53,625) → register by 31 Jan 2028</td></tr>
+      <tr><th>First return</th><td>30 Sep 2027 for calendar year 2026</td><td>1 Jan – 31 Dec 2027; return and payment 31 May 2028</td></tr>
+      <tr><th>Rate / charge</th><td>CBAM certificates — on sale 1 Feb 2027; price from the EU ETS auction average</td><td>Q1 2027: iron and steel £10.33 · aluminium £10.43 per tCO₂e (HMRC, 17 Dec 2026)</td></tr>
+      <tr><th>Default value</th><td>China: 4.881 tCO₂e/t for CN 7604 21 00; +10% (2026) → +20% (2027) → +30% (2028+)</td><td>per 8-digit code: 2.562 (CN 7214 99 10) · 3.894 (CN 7604 21 00); +10% (draft notice), 2027–2028</td></tr>
+      <tr><th>Records</th><td>until the end of the fourth year after the declaration year (Art. 7(6))</td><td>6 years from the latest of creation or the end of the accounting period (SI 2026/802, reg. 5–6)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 02 ================================================================ -->
+<section class="sec" id="request"><div class="sec-in">
+  <h2><span class="num">02 — The 中文 request: 12 items to the installation operator</span>Who is written to, in what language, and within what time</h2>
+  <p>On <b>Tuesday 15 December 2026</b> the importer orders the CBAM China Supplier Data Desk for one supplier ($149) and sends the supplier contact — an export sales manager's name and a WeChat ID. The clock starts that day: the day the supplier contact arrives, not the day of payment.</p>
+  <p><b>The same day, within 1 business day</b>, one request goes out in Simplified Chinese — by email and by WeChat — addressed to the installation operator (生产设施运营方), not only to the trading company on the invoice, with the 12-item checklist attached.</p>
+
+  <h3>The 12 items</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>#</th><th>Item (EN)</th><th>项目（中文）</th><th>A complete answer includes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Legal name &amp; USCC</b></td><td>法人名称与统一社会信用代码</td><td>The installation operator's Chinese legal name, the 18-character USCC and the registered address — matching the invoice or contract entity.</td></tr>
+      <tr><td>2</td><td><b>CN code</b></td><td>CN 编码（8位）</td><td>The 8-digit CN code for each good, checked against Annex I of Regulation (EU) 2023/956 (and Sch. 16 for the UK).</td></tr>
+      <tr><td>3</td><td><b>Product category</b></td><td>产品类别（CBAM 货物类别）</td><td>CBAM goods category and production route — for steel BF/BOF · EAF · DRI/EAF; for aluminium primary or secondary.</td></tr>
+      <tr><td>4</td><td><b>Production installation</b></td><td>生产设施（厂区）名称与地址</td><td>Plant name, full address, and whether the goods come from this plant or a sub-contractor's plant.</td></tr>
+      <tr><td>5</td><td><b>Reporting period</b></td><td>报告期（2026年度）</td><td>1 January – 31 December 2026 — not half a year, not 2025, not one shipment.</td></tr>
+      <tr><td>6</td><td><b>Direct / indirect emissions</b></td><td>直接排放 / 间接排放</td><td>Direct emissions with the unit — tCO₂e per tonne of good — and the production weight behind the figure.</td></tr>
+      <tr><td>7</td><td><b>Precursors</b></td><td>前驱体（precursor）</td><td>Names, source installations and embedded emissions of the precursors — billet or slab / hot-rolled coil for the bar; aluminium ingot or billet for the profile.</td></tr>
+      <tr><td>8</td><td><b>Electricity</b></td><td>电力消耗与排放因子</td><td>Purchased electricity (kWh) and the emission factor used, with its source — kept for completeness; for iron &amp; steel and aluminium only direct emissions are counted (Annex II).</td></tr>
+      <tr><td>9</td><td><b>Monitoring plan</b></td><td>监测计划（monitoring plan）</td><td>Whether an English monitoring plan exists, the document itself, and if not, the date it will.</td></tr>
+      <tr><td>10</td><td><b>Verifier status</b></td><td>验证机构进展</td><td>Whether an accredited verifier is engaged; its name and stage — planned, booked, report issued.</td></tr>
+      <tr><td>11</td><td><b>Basis of calculation</b></td><td>数据来源与计算方法</td><td>Formula, factors and source records: metering records, production and dispatch records.</td></tr>
+      <tr><td>12</td><td><b>Signatory</b></td><td>负责人员及签字</td><td>Name, title, phone and signature of the person confirming the data — the plant's officer, not only a sales contact.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The email that went out — 中文 (the desk's standard template with this file's details filled in)</h3>
+  <div class="zh" lang="zh-CN">
+    <span class="lbl">Copy-paste — 中文 · email</span>
+    <p><b>【CBAM 数据请求】2026 年度嵌入排放数据 — Sample Metals Import B.V. — CN 编码 7214 99 10 / 7604 21 00</b></p>
+    <p>尊敬的生产设施运营方负责人：</p>
+    <p>您好。我方 Sample Metals Import B.V. 是欧盟碳边境调节机制（CBAM，条例 (EU) 2023/956）下的授权申报人（EORI：NL•••••••••，示例）。贵司生产并向我方供应的热轧钢棒（CN 编码：7214 99 10）及铝合金空心型材（CN 编码：7604 21 00）属于 CBAM 覆盖货物。</p>
+    <p>为履行 2026 年度（2026 年 1 月 1 日至 12 月 31 日）的 CBAM 申报义务，请贵司作为生产设施运营方，于 2027-01-15 前提供以下信息及文件：</p>
+    <ol>
+      <li>生产企业全称、统一社会信用代码（USCC）、注册地址；</li>
+      <li>生产设施名称、详细地址；</li>
+      <li>CN 编码（8 位）及 CBAM 产品类别；</li>
+      <li>报告期内该产品的产量及对欧盟出口量；</li>
+      <li>直接排放量（tCO2e）及按产量分摊的单位排放强度（tCO2e/吨）；</li>
+      <li>前驱体（precursor，如方坯、板坯、热轧卷、铝锭、铝棒等）的品名、来源设施及其嵌入排放；</li>
+      <li>英文版监测计划（monitoring plan）；</li>
+      <li>英文版运营方排放报告（operator's emissions report）；</li>
+      <li>是否已委托欧盟认可的验证机构（accredited verifier）；如已委托，请告知机构名称与进度；</li>
+      <li>数据来源、计算公式及原始记录（计量记录、生产记录等）；</li>
+      <li>负责数据人员的姓名、职务、电话及签字。</li>
+    </ol>
+    <p>根据欧盟实施条例 (EU) 2025/2547，监测计划和运营方排放报告须以英文提交。如需模板或欧盟委员会的《非欧盟运营方指南》，请回复本邮件，我方即发送。</p>
+    <p>谢谢。</p>
+    <p>Sample Metals Import B.V. / [contact] / [phone] / [email]</p>
+  </div>
+
+  <h3>The WeChat message that went with it — 中文</h3>
+  <div class="zh" lang="zh-CN">
+    <span class="lbl">Copy-paste — 中文 · WeChat</span>
+    <p>您好，我是 Sample Metals Import B.V. 的 CBAM 负责人【姓名】。根据欧盟条例 (EU) 2023/956，我方进口的热轧钢棒（CN 编码：7214 99 10）和铝合金空心型材（CN 编码：7604 21 00）须申报 2026 年度嵌入排放数据。</p>
+    <p>烦请贵司作为生产设施运营方，协助提供以下资料（详见附件清单）：</p>
+    <p>① 生产企业全称、统一社会信用代码（USCC）、厂址；<br>② CN 编码（8 位）及生产设施名称；<br>③ 2026 年度（1 月 1 日—12 月 31 日）该产品产量及对欧盟出口量；<br>④ 直接排放量（tCO2e）及单位产品排放强度（tCO2e/吨）；<br>⑤ 前驱体（如方坯、板坯、热轧卷、铝锭）的来源及排放数据；<br>⑥ 英文版监测计划（monitoring plan）和运营方排放报告；<br>⑦ 是否已委托欧盟认可的验证机构。</p>
+    <p>烦请于 2027-01-15 前回复，或告知负责此事的同事姓名与联系方式。谢谢。</p>
+  </div>
+
+  <h3>In English, for the reader</h3>
+  <p><b>Email — subject and body.</b> 【CBAM data request】2026 embedded emissions — Sample Metals Import B.V. — CN codes 7214 99 10 / 7604 21 00. Dear head of the installation, we are Sample Metals Import B.V., an authorised CBAM declarant under Regulation (EU) 2023/956 (EORI NL•••••••••, sample). The hot-rolled steel bar (CN 7214 99 10) and the aluminium alloy hollow profiles (CN 7604 21 00) that you produce and supply to us are CBAM goods. To prepare our CBAM declaration for calendar year 2026 (1 January – 31 December 2026), please provide, by 15 January 2027, as the installation operator: (1) full legal name of the operator, USCC, registered address; (2) name and full address of the production installation; (3) CN code (8 digits) and CBAM goods category; (4) production volume and EU export volume for the period; (5) direct emissions (tCO₂e) and the specific emissions per tonne of output (tCO₂e/t); (6) precursors (precursor) — name, source installation and embedded emissions, e.g. billet, slab, hot-rolled coil, aluminium ingot, aluminium billet; (7) monitoring plan in English; (8) operator's emissions report in English; (9) whether an accredited verifier has been engaged — name and stage; (10) data sources, calculation method and source records (metering, production records); (11) name, title, phone and signature of the person responsible for the data. Under Implementing Regulation (EU) 2025/2547 the monitoring plan and the operator's emissions report are submitted in English; reply to this email and we will send the template and the Commission's guidance for non-EU operators. Thank you.</p>
+  <p><b>WeChat.</b> Hello, I am the CBAM lead at Sample Metals Import B.V. Under Regulation (EU) 2023/956 we must declare 2026 embedded emissions for the hot-rolled steel bar (CN 7214 99 10) and the aluminium hollow profiles (CN 7604 21 00) we import from you. As the installation operator, please help with (see the attached checklist): ① full operator name, USCC, plant address; ② the 8-digit CN code and the installation name; ③ 2026 (1 January – 31 December) production volume and EU export volume; ④ direct emissions (tCO₂e) and specific emissions per tonne (tCO₂e/t); ⑤ precursor sources and emissions (billet, slab, hot-rolled coil, aluminium ingot); ⑥ monitoring plan and operator's emissions report in English; ⑦ whether an accredited verifier has been engaged. Please reply by 15 January 2027 or name the colleague responsible. Thank you.</p>
+  <p><b>Why it is written this way.</b> It is addressed to the installation operator, not the sales inbox; every item is numbered with its unit; the deadline is a date; the English-language requirement for the monitoring plan and the operator's emissions report is stated in the first message (IR (EU) 2025/2547); and the 12-item checklist travels with it.</p>
+</div></section>
+
+<!-- 03 ================================================================ -->
+<section class="sec" id="recon"><div class="sec-in">
+  <h2><span class="num">03 — What came back: the reply log, the 12-item reconciliation and the verdict</span>Three replies, three chases, ten business days — and a HOLD</h2>
+  <p class="mono" style="font-size:12.5px;color:var(--muted)">REPLY STATUS — 3 replies · 3 chases · 10 business days from intake to pack</p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Date (2026)</th><th>Day</th><th>Channel</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr><td>Tue 15 Dec</td><td>Day 0</td><td>—</td><td>Order received; supplier contact received (export sales manager + WeChat ID); clock starts.</td></tr>
+      <tr><td>Tue 15 Dec</td><td>same day (within 1 business day)</td><td>Email + WeChat</td><td>12-item request in 中文 sent, addressed to the installation operator; checklist attached.</td></tr>
+      <tr><td>Wed 16 Dec</td><td>+1 business day</td><td>WeChat</td><td>Reply #1: 「我们是贸易公司，货是江阴的厂生产的，数据要问厂里。CBAM 是什么？」 — no documents.</td></tr>
+      <tr><td>Wed 16 Dec</td><td>same day</td><td>WeChat</td><td>Chase #1: one-paragraph explainer in 中文, the request forwarded for the plant, and a request for the production, energy or finance colleague's name.</td></tr>
+      <tr><td>Fri 18 Dec</td><td>+3 business days</td><td>Email (Excel)</td><td>Reply #2: steel line direct 1.42 tCO₂e/t — H1 2026 only; aluminium line direct 0.61 tCO₂e/t; an electricity factor for the aluminium line (source not given); no precursor tonnes per tonne; no verifier report; names the trading company only.</td></tr>
+      <tr><td>Mon 21 Dec</td><td>+4 business days</td><td>WeChat + email</td><td>Chase #2 (中文): the reporting period is calendar year 2026, not H1; precursor quantity (t/t) and emission factor; the installation operator's legal name and USCC; monitoring plan.</td></tr>
+      <tr><td>Tue 22 Dec</td><td>+5 business days</td><td>Email</td><td>Reply #3: the plant is in Jiangyin; the billet and the aluminium ingot are bought from other mills “whose data we don't have”; monitoring plan 「正在准备」; no verifier engaged; signed by the export sales manager.</td></tr>
+      <tr><td>Mon 28 Dec</td><td>+8 business days</td><td>WeChat</td><td>Chase #3 (中文): H1 data cannot be used for a calendar-year declaration; without verified actual values the default value plus the 10% → 20% → 30% mark-up applies. Reply: 「在催工厂了」.</td></tr>
+      <tr><td>Wed 30 Dec</td><td>+10 business days</td><td>—</td><td>Desk pack compiled: 12-item reconciliation, plausibility check, gap log, next actions.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The 12 items — 2 complete · 6 partial · 3 missing · 1 not counted</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>#</th><th>Item</th><th>What the supplier sent</th><th>Status</th><th>Plausibility check (audit lens)</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td><b>Legal name &amp; USCC</b></td><td>Invoice and reply: 示例特钢有限公司 / Sample Special Steel Co., Ltd. · USCC 91320281MA1••••••• (masked; fictional)</td><td><span class="pill warn">Partial</span></td><td>18-character format present; this is the trading company named on the invoice, and the reply itself says the goods are made at a plant in Jiangyin. The data belongs to the installation operator (Art. 7; Annex IV). → G-03</td></tr>
+      <tr><th>2</th><td><b>CN code</b></td><td>7214 99 10 (steel bar) · 7604 21 00 (aluminium hollow profile) — 8 digits each</td><td><span class="pill ok">Complete</span></td><td>Both are Annex I goods (Ch. 72 iron &amp; steel; 7604 aluminium). But the invoice calls 7214 99 10 “alloy steel bar” while the official description is non-alloy steel for concrete reinforcement — confirm the code on the customs declaration before relying on it.</td></tr>
+      <tr><th>3</th><td><b>Product category</b></td><td>“steel bar” and “aluminium profile”</td><td><span class="pill warn">Partial</span></td><td>Category fits; the production route is not stated (BF/BOF · EAF · DRI/EAF; primary or secondary aluminium). The route decides which precursors and which emissions count. → ask for the route, the plant and the furnace.</td></tr>
+      <tr><th>4</th><td><b>Production installation</b></td><td>“the plant is in Jiangyin” — no name, no address</td><td><span class="pill bad">Missing</span></td><td>No plant name, no address, no statement whether a sub-contractor casts the billet or extrudes the profile. → G-03</td></tr>
+      <tr><th>5</th><td><b>Reporting period</b></td><td>H1 2026 (January–June)</td><td><span class="pill warn">Partial</span></td><td>CBAM reports the calendar year: 1 January – 31 December 2026 (IR (EU) 2025/2547, Art. 7(1)). Do not double H1 without evidence. → G-02</td></tr>
+      <tr><th>6</th><td><b>Direct / indirect emissions</b></td><td>Steel line direct 1.42 tCO₂e/t; aluminium line direct 0.61 tCO₂e/t; an electricity factor for the aluminium line (source not given)</td><td><span class="pill warn">Partial</span></td><td>Unit is stated. But the period is H1; the production weight behind each figure and the calculation sheet are not attached; and 0.61 tCO₂e/t is roughly one-eighth of the China default for CN 7604 21 00 — 4.881 tCO₂e/t before mark-up (IR (EU) 2026/1740, Annex I). A figure that far below the default needs a basis in metering and monitoring. → G-02 + tonnage and calculation sheet</td></tr>
+      <tr><th>7</th><td><b>Precursors</b></td><td>“the billet and the aluminium ingot are bought from other mills; we don't have their data”</td><td><span class="pill bad">Missing</span></td><td>For a complex good the embedded emissions of its precursors are part of the total (Art. 3(22); Annex IV, point 3). No tonnes per tonne, no emission factor, no source installation. → G-01</td></tr>
+      <tr><th>8</th><td><b>Electricity</b></td><td>A factor for the aluminium line, source not given</td><td><span class="pill na">Not counted</span></td><td>Aluminium and iron &amp; steel are direct-only in the EU (Art. 7(1), Annex II); the UK charges direct emissions only in every sector. Keep the record for completeness — it is not a gap and it does not reduce the figure.</td></tr>
+      <tr><th>9</th><td><b>Monitoring plan</b></td><td>「正在准备」 — in preparation, no file</td><td><span class="pill warn">Partial</span></td><td>An answer, but no English monitoring plan means actual values cannot be verified (Art. 7; IR (EU) 2025/2547 — the monitoring plan and the operator's emissions report are submitted in English). → ask for the date and the document.</td></tr>
+      <tr><th>10</th><td><b>Verifier status</b></td><td>No EU-accredited verifier engaged</td><td><span class="pill ok">Complete</span></td><td>An answer was given; record it. Without a verification report there are no actual values (Art. 8, Annex VI; IR (EU) 2025/2546). → plan the timeline; we do not recommend verifiers.</td></tr>
+      <tr><th>11</th><td><b>Basis of calculation</b></td><td>“formula: tonnes × factor” — no production tonnage, no metering records, no source documents</td><td><span class="pill bad">Missing</span></td><td>Without the activity level (tonnes produced under the same CN code) and the records behind the factor, the number cannot be reconciled (Annex IV, point 2). → ask for the tonnage, the records and the calculation sheet.</td></tr>
+      <tr><th>12</th><td><b>Signatory</b></td><td>Export sales manager — no plant officer</td><td><span class="pill warn">Partial</span></td><td>The data owner is the installation operator, not sales. → ask for the plant manager or responsible officer: name, title, phone, signature.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Top three risks</h3>
+  <ol>
+    <li><b>Precursor missing (G-01).</b> The billet (or slab / hot-rolled coil) behind the steel bar and the aluminium ingot behind the profile carry their own embedded emissions, and they belong in the total. Without the precursor mass in tonnes per tonne and its emission factor, the declared value is understated and incomplete.</li>
+    <li><b>Period mismatch (G-02).</b> The reply covers January–June 2026 against a reporting year of 1 January – 31 December 2026. Do not annualise H1 by doubling it without evidence; ask for the full calendar year, every figure.</li>
+    <li><b>Installation operator not named (G-03).</b> The reply names the trading company only. The emissions data belongs to the installation operator — the legal name, the USCC and the plant address, and the person who signs, have to be the plant's.</li>
+  </ol>
+
+  <h3>What the gaps are worth — arithmetic on the sample numbers</h3>
+  <ul>
+    <li><b>UK, one year's line at the Q1 2027 rates.</b> On the UK default values — 2.562 tCO₂e/t for CN 7214 99 10 and 3.894 tCO₂e/t for CN 7604 21 00, plus the draft +10% mark-up — the year is 44.0 × 2.562 = 112.73 tCO₂e and 18.4 × 3.894 = 71.65 tCO₂e, i.e. 124.00 + 78.81 = <b>202.81 tCO₂e</b>: at £10.33 and £10.43 per tCO₂e, about <b>£2,103</b>. On the reply's figures, if they were the verified annual intensities — 44.0 × 1.42 = 62.48 tCO₂e and 18.4 × 0.61 = 11.22 tCO₂e — the same year is <b>£762</b>. The difference is about <b>£1,340</b> on one year's line.</li>
+    <li><b>EU, the aluminium line only.</b> The China default for CN 7604 21 00 is 4.881 tCO₂e/t; with the 2026 +10% mark-up that is 5.369. On 18.4 t: 98.79 tCO₂e on the default against 11.22 tCO₂e at the reply's 0.61 tCO₂e/t — <b>87.6 tCO₂e</b> of difference on one line of one year. CN 7214 99 10 is not one of the 14 steel lines in the desk's China default table — look up its own line in Annex I to IR (EU) 2026/1740; do not borrow another code's value.</li>
+    <li><b>What this arithmetic is not.</b> It is arithmetic on the fictional sample values and the published rates, not a liability calculation: the reply's figures are H1 2026 and unverified, the UK mark-up sits in a draft notice, and each quarter's UK rate is set before the quarter. The point is how much rides on closing G-01 and G-02.</li>
+  </ul>
+
+  <p class="res"><b>Verdict · HOLD</b><b style="font-family:var(--mono);color:var(--clay-deep)">2 of the 12 data points complete, 6 partial, 3 missing</b> (1 is not counted for these goods). The reply is a start, not a file a verifier can use: the period is half a year, the precursors are absent, and the plant that produced the goods is unnamed. Where actual values are not verified, the default values apply with the mark-up — 10% in 2026 → 20% in 2027 → 30% in 2028 and after (IR (EU) 2026/1740) — so the cost of leaving G-01 and G-02 open lands on the declaration.</p>
+
+  <h3>The 中文 follow-up that went out on 30 December 2026 (copy-paste)</h3>
+  <div class="zh" lang="zh-CN">
+    <span class="lbl">Copy-paste — 中文 · follow-up</span>
+    <p>贵司 2026-12-18 与 2026-12-22 的回复我们已收到。为完成 2026 年度（1 月 1 日至 12 月 31 日）CBAM 申报，请于 2027-01-15 前补充以下资料：</p>
+    <ol>
+      <li>报告期：请提供 2026 年全年（1 月 1 日至 12 月 31 日）的数据（目前仅为 2026 年上半年），并说明对应的产品产量（吨）。</li>
+      <li>前驱体（precursor）：请提供钢坯（方坯或板坯）或热轧卷、以及铝锭（或铝棒）的供应商名称、统一社会信用代码、生产设施地址，以及每吨成品消耗的前驱体用量（吨/吨）和该前驱体的嵌入排放（tCO2e/吨）。</li>
+      <li>生产设施运营方：请提供实际生产工厂的营业执照名称、统一社会信用代码（USCC）和厂址；发票上的贸易公司名称不能替代。</li>
+      <li>生产路线：请说明钢材的生产路线（高炉/转炉、电炉、直接还原铁+电炉）以及铝材是原铝还是再生铝。</li>
+      <li>监测计划与排放报告：请提供英文版监测计划（monitoring plan）和运营方排放报告；如尚未完成，请告知预计完成日期。</li>
+      <li>数据来源与计算方法：请提供上述排放强度对应的产量、计算公式及原始记录（电表、燃气表、生产记录等）。</li>
+      <li>请由生产设施负责人确认以上数据（姓名、职务、电话、签字）。</li>
+    </ol>
+    <p>说明：如 2026 年度没有经欧盟认可验证机构核验的实际排放数据，我方将按欧盟默认值加价计算（2026 年 +10%），成本会明显增加，敬请尽快配合。谢谢。</p>
+  </div>
+  <p><b>English, for the reader:</b> we have received your replies of 18 and 22 December 2026. To complete our CBAM declaration for calendar year 2026 (1 January – 31 December), please add the following by 15 January 2027: (1) Reporting period — the full year 2026 (the reply so far covers January–June only), with the product output in tonnes for that period. (2) Precursors — for the billet (or slab) or hot-rolled coil behind the steel bar, and the aluminium ingot (or billet) behind the profile: the supplier name, USCC and plant address, the quantity consumed per tonne of finished good (t/t) and that precursor's embedded emissions (tCO₂e/t). (3) Installation operator — the production plant's business-licence name, USCC and plant address; the trading company on the invoice is not a substitute. (4) Production route — for the steel: BF/BOF, EAF or DRI+EAF; for the aluminium: primary or secondary. (5) Monitoring plan and emissions report — the English monitoring plan and the operator's emissions report, or the date they will be ready. (6) Data sources and calculation — the production volume behind each intensity figure, the formula, and the source records (electricity and gas meters, production records). (7) Confirmation by the plant's responsible officer — name, title, phone, signature. Note: without actual emissions data verified by an EU-accredited verifier for 2026, the EU default values apply with the mark-up (+10% for 2026), at a clearly higher cost — please respond as soon as you can. Thank you.</p>
+  <p><b>The short version on the 1-page sample</b> says the same thing in one sentence: 「请提供 2026 年全年（1月1日—12月31日）数据：粗钢、热轧卷等前驱体（precursor）的吨/吨用量及其排放因子；并请注明生产设施运营方的营业执照名称、统一社会信用代码、生产路线及监测计划。」</p>
+  <p>It is a request, not the technical answer: the emissions report and the monitoring plan are the installation operator's to write and the verifier's to check.</p>
+</div></section>
+
+<!-- 04 ================================================================ -->
+<section class="sec" id="records"><div class="sec-in">
+  <h2><span class="num">04 — The six-year UK record log, from 1 January 2027</span>What HMRC asks you to keep — and how this file's log stands</h2>
+  <p>Anyone importing CBAM goods into the UK keeps records <b>from 1 January 2027</b> — even below the £50,000 threshold — for <b>6 years</b> from the latest of the date the record was created or the end of the accounting period it relates to. Records may be electronic. A fixed penalty of £500 applies for failing to keep records (HMRC, Keeping records for CBAM, last updated 15 December 2026; SI 2026/802, reg. 5–6). The same file is the evidence for the threshold test. The EU runs its own clock: records until the end of the fourth year after the year of the CBAM declaration (Art. 7(6)).</p>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>#</th><th>Record</th><th>What to log</th><th>When</th><th>Hook</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td><b>Import line</b></td><td>8-digit commodity code and description · date the good passed the tax point · value · weight · evidence for any exemption · proof of origin</td><td>every entry</td><td>HMRC, Keeping records for CBAM</td></tr>
+      <tr><th>2</th><td><b>Weight</b></td><td>net mass excluding packaging, in kg — up to 6 decimal places; under 1 kg as 0.xxxxxx; a fraction of 0.499999 kg or less rounds down, 0.5 kg or more rounds up</td><td>every entry</td><td>HMRC, Keeping records for CBAM</td></tr>
+      <tr><th>3</th><td><b>Threshold test</b></td><td>the 12-month customs value at the 1st of each month (2027: look back only to 1 January 2027) and the 30-day forward estimate → the date liability starts</td><td>1st of each month; any day for the forward test</td><td>Finance Act 2026, Sch. 17 para 2(2); HMRC policy summary §6</td></tr>
+      <tr><th>4</th><td><b>Registration</b></td><td>EORI, VAT number, business address and type, the date the trigger was met (1 Aug 2027 in this file), the estimated weight by sector for the next 12 months</td><td>by 31 Jan 2028 for a 2027 trigger</td><td>HMRC policy summary §6; SI 2026/830</td></tr>
+      <tr><th>5</th><td><b>中文 request log</b></td><td>date · channel (email / WeChat / phone) · what was asked · who replied · days open · gap status</td><td>per item</td><td>the 12-item checklist</td></tr>
+      <tr><th>6</th><td><b>Operator and plant</b></td><td>legal name · USCC · plant address · production route (BF/BOF · EAF · DRI/EAF; primary or secondary aluminium) · monitoring plan · signatory</td><td>once per supplier</td><td>items 1, 3, 4, 9, 12</td></tr>
+      <tr><th>7</th><td><b>Emissions data</b></td><td>direct tCO₂e per tonne of good (intensity rounded to 5 decimal places) and the production weight behind it · precursor mass (t/t) and its emission factor · monitoring period = calendar year</td><td>per shipment / year</td><td>HMRC policy summary §5, steps 5–7; Annex IV, points 2–3</td></tr>
+      <tr><th>8</th><td><b>Verification</b></td><td>the verifier's report or a good-specific verification summary · verifier independent of the importer and the installation · ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope · materiality 5% of the good's emissions intensity</td><td>annual</td><td>SI 2026/995, reg. 12; HMRC policy summary §5</td></tr>
+      <tr><th>9</th><td><b>Default values (where used)</b></td><td>the default value for the 8-digit code and the +10% mark-up (0% fertiliser) · a return filed on default values cannot later be amended with actual data</td><td>per return</td><td>HMRC default values; Default Values notice (draft, 18 Dec 2026)</td></tr>
+      <tr><th>10</th><td><b>Carbon Price Relief (if claimed)</b></td><td>the carbon pricing verification form · the qualifying scheme · the calculation · the exchange rates used</td><td>per claim</td><td>HMRC, Keeping records for CBAM</td></tr>
+      <tr><th>11</th><td><b>Return and payment</b></td><td>accounting period 1 Jan – 31 Dec 2027 · return and payment 31 May 2028 · quarterly from 1 Jan 2028 · a nil return is still a return</td><td>dated</td><td>HMRC policy summary §7</td></tr>
+      <tr><th>12</th><td><b>Exemption evidence</b></td><td>proof of origin where an exemption is claimed — EU, EEA or Swiss origin, returned goods, temporary admission</td><td>per entry</td><td>HMRC policy summary §4</td></tr>
+      <tr><th>13</th><td><b>Retention</b></td><td>6 years from the latest of creation or the end of the accounting period · £500 fixed penalty for failing to keep records</td><td>continuous</td><td>HMRC, Keeping records for CBAM; SI 2026/802, reg. 5–6</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How this file's log stands on 1 January 2027</h3>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Record</th><th>Status in this file</th></tr></thead>
+    <tbody>
+      <tr><td>Import line (two codes, four deliveries a year)</td><td>Held — the EU 2026 line and the UK 2027 line ring-fenced, value and net mass per line</td></tr>
+      <tr><td>Weight in kg</td><td>Held — from packing lists and customs declarations</td></tr>
+      <tr><td>Threshold test</td><td>Computed — month-start look-back, trigger 1 August 2027 (£53,625); forward test not met</td></tr>
+      <tr><td>Registration</td><td>Due by 31 January 2028 — EORI, VAT number, trigger date, estimated 12-month weight by sector</td></tr>
+      <tr><td>中文 request log</td><td>Held — 1 request, 3 replies, 3 chases, dated, in 中文</td></tr>
+      <tr><td>Operator and plant</td><td><span class="pill bad">Open — G-03</span> trading company named only</td></tr>
+      <tr><td>Emissions data</td><td><span class="pill bad">Open — G-01</span> precursor mass and factor; <span class="pill bad">G-02</span> H1 only</td></tr>
+      <tr><td>Verification</td><td><span class="pill bad">Open</span> no verifier engaged</td></tr>
+      <tr><td>Default values (if used)</td><td>Not yet — record the default values and the mark-up if the gaps stay open</td></tr>
+      <tr><td>Return and payment</td><td>Due 31 May 2028, for 1 January – 31 December 2027</td></tr>
+      <tr><td>Retention</td><td>6 years from the latest of creation or the end of the accounting period</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 05 ================================================================ -->
+<section class="sec" id="deliver"><div class="sec-in">
+  <h2><span class="num">05 — What the desk costs — and the 1-page sample</span>Flat USD prices before VAT; the same price at the checkout or by invoice</h2>
+  <div class="tw"><table class="tight">
+    <thead><tr><th>Tier</th><th>What you receive</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><th>Single supplier</th><td>12-item 中文 request (email + WeChat) within 1 business day · up to 3 follow-up attempts within the 10-business-day window · 2–4 page Supplier Data Desk Pack: reply status, item-by-item reconciliation of the 12 data points, plausibility check, gap log with copy-paste 中文 follow-up wording and next actions</td><td><b>$149</b> per supplier, one reporting year</td></tr>
+      <tr><th>3-supplier pack</th><td>Everything in Single, for three suppliers · one consolidated desk pack across the three replies · prioritised chasing for the weakest reply · gap log merged across suppliers</td><td><b>$349</b> for 3 suppliers (≈ $116 per supplier)</td></tr>
+      <tr><th>Ongoing tracking</th><td>Monthly chase log for up to 3 active suppliers · reply updates and gap status each month · re-check when a revised reply arrives · cancel any month</td><td><b>$99/month</b></td></tr>
+      <tr><th>Pre-deposit check (separate)</th><td>Before a new supplier deposit: the business licence read in 中文, the public-record screen, and the quotation / PI / contract / bank beneficiary consistency check</td><td><b>$99</b> record screen · <b>$149</b> with documents</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>In this file:</b> Single supplier $149 (ordered Tue 15 Dec 2026 → pack Wed 30 Dec 2026). Flat USD before VAT; Gumroad, as merchant of record, adds the country's VAT at checkout (for example +10% in Korea: US$149 + 10% = US$163.90).</p>
+
+  <div class="pp">
+    <span class="k">Before you pay · 1-page sample</span>
+    <h3>See the 1-page sample first — no email, no form</h3>
+    <p>One page, one fictional steel and aluminium import line: the EU 50-tonne / UK £50,000 threshold test, what each border charges, and the six-year UK record log that starts 1 January 2027 (SI 2026/802). <b>SAMPLE / FICTIONAL DATA</b> — no email, no form.</p>
+    <a class="go" href="https://rosybloomstudio.com/cbam-china-desk/downloads/sample-cbam-uk-eu-1page.pdf" target="_blank" rel="noopener">Open the 1-page sample (PDF) →</a>
+    <a class="go" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf">2-page sample desk pack →</a>
+    <a class="go" href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf">Free 中文 Supplier Request Kit →</a>
+    <a class="go" href="https://rosybloomstudio.com/cbam-checker/">Run the free CBAM checker →</a>
+  </div>
+
+  <div class="pp">
+    <span class="k">Before you pay · invoice or PO</span>
+    <h3>Need a company invoice or PO before you pay?</h3>
+    <p>If your company pays by invoice or purchase order (bank transfer), email us first — nothing is charged now. We reply within 1 business day (KST) with a 1-page scope confirmation and an invoice showing the exact amount and bank details. Same price as the checkout: US$149 for one supplier · US$349 for three. Your clock starts the day your payment arrives and we receive your supplier contact — the same terms as the Gumroad option. Write to hello@rosybloomstudio.com with the subject “Invoice request — CBAM China Supplier Data Desk”. No card needed.</p>
+    <a class="go" href="mailto:hello@rosybloomstudio.com?subject=Invoice%20request%20%E2%80%94%20CBAM%20China%20Supplier%20Data%20Desk%20%E2%80%94%20%5BCompany%20name%5D&amp;body=Hello%20RosyBloom%20Studio%2C%0A%0AI%20would%20like%20to%20pay%20by%20invoice%20or%20purchase%20order%20instead%20of%20card%20at%20checkout.%0A%0AProduct%3A%20CBAM%20China%20Supplier%20Data%20Desk%0ATier%3A%201%20supplier%20%E2%80%94%20US%24149%20%20%5Bor%3A%203%20suppliers%20%E2%80%94%20US%24349%20%C2%B7%20Ongoing%20tracking%20%E2%80%94%20US%2499%20per%20month%5D%0A%0ACompany%20%28legal%20name%29%3A%0ACountry%3A%0AVAT%20%2F%20business%20registration%20number%20%28if%20any%29%3A%0ABilling%20email%3A%0AInvoice%20address%3A%0A%0ASupplier%20%28Chinese%20company%20name%20if%20you%20have%20it%29%3A%0ASupplier%20WeChat%20ID%20or%20email%3A%0ACN%20code%28s%29%3A%0AReporting%20year%3A%202026%0AApproximate%20annual%20import%20volume%20%28optional%29%3A%0A%0APlease%20confirm%20the%201-page%20scope%20and%20send%20the%20invoice%20with%20the%20exact%20amount%20and%20bank%20details.%20I%20will%20pay%20by%20bank%20transfer%20and%20send%20the%20supplier%20contact%20%2F%20inputs%20after%20payment.%0A">Email for an invoice — draft opens in your mail app →</a>
+  </div>
+</div></section>
+
+<!-- 06 ================================================================ -->
+<section class="sec" id="boundary"><div class="sec-in">
+  <h2><span class="num">06 — What this is not — and the official sources</span>Boundary · supplier data collection and pre-check, not a verification</h2>
+  <div class="box">
+    <span class="k">Boundary · not an accredited verifier · not legal or tax advice</span>
+    <p>RosyBloom Studio is a Supplier Data Collection &amp; Pre-Check Desk. <b>Not an accredited verifier. Not legal, tax or customs advice.</b> This is a supplier-data collection and plausibility pre-check, not a verification.</p>
+    <ul>
+      <li>We do not verify emissions, issue verification reports, certificates or attestations under Regulation (EU) 2023/956 or the UK CBAM, determine compliance with either scheme, or act as a customs representative.</li>
+      <li>Actual values need a verification report from an accredited verifier — in the EU under Art. 7–8 of Regulation (EU) 2023/956 and IR (EU) 2025/2547; in the UK from a verifier accredited to ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope (SI 2026/995, reg. 12).</li>
+      <li>We cannot guarantee that a supplier will reply. We report what came back, including when nothing did.</li>
+      <li>The figures on this page were read from the official texts on 1 January 2027. A live pack is re-checked on the day it is written; rates, default values and force-of-law notices are re-read on the day of the return.</li>
+    </ul>
+    <p><b>SAMPLE / FICTIONAL DATA</b> — the importer, supplier, USCC, EORI, values, dates and replies are fictional and exist only to show the format and depth of a RosyBloom Studio deliverable.</p>
+  </div>
+
+  <h3>Sources, checked 1 January 2027</h3>
+  <div class="src">
+    <p><b>Regulation (EU) 2023/956</b> (CBAM) — <a href="https://eur-lex.europa.eu/eli/reg/2023/956/oj" target="_blank" rel="noopener">EUR-Lex</a>; consolidated text of 20 October 2025 as amended by Regulation (EU) 2025/2083 — <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0956-20251020" target="_blank" rel="noopener">EUR-Lex, CELEX 02023R0956-20251020</a> (Art. 2a, 4, 5, 6(1), 7, 8, 20(1), 22(1)–(2); Annexes I, II, VII).</p>
+    <p><b>Commission Implementing Regulation (EU) 2026/1740</b>, Annex I — China default values: CN 7604 21 00 = 4.881 tCO₂e/t; 2026 +10% = 5.369 · 2027 +20% = 5.857 · 2028 +30% = 6.345 (as tabulated in the desk's China aluminium guide). <b>IR (EU) 2025/2546</b> (verification; materiality 5%) and <b>IR (EU) 2025/2547</b> (calculation; monitoring plan and operator's emissions report in English) — cited by number.</p>
+    <p><b>HMRC — Rates for the Carbon Border Adjustment Mechanism (CBAM)</b>, last updated 17 December 2026 — <a href="https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam" target="_blank" rel="noopener">GOV.UK</a> (Q1 2027: iron and steel £10.33 · aluminium £10.43 · cement £9.36 · fertiliser £1.55 · hydrogen £9.85 per tCO₂e).</p>
+    <p><b>HMRC — CBAM: illustrative CBAM rates and worked example</b>, updated 17 December 2026 — <a href="https://www.gov.uk/government/publications/illustrative-cbam-rates-and-worked-example-for-carbon-border-adjustment-mechanism-cbam/carbon-border-adjustment-mechanism-cbam-illustrative-cbam-rates-and-worked-example" target="_blank" rel="noopener">GOV.UK</a> (UK ETS Q4 2026 average £61.97; cement baseline free-allocation percentage 87.1%; phase-out reduction factor 97.5% for 2027; £61.97 × [1 − (87.1% × 97.5%)] = £9.36/tCO₂e; rounding note).</p>
+    <p><b>HMRC — Carbon Border Adjustment Mechanism (CBAM): Policy summary</b>, updated 17 December 2026 — <a href="https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary" target="_blank" rel="noopener">GOV.UK</a> (sectors; tax point; the £50,000 forward and backward tests; 2027 look-back to 1 January 2027; registration opens 1 January 2028; accounting periods; verification).</p>
+    <p><b>HMRC — Keeping records for CBAM</b>, last updated 15 December 2026 — <a href="https://www.gov.uk/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam" target="_blank" rel="noopener">GOV.UK</a> (6 years; records from 1 January 2027; £500 fixed penalty; net mass in kg).</p>
+    <p><b>HMRC — Check the default values for CBAM</b> (published 16 October 2026, updated 19 November 2026) — <a href="https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam" target="_blank" rel="noopener">GOV.UK</a>; <a href="https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/iron-and-steel-default-values" target="_blank" rel="noopener">Iron and steel default values</a> (CN 72149910: 2.562 tCO₂e/t); <a href="https://www.gov.uk/government/publications/check-the-default-values-for-the-carbon-border-adjustment-mechanism-cbam/aluminium-default-values" target="_blank" rel="noopener">Aluminium default values</a> (CN 76042100: 3.894 tCO₂e/t).</p>
+    <p><b>Finance Act 2026</b>, Part 5 and Sch. 16–17; the <b>Greenhouse Gas Emissions Trading Scheme (Amendment) Order 2026 (SI 2026/278)</b>, art. 19 (new paragraph 14 of article 16: 0.975 for 2027 · 0.95 for 2028 · 0.9 for 2029 · 0.775 for 2030); <b>SI 2026/802</b> (records), <b>SI 2026/809</b>, <b>SI 2026/830</b> (registration and returns), <b>SI 2026/995</b> (emissions and verification) — cited by number; legislation.gov.uk was in scheduled maintenance (HTTP 503) when checked on 1 January 2027. The <b>Default Values Force of Law notice</b> is cited from its draft (updated 18 December 2026).</p>
+    <p><b>Free first pass:</b> the <a href="https://rosybloomstudio.com/cbam-checker/">EU &amp; UK CBAM Checker</a> — the EU 50 t / UK £50,000 thresholds, the 10-point evidence check and a 中文 supplier message, in the browser.</p>
+    <p><b>The desk and guides:</b> <a href="https://rosybloomstudio.com/cbam-china-desk/">CBAM China Supplier Data Desk</a> · <a href="https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/">How to request CBAM data from Chinese suppliers — WeChat &amp; email templates</a> · <a href="https://rosybloomstudio.com/cbam-china-desk/china-steel-default-vs-actual/">China steel: default values vs supplier data</a> · <a href="https://rosybloomstudio.com/cbam-china-desk/china-aluminium-default-vs-actual/">China aluminium: default values vs supplier data</a> · <a href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-sample-desk-pack-2p.pdf">2-page sample desk pack</a> · <a href="https://rosybloomstudio.com/cbam-china-desk/downloads/cbam-china-supplier-request-kit.pdf">free 中文 Supplier Request Kit</a>.</p>
+    <p><b>Worked example 1:</b> <a href="https://rosybloomstudio.com/machinery-china-desk/worked-example/">EU Machinery 2027 — a packaging machine from Foshan, checked before the deposit</a>.</p>
+    <p><b>About the desk:</b> <a href="https://rosybloomstudio.com/about/#who">/about/#who</a> · <b>Editorial standards:</b> <a href="https://rosybloomstudio.com/methodology/">/methodology/</a>.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><b>RosyBloom Studio</b> — CBAM China Supplier Data Desk · Worked example (fictional case) · Published and checked 1 January 2027.</p>
+  <p>Not an accredited verifier. This is not legal, tax or customs advice, and does not replace a verification report from an accredited verifier. Sample deliverable: all company names, USCC, EORI, values, dates and replies are fictional; the regulation, thresholds, rates and default values are quoted from public EU and UK sources as of 1 January 2027.</p>
+</div></footer>
+</body>
+</html>
