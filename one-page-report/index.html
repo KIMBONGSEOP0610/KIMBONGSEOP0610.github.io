@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-Page Summary PDF Report — Supplier Document Pre-Check (100% local, no upload) | RosyBloom Studio</title>
+<meta name="description" content="Fill in a supplier document pre-check — company, product, regulation, item-by-item PASS / HOLD / MISSING, next actions and legal basis — and print or save an exactly one-page A4 PDF. Runs 100% in the browser; nothing is uploaded.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1c19'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fbf9f4' text-anchor='middle'%3ER%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%23b45309'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FAFAF8;--paper-2:#F3F2ED;--white:#FFFFFF;
+  --ink:#111315;--ink-2:#2C3136;--soft:#4A5057;--muted:#666C73;--faint:#8B9197;
+  --hair:#E3E1DA;--hair-2:#CBC8BE;
+  --pine:#0F3D3E;--pine-tint:#E8EEEC;
+  --clay:#B04A2A;--amber:#A67822;--green:#3F6B4A;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+
+/* ---------------- app chrome ---------------- */
+.app-hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px clamp(16px,3vw,32px);background:rgba(250,250,248,.96);border-bottom:1px solid var(--hair)}
+.app-brand{font-family:var(--serif);font-size:19px;letter-spacing:-.015em;white-space:nowrap}
+.app-brand span{color:var(--muted)}
+.local-chip{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--green);border:1px solid var(--green);padding:5px 8px;white-space:nowrap}
+.app-hdr .sp{flex:1 1 auto}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;line-height:1;padding:11px 15px;letter-spacing:.01em;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--pine);border-color:var(--pine)}
+.btn-primary{background:var(--pine);border-color:var(--pine)}
+.btn-primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--hair-2)}
+.btn-ghost:hover{background:var(--paper-2);border-color:var(--ink);color:var(--ink)}
+.app{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:0;align-items:start}
+.editor{border-right:1px solid var(--hair);background:var(--paper);padding:22px clamp(16px,2.4vw,28px) 60px;max-height:calc(100vh - 63px);overflow:auto;position:sticky;top:63px}
+.editor h2{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin:26px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.editor h2:first-child{margin-top:0}
+.field{display:block;margin:0 0 10px}
+.field .lbl{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.field input[type=text],.field input[type=date],.field select,.field textarea{width:100%;border:1px solid var(--hair-2);background:var(--white);padding:8px 9px;font-size:13px;line-height:1.4;border-radius:0}
+.field textarea{resize:vertical;min-height:62px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pine);outline:none;box-shadow:0 0 0 1px var(--pine)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--soft);margin:4px 0 0}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.item{border:1px solid var(--hair-2);background:var(--white);padding:8px 8px 9px}
+.item-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.item-no{font-family:var(--mono);font-size:10.5px;color:var(--pine);width:20px;flex:none}
+.item-top input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--hair);background:transparent;padding:3px 2px;font-size:12.8px;font-weight:500}
+.item-top input:focus{outline:none;border-bottom-color:var(--pine)}
+.item-sub{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;margin-bottom:4px}
+.item-sub input,.item-sub select{border:1px solid var(--hair);background:var(--paper);padding:4px 6px;font-size:12px;min-width:0}
+.item-find{width:100%;border:1px solid var(--hair);background:var(--paper);padding:5px 6px;font-size:12px;line-height:1.45;resize:vertical;min-height:40px}
+.item-del,.act-del{appearance:none;border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:16px;line-height:1;padding:2px 5px}
+.item-del:hover,.act-del:hover{color:var(--clay)}
+.addbtn{appearance:none;border:1px dashed var(--hair-2);background:transparent;color:var(--ink-2);font-size:12.5px;padding:8px 10px;cursor:pointer;width:100%;margin-top:8px}
+.addbtn:hover{border-color:var(--pine);color:var(--pine)}
+.act-row{display:grid;grid-template-columns:minmax(0,1fr) 86px 82px 22px;gap:5px;margin-bottom:6px}
+.act-row textarea{grid-column:1 / -1;min-height:44px;border:1px solid var(--hair);background:var(--white);padding:5px 6px;font-size:12px;line-height:1.45;resize:vertical}
+.act-row input{border:1px solid var(--hair);background:var(--white);padding:5px 6px;font-size:12px;min-width:0}
+.act-row .act-del{align-self:end;justify-self:end}
+
+.stage{padding:22px clamp(14px,2.4vw,30px) 60px;min-width:0}
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--muted)}
+.fitstate{color:var(--green)}
+.fitstate.warn{color:var(--clay);font-weight:600}
+.preview{padding:0;overflow:visible}
+.scaler{position:relative;margin:0 auto;box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px rgba(17,19,21,.10)}
+.sheet{width:210mm;height:297mm;background:#FFFFFF;color:#111315;transform-origin:top left;overflow:hidden;padding:calc(11.5mm * 1) calc(12.5mm * 1) 9.5mm;position:relative;
+  --s:1;
+  font-size:calc(7.8pt * var(--s));
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--pine)}
+.sheet-in{height:100%;display:flex;flex-direction:column;min-height:0}
+.serif{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:calc(6.4pt * var(--s));letter-spacing:.13em;text-transform:uppercase;color:var(--pine);padding-top:1.5mm}
+.s-tag{color:var(--clay);border:0.6pt solid var(--clay);padding:1.2pt 4pt;letter-spacing:.08em;font-size:calc(5.9pt * var(--s))}
+.s-tag.off{display:none}
+.s-title{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:calc(22pt * var(--s));line-height:1.05;letter-spacing:-.02em;margin:2.6mm 0 1.2mm;color:var(--ink)}
+.s-sub{font-size:calc(9.2pt * var(--s));line-height:1.4;color:var(--ink-2);margin:0 0 3.2mm;font-weight:500}
+.s-sub span.dot{color:var(--faint);font-weight:400;margin:0 4px}
+
+.s-meta{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 0.95fr;border-top:0.9pt solid var(--ink);border-bottom:0.6pt solid var(--hair-2);margin:0 0 3mm}
+.s-meta div{padding:1.6mm 2.2mm 1.7mm;border-left:0.5pt solid var(--hair);min-width:0}
+.s-meta div:first-child{border-left:0;padding-left:0}
+.s-meta dt{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(5.7pt * var(--s));letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5mm}
+.s-meta dd{margin:0;font-size:calc(7.4pt * var(--s));line-height:1.34;color:var(--ink);overflow-wrap:anywhere;font-weight:500}
+
+.s-verdict{display:grid;grid-template-columns:42mm minmax(0,1fr);gap:4mm;align-items:center;border:0.6pt solid var(--hair-2);border-left:2.6pt solid var(--pine);padding:2.2mm 3.4mm 2.2mm 3mm;margin:0 0 3.4mm}
+.s-verdict.missing{border-left-color:var(--clay)}
+.s-verdict.pass{border-left-color:var(--green)}
+.v-lbl{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(5.7pt * var(--s));letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.4mm}
+.v-word{display:block;font-family:"Newsreader","Iowan Old Style",Georgia,serif;font-size:calc(20pt * var(--s));line-height:1;letter-spacing:-.01em;color:var(--pine)}
+.s-verdict.missing .v-word{color:var(--clay)}
+.s-verdict.pass .v-word{color:var(--green)}
+.v-counts{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(7pt * var(--s));letter-spacing:.03em;color:var(--ink-2);margin-bottom:.9mm}
+.v-counts b{font-weight:600}
+.v-counts .c-pass{color:var(--green)} .v-counts .c-hold{color:var(--amber)} .v-counts .c-miss{color:var(--clay)}
+.v-note{display:block;font-size:calc(7.9pt * var(--s));line-height:1.42;color:var(--soft)}
+
+.s-sec{margin:0 0 3mm}
+.s-sec-h{display:flex;align-items:baseline;gap:2.4mm;border-bottom:0.9pt solid var(--ink);padding-bottom:1.1mm;margin-bottom:0}
+.s-sec-h .no{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6.3pt * var(--s));letter-spacing:.1em;color:var(--pine)}
+.s-sec-h h2{font-family:"Newsreader","Iowan Old Style",Georgia,serif;font-weight:400;font-size:calc(12.2pt * var(--s));line-height:1.1;letter-spacing:-.012em;margin:0}
+.s-sec-h .cnt{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6pt * var(--s));letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+
+table.s-table{width:100%;border-collapse:collapse;table-layout:fixed}
+table.s-table th{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:500;font-size:calc(5.7pt * var(--s));letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:1.3mm 1.4mm 1.1mm;border-bottom:0.6pt solid var(--hair-2);vertical-align:bottom}
+table.s-table td{padding:1.45mm 1.4mm 1.5mm;border-bottom:0.45pt solid var(--hair);vertical-align:top;font-size:calc(7.5pt * var(--s));line-height:1.4;color:var(--ink-2);overflow-wrap:anywhere;word-break:normal}
+table.s-table tr{break-inside:avoid}
+td.c-no{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6.5pt * var(--s));color:var(--muted);padding-left:0}
+td.c-req{font-weight:600;color:var(--ink)}
+td.c-basis{font-size:calc(6.8pt * var(--s));color:var(--soft);line-height:1.38}
+td.c-st{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6.5pt * var(--s));font-weight:600;letter-spacing:.04em;white-space:nowrap}
+tr.st-pass td.c-st{color:var(--green)}
+tr.st-hold td.c-st{color:var(--amber)}
+tr.st-missing td.c-st{color:var(--clay)}
+tr.st-missing td.c-req{color:var(--ink)}
+
+ol.s-actions{list-style:none;margin:0;padding:0}
+ol.s-actions li{display:grid;grid-template-columns:6mm minmax(0,1fr) auto auto;gap:2.2mm;align-items:baseline;padding:1.4mm 0 1.4mm;border-bottom:0.45pt dotted var(--hair-2);font-size:calc(7.6pt * var(--s));line-height:1.42}
+ol.s-actions li:last-child{border-bottom:0}
+.act-no{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6.4pt * var(--s));color:var(--pine)}
+.act-txt{color:var(--ink)}
+.act-own{font-size:calc(6.6pt * var(--s));color:var(--soft);white-space:nowrap}
+.act-due{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(6.4pt * var(--s));color:var(--pine);white-space:nowrap}
+.act-empty{font-size:calc(7.4pt * var(--s));color:var(--faint);font-style:italic}
+
+.s-foot{margin-top:auto;padding-top:1.9mm;border-top:0.9pt solid var(--ink)}
+.s-law{font-size:calc(6.9pt * var(--s));line-height:1.45;color:var(--soft);margin:0 0 1.3mm}
+.s-law b{color:var(--ink);font-weight:600}
+.s-disc{font-size:calc(6.2pt * var(--s));line-height:1.44;color:var(--muted);margin:0 0 1.4mm}
+.s-bot{display:flex;justify-content:space-between;gap:10px;border-top:0.4pt solid var(--hair);padding-top:1.1mm;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(5.8pt * var(--s));letter-spacing:.05em;color:var(--faint);text-transform:uppercase}
+
+/* compact mode applied by the auto-fit loop */
+.sheet.is-compact table.s-table td{padding-top:1.05mm;padding-bottom:1.1mm}
+.sheet.is-compact .s-sec{margin-bottom:2.2mm}
+.sheet.is-compact .s-verdict{padding-top:1.7mm;padding-bottom:1.7mm;margin-bottom:2.6mm}
+.sheet.is-compact ol.s-actions li{padding-top:1.05mm;padding-bottom:1.05mm}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:var(--paper);font-size:12.5px;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1080px){
+  .app{grid-template-columns:1fr}
+  .editor{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--hair);padding-bottom:26px}
+}
+
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{background:#fff !important;width:210mm;height:297mm;overflow:hidden}
+  .app-hdr,.editor,.stage-bar,.toast{display:none !important}
+  .app{display:block}
+  .stage{padding:0;margin:0}
+  .preview{padding:0;background:#fff}
+  .scaler{width:auto !important;height:auto !important;box-shadow:none;margin:0}
+  .sheet{transform:none !important;box-shadow:none;margin:0;page-break-after:avoid;break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="app-hdr">
+  <div class="app-brand">RosyBloom Studio <span>— 1-Page Summary Report</span></div>
+  <span class="local-chip" title="No server, no upload, no account">100% in-browser · 0 bytes uploaded</span>
+  <span class="sp"></span>
+  <button type="button" class="btn btn-ghost" id="btnDemo">Load demo</button>
+  <button type="button" class="btn btn-ghost" id="btnClear">Clear</button>
+  <button type="button" class="btn btn-primary" id="btnPrint">Print / Save as PDF (A4 · 1 page)</button>
+</header>
+
+<div class="app">
+  <aside class="editor" aria-label="Report editor">
+    <h2>01 — Report header</h2>
+    <label class="field"><span class="lbl">Importer / company</span><input type="text" id="f-company" placeholder="e.g. Nordwerk Handels GmbH" autocomplete="off"></label>
+    <label class="field"><span class="lbl">Product / model / serial</span><input type="text" id="f-product" placeholder="e.g. CNC tube bending machine TB-520 (serial …)" autocomplete="off"></label>
+    <label class="field"><span class="lbl">Supplier / installation / mill</span><input type="text" id="f-supplier" placeholder="e.g. Foshan … Co., Ltd. — Shunde plant" autocomplete="off"></label>
+    <label class="field"><span class="lbl">Regulation</span>
+      <select id="f-reg">
+        <option value="machinery">EU Machinery — Regulation (EU) 2023/1230</option>
+        <option value="cbam_eu">EU CBAM — Regulation (EU) 2023/956</option>
+        <option value="cbam_uk">UK CBAM — Finance Act 2026 Part 5</option>
+        <option value="eudr">EUDR — Regulation (EU) 2023/1115</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+    <div class="grid2">
+      <label class="field"><span class="lbl">Check date</span><input type="date" id="f-date"></label>
+      <label class="field"><span class="lbl">Reference</span><input type="text" id="f-ref" placeholder="e.g. RB-2027-0102-MEC-01" autocomplete="off"></label>
+    </div>
+    <label class="field" style="margin-top:2px"><span class="check"><input type="checkbox" id="f-sample"> Mark as SAMPLE / fictional data</span></label>
+    <label class="field"><span class="lbl">Verdict note (optional — leave empty to auto-generate)</span><textarea id="f-note" placeholder="Leave empty: the outcome line is generated from the PASS / HOLD / MISSING counts." rows="2"></textarea></label>
+
+    <h2>02 — Findings (item by item) <span id="itemCounter" class="mono" style="float:right;color:var(--muted);letter-spacing:.04em">0 / 12</span></h2>
+    <div class="items" id="items"></div>
+    <button type="button" class="addbtn" id="btnAddItem">+ Add finding (max 12)</button>
+
+    <h2>03 — Next actions</h2>
+    <div id="actions"></div>
+    <button type="button" class="addbtn" id="btnAddAction">+ Add action (max 4)</button>
+
+    <h2>04 — Legal basis (footer)</h2>
+    <label class="field"><textarea id="f-law" rows="3" placeholder="Statutes, annexes and decisions cited in this report"></textarea></label>
+    <p style="font-size:11.5px;line-height:1.6;color:var(--muted);margin:10px 0 0">Everything stays in this browser tab (autosaved to this device only). No account, no server, no upload. Use <span class="mono">Ctrl / ⌘ + P</span> or the button above to print or save as PDF — the form is hidden and only the A4 sheet is printed. In the print dialog choose <b>A4</b>, scale <b>100%</b>, margins <b>Default</b>; background graphics are optional. For an exact 1-page PDF, use Chrome or Edge → Save as PDF.</p>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-bar">
+      <span>A4 · 210 × 297 mm · exactly 1 page</span>
+      <span id="fitState" class="fitstate">Fits 1 page ✓</span>
+      <span id="zoomState" class="mono"></span>
+    </div>
+    <div class="preview">
+      <div class="scaler" id="scaler">
+        <div class="sheet" id="sheet" aria-label="A4 report preview">
+          <div class="sheet-in" id="sheetIn">
+            <div class="s-top">
+              <span>RosyBloom Studio · Supplier Document Pre-Check</span>
+              <span class="s-tag" id="s-sample">Sample / fictional data</span>
+            </div>
+            <h1 class="s-title">Supplier Document Pre-Check — 1-Page Summary</h1>
+            <p class="s-sub"><span id="s-company">—</span><span class="dot">·</span><span id="s-product">—</span></p>
+
+            <dl class="s-meta">
+              <div><dt>Regulation</dt><dd id="s-reg">—</dd></div>
+              <div><dt>Supplier / installation</dt><dd id="s-supplier">—</dd></div>
+              <div><dt>Check date</dt><dd id="s-date">—</dd></div>
+              <div><dt>Reference</dt><dd id="s-ref">—</dd></div>
+            </dl>
+
+            <div class="s-verdict" id="s-verdictBox">
+              <div>
+                <span class="v-lbl">Outcome</span>
+                <span class="v-word" id="s-verdict">HOLD</span>
+              </div>
+              <div>
+                <span class="v-counts"><b class="c-pass" id="s-pass">0</b> PASS&nbsp; · &nbsp;<b class="c-hold" id="s-hold">0</b> HOLD&nbsp; · &nbsp;<b class="c-miss" id="s-missing">0</b> MISSING</span>
+                <span class="v-note" id="s-note">—</span>
+              </div>
+            </div>
+
+            <section class="s-sec">
+              <div class="s-sec-h"><span class="no">01</span><h2>Findings — item by item</h2><span class="cnt" id="s-itemcount">0 items</span></div>
+              <table class="s-table">
+                <colgroup><col style="width:5.2%"><col style="width:25.5%"><col style="width:20.5%"><col style="width:9.6%"><col style="width:39.2%"></colgroup>
+                <thead><tr><th>#</th><th>Requirement</th><th>Legal basis</th><th>Status</th><th>Finding — what arrived, what is missing</th></tr></thead>
+                <tbody id="s-rows"></tbody>
+              </table>
+            </section>
+
+            <section class="s-sec">
+              <div class="s-sec-h"><span class="no">02</span><h2>Next actions</h2><span class="cnt">Owner · due</span></div>
+              <ol class="s-actions" id="s-actions"></ol>
+            </section>
+
+            <footer class="s-foot">
+              <p class="s-law"><b>Legal basis.</b> <span id="s-lawtext">—</span></p>
+              <p class="s-disc" id="s-disc"></p>
+              <div class="s-bot"><span>Generated locally in the browser · nothing uploaded</span><span>Page 1 of 1</span></div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var LS_KEY = 'rb-onepage-report-v1';
+  var MAX_ITEMS = 12, MAX_ACTIONS = 4;
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  var REGS = {
+    machinery: { short:'EU Machinery · Regulation (EU) 2023/1230',
+      law:'Regulation (EU) 2023/1230, Arts. 10 and 13(2)–(5); Annex I (essential health and safety requirements); Annex IV, Part A (technical documentation); Annex V, Part A (EU declaration of conformity); Commission Implementing Decision (EU) 2026/2813 (OJ L, 2026/2813, 31.12.2026; applicable 20 January 2027).' },
+    cbam_eu: { short:'EU CBAM · Regulation (EU) 2023/956',
+      law:'Regulation (EU) 2023/956 (definitive regime from 1 January 2026; annual declaration for calendar year 2026 due 30 September 2027); Implementing Regulation (EU) 2025/2547 (verification); default-value mark-up 10% (2026) → 20% (2027) → 30% (2028).' },
+    cbam_uk: { short:'UK CBAM · Finance Act 2026 Part 5',
+      law:'Finance Act 2026 Part 5 (ss. 142–158) and Sch. 17; SI 2026/809 (rate and carbon price relief); SI 2026/995 (emissions and verification); SI 2026/830 (first-year registration). Applies from 1 January 2027; £50,000 rolling 12-month threshold; first accounting period 1 January – 31 December 2027, return and payment due 31 May 2028.' },
+    eudr: { short:'EUDR · Regulation (EU) 2023/1115',
+      law:'Regulation (EU) 2023/1115, Art. 9 (information required before a due diligence statement), Art. 10 (risk assessment), Arts. 4 and 33 (due diligence statement); Commission Implementing Regulation (EU) 2025/1093 (country risk classification — China low-risk). Large and medium operators from 30 December 2026; micro and small businesses 30 June 2027.' },
+    custom: { short:'Custom', law:'' }
+  };
+
+  var DISC = 'RosyBloom Studio — supplier data collection and pre-check desk. Not a notified body, not an accredited verifier, and not legal, tax or customs advice. This summary records a pre-check of documents supplied by the manufacturer or operator; it is not a conformity assessment and does not replace the manufacturer\u2019s declaration of conformity or the operator\u2019s due diligence statement. The importer remains responsible under the applicable regulation.';
+
+  var DEMO = {
+    company:'Nordwerk Handels GmbH',
+    product:'CNC tube bending machine TB-520 (serial TB-520-2026-041)',
+    supplier:'Foshan Sample Machinery Co., Ltd. — Shunde plant, Foshan, Guangdong',
+    reg:'machinery',
+    date:'2027-01-02',
+    ref:'RB-2027-0102-MEC-01',
+    sample:true,
+    note:'',
+    law:REGS.machinery.law,
+    items:[
+      { req:'EU declaration of conformity — Annex V, Part A', basis:'Reg. (EU) 2023/1230, Art. 13(2); Annex V, Part A', status:'PASS', finding:'Signed by the manufacturer; model TB-520, serial TB-520-2026-041, year 2026; cites Regulation (EU) 2023/1230. No notified body named.' },
+      { req:'Harmonised standards — restricted entries under Decision (EU) 2026/2813', basis:'Decision (EU) 2026/2813 (OJ 31.12.2026); Annex I EHSR', status:'HOLD', finding:'DoC cites EN 60204-1:2018. 553 of 792 (69.8%) numbered standards carry restrictions — confirm whether this entry is restricted and how every relevant EHSR is covered.' },
+      { req:'Technical documentation — Annex IV, Part A', basis:'Reg. (EU) 2023/1230, Art. 13(2); Annex IV, Part A; Art. 13(8)', status:'HOLD', finding:'Contents index received. Written confirmation that the file can be made available to the market surveillance authority for 10 years is missing.' },
+      { req:'CE marking — photo of the machine', basis:'Reg. (EU) 2023/1230, Art. 13(2)', status:'PASS', finding:'CE mark visible on the nameplate photo; no 4-digit notified body number (internal production control).' },
+      { req:'Identification — model, year of construction, batch / serial number', basis:'Reg. (EU) 2023/1230, Art. 10(5)', status:'PASS', finding:'Nameplate photo: TB-520 · 2026 · TB-520-2026-041 — matches the DoC and the invoice.' },
+      { req:'Manufacturer name, postal address and digital contact', basis:'Reg. (EU) 2023/1230, Art. 10(6)', status:'PASS', finding:'Name, postal address, website and email on the DoC and the nameplate.' },
+      { req:'Instructions for use — language of the destination Member State', basis:'Reg. (EU) 2023/1230, Arts. 10(7), 13(4)', status:'HOLD', finding:'English instructions received. German version for placement on the German market requested on 2 January 2027 — not received.' },
+      { req:'Importer details on the machine, packaging or accompanying document', basis:'Reg. (EU) 2023/1230, Art. 13(3)', status:'MISSING', finding:'Importer name, postal address and digital contact not added to the nameplate or accompanying document.' },
+      { req:'Signed data confirmation from the manufacturer', basis:'Pre-check requirement (not a legal citation)', status:'MISSING', finding:'No named person, title, telephone or signature date confirming the replies.' }
+    ],
+    actions:[
+      { action:'Ask the manufacturer whether EN 60204-1:2018 is a restricted entry under Decision (EU) 2026/2813; if restricted, request the module used (B+C, G or H) and the notified body number.', owner:'Import compliance', due:'by 8 Jan 2027' },
+      { action:'Request the Annex IV Part A contents index, the written 10-year availability confirmation and the German instructions — 中文 follow-up.', owner:'China desk', due:'by 9 Jan 2027' },
+      { action:'Add the importer name, postal address and digital contact to the nameplate or accompanying document before shipment; obtain the signed data confirmation.', owner:'Purchasing', due:'by 12 Jan 2027' }
+    ]
+  };
+
+  function blankState(){
+    return { company:'', product:'', supplier:'', reg:'machinery', date:todayISO(), ref:'', sample:false, note:'', law:REGS.machinery.law,
+      items:[{req:'',basis:'',status:'HOLD',finding:''},{req:'',basis:'',status:'HOLD',finding:''},{req:'',basis:'',status:'HOLD',finding:''}], actions:[] };
+  }
+  function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  var state;
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    state = raw ? JSON.parse(raw) : clone(DEMO);
+    if(!state || !state.items) state = clone(DEMO);
+  }catch(e){ state = clone(DEMO); }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    company:$('f-company'), product:$('f-product'), supplier:$('f-supplier'), reg:$('f-reg'), date:$('f-date'), ref:$('f-ref'), sample:$('f-sample'), note:$('f-note'), law:$('f-law'),
+    items:$('items'), actions:$('actions'), itemCounter:$('itemCounter'),
+    sCompany:$('s-company'), sProduct:$('s-product'), sReg:$('s-reg'), sSupplier:$('s-supplier'), sDate:$('s-date'), sRef:$('s-ref'), sSample:$('s-sample'),
+    sVerdictBox:$('s-verdictBox'), sVerdict:$('s-verdict'), sPass:$('s-pass'), sHold:$('s-hold'), sMissing:$('s-missing'), sNote:$('s-note'),
+    sRows:$('s-rows'), sItemCount:$('s-itemcount'), sActions:$('s-actions'), sLaw:$('s-lawtext'), sDisc:$('s-disc'),
+    sheet:$('sheet'), sheetIn:$('sheetIn'), scaler:$('scaler'), fitState:$('fitState'), zoomState:$('zoomState'), toast:$('toast')
+  };
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function fmtDate(iso){
+    if(!iso) return '—';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if(!m) return iso;
+    return parseInt(m[3],10)+' '+MONTHS[parseInt(m[2],10)-1]+' '+m[1];
+  }
+
+  var toastTimer=null;
+  function toast(msg){ els.toast.textContent=msg; els.toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){els.toast.classList.remove('show');},1900); }
+  var saveTimer=null;
+  function save(){ clearTimeout(saveTimer); saveTimer=setTimeout(function(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }, 180); }
+
+  function syncHeaderInputs(){
+    els.company.value=state.company; els.product.value=state.product; els.supplier.value=state.supplier;
+    els.reg.value=state.reg; els.date.value=state.date; els.ref.value=state.ref; els.sample.checked=!!state.sample;
+    els.note.value=state.note; els.law.value=state.law;
+  }
+
+  function renderEditor(){
+    // items
+    var h=[];
+    state.items.forEach(function(it,i){
+      h.push('<div class="item" data-i="'+i+'">'
+        +'<div class="item-top"><span class="item-no">'+pad(i+1)+'</span>'
+        +'<input type="text" data-k="req" value="'+esc(it.req)+'" placeholder="Requirement (e.g. EU declaration of conformity — Annex V, Part A)">'
+        +'<button type="button" class="item-del" data-del="'+i+'" title="Remove finding" aria-label="Remove finding '+(i+1)+'">×</button></div>'
+        +'<div class="item-sub"><input type="text" data-k="basis" value="'+esc(it.basis)+'" placeholder="Legal basis">'
+        +'<select data-k="status">'+['PASS','HOLD','MISSING'].map(function(s){return '<option value="'+s+'"'+(it.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'
+        +'<textarea class="item-find" data-k="finding" placeholder="Finding — what arrived, what is missing">'+esc(it.finding)+'</textarea>'
+        +'</div>');
+    });
+    els.items.innerHTML = h.join('');
+    els.itemCounter.textContent = state.items.length + ' / ' + MAX_ITEMS;
+
+    // actions
+    var a=[];
+    state.actions.forEach(function(ac,i){
+      a.push('<div class="act-row" data-i="'+i+'">'
+        +'<textarea data-k="action" placeholder="Action — what to ask for, from whom">'+esc(ac.action)+'</textarea>'
+        +'<input type="text" data-k="owner" value="'+esc(ac.owner)+'" placeholder="Owner">'
+        +'<input type="text" data-k="due" value="'+esc(ac.due)+'" placeholder="by 8 Jan 2027">'
+        +'<button type="button" class="act-del" data-del="'+i+'" title="Remove action" aria-label="Remove action '+(i+1)+'">×</button>'
+        +'</div>');
+    });
+    els.actions.innerHTML = a.length ? a.join('') : '<p style="font-size:12px;color:var(--faint);margin:2px 0 4px">No next actions yet.</p>';
+  }
+
+  function counts(){
+    var c={PASS:0,HOLD:0,MISSING:0};
+    state.items.forEach(function(it){ if(c[it.status]==null) c[it.status]=0; c[it.status]++; });
+    return c;
+  }
+  function nonEmptyItems(){ return state.items.filter(function(it){ return (it.req||'').trim() || (it.finding||'').trim(); }); }
+
+  function renderSheet(){
+    els.sCompany.textContent = state.company.trim() || 'Importer / company';
+    els.sProduct.textContent = state.product.trim() || 'Product / model';
+    els.sReg.textContent = (REGS[state.reg]||REGS.custom).short;
+    els.sSupplier.textContent = state.supplier.trim() || '—';
+    els.sDate.textContent = fmtDate(state.date);
+    els.sRef.textContent = state.ref.trim() || '—';
+    els.sSample.classList.toggle('off', !state.sample);
+
+    var c = counts();
+    var total = state.items.length;
+    var open = c.HOLD + c.MISSING;
+    var outcome = (total > 0 && open === 0) ? 'PASS' : 'HOLD';
+    els.sVerdict.textContent = outcome;
+    els.sVerdictBox.classList.toggle('pass', outcome==='PASS');
+    els.sVerdictBox.classList.toggle('missing', outcome!=='PASS' && c.MISSING>0);
+    els.sPass.textContent=c.PASS; els.sHold.textContent=c.HOLD; els.sMissing.textContent=c.MISSING;
+    var autoNote = (total===0) ? 'No findings entered yet.'
+      : (open===0 ? ('All '+total+' items closed. Keep the evidence file for the applicable retention period.')
+      : (open+' of '+total+' items are open ('+c.HOLD+' HOLD, '+c.MISSING+' MISSING). Close them before the declaration is submitted.'));
+    els.sNote.textContent = (state.note||'').trim() || autoNote;
+    els.sItemCount.textContent = total + (total===1?' item':' items');
+
+    var rows=[];
+    state.items.forEach(function(it,i){
+      var st = (it.status==='PASS'||it.status==='HOLD'||it.status==='MISSING') ? it.status : 'HOLD';
+      rows.push('<tr class="st-'+st.toLowerCase()+'">'
+        +'<td class="c-no">'+pad(i+1)+'</td>'
+        +'<td class="c-req">'+(esc(it.req)||'—')+'</td>'
+        +'<td class="c-basis">'+(esc(it.basis)||'—')+'</td>'
+        +'<td class="c-st">'+st+'</td>'
+        +'<td class="c-find">'+(esc(it.finding)||'—')+'</td>'
+        +'</tr>');
+    });
+    els.sRows.innerHTML = rows.join('') || '<tr><td class="c-no">—</td><td class="c-req" colspan="4" style="color:var(--faint);font-weight:400">No findings entered yet.</td></tr>';
+
+    var acts = state.actions.filter(function(a){ return (a.action||'').trim() || (a.owner||'').trim() || (a.due||'').trim(); });
+    els.sActions.innerHTML = acts.length
+      ? acts.map(function(a,i){ return '<li><span class="act-no">'+pad(i+1)+'</span><span class="act-txt">'+(esc(a.action)||'—')+'</span><span class="act-own">'+(esc(a.owner)||'')+'</span><span class="act-due">'+(esc(a.due)||'')+'</span></li>'; }).join('')
+      : '<li style="display:block"><span class="act-empty">No next actions recorded.</span></li>';
+
+    els.sLaw.textContent = (state.law||'').trim() || '—';
+    els.sDisc.textContent = DISC;
+
+    fit();
+  }
+
+  function fits(){ return els.sheetIn.scrollHeight <= els.sheetIn.clientHeight + 1; }
+
+  function fit(){
+    var s = 1;
+    els.sheet.style.setProperty('--s', '1');
+    els.sheet.classList.remove('is-compact');
+    while(!fits() && s > 0.70){
+      s = Math.round((s - 0.02)*100)/100;
+      els.sheet.style.setProperty('--s', String(s));
+      if(s < 0.90) els.sheet.classList.add('is-compact');
+    }
+    state._fit = fits();
+    state._scale = s;
+    if(state._fit){
+      els.fitState.textContent = s >= 0.995 ? 'Fits 1 page ✓' : ('Fits 1 page ✓ (auto-fit '+Math.round(s*100)+'%)');
+      els.fitState.classList.remove('warn');
+    }else{
+      els.fitState.textContent = 'Over 1 page — shorten findings or remove rows';
+      els.fitState.classList.add('warn');
+    }
+  }
+
+  function zoom(){
+    var stage = document.querySelector('.stage');
+    var avail = Math.max(180, stage.clientWidth - 2*parseFloat(getComputedStyle(stage).paddingLeft));
+    var W = els.sheet.offsetWidth || 794, H = els.sheet.offsetHeight || 1123;
+    var z = Math.min(1, avail / W);
+    els.scaler.style.width = (W*z) + 'px';
+    els.scaler.style.height = (H*z) + 'px';
+    els.sheet.style.transform = 'scale(' + z + ')';
+    els.zoomState.textContent = Math.round(z*100) + '%';
+  }
+
+  function renderAll(){ renderSheet(); zoom(); save(); }
+
+  // ---- header input bindings
+  function bindField(el, key, evt){
+    el.addEventListener(evt||'input', function(){
+      if(key==='reg'){
+        var prev = REGS[state.reg] ? REGS[state.reg].law : '';
+        state.reg = el.value;
+        if(!(state.law||'').trim() || state.law === prev){ state.law = (REGS[state.reg]||REGS.custom).law; els.law.value = state.law; }
+      } else if(key==='sample'){
+        state.sample = el.checked;
+      } else {
+        state[key] = el.value;
+      }
+      renderAll();
+    });
+  }
+  bindField(els.company,'company'); bindField(els.product,'product'); bindField(els.supplier,'supplier');
+  bindField(els.reg,'reg','change'); bindField(els.date,'date','change'); bindField(els.ref,'ref');
+  bindField(els.sample,'sample','change'); bindField(els.note,'note'); bindField(els.law,'law');
+
+  // ---- item editor events (delegation)
+  els.items.addEventListener('input', function(e){
+    var t=e.target, k=t.getAttribute && t.getAttribute('data-k');
+    if(!k) return;
+    var box=t.closest('.item'); if(!box) return;
+    var i=parseInt(box.getAttribute('data-i'),10);
+    if(!state.items[i]) return;
+    state.items[i][k]=t.value;
+    renderSheet(); save();
+  });
+  els.items.addEventListener('change', function(e){
+    var t=e.target, k=t.getAttribute && t.getAttribute('data-k');
+    if(k!=='status') return;
+    var box=t.closest('.item'); if(!box) return;
+    var i=parseInt(box.getAttribute('data-i'),10);
+    if(!state.items[i]) return;
+    state.items[i].status=t.value;
+    renderSheet(); save();
+  });
+  els.items.addEventListener('click', function(e){
+    var b=e.target.closest('.item-del'); if(!b) return;
+    var i=parseInt(b.getAttribute('data-del'),10);
+    state.items.splice(i,1);
+    renderEditor(); renderAll();
+  });
+  $('btnAddItem').addEventListener('click', function(){
+    if(state.items.length >= MAX_ITEMS){ toast('Up to '+MAX_ITEMS+' findings fit on one page'); return; }
+    state.items.push({req:'',basis:'',status:'HOLD',finding:''});
+    renderEditor(); renderAll();
+    var boxes=els.items.querySelectorAll('.item'); var last=boxes[boxes.length-1];
+    if(last){ var inp=last.querySelector('input[data-k="req"]'); if(inp) inp.focus(); }
+  });
+
+  // ---- action editor events
+  els.actions.addEventListener('input', function(e){
+    var t=e.target, k=t.getAttribute && t.getAttribute('data-k');
+    if(!k) return;
+    var row=t.closest('.act-row'); if(!row) return;
+    var i=parseInt(row.getAttribute('data-i'),10);
+    if(!state.actions[i]) return;
+    state.actions[i][k]=t.value;
+    renderSheet(); save();
+  });
+  els.actions.addEventListener('click', function(e){
+    var b=e.target.closest('.act-del'); if(!b) return;
+    var i=parseInt(b.getAttribute('data-del'),10);
+    state.actions.splice(i,1);
+    renderEditor(); renderAll();
+  });
+  $('btnAddAction').addEventListener('click', function(){
+    if(state.actions.length >= MAX_ACTIONS){ toast('Up to '+MAX_ACTIONS+' next actions fit on one page'); return; }
+    state.actions.push({action:'',owner:'',due:''});
+    renderEditor(); renderAll();
+    var rows=els.actions.querySelectorAll('.act-row'); var last=rows[rows.length-1];
+    if(last){ var ta=last.querySelector('textarea'); if(ta) ta.focus(); }
+  });
+
+  // ---- toolbar
+  $('btnDemo').addEventListener('click', function(){
+    state = clone(DEMO);
+    syncHeaderInputs(); renderEditor(); renderAll();
+    toast('Demo data loaded — fictional sample');
+  });
+  $('btnClear').addEventListener('click', function(){
+    state = blankState();
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    syncHeaderInputs(); renderEditor(); renderAll();
+    toast('Cleared');
+  });
+  $('btnPrint').addEventListener('click', function(){
+    if(!state._fit){
+      var go = window.confirm('The content still exceeds one A4 page at the minimum size. Print anyway (the sheet is clipped to one page) or cancel and shorten the findings?');
+      if(!go) return;
+    }
+    window.print();
+  });
+  window.addEventListener('resize', zoom);
+  window.addEventListener('beforeprint', function(){ zoom(); });
+
+  // ---- init
+  syncHeaderInputs();
+  renderEditor();
+  renderAll();
+})();
+</script>
+</body>
+</html>
