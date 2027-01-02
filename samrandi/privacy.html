@@ -6,9 +6,9 @@
 <p><small>시행일: 2027년 1월 2일 · 개발자: RosyBloomStudio</small></p>
 <p>「삼랜디 - 카피바라 삼국지 랜덤 디펜스」(이하 "게임")는 이용자의 개인정보를 소중히 다루며, 아래와 같이 처리합니다.</p>
 <h2>1. 개발자가 직접 수집하는 정보</h2>
-<p>개발자는 이름, 이메일, 전화번호, 위치 같은 개인정보를 직접 수집하거나 서버에 저장하지 않습니다. 회원가입이나 로그인 기능도 없습니다. 단, 아래 3-2의 사용 통계는 구글 Firebase를 통해 모읍니다.</p>
+<p>개발자는 이름, 이메일, 전화번호, 위치 같은 개인정보를 직접 수집하지 않습니다. 회원가입은 없습니다. 단, 아래 3-2의 사용 통계와 3-3의 클라우드 저장은 구글 Firebase를 씁니다.</p>
 <h2>2. 기기 안에 저장되는 정보</h2>
-<p>게임 진행 기록(보유 장수, 재화, 스테이지 기록, 설정)은 이용자의 기기 안에만 저장되며 개발자에게 전송되지 않습니다. 앱을 지우거나 설정의 "처음부터 다시"를 누르면 삭제됩니다. 이용자가 직접 만든 "백업 코드"도 기기 안에서만 만들어지며, 이용자가 복사하거나 저장한 곳에만 남습니다.</p>
+<p>게임 진행 기록(보유 장수, 재화, 스테이지 기록, 설정)은 이용자의 기기 안에 저장됩니다. 안드로이드 앱에서는 같은 기록이 아래 3-3의 클라우드 저장에도 올라갑니다. 기기 안의 기록은 앱을 지우거나 설정의 "처음부터 다시"를 누르면 삭제됩니다. 이용자가 직접 만든 "백업 코드"도 기기 안에서만 만들어지며, 이용자가 복사하거나 저장한 곳에만 남습니다.</p>
 <h2>3. 광고 (구글 AdMob)</h2>
 <p>안드로이드 앱 버전은 이용자가 직접 "광고 보고 받기" 버튼을 누를 때 구글 AdMob의 보상형 광고를 보여 줍니다. 광고를 보여 주고 성과를 재기 위해 AdMob이 아래 정보를 수집하거나 사용할 수 있습니다.</p>
 <table><tr><th>정보</th><th>쓰임</th></tr>
@@ -24,8 +24,10 @@
 <p>안드로이드 앱은 이용자가 허락한 경우에만 군량 창고가 찼을 때, 출석 시간, 이벤트가 열릴 때 알림을 보냅니다. 평일 아침 7시 30분과 오후 4시 30분 알림은 "아침·오후 알림"에서 따로 끌 수 있고, 밤 10시부터 아침 7시까지는 알림을 보내지 않습니다. 알림은 기기 안에서만 예약되며 어디로도 전송되지 않습니다. 게임 설정의 "휴대폰 알림"에서 모두 끌 수 있습니다.</p>
 <h2>3-2. 사용 통계 (구글 Firebase 애널리틱스)</h2>
 <p>안드로이드 앱은 게임을 더 좋게 만들기 위해 구글 Firebase 애널리틱스로 사용 통계를 모읍니다. 어떤 스테이지를 시작하고 끝냈는지, 광고·상점 버튼을 눌렀는지 같은 게임 안 행동과, 앱 설치별 임의 번호, 기기 정보(기종, 운영체제, 언어), 대략적인 지역이 구글로 보내집니다. 이름, 이메일, 전화번호와 광고 ID는 보내지 않으며, 개발자는 한 사람을 알아볼 수 없는 합계 숫자만 봅니다. 이 정보는 광고나 다른 회사에 넘기지 않습니다. 자세한 내용은 <a href="https://policies.google.com/privacy">구글 개인정보처리방침</a>에서 볼 수 있습니다.</p>
+<h2>3-3. 클라우드 저장 (구글 Firebase 인증·Firestore)</h2>
+<p>안드로이드 앱은 폰을 바꾸거나 앱을 지워도 기록을 되찾을 수 있도록, 게임 진행 기록을 구글 Firebase(서버 위치: 서울)에 저장합니다. 처음에는 가입 없이 앱 설치별 임의 사용자 번호로 저장합니다. 이용자가 설정의 "클라우드 저장"에서 구글 계정을 연결하면, 구글이 확인한 계정 번호로 같은 기록을 묶어 새 기기에서 되찾을 수 있게 합니다. 이때 구글 계정의 이름·이메일은 구글 Firebase 인증에 남을 수 있지만 게임 기록에는 넣지 않고, 개발자는 이를 다른 목적으로 쓰지 않습니다. 저장되는 것은 게임 진행 기록, 저장 번호, 기기별 임의 번호, 저장 시각뿐입니다. 전송은 암호화(HTTPS)되며, 각 이용자는 자기 기록만 읽고 쓸 수 있습니다. 이 정보는 광고나 다른 회사에 넘기지 않습니다. 클라우드 기록과 연결된 계정을 지우고 싶으면 아래 문의 메일로 알려 주세요. 확인 뒤 삭제합니다.</p>
 <h2>4. 결제</h2>
-<p>안드로이드 앱에는 한 번 사면 계속 쓰는 "광고 없이 받기"와 처음 한 번만 살 수 있는 "스타터 묶음", 두 가지 상품이 있습니다. 결제는 구글 플레이 결제 시스템이 처리하며, 개발자는 카드 번호 같은 결제 정보를 받거나 저장하지 않습니다. 구글이 구매 확인 결과(어떤 상품을 샀는지)만 앱에 알려 주며, 이 결과는 기기 안에 저장됩니다. 같은 구글 계정으로 앱을 다시 설치하면 상점의 "구매 복원"으로 되찾을 수 있습니다. 환불은 구글 플레이 환불 정책을 따릅니다. 게임 안의 루비·옥·조각은 게임 안에서만 쓰는 재화이며 돈으로 팔지 않습니다. 모집 확률은 게임 안에서 볼 수 있습니다.</p>
+<p>안드로이드 앱에는 네 가지 상품이 있습니다: 한 번 사면 계속 쓰는 "광고 없이 받기", 한 번만 살 수 있는 "스타터 묶음"과 "전설 확정 모집권", 여러 번 살 수 있는 "루비 330". 결제는 구글 플레이 결제 시스템이 처리하며, 개발자는 카드 번호 같은 결제 정보를 받거나 저장하지 않습니다. 구글이 구매 확인 결과(어떤 상품을 샀는지와 결제 번호)만 앱에 알려 주며, 이 결과는 게임 기록과 함께 기기와 클라우드 저장에 남습니다. 결제 번호는 같은 결제로 두 번 지급되지 않게 하는 데만 씁니다. 같은 구글 계정으로 앱을 다시 설치하면 한 번만 사는 상품은 상점의 "구매 복원"으로 되찾을 수 있고, 루비 같은 게임 재화는 클라우드 저장으로 되찾을 수 있습니다. 환불은 구글 플레이 환불 정책을 따릅니다. 루비·옥·조각은 게임 안에서만 쓰는 재화이며 현금으로 바꿀 수 없습니다. 모집 확률은 게임 안에서 볼 수 있습니다.</p>
 <h2>5. 아동</h2>
 <p>게임은 만 13세 이상 이용자를 대상으로 합니다. 개발자는 아동의 개인정보를 알면서 수집하지 않습니다.</p>
 <h2>6. 방침의 변경</h2>
@@ -37,9 +39,9 @@
 <p><small>Effective date: January 2, 2027 · Developer: RosyBloomStudio</small></p>
 <p>This policy explains how "Samrandi - Capybara Three Kingdoms Random Defense" (the "Game") handles information.</p>
 <h2>1. Information the developer collects</h2>
-<p>The developer does not collect or store personal information such as your name, email address, phone number or location, and runs no server. The Game has no sign-up or login. The usage statistics in section 4a below are collected through Google Firebase.</p>
+<p>The developer does not collect personal information such as your name, email address, phone number or location. The Game has no sign-up. The usage statistics in section 4a and the cloud save in section 4b below use Google Firebase.</p>
 <h2>2. Information stored on your device</h2>
-<p>Your game progress (heroes, currencies, stage records and settings) is stored only on your device and is never sent to the developer. It is deleted when you uninstall the app or use "Start over" in Settings. A backup code you create is made on your device and stays only where you copy or save it.</p>
+<p>Your game progress (heroes, currencies, stage records and settings) is stored on your device. In the Android app the same progress is also uploaded to the cloud save described in section 4b. The copy on your device is deleted when you uninstall the app or use "Start over" in Settings. A backup code you create is made on your device and stays only where you copy or save it.</p>
 <h2>3. Ads (Google AdMob)</h2>
 <p>The Android app shows Google AdMob rewarded ads only when you tap a "Watch ad" button. To serve and measure ads, AdMob may collect or use:</p>
 <table><tr><th>Information</th><th>Purpose</th></tr>
@@ -54,8 +56,10 @@
 <p>If you allow it, the Android app sends reminders when the granary is full, for daily check-in and when an event starts. The weekday 7:30 AM and 4:30 PM reminders can be turned off separately under "Morning & afternoon reminders", and no notifications are sent from 10 PM to 7 AM. Notifications are scheduled on your device only and are not sent anywhere. You can turn them all off under Settings &gt; Phone notifications.</p>
 <h2>4a. Usage statistics (Google Firebase Analytics)</h2>
 <p>To improve the Game, the Android app collects usage statistics with Google Firebase Analytics. In-game actions (such as which stages you start and finish, and whether you tap ad or shop buttons), a random per-install ID, device information (model, OS, language) and approximate region are sent to Google. No name, email, phone number or advertising ID is sent, and the developer only sees totals that cannot identify a person. This information is not shared with advertisers or other companies. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for details.</p>
+<h2>4b. Cloud save (Google Firebase Authentication and Firestore)</h2>
+<p>So that you can recover your progress after changing phones or reinstalling, the Android app saves your game progress to Google Firebase (server location: Seoul). At first it uses a random per-install user ID with no sign-up. If you link your Google account under Settings &gt; Cloud save, your progress is tied to the account ID that Google confirms, so you can restore it on a new device. Your Google name and email may be kept by Google Firebase Authentication, but they are not put into your game save and the developer does not use them for anything else. Only your game progress, a save number, a random device ID and the save time are stored. Data is sent encrypted (HTTPS), and each player can read and write only their own save. This information is not shared with advertisers or other companies. To delete your cloud save and linked account, email the address below and we will delete it after checking.</p>
 <h2>5. Purchases</h2>
-<p>The Android app offers two purchases: "No-ad rewards" (permanent) and a one-time "Starter pack". Payments are handled by Google Play Billing; the developer never receives or stores card numbers or other payment details. Google tells the app only which product was bought, and this is stored on your device. If you reinstall with the same Google account, you can get it back with "Restore purchases" in the shop. Refunds follow the Google Play refund policy. Rubies, jade and shards are in-game currencies only and are not sold for money. Summon odds are shown in the Game.</p>
+<p>The Android app offers four purchases: "No-ad rewards" (permanent), a one-time "Starter pack", a one-time "Supreme recruit ticket" and "330 rubies", which can be bought more than once. Payments are handled by Google Play Billing; the developer never receives or stores card numbers or other payment details. Google tells the app only which product was bought and its purchase token, and this is kept with your game progress on your device and in the cloud save. The purchase token is used only to make sure one payment is not granted twice. If you reinstall with the same Google account, one-time products come back with "Restore purchases" in the shop, and in-game currencies such as rubies come back with the cloud save. Refunds follow the Google Play refund policy. Rubies, jade and shards are in-game currencies only and cannot be exchanged for cash. Summon odds are shown in the Game.</p>
 <h2>6. Children</h2>
 <p>The Game is intended for users aged 13 and over. The developer does not knowingly collect children's personal information.</p>
 <h2>7. Changes</h2>
