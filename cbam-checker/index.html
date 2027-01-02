@@ -403,7 +403,7 @@
     </div>
     <dl class="facts">
       <div class="fact"><dt>EU threshold</dt><dd>50 t net mass / year<small>All CBAM CN codes aggregated per importer, per calendar year (Art. 2a, Annex VII). No de minimis for electricity or hydrogen (Art. 2a(4)).</small></dd></div>
-      <div class="fact"><dt>UK threshold</dt><dd>£50,000 value<small>Rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Finance Act 2026, Sch. 17 para 2(2)). Mass does not carry over.</small></dd></div>
+      <div class="fact"><dt>UK threshold</dt><dd>£50,000 value<small>Rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Finance Act 2026, Sch. 17 para 2(2)). Mass does not carry over. EU/EEA/Swiss-origin goods are left out of the £50,000 sum (draft legislation, 23 Nov 2026).</small></dd></div>
       <div class="fact"><dt>First EU return</dt><dd>30 Sep 2027 for 2026<small>Certificates on sale from 1 Feb 2027 (Art. 20(1)); hold ≥50% of year-to-date emissions at each quarter-end from 2027 (Art. 22(2)).</small></dd></div>
       <div class="fact"><dt>Default-value mark-up</dt><dd>10% → 20% → 30%<small>EU 2026 → 2027 → 2028+ (fertilisers +1%; no mark-up on electricity). UK +10% except fertiliser 0%, 2027–2028.</small></dd></div>
     </dl>
@@ -458,9 +458,13 @@
               <label for="ukValue">UK · CBAM goods value, last 12 months (£)</label>
               <input type="number" id="ukValue" inputmode="decimal" min="0" step="any" placeholder="e.g. 180000">
             </div>
+            <div class="fld">
+              <label for="ukExempt">UK · of which EU/EEA/CH-origin, exempt (£)</label>
+              <input type="number" id="ukExempt" inputmode="decimal" min="0" step="any" placeholder="e.g. 60000">
+            </div>
           </div>
 
-          <p class="hint">EU: total net mass of <b>all</b> CBAM goods across every CN code in 2026 — not per shipment. UK: customs value of CBAM goods in the rolling 12 months (or expected in the next 30 days).</p>
+          <p class="hint">EU: total net mass of <b>all</b> CBAM goods across every CN code in 2026 — not per shipment. UK: customs value of CBAM goods in the rolling 12 months (or expected in the next 30 days). <b>EU/EEA/Swiss-origin goods are left out of the £50,000 test</b> (draft Finance Bill legislation, 23 Nov 2026) — put that part in the exempt box. Origin is where the good was produced, not the port of shipment.</p>
 
           <div class="samples" id="samples" role="group" aria-label="Load an example">
             <span class="st">Examples</span>
@@ -471,6 +475,7 @@
             <button type="button" class="chip" data-sample="uk-alu-ok">UK aluminium · £180k</button>
             <button type="button" class="chip" data-sample="both-cement-indirect">EU + UK cement · indirect gap</button>
             <button type="button" class="chip" data-sample="not-cbam">Not a CBAM good</button>
+            <button type="button" class="chip" data-sample="uk-eu-origin">UK · EU-origin steel £80k · not liable</button>
           </div>
         </div>
 
@@ -780,7 +785,7 @@
           <tr>
             <td class="num">3</td>
             <td><b>UK £50,000 threshold</b><span class="q">“aggregate value of £50,000 or more … during the preceding 12 months” (Finance Act 2026, Sch. 17 para 2(2)(a))</span></td>
-            <td class="trapcell">Using the EU mass rule. The UK test is customs value: look back 12 months on the 1st of each month, or expect ≥ £50,000 within the next 30 days (para 2(2)(b)) — the earlier date starts liability.</td>
+            <td class="trapcell">Using the EU mass rule. The UK test is customs value: look back 12 months on the 1st of each month, or expect ≥ £50,000 within the next 30 days (para 2(2)(b)) — the earlier date starts liability. Goods originating in the EU, EEA or Switzerland are left out of the £50,000 sum (draft legislation, 23 Nov 2026 — Trap 07).</td>
           </tr>
           <tr>
             <td class="num">4</td>
@@ -790,7 +795,7 @@
           <tr>
             <td class="num">5</td>
             <td><b>Indirect emissions — only where charged</b><span class="q">“for goods listed in Annex II only direct emissions shall be calculated and taken into account” (Art. 7(1))</span></td>
-            <td class="trapcell">Chasing the supplier's electricity factor for steel or aluminium. Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only; the UK charges direct emissions only in every sector. Cement and fertilisers pay on direct + indirect in the EU.</td>
+            <td class="trapcell">Chasing the supplier's electricity factor for steel or aluminium. Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only; the UK charges direct emissions only in every sector. Cement and fertilisers pay on direct + indirect in the EU. If the same import also feeds a Scope 3 category 1 figure (IFRS S2 / ESRS), ask for the mill's kWh per tonne and its emission factor on a separate line — CBAM does not count it for steel or aluminium, but the sustainability report needs it.</td>
           </tr>
           <tr>
             <td class="num">6</td>
@@ -841,7 +846,7 @@
             <tr><td class="crit">Legal basis</td><td>Regulation (EU) 2023/956 — consolidated text of 20 Oct 2025, as amended by Regulation (EU) 2025/2083<small>Art. 2a, 6(1), 20(1), 21, 22(2), 31 · Annexes I–IV, VII</small></td><td>Finance Act 2026, Part 5 (ss. 142–158) and Sch. 16–17; SI 2026/809 (rate) · 2026/995 (emissions &amp; verification) · 2026/830 (first-year timetable) · 2026/802 (administration)<small>HMRC: CBAM Policy summary, updated 17 Dec 2026</small></td></tr>
             <tr><td class="crit">In force</td><td>Definitive regime from 1 Jan 2026 — transitional reporting ran 1 Oct 2023 – 31 Dec 2025<small>Art. 32</small></td><td>1 Jan 2027 — the tax point<small>goods imported into the UK on or after that date</small></td></tr>
             <tr><td class="crit">Goods covered</td><td>Cement · iron &amp; steel · aluminium · fertilisers · electricity · hydrogen<small>Annex I (CN codes); exclusions for ferro-alloys, ferrous scrap etc.</small></td><td>Iron &amp; steel · aluminium · cement · fertiliser · hydrogen — no electricity; aluminium and steel scrap excluded<small>Finance Act 2026, Sch. 16</small></td></tr>
-            <tr><td class="crit">Threshold</td><td><b>50 tonnes</b> net mass per calendar year — all CN codes aggregated per importer (Art. 2a; Annex VII). No de minimis for electricity or hydrogen (Art. 2a(4)).</td><td><b>£50,000</b> aggregate value — rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)). Value = customs value.</td></tr>
+            <tr><td class="crit">Threshold</td><td><b>50 tonnes</b> net mass per calendar year — all CN codes aggregated per importer (Art. 2a; Annex VII). No de minimis for electricity or hydrogen (Art. 2a(4)).</td><td><b>£50,000</b> aggregate value — rolling 12-month look-back on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)). Value = customs value. EU, EEA and Swiss-origin goods are left out of the sum (draft legislation, 23 Nov 2026).</td></tr>
             <tr><td class="crit">What is charged</td><td>Embedded emissions: direct, plus indirect for cement, fertilisers and electricity only — Annex II excludes iron &amp; steel, aluminium and hydrogen<small>Art. 7(1) and Annex II</small></td><td>Direct emissions embodied in the good and its relevant precursors<small>HMRC policy summary</small></td></tr>
             <tr><td class="crit">Price / rate</td><td>CBAM certificate = weekly average of EU ETS auction clearing prices from 2027; 2026 emissions at the quarterly average of the quarter of importation (Art. 21(1a)); certificates on sale from 1 Feb 2027 (Art. 20(1))<small>IR (EU) 2025/2548</small></td><td>One rate per sector each quarter: UK ETS auction mean less the free-allocation adjustment. Q1 2027 per tCO<sub>2</sub>e: steel £10.33 · aluminium £10.43 · cement £9.36 · fertiliser £1.55 · hydrogen £9.85<small>HMRC, 17 Dec 2026; SI 2026/809</small></td></tr>
             <tr><td class="crit">Default values</td><td>IR (EU) 2025/2621, Annex I — mark-up +10% (2026) → +20% (2027) → +30% (2028+); fertilisers +1%; electricity none</td><td>One value per CN code; +10% in every sector except fertiliser (0%); 2027–2028; country-specific from 2029; notice still draft (updated 18 Dec 2026); a default-value return cannot later be amended with actual data</td></tr>
@@ -850,17 +855,18 @@
             <tr><td class="crit">Quarterly holding</td><td>From 2027: ≥50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)); first due at the end of the quarter after the threshold is exceeded (Art. 22(2a))</td><td>Quarterly accounting periods from 1 Jan 2028; returns due on the last working day of the month, moving to a 2-month window<small>SI 2026/830</small></td></tr>
             <tr><td class="crit">Verification</td><td>Accredited verifier — Art. 8, Annex VI; IR (EU) 2025/2546 (materiality 5% per tonne of good); EN ISO/IEC 17029:2019; IR (EU) 2025/2551 (accreditation)</td><td>Verifier independent of the importer and the installation; accredited to ISO/IEC 17029:2019 and ISO 14065:2020 for the activity scope (SI 2026/995 reg. 12); carbon-price form also ISO 14064-3:2019 / ISO 14066:2023</td></tr>
             <tr><td class="crit">Records</td><td>Until the end of the fourth year after the year of the CBAM declaration (Art. 7(6))</td><td>6 years from creation or the end of the accounting period (SI 2026/802 reg. 6); records from 1 Jan 2027 even below the threshold</td></tr>
-            <tr><td class="crit">Origin · carbon price paid</td><td>Out of scope: Iceland, Liechtenstein, Norway, Switzerland (and Büsingen, Heligoland, Livigno, Ceuta, Melilla) (Art. 2(4), Annex III); a carbon price paid in a third country is deducted (Art. 9)</td><td>EU, EEA and Swiss-origin goods exempt (draft legislation, 23 Nov 2026); Carbon Price Relief for a carbon price paid at production, or at import (EU CBAM is a recognised import-based scheme)</td></tr>
+            <tr><td class="crit">Origin · carbon price paid</td><td>Out of scope: Iceland, Liechtenstein, Norway, Switzerland (and Büsingen, Heligoland, Livigno, Ceuta, Melilla) (Art. 2(4), Annex III); a carbon price effectively paid in a third country may be deducted (Art. 9) — actual emissions, effectively paid and independently certified only (Trap 08)</td><td>EU, EEA and Swiss-origin goods exempt and left out of the £50,000 test (draft legislation, 23 Nov 2026 — retrospective from 1 Jan 2027 once enacted); Carbon Price Relief for a carbon price paid at production, or at import (EU CBAM is a recognised import-based scheme)</td></tr>
           </tbody>
         </table>
       </div>
       <aside class="tcheck" aria-labelledby="tcTitle">
         <h3 id="tcTitle">Threshold check</h3>
-        <p class="tc-sub">Enter the two annual figures to see which threshold is crossed — before you touch the checker.</p>
+        <p class="tc-sub">Enter the annual figures to see which threshold is crossed — before you touch the checker.</p>
         <div class="tcfld"><label for="thEuMass">EU · net mass in 2026 (tonnes)</label><input type="number" id="thEuMass" inputmode="decimal" min="0" step="any" placeholder="e.g. 120"></div>
         <div class="tcfld"><label for="thUkVal">UK · value in the last 12 months (£)</label><input type="number" id="thUkVal" inputmode="decimal" min="0" step="any" placeholder="e.g. 180000"></div>
+        <div class="tcfld"><label for="thUkExempt">UK · of which EU/EEA/CH-origin (£)</label><input type="number" id="thUkExempt" inputmode="decimal" min="0" step="any" placeholder="e.g. 60000"></div>
         <div id="threshOut" role="status" aria-live="polite"><b>EU · UK</b>Enter a figure above.</div>
-        <p class="hint">EU: 50 t net mass per calendar year, all CN codes aggregated (Art. 2a); electricity and hydrogen have no exemption. UK: £50,000 customs value — rolling 12 months on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)).</p>
+        <p class="hint">EU: 50 t net mass per calendar year, all CN codes aggregated (Art. 2a); electricity and hydrogen have no exemption. UK: £50,000 customs value — rolling 12 months on the 1st of each month, or a 30-day forward test (Sch. 17 para 2(2)); EU/EEA/Swiss-origin goods do not count towards the £50,000 test (draft legislation, 23 Nov 2026).</p>
       </aside>
     </div>
   </div>
@@ -904,7 +910,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="num">05 — The traps</span>
-      <h2>Six ways a Chinese supplier's CBAM reply fails the check.</h2>
+      <h2>Eight ways a CBAM file fails the check — from the supplier's reply to your own £50,000 sum.</h2>
       <p class="sub">These are data traps, not accusations — each has a line in the Regulation or the UK rules you can point to in your reply.</p>
     </div>
     <div class="traps">
@@ -935,14 +941,26 @@
       <article class="trap">
         <span class="tnum">TRAP 05</span>
         <h3>Indirect emissions chased for steel or aluminium.</h3>
-        <p>Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only — the EU does not charge indirect emissions for them (Art. 7(1)); the UK charges direct emissions only in every sector. In the EU, cement and fertilisers pay on direct + indirect.</p>
-        <p class="zh-quote">钢铁、铝、氢属于 Annex II 直接排放类别，欧盟不计算间接排放，英国也不征收间接排放 —— 无需索取电力排放因子。</p>
+        <p>Annex II lists iron &amp; steel, aluminium and hydrogen as direct-only — the EU does not charge indirect emissions for them (Art. 7(1)); the UK charges direct emissions only in every sector. In the EU, cement and fertilisers pay on direct + indirect. If the same import also feeds a Scope 3 category 1 figure (IFRS S2 / ESRS), ask for the mill's kWh per tonne and its emission factor on a separate line — CBAM does not count it for steel or aluminium, but the sustainability report needs it.</p>
+        <p class="zh-quote">钢铁、铝、氢属于 Annex II 直接排放类别，欧盟不计算间接排放，英国也不征收间接排放 —— 无需索取电力排放因子。如同时用于 IFRS S2 / ESRS 范围三第 1 类（Scope 3 Category 1），请另行列明工厂每吨耗电量（kWh/吨）及排放因子 —— CBAM 对钢铁、铝不计此项，但可持续报告需要。</p>
       </article>
       <article class="trap">
         <span class="tnum">TRAP 06</span>
         <h3>Default values filed, then “we'll fix it later”.</h3>
         <p>UK: a return that uses default values cannot later be amended with actual data. EU: default values carry a mark-up of 10% (2026) → 20% (2027) → 30% (2028+); fertilisers 1%; electricity none (IR (EU) 2025/2621, Annex I). Actual values need an accredited verifier's report (Art. 8).</p>
         <p class="zh-quote">如需按实际排放申报，请提供认可核查机构（accredited verifier）出具的核查报告；否则只能按默认值申报并适用加价（2026 年 +10%，2027 年 +20%，2028 年起 +30%）。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 07</span>
+        <h3>The Rotterdam bill of lading is not origin.</h3>
+        <p>UK CBAM turns on the <b>customs origin</b> of the good — where it was produced, under the UK's non-preferential rules of origin — not the port it was shipped from. A B/L from Rotterdam and an EU invoice do not make Chinese steel EU-origin, and goods merely moved through the EU, EEA or Switzerland still count towards the £50,000 test. From 1 January 2027 goods originating in the EU, EEA or Switzerland are not charged and are left out of the £50,000 registration value, so an importer buying only European steel is not registered at all. That exemption is <b>draft legislation published 23 November 2026</b> (after the UK–EU ETS link political declaration of 20 November 2026), to be introduced in early 2027 and retrospective to 1 January 2027 once enacted. Keep the origin evidence for every CBAM import from 1 January 2027: the certificate of origin and the mill's EN 10204 3.1 MTC with heat number.</p>
+        <p class="zh-quote">英国 CBAM 看的是货物的原产地（英国非优惠原产地规则），不是装运港或提运单：仅经欧盟转运的货物仍计入 £50,000 门槛；原产于欧盟、欧洲经济区或瑞士的货物不计入门槛、不征收英国 CBAM。请提供原产地证明及钢厂材质证明（MTC，EN 10204 3.1，含炉号）。</p>
+      </article>
+      <article class="trap">
+        <span class="tnum">TRAP 08</span>
+        <h3>“We paid carbon tax in China, so CBAM is off.”</h3>
+        <p>A carbon price paid in the country of origin is deducted only on <b>verified actual emissions</b> (Art. 9(1)), only for what was <b>effectively paid</b> after rebates such as free allowances, and only with documentation <b>certified by an independent person</b> (Art. 9(2); IR (EU) 2026/2498, OJ 16 Nov 2026, applies from 1 Jan 2026 — China's national ETS is on its Annex II list). Declare on <b>default values</b> and the price your supplier actually paid earns nothing: the only reduction then is a yearly default carbon price the Commission may publish in the CBAM registry from 2027 (Art. 9(4)) — none had been published as of 30 November 2026. Defaults already carry the 10 → 20 → 30% mark-up; losing the credit as well is a second cost.</p>
+        <p class="zh-quote">本国产碳价只有在“按实际排放申报、已实际缴纳（扣除免费配额等返还）、并经独立第三方认证”时才可抵扣（第 9(1)(2) 条）；如按默认值申报，只能按欧委会在 CBAM 登记簿公布的国家年度默认碳价抵扣（第 9(4) 条，2027 年起才可能公布），供应商实际缴纳的金额不能抵扣。</p>
       </article>
     </div>
     <a class="guide-link" href="https://rosybloomstudio.com/cbam-china-desk/wechat-email-templates-chinese-suppliers/" target="_blank" rel="noopener">Read the WeChat &amp; email templates for Chinese suppliers →</a>
@@ -973,7 +991,7 @@
     <div class="sec-head">
       <span class="num">06 — Questions</span>
       <h2>What importers ask about EU and UK CBAM.</h2>
-      <p class="sub">Six answers, with the article to quote back to the supplier.</p>
+      <p class="sub">Eight answers, with the article to quote back to the supplier.</p>
     </div>
     <div class="faq">
       <details>
@@ -1000,6 +1018,14 @@
         <summary>Are you an accredited verifier?</summary>
         <div class="ans"><p>No. RosyBloom Studio is a supplier data collection and pre-check desk. We ask the Chinese installation operator in 中文, chase the reply and check it for plausibility. We do not verify emissions figures, issue verification reports, certificates or attestations, or give legal or tax advice — that stays with an accredited verifier (Art. 8; IR (EU) 2025/2546; UK: SI 2026/995) and your advisers.</p></div>
       </details>
+      <details>
+        <summary>I only buy steel that originates in the EU — do I register for UK CBAM?</summary>
+        <div class="ans"><p>Not on the draft legislation. From 1 January 2027 goods originating in the EU, EEA or Switzerland are not charged UK CBAM and are left out of the £50,000 registration value (HMRC draft Finance Bill legislation, 23 November 2026, after the UK–EU ETS link political declaration of 20 November 2026). It is not law yet: the amendment is to be introduced in early 2027 and applies retrospectively to goods imported from 1 January 2027 once enacted — until then keep the usual CBAM records and the origin evidence. Origin is where the good was produced under the UK's non-preferential rules of origin, not the port it was shipped from: a Rotterdam B/L or an EU invoice does not qualify Chinese steel, and goods merely moved through the EU, EEA or Switzerland still count towards the £50,000 test. Keep the certificate of origin and the mill's EN 10204 3.1 MTC with heat number.</p></div>
+      </details>
+      <details>
+        <summary>Our Chinese mill pays the China ETS carbon price — can we deduct it from our CBAM bill?</summary>
+        <div class="ans"><p>Only on verified actual emissions, and only for what was effectively paid. Art. 9(1) lets an authorised CBAM declarant claim a reduction for a carbon price paid in a third country where the embedded emissions are determined on the basis of actual emissions; the price must have been effectively paid (rebates such as free allowances are netted out — China's national ETS is on the Annex II list of IR (EU) 2026/2498, which applies from 1 January 2026), and the documentation must be certified by a person independent of the declarant and of the third-country authorities, with evidence of the actual payment (Art. 9(2)). If you declare on default values, the price your supplier actually paid earns nothing: Art. 9(4) allows a reduction only by reference to a yearly default carbon price the Commission may publish in the CBAM registry from 2027 — none had been published as of 30 November 2026 — so until one exists a default-value return gets no carbon-price deduction at all.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -1009,7 +1035,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>RosyBloom Studio</b> — EU compliance data desk for importers buying from China.</p>
-    <p class="disc"><b>Not tax, customs, or legal advice. Not an accredited CBAM verifier.</b> This self-check applies the published rules of Regulation (EU) 2023/956 (consolidated text of 20 October 2025, as amended by Regulation (EU) 2025/2083), the implementing regulations on verification (EU) 2025/2546, calculation methods (EU) 2025/2547, certificate price (EU) 2025/2548, free-allocation adjustment (EU) 2025/2620 and default values (EU) 2025/2621, and of the UK CBAM (Finance Act 2026, Part 5 and Sch. 16–17; SI 2026/802, 809, 830, 995; HMRC policy summary, rates and default-value notice, December 2026) to the facts you type. It does not read your customs declarations or your supplier's documents, does not verify emissions figures or verifier reports, and does not replace advice from a lawyer, customs adviser or accredited verifier.</p>
+    <p class="disc"><b>Not tax, customs, or legal advice. Not an accredited CBAM verifier.</b> This self-check applies the published rules of Regulation (EU) 2023/956 (consolidated text of 20 October 2025, as amended by Regulation (EU) 2025/2083), the implementing regulations on verification (EU) 2025/2546, calculation methods (EU) 2025/2547, certificate price (EU) 2025/2548, free-allocation adjustment (EU) 2025/2620, default values (EU) 2025/2621 and the carbon-price deduction (EU) 2026/2498, and of the UK CBAM (Finance Act 2026, Part 5 and Sch. 16–17; SI 2026/802, 809, 830, 995; HMRC policy summary, rates and default-value notice, December 2026; HMRC draft legislation of 23 November 2026 on EU, EEA and Swiss-origin goods, not yet enacted) to the facts you type. It does not read your customs declarations or your supplier's documents, does not verify emissions figures or verifier reports, and does not replace advice from a lawyer, customs adviser or accredited verifier.</p>
     <p class="disc">Privacy: the checker runs entirely in your browser — nothing you enter is sent anywhere, and you can use it without sending anything. Only if you press <b>Send report</b> in the email box above do your email address and the diagnosis shown on this page go to our server (Cloudflare Worker) to send that one email. No cookies, no analytics, no advertising trackers. <a href="/privacy/">Privacy policy</a>.</p>
     <p class="links">
       <a href="https://rosybloomstudio.com/cbam-china-desk/" target="_blank" rel="noopener">CBAM China Supplier Data Desk</a>
@@ -1058,7 +1084,9 @@
         {"@type": "Question", "name": "Are indirect (electricity) emissions counted?", "acceptedAnswer": {"@type": "Answer", "text": "In the EU only for cement, fertilisers and electricity. Annex II lists iron & steel, aluminium and hydrogen as direct-only (Art. 7(1)). The UK CBAM charges direct emissions embodied in the good and its relevant precursors only."}},
         {"@type": "Question", "name": "What happens if our supplier never sends verified data?", "acceptedAnswer": {"@type": "Answer", "text": "You declare on default values. EU mark-up: 10% (2026), 20% (2027), 30% (2028 onward); fertilisers 1%; electricity none (IR (EU) 2025/2621, Annex I). UK: +10% in every sector except fertiliser (0%), 2027–2028, country-specific from 2029. Unverified figures cannot be declared as actual emissions (Art. 8), and a UK return using default values cannot later be amended."}},
         {"@type": "Question", "name": "When is the first CBAM return due?", "acceptedAnswer": {"@type": "Answer", "text": "EU: the first annual declaration for calendar 2026 is due by 30 September 2027, with surrender by the same date (Art. 6(1), 22(1)). Certificates are sold from 1 February 2027 (Art. 20(1)); from 2027 hold at least 50% of year-to-date embedded emissions at each quarter-end (Art. 22(2)). UK: first accounting period 1 January – 31 December 2027, return and payment due 31 May 2028 (SI 2026/830)."}},
-        {"@type": "Question", "name": "Are you an accredited verifier?", "acceptedAnswer": {"@type": "Answer", "text": "No. RosyBloom Studio is a supplier data collection and pre-check desk. We do not verify emissions figures, issue verification reports or certificates, or give legal or tax advice — that stays with an accredited verifier (Art. 8; IR (EU) 2025/2546; UK: SI 2026/995) and your advisers."}}
+        {"@type": "Question", "name": "Are you an accredited verifier?", "acceptedAnswer": {"@type": "Answer", "text": "No. RosyBloom Studio is a supplier data collection and pre-check desk. We do not verify emissions figures, issue verification reports or certificates, or give legal or tax advice — that stays with an accredited verifier (Art. 8; IR (EU) 2025/2546; UK: SI 2026/995) and your advisers."}},
+        {"@type": "Question", "name": "I only buy steel that originates in the EU — do I register for UK CBAM?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the draft legislation. From 1 January 2027 goods originating in the EU, EEA or Switzerland are not charged UK CBAM and are left out of the £50,000 registration value (HMRC draft Finance Bill legislation, 23 November 2026, after the UK–EU ETS link political declaration of 20 November 2026). It is not law yet: the amendment is to be introduced in early 2027 and applies retrospectively to goods imported from 1 January 2027 once enacted — keep the usual CBAM records and the origin evidence until then. Origin is where the good was produced under the UK's non-preferential rules of origin, not the port it was shipped from: a Rotterdam B/L does not qualify Chinese steel, and goods merely moved through the EU, EEA or Switzerland still count towards the £50,000 test. Keep the certificate of origin and the mill's EN 10204 3.1 MTC with heat number."}},
+        {"@type": "Question", "name": "Our Chinese mill pays the China ETS carbon price — can we deduct it from our CBAM bill?", "acceptedAnswer": {"@type": "Answer", "text": "Only on verified actual emissions, and only for what was effectively paid. Art. 9(1) lets an authorised CBAM declarant claim a reduction for a carbon price paid in a third country where the embedded emissions are determined on the basis of actual emissions; the price must have been effectively paid (rebates such as free allowances are netted out — China's national ETS is on the Annex II list of IR (EU) 2026/2498, applying from 1 January 2026), and the documentation must be certified by a person independent of the declarant and of the third-country authorities, with evidence of the actual payment (Art. 9(2)). If you declare on default values, the price your supplier actually paid earns nothing: Art. 9(4) allows a reduction only by reference to a yearly default carbon price the Commission may publish in the CBAM registry from 2027 — none had been published as of 30 November 2026 — so until one exists a default-value return gets no carbon-price deduction."}}
       ]
     }
   ]
@@ -1068,16 +1096,21 @@
 <script>
 /* CORE-START */
 /* RosyBloom Studio · EU & UK CBAM Checker — pure core (no DOM, no network).
-   Rules checked against primary texts, 2026-12-31:
+   Rules checked against primary texts, 2027-01-02:
    - Regulation (EU) 2023/956, consolidated text of 20 Oct 2025 (CELEX 02023R0956-20251020),
-     as amended by Regulation (EU) 2025/2083 — Art. 2a, 4, 5, 6(1), 7, 8, 20(1), 21, 22, 31,
+     as amended by Regulation (EU) 2025/2083 — Art. 2(4), 2a, 4, 5, 6(1)–(2), 7, 8, 9, 20(1), 21, 22, 31,
      Annexes I, II, III, VII.
    - Implementing Regulations (EU) 2025/2546 (verification), 2025/2547 (calculation),
      2025/2548 (certificate price), 2025/2551 (accreditation), 2025/2620 (free allocation),
-     2025/2621 (default values, as corrected by 2026/1740).
+     2025/2621 (default values, as corrected by 2026/1740),
+     2026/2498 (carbon price paid in a third country — OJ 16 Nov 2026; applies from 1 Jan 2026).
    - UK: Finance Act 2026 Part 5 and Sch. 16–17; SI 2026/802, 2026/809, 2026/830, 2026/995;
      HMRC CBAM Policy summary (updated 17 Dec 2026), Rates (17 Dec 2026), Default Values
-     notice (updated 18 Dec 2026).
+     notice (updated 18 Dec 2026), guidance on goods that do not count towards the threshold
+     (updated 9 Dec 2026), draft Finance Bill legislation of 23 Nov 2026 (EU, EEA and Swiss
+     origin — not yet enacted; retrospective to 1 Jan 2027 once enacted).
+   UK origin split: goods originating in the EU, EEA or Switzerland are left out of the
+   £50,000 registration test (draft legislation, 23 Nov 2026; UK non-preferential origin).
    The tool is an informational self-check — not tax, customs, or legal advice; not an
    accredited CBAM verifier. */
 (function (root) {
@@ -1090,7 +1123,7 @@
   var REF = {
     cn: 'Reg. (EU) 2023/956 Annex I; UK: Finance Act 2026 Sch. 16',
     euThreshold: 'Art. 2a(1)–(4), Annex VII — inserted by Reg. (EU) 2025/2083',
-    ukThreshold: 'Finance Act 2026 Sch. 17 para 2(2); SI 2026/830',
+    ukThreshold: 'Finance Act 2026 Sch. 17 para 2(2); SI 2026/830; draft Finance Bill legislation 23 Nov 2026 (EU/EEA/CH origin)',
     authorised: 'Art. 4; Art. 5(1), (1b), (2)',
     direct: 'Art. 3(21), Art. 7(2)(a); Annex IV',
     indirect: 'Art. 7(1), Annex II; UK policy summary (direct only)',
@@ -1262,7 +1295,7 @@
       sub: 'The checker applies the EU 50-tonne and UK £50,000 thresholds, classifies the CN code against Annex I, then scores the ten points a verifier looks at. Each comes back RED (fix before you import or file), AMBER (ask the supplier / default values otherwise), PASS, or NOTE.',
       counts: { red: 0, amber: 0, pass: 0, note: 0 },
       findings: [],
-      meta: { destination: 'eu', cn: '', cnDigits: '', sector: null, sectorLabel: '', euMass: null, ukValue: null, euInScope: null, ukInScope: null, outOfScope: false, outReason: '', valid8: false }
+      meta: { destination: 'eu', cn: '', cnDigits: '', sector: null, sectorLabel: '', euMass: null, ukValue: null, ukExempt: 0, ukTested: null, euInScope: null, ukInScope: null, outOfScope: false, outReason: '', valid8: false }
     };
   }
 
@@ -1280,6 +1313,10 @@
     var secLabel = sector ? SECTOR_LABEL[sector] : '';
     var euMass = toNum(inp.euTonnes);
     var ukValue = toNum(inp.ukValue);
+    var ukExemptRaw = toNum(inp.ukExempt);
+    var ukExemptVal = ukExemptRaw === null ? 0 : ukExemptRaw;
+    var ukExemptApplied = ukValue === null ? 0 : Math.min(ukValue, ukExemptVal);
+    var ukTested = ukValue === null ? null : Math.max(0, ukValue - ukExemptVal);
     var authorised = str(inp.authorised) === 'yes' || str(inp.authorised) === 'no' ? str(inp.authorised) : 'unsure';
     var direct = tri(inp.direct), indirect = tri(inp.indirect), precursor = tri(inp.precursor);
     var verified = tri(inp.verified), precursorMass = tri(inp.precursorMass), operator = tri(inp.operator);
@@ -1357,17 +1394,24 @@
       add(3, 'ukThreshold', 'note', 'Electricity is not a UK CBAM good — no UK threshold test', '', REF.ukThreshold);
     } else if (ukValue === null) {
       add(3, 'ukThreshold', 'amber', 'UK value not entered — the £50,000 threshold is not checked',
-        'Enter the value (customs value, GBP) of CBAM goods imported into the UK in the last 12 months — or expected within the next 30 days.',
+        'Enter the value (customs value, GBP) of CBAM goods imported into the UK in the last 12 months — or expected within the next 30 days. If part of it originates in the EU, EEA or Switzerland, enter that part separately — it is left out of the £50,000 test.',
         REF.ukThreshold);
-    } else if (ukValue >= UK_THRESHOLD_GBP) {
+    } else if (ukTested >= UK_THRESHOLD_GBP) {
       ukInScope = true;
       add(3, 'ukThreshold', 'pass', 'Over £50,000 — UK CBAM registration is triggered',
-        'Two tests (Finance Act 2026, Sch. 17 para 2(2)): on the 1st of each month, look back over the preceding 12 months (backward test); on any day, expect ≥ £50,000 within the next 30 days (forward test). The earlier date starts liability; register within 30 days — for a trigger in 2027 the deadline is 31 January 2028 (SI 2026/830). Registration opens 1 January 2028. Value, not mass — the EU 50-tonne rule does not carry over.',
+        'Two tests (Finance Act 2026, Sch. 17 para 2(2)): on the 1st of each month, look back over the preceding 12 months (backward test); on any day, expect ≥ £50,000 within the next 30 days (forward test). The earlier date starts liability; register within 30 days — for a trigger in 2027 the deadline is 31 January 2028 (SI 2026/830). Registration opens 1 January 2028. Value, not mass — the EU 50-tonne rule does not carry over.' +
+        (ukExemptApplied > 0 ? ' Origin split: £' + fmtNum(ukValue) + ' entered less £' + fmtNum(ukExemptApplied) + ' of EU/EEA/Swiss-origin goods (left out — draft legislation, 23 Nov 2026) = £' + fmtNum(ukTested) + ' counted towards £50,000.' : ''),
+        REF.ukThreshold);
+    } else if (ukValue >= UK_THRESHOLD_GBP) {
+      ukInScope = false;
+      add(3, 'ukThreshold', 'note', 'Below £50,000 after leaving out EU/EEA/CH-origin goods — no UK registration trigger',
+        '£' + fmtNum(ukValue) + ' of UK CBAM goods entered, of which £' + fmtNum(ukExemptApplied) + ' originates in the EU, EEA or Switzerland: that part is not charged and is left out of the £50,000 registration value (draft Finance Bill legislation, 23 Nov 2026 — to apply retrospectively from 1 January 2027 once enacted; Finance Act 2026 Sch. 17 para 2(3)(a)(iii) as drafted). £' + fmtNum(ukTested) + ' counts, so no registration trigger. Origin is where the good was produced (UK non-preferential rules of origin), not the port of shipment: a Rotterdam B/L or an EU invoice does not qualify, and goods merely moved through the EU, EEA or Switzerland still count. Until the exemption is enacted the current law applies — keep the origin evidence (certificate of origin, mill MTC EN 10204 3.1 with heat number) and the usual CBAM records.',
         REF.ukThreshold);
     } else {
       ukInScope = false;
       add(3, 'ukThreshold', 'note', 'Below £50,000 — no UK registration trigger yet',
-        'Re-test on the 1st of each month (rolling 12 months) and on the 30-day forward test. Even below the threshold you must keep records of CBAM goods from 1 January 2027 for 6 years (SI 2026/802 reg. 5–6).',
+        'Re-test on the 1st of each month (rolling 12 months) and on the 30-day forward test. Even below the threshold you must keep records of CBAM goods from 1 January 2027 for 6 years (SI 2026/802 reg. 5–6).' +
+        (ukExemptApplied > 0 ? ' The £' + fmtNum(ukExemptApplied) + ' of EU/EEA/Swiss-origin goods entered is left out of the £50,000 test (draft legislation, 23 Nov 2026).' : ''),
         REF.ukThreshold);
     }
 
@@ -1532,6 +1576,7 @@
 
     /* ---- verdict ---- */
     var verdict, verdictLabel, headline, sub, outReason = '';
+    var ukOriginCut = ukValue !== null && ukValue >= UK_THRESHOLD_GBP && ukTested < UK_THRESHOLD_GBP;
     if (outOfScope) {
       verdict = 'out';
       if (!sector) {
@@ -1554,12 +1599,17 @@
         outReason = 'below_both';
         verdictLabel = 'OUT OF SCOPE — BELOW BOTH THRESHOLDS';
         headline = 'Below both thresholds — outside EU and UK CBAM on these figures';
-        sub = 'The EU 50-tonne de minimis (Art. 2a(1)) and the UK £50,000 threshold are both unmet on the figures entered. Re-check if your volume or value grows within the calendar year — crossing a threshold brings the whole year into scope (EU, Art. 2a(2)).';
+        sub = 'The EU 50-tonne de minimis (Art. 2a(1)) and the UK £50,000 threshold are both unmet on the figures entered.' + (ukOriginCut ? ' On the UK side the £' + fmtNum(ukValue) + ' entered falls to £' + fmtNum(ukTested) + ' once £' + fmtNum(ukExemptApplied) + ' of EU/EEA/Swiss-origin goods is left out (draft legislation, 23 Nov 2026).' : '') + ' Re-check if your volume or value grows within the calendar year — crossing a threshold brings the whole year into scope (EU, Art. 2a(2)).';
       } else if (wantEU) {
         outReason = 'below_eu';
         verdictLabel = 'OUT OF SCOPE — BELOW 50 TONNES';
         headline = 'Below 50 tonnes — the EU de minimis exemption applies for 2026';
         sub = 'Net mass of 50 t or less in the calendar year → exempt (Art. 2a(1)); declare the exemption in the customs declaration. Crossing 50 t later in the year brings the whole year into scope (Art. 2a(2)). UK: the test is £50,000 of value, not mass.';
+      } else if (ukOriginCut) {
+        outReason = 'uk_origin_exempt';
+        verdictLabel = 'OUT OF SCOPE — BELOW £50,000 AFTER ORIGIN EXCLUSION';
+        headline = 'Not liable — EU/EEA/Swiss-origin goods are left out of the £50,000 test';
+        sub = '£' + fmtNum(ukValue) + ' of UK CBAM goods entered, of which £' + fmtNum(ukExemptApplied) + ' originates in the EU, EEA or Switzerland. Those goods are not charged and are left out of the £50,000 registration value (draft Finance Bill legislation, 23 Nov 2026 — retrospective to 1 January 2027 once enacted); £' + fmtNum(ukTested) + ' counts, so no registration trigger. Origin is where the good was produced, not the port of shipment — keep the certificate of origin and the mill MTC, and the usual records until the exemption is enacted.';
       } else {
         outReason = 'below_uk';
         verdictLabel = 'OUT OF SCOPE — BELOW £50,000';
@@ -1598,6 +1648,8 @@
         sectorLabel: secLabel,
         euMass: euMass,
         ukValue: ukValue,
+        ukExempt: ukExemptApplied,
+        ukTested: ukTested,
         euInScope: scopeEU,
         ukInScope: scopeUK,
         outOfScope: outOfScope,
@@ -1608,14 +1660,18 @@
   }
 
   /* ---------- threshold widget (section 03) ---------- */
-  function thresholdWidget(massIn, valIn) {
-    var m = toNum(massIn), v = toNum(valIn);
+  function thresholdWidget(massIn, valIn, exemptIn) {
+    var m = toNum(massIn), v = toNum(valIn), x = toNum(exemptIn);
     var eu, uk;
+    var xe = x === null ? 0 : x;
     if (m === null) eu = { state: 'wait', text: 'Enter the 2026 net mass to test the EU 50 t threshold.' };
     else if (m > EU_THRESHOLD_T) eu = { state: 'pass', text: 'Over 50 t → in scope: authorised CBAM declarant + annual CBAM declaration; certificates on sale from 1 February 2027.' };
     else eu = { state: 'note', text: '50 t or less → exempt for the calendar year (Art. 2a(1)); declare the exemption in the customs declaration. Crossing 50 t later → the whole year is in scope.' };
+    var vt = v === null ? null : Math.max(0, v - xe);
+    var xa = v === null ? 0 : Math.min(v, xe);
     if (v === null) uk = { state: 'wait', text: 'Enter the last-12-month value to test the UK £50,000 threshold.' };
-    else if (v >= UK_THRESHOLD_GBP) uk = { state: 'pass', text: '£50,000 or more → registration triggered. Register by 31 January 2028 for a 2027 trigger (registration opens 1 January 2028); records from 1 January 2027.' };
+    else if (vt >= UK_THRESHOLD_GBP) uk = { state: 'pass', text: (xa > 0 ? '£' + fmtNum(v) + ' less £' + fmtNum(xa) + ' EU/EEA/CH-origin = £' + fmtNum(vt) + ' → ' : '') + '£50,000 or more → registration triggered. Register by 31 January 2028 for a 2027 trigger (registration opens 1 January 2028); records from 1 January 2027.' };
+    else if (v >= UK_THRESHOLD_GBP) uk = { state: 'note', text: '£' + fmtNum(v) + ' of which £' + fmtNum(xa) + ' is EU/EEA/CH-origin → £' + fmtNum(vt) + ' counts → below £50,000, no registration trigger (draft legislation, 23 Nov 2026). Keep the origin evidence.' };
     else uk = { state: 'note', text: 'Below £50,000 → not liable now. Re-test on the 1st of each month; keep records from 1 January 2027 for 6 years.' };
     return { eu: eu, uk: uk };
   }
@@ -1774,7 +1830,19 @@
       label: 'Not a CBAM good', chip: true,
       input: { destination: 'eu', cn: '84713000', euTonnes: '500', ukValue: '', authorised: 'unsure', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
     },
+    'uk-eu-origin': {
+      label: 'UK · EU-origin steel £80k · not liable', chip: true,
+      input: { destination: 'uk', cn: '73181590', euTonnes: '', ukValue: '80000', ukExempt: '80000', authorised: 'unsure', direct: 'yes', indirect: 'unsure', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' }
+    },
     /* extras for tests (no chip on the page) */
+    'uk-mixed-origin': {
+      label: 'UK · £120,000 with £80,000 EU-origin · not liable', chip: false,
+      input: { destination: 'uk', cn: '73181590', euTonnes: '', ukValue: '120000', ukExempt: '80000', authorised: 'unsure', direct: 'yes', indirect: 'unsure', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' }
+    },
+    'uk-eu-origin-over': {
+      label: 'UK · £180,000 with £60,000 EU-origin · over £50,000', chip: false,
+      input: { destination: 'uk', cn: '73181590', euTonnes: '', ukValue: '180000', ukExempt: '60000', authorised: 'unsure', direct: 'yes', indirect: 'unsure', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' }
+    },
     'uk-below-50k': {
       label: 'UK · £22,000 · below £50,000', chip: false,
       input: { destination: 'uk', cn: '25232900', euTonnes: '', ukValue: '22000', authorised: 'unsure', direct: 'unsure', indirect: 'unsure', precursor: 'unsure', verified: 'unsure', precursorMass: 'unsure', operator: 'unsure' }
@@ -1940,6 +2008,30 @@
     t('out message empty', buildMessage(run('eu-below-50'), {}).zh === '');
     t('placeholders left when opts empty', buildMessage(run('eu-steel-defaults'), {}).zh.indexOf('【进口商名称】') >= 0 && buildMessage(run('eu-steel-defaults'), {}).en.indexOf('[Importer legal name]') >= 0);
 
+    /* 19 — UK origin split: EU/EEA/CH-origin goods left out of the £50,000 test (draft legislation, 23 Nov 2026) */
+    r = run('uk-eu-origin');
+    t('uk-eu-origin → out', r.verdict === 'out' && r.meta.outReason === 'uk_origin_exempt' && r.meta.ukInScope === false, r.verdict + ' ' + r.meta.outReason);
+    t('uk-eu-origin → tested £0, exempt £80,000', r.meta.ukTested === 0 && r.meta.ukExempt === 80000, JSON.stringify([r.meta.ukTested, r.meta.ukExempt]));
+    t('uk-eu-origin → no amber, point 3 note names origin', r.counts.amber === 0 && f(r, 'ukThreshold').sev === 'note' && /EU\/EEA\/CH-origin/.test(f(r, 'ukThreshold').title), f(r, 'ukThreshold').title);
+    t('uk-eu-origin → headline says not liable', /Not liable/.test(r.headline), r.headline);
+    r = run('uk-mixed-origin');
+    t('uk-mixed-origin £120k − £80k → £40k tested → out', r.verdict === 'out' && r.meta.ukTested === 40000 && r.meta.ukInScope === false && r.meta.outReason === 'uk_origin_exempt', r.verdict + ' ' + r.meta.ukTested);
+    r = run('uk-eu-origin-over');
+    t('uk-eu-origin-over £180k − £60k → £120k → in scope', r.meta.ukInScope === true && r.meta.ukTested === 120000 && f(r, 'ukThreshold').sev === 'pass');
+    t('uk-eu-origin-over → pass detail states the split', /Origin split: £180,000 entered less £60,000/.test(f(r, 'ukThreshold').detail), f(r, 'ukThreshold').detail);
+    r = evaluate({ destination: 'uk', cn: '73181590', ukValue: '80000', ukExempt: '90000' });
+    t('ukExempt above total → clamped to total, tested £0, out', r.meta.ukExempt === 80000 && r.meta.ukTested === 0 && r.verdict === 'out');
+    r = evaluate({ destination: 'uk', cn: '73181590', ukValue: '80000' });
+    t('UK without the exempt field → old behaviour (in scope)', r.meta.ukInScope === true && r.meta.ukTested === 80000 && r.meta.ukExempt === 0);
+    r = evaluate({ destination: 'both', cn: '73181590', euTonnes: '10', ukValue: '80000', ukExempt: '80000' });
+    t('EU + UK: EU below 50 t and UK origin-exempt → out / below_both', r.verdict === 'out' && r.meta.outReason === 'below_both' && /EU\/EEA\/Swiss-origin/.test(r.sub), r.meta.outReason);
+    r = evaluate({ destination: 'both', cn: '73181590', euTonnes: '120', ukValue: '80000', ukExempt: '80000', authorised: 'yes', direct: 'yes', precursor: 'yes', verified: 'yes', precursorMass: 'yes', operator: 'yes' });
+    t('EU + UK: EU in scope, UK origin-exempt → not out, EU pass', r.verdict !== 'out' && r.meta.euInScope === true && r.meta.ukInScope === false && f(r, 'ukThreshold').sev === 'note');
+    var twx = thresholdWidget('', '80000', '80000');
+    t('threshold widget origin: note, not pass', twx.uk.state === 'note' && /EU\/EEA\/CH-origin/.test(twx.uk.text), twx.uk.text);
+    twx = thresholdWidget('', '180000', '60000');
+    t('threshold widget origin: 180k − 60k → pass with split', twx.uk.state === 'pass' && /£120,000/.test(twx.uk.text), twx.uk.text);
+
     var pass = 0; for (var q = 0; q < checks.length; q++) if (checks[q].pass) pass++;
     return { pass: pass, total: checks.length, checks: checks };
   }
@@ -2001,6 +2093,7 @@
       cn: $('cn').value,
       euTonnes: $('euTonnes').value,
       ukValue: $('ukValue').value,
+      ukExempt: $('ukExempt').value,
       authorised: $('authorised').value,
       direct: radioVal('direct'),
       indirect: radioVal('indirect'),
@@ -2043,6 +2136,8 @@
         sector: r.meta.sector || '',
         euTonnes: r.meta.euMass,
         ukValue: r.meta.ukValue,
+        ukExempt: r.meta.ukExempt,
+        ukTested: r.meta.ukTested,
         euInScope: r.meta.euInScope,
         ukInScope: r.meta.ukInScope,
         outOfScope: !!r.meta.outOfScope,
@@ -2130,9 +2225,10 @@
       }
       if (wantUK && m.sector && m.sector !== 'electricity') {
         if (m.ukInScope === true) {
-          meta.appendChild(el('span', 'mchip ok', 'UK: in scope · £' + C.fmtNum(m.ukValue)));
+          meta.appendChild(el('span', 'mchip ok', 'UK: in scope · £' + C.fmtNum(m.ukTested != null ? m.ukTested : m.ukValue) + (m.ukExempt ? ' of £' + C.fmtNum(m.ukValue) : '')));
         } else if (m.ukInScope === false) {
-          meta.appendChild(el('span', 'mchip', 'UK: below £50,000'));
+          var ukCut = m.ukExempt > 0 && m.ukValue >= 50000 && m.ukTested < 50000;
+          meta.appendChild(el('span', 'mchip', ukCut ? 'UK: EU/EEA/CH-origin left out — below £50,000' : 'UK: below £50,000'));
         } else {
           meta.appendChild(el('span', 'mchip warn', 'UK: value not entered'));
         }
@@ -2271,6 +2367,7 @@
     $('cn').value = inp.cn || '';
     $('euTonnes').value = inp.euTonnes || '';
     $('ukValue').value = inp.ukValue || '';
+    $('ukExempt').value = inp.ukExempt || '';
     $('authorised').value = inp.authorised || 'unsure';
     QKEYS.forEach(function (k) { setRadio(k, inp[k] || 'unsure'); });
     markChip(id);
@@ -2281,6 +2378,7 @@
     $('cn').value = '';
     $('euTonnes').value = '';
     $('ukValue').value = '';
+    $('ukExempt').value = '';
     $('authorised').value = 'unsure';
     QKEYS.forEach(function (k) { setRadio(k, 'unsure'); });
     markChip(null);
@@ -2289,7 +2387,7 @@
 
   /* ---------- threshold widget ---------- */
   function renderThreshold() {
-    var r = C.thresholdWidget($('thEuMass').value, $('thUkVal').value);
+    var r = C.thresholdWidget($('thEuMass').value, $('thUkVal').value, $('thUkExempt').value);
     var out = $('threshOut');
     out.textContent = '';
     out.appendChild(el('b', null, 'EU · UK threshold test'));
@@ -2323,7 +2421,7 @@
 
   /* ---------- wire ---------- */
   function init() {
-    var ids = ['cn', 'euTonnes', 'ukValue', 'authorised', 'f-importer', 'f-product', 'f-supplier', 'f-deadline'];
+    var ids = ['cn', 'euTonnes', 'ukValue', 'ukExempt', 'authorised', 'f-importer', 'f-product', 'f-supplier', 'f-deadline'];
     ids.forEach(function (id) {
       var n = $(id);
       if (!n) return;
@@ -2349,6 +2447,7 @@
     $('tab-en').addEventListener('click', function () { setTab('en'); });
     $('thEuMass').addEventListener('input', renderThreshold);
     $('thUkVal').addEventListener('input', renderThreshold);
+    $('thUkExempt').addEventListener('input', renderThreshold);
 
     renderDDay();
     renderThreshold();
